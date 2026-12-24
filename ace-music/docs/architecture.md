@@ -295,6 +295,41 @@ LMはlogitが完全一致せず、32,801行の平均相関係数0.99928・argmax
 
 さらに詳しい検証条件・可視化は [profile gallery](../profiles/README.md) を参照。
 
+### 5.4. 30秒のE2E推論時間（実測）
+
+CPU-only、8 worker threads、同じリクエスト・LM/DiT seed=42、LM loop depth 2、DiT 15 steps / 16 evaluations、750 latent frames、VAE tile 128 / overlap 16。どちらもLMのplan生成から開始し、48 kHz・ステレオ・PCM16の30.000秒WAVを出力するまでを実行した。既存latentのみを使った再生試験ではない。
+
+| 処理 | GGML + SGEMM VAE (s) | GGML + native-fast VAE (s) | 最適化後の構成比 |
+|---|---:|---:|---:|
+| LM plan（3回、prefill込み） | 48.4 | 16.8 | 5.8% |
+| LM音楽token生成（750個、prefill込み） | 84.7 | 105.1 | 36.4% |
+| DiT denoise（16 evaluations） | 70.812 | 63.835 | 22.1% |
+| VAEステージ（準備・ロード込み） | 282.162 | 85.622 | 29.6% |
+| その他（LM/DiTロード・テキスト条件・終了処理等） | 16.990 | 17.562 | 6.1% |
+| **E2E wall time** | **503.064** | **288.919** | **100%** |
+| Peak RSS | 3.664 GiB | 3.631 GiB | — |
+| Real-time factor（wall / 30 s） | 16.77× | 9.63× | — |
+
+![30-second end-to-end inference performance](../profiles/figures/e2e-30s.svg)
+
+最適化後は upstream のLM/DiT + latent-only bridge + native-fast VAE を使用（GPUなし）。合計 **8分23.1秒 → 4分48.9秒（1.74×高速）**。VAEのデコーダ内部時間だけでは279.761 → 85.330秒（3.28×）。最適化前のVAEステージはデコーダロード + デコード、後者は別プロセスによるモデルindex・起動・重み準備・デコード・PCM変換までを含む。LM/DiTロード時間はその他に分類し、plan/music内のprefillを二重計上しない。その他はwall timeから各区分を引いた残差。
+
+| その他の内訳 | GGML + SGEMM (s) | Native-fast VAE (s) |
+|---|---:|---:|
+| LMモデルロード | 10.973 | 10.677 |
+| DiTモデルロード | 2.703 | 4.021 |
+| DiTテキスト条件の準備 | 0.610 | 0.528 |
+| 未分類（tokenizer、終了処理等、残差） | 2.704 | 2.336 |
+
+比較結果：再生成した750×128 F32 latentは最適化前のlatentと**バイト一致**。WAVのPCM16差分はSNR 96.04 dB、最大1 LSB、RMSE 0.083 LSB。今回の音楽は同一入力であり、全曲に対する聴感品質の検証ではない。
+
+両者は異なる時刻の単発計測。LM/DiT自体の実装は同じでも速度に変動があるので、タイミング差のすべてをVAE最適化の因果効果とはみなさない。最適化後の主なボトルネックはLMの音楽token生成（36.4%）、次いでVAE（29.6%）、DiT（22.1%）。独自LM・DiT実装を組み込んだE2Eはまだ未計測であり、5.3節の独立forward試験から合算した見積もりを実測値としない。
+
+- [最適化前の実測ログ](../benchmarks/specialized-30s-15steps.log)
+- [最適化後の実測ログ](../benchmarks/e2e-30s-native-vae.log)
+- [再現手順](../pipeline/README.md#30-second-end-to-end-benchmark)
+- [ログ集計スクリプト](../profiles/e2e_30s.py)
+
 ## 6. リポジトリの対応箇所
 
 | 内容 | パス |

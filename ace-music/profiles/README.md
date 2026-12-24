@@ -2,6 +2,12 @@
 
 All figures are derived from the checked-in measurements; no model, generated audio, latent tensors, private data or external services are required. Benchmarks are single runs on the [Dot VM](../../README.md#benchmark-machine-observed-2026-12-25-jst), so differences between close timings may reflect host load/cache state. These are not cross-song averages or hardware-counter measurements.
 
+## End-to-end — 30 seconds
+
+![Measured 30 s end-to-end inference](figures/e2e-30s.svg)
+
+Same input, seeds, 8 workers, 15 steps/16 evaluations, 128/16 VAE tile: 503.064 s with GGML + SGEMM VAE, 288.919 s with upstream LM/DiT + native-fast VAE. Both runs completed PCM16 stereo WAV output and identical latent bytes. The VAE stage includes setup (baseline load + decode; optimized separate process and PCM conversion). Other is the residual from the measured wall clock. Upstream LM/DiT timing varies by run; this is not a controlled measurement of LM/DiT speedup. [Full breakdown](../docs/architecture.md#54-30秒のe2e推論時間実測) and [raw logs](../benchmarks).
+
 ## VAE — speed, memory, and bottlenecks
 
 ![Matched VAE time and peak RSS](figures/vae-overview.svg)
@@ -47,4 +53,4 @@ python3 -m pip install numpy matplotlib
 python3 plot_profiles.py
 ```
 
-The script parses the repository's raw logs/JSON/CSV files and outputs five SVGs. It does not run inference. Figures are vector graphics for zooming on GitHub. New benchmarks should retain raw measurements, regenerate comparison figures where applicable, and label hardware, precision, workload, cold/warm state, and numerical accuracy. Preserve previous data; do not mix incomparable fixtures as if they were a controlled timing series.
+The script parses the repository's raw logs/JSON/CSV files and outputs six SVGs. It does not run inference. Figures are vector graphics for zooming on GitHub. New benchmarks should retain raw measurements, regenerate comparison figures where applicable, and label hardware, precision, workload, cold/warm state, and numerical accuracy. Preserve previous data; do not mix incomparable fixtures as if they were a controlled timing series.

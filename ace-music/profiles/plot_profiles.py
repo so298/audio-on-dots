@@ -201,4 +201,40 @@ ax[0].set_title("GGML-overlay custom kernels",loc="left",fontweight="bold")
 hbars(ax[1],names,snr,[GOLD,BLUE,TEAL,TEAL],"PCM16 SNR vs original (dB)")
 ax[1].set_title("BF16 was slower and less accurate",loc="left",fontweight="bold")
 save(fig,"simd-precision.svg","SIMD | Precision versus performance","8 s matched latent and 200-frame tile · same decoder weights · F32 variants produced byte-identical PCM16")
+
+# ---- 30s E2E: actual complete runs ----
+from e2e_30s import measurements
+runs = measurements()
+fig, ax = plt.subplots(figsize=(13, 4.5))
+labels = ["GGML + SGEMM VAE", "GGML + native-fast VAE"]
+y = np.arange(2)
+left = np.zeros(2)
+for key, label, color in [
+    ("plan", "LM plan", GOLD), ("music", "LM music tokens", BLUE),
+    ("dit", "DiT denoise", "#8057ad"), ("decoder_stage", "VAE incl. setup", TEAL),
+    ("other", "Other incl. LM/DiT load", BASE)
+]:
+    vals = np.array([r[key] for r in runs])
+    ax.barh(y, vals, left=left, height=.56, color=color, label=label)
+    for i, val in enumerate(vals):
+        if val > 25:
+            ax.text(left[i] + val/2, i, f"{val:.1f}s", ha="center", va="center",
+                    fontsize=10, fontweight="bold", color="white")
+    left += vals
+for i,r in enumerate(runs):
+    ax.text(r["total"] + 7, i, f'{r["total"]:.1f}s', va="center", fontweight="bold")
+ax.set_yticks(y, labels)
+ax.invert_yaxis()
+ax.set_xlim(0, max(left) * 1.16)
+ax.set_xlabel("Actual end-to-end wall time (s)")
+ax.grid(axis="y", visible=False)
+ax.legend(loc="upper center", bbox_to_anchor=(.5, -.25), ncol=5, fontsize=9)
+fig.suptitle("ACE Music | 30 s end-to-end inference", x=.05, y=.975, ha="left", fontsize=20, fontweight="bold")
+fig.text(.05,.865,"8 workers · same request and seeds · 15 DiT steps / 16 evaluations · full 30 s WAV output",fontsize=10,color="#52677b")
+fig.subplots_adjust(top=.77,bottom=.31,left=.23,right=.97)
+fig.savefig(OUT/"e2e-30s.svg", metadata={"Date":None,"Creator":"audio-on-dots profile plotter"})
+path=OUT/"e2e-30s.svg"
+path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines())+"\n")
+plt.close(fig)
+
 print(f"Wrote {len(list(OUT.glob('*.svg')))} SVG figures")

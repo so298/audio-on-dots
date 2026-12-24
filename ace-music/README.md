@@ -21,7 +21,21 @@ Decoder inference on the Dot VM: Xeon Platinum 8573C, 8 workers, 9.7 GiB RAM, CP
 
 30 s (750 latent frames, 128/16 windows): patched SGEMM **279.761 s** → native-fast **92.582 s**, including setup, **3.02× faster**, peak RSS 2.687 GiB, 96.04 dB SNR, max 1 LSB. Around all six window joins: 96.88 dB, max 1 LSB. This is a matched-latent decoder benchmark, not a new end-to-end generation run. No claim of real-time inference or quality across all songs.
 
-Full pipeline historical Q5_K_M test (30s, 15 DiT steps, loop depth 2) took 503.06 s: LM music tokens 84.7 s, DiT 70.8 s, VAE 279.76 s. Replacing only the measured decoder time gives an estimated ~316 s, not a measured integrated speed.
+## 30 s end-to-end (measured)
+
+![Full 30-second inference timing](profiles/figures/e2e-30s.svg)
+
+| Stage | GGML + SGEMM VAE | GGML + native-fast VAE |
+|---|---:|---:|
+| LM plan, including prefill | 48.40 s | 16.80 s |
+| LM music, including prefill | 84.70 s | 105.10 s |
+| DiT denoise | 70.812 s | 63.835 s |
+| VAE incl. setup | 282.162 s | 85.622 s |
+| Other incl. LM/DiT load | 16.990 s | 17.562 s |
+| **Total wall** | **503.064 s** | **288.919 s** |
+| Peak process RSS | 3.664 GiB | 3.631 GiB |
+
+**1.74× measured E2E speedup**, same request, seeds 42, 750 frames, 15 DiT steps/16 evaluations, loop depth 2, 128/16 decoder tile, 8 worker threads. Optimized run starts from the original text request and uses GGML for LM/DiT, then the native-fast decoder bridge. Both runs produced complete 30 s stereo WAVs. Latents are byte-identical; PCM16 SNR 96.04 dB, max 1 LSB. VM timing varies across runs, so LM/DiT timing changes are not independently attributable to optimization. Fully native LM/DiT integration is not included in this measurement. [Detailed breakdown](docs/architecture.md#54-30秒のe2e推論時間実測) · [reproduce](pipeline/README.md#30-second-end-to-end-benchmark).
 
 ## LM and DiT (independent runtime experiments)
 

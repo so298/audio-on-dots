@@ -1,0 +1,205 @@
+E2E start: 2026-12-24T23:44:45Z
+[Request] Parsed smoke-request.json
+[Store] Created (policy=STRICT)
+[BPE] Loaded from GGUF: 280845 vocab (32801 added), 247587 merges
+[BPE] Loaded from GGUF: 248070 vocab (26 added), 247587 merges
+[GGUF] models/ACE-Music-V1-Flash-decoder-F32.gguf: 76 tensors, data at offset 5728
+[GGUF] models/ACE-Music-V1-Flash-lm-Q5_K_M.gguf: 323 tensors, data at offset 11647744
+[Load] LM backend: CPU (CPU threads: 8)
+[WeightCtx] Loaded 324 tensors, 1375.3 MB into backend
+[LM] Loaded: 24L H=2048, layers 8-15 visited 2 times, vocab 280845, F32 activations
+[Store] Load LM: 10677 ms
+[LM] Cache: 1 sets x 32 slots, max_seq=1096, 42.8 MB
+[LM] Graph: 1565 nodes, T=72, N=1, n_kv=256, head rows=248077
+[LM] Plan song 0: 72 tokens prefilled, 523 ms
+[LM] Plan prefill: 523 ms, top_k=30, songs=1
+[LM] Plan step 0
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=256, head rows=248077
+[LM] Plan step 100
+[LM] Plan song 0: stop at step 160
+[LM] Plan song 0: 161 tokens
+[LM] Plan: 161 tokens over 1 songs, 160 steps, 12.8 s (80.3 ms/step)
+[LM] Cache: 1 sets x 32 slots, max_seq=1096, 42.8 MB
+[LM] Graph: 1565 nodes, T=214, N=1, n_kv=256, head rows=248077
+[LM] Plan song 0: 214 tokens prefilled, 1189 ms
+[LM] Plan prefill: 1189 ms, top_k=30, songs=1
+[LM] Plan step 0
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=256, head rows=248077
+[LM] Plan song 0: stop at step 17
+[LM] Plan song 0: 160 tokens
+[LM] Plan: 160 tokens over 1 songs, 17 steps, 2.3 s (135.3 ms/step)
+[LM] Cache: 1 sets x 32 slots, max_seq=1096, 42.8 MB
+[LM] Graph: 1565 nodes, T=225, N=1, n_kv=256, head rows=248077
+[LM] Plan song 0: 225 tokens prefilled, 1247 ms
+[LM] Plan prefill: 1248 ms, top_k=30, songs=1
+[LM] Plan step 0
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=256, head rows=248077
+[LM] Plan song 0: stop at step 7
+[LM] Plan song 0: 161 tokens
+[LM] Plan: 161 tokens over 1 songs, 7 steps, 1.7 s (241.5 ms/step)
+[LM] Cache: 1 sets x 32 slots, max_seq=984, 41.1 MB
+[LM] Graph: 1565 nodes, T=234, N=1, n_kv=256, head rows=32801
+[LM] Music song 0: 234 tokens prefilled, 3586 ms
+[LM] Music prefill: 3586 ms, top_k=100, songs=1
+[LM] Music step 0
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=256, head rows=32801
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=512, head rows=32801
+[LM] Music step 100
+[LM] Music step 200
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=768, head rows=32801
+[LM] Music step 300
+[LM] Music step 400
+[LM] Music step 500
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=984, head rows=32801
+[LM] Music step 600
+[LM] Music step 700
+[LM] Music song 0: 750 tokens (budget)
+[LM] Music: 750 tokens over 1 songs, 749 steps, 105.1 s (140.3 ms/step)
+[Store] Unload LM (1375.3 MB)
+[GGUF] models/ACE-Music-V1-Flash-dit-Q5_K_M.gguf: 1008 tensors, data at offset 11024288
+[Load] DiT backend: CPU (CPU threads: 8)
+[WeightCtx] Loaded 1001 tensors, 1753.8 MB into backend
+[DiT] Loaded: backbone 24L H=2048, text encoders 24L H=1024, F32 activations
+[Store] Load DiT: 4021 ms
+[DiT] Encoded: 166 tokens, 1028 nodes, 443 ms
+[DiT] Encoded: 12 tokens, 1028 nodes, 67 ms
+[Render] Conditions: prompt 166 tokens, lyric 12 tokens, 528 ms
+[DiT] Graph: 1187 nodes, S=930 (P=166, L=12, T=750)
+[DiT] Generated: T=750, 16 evaluations, 63835 ms
+[Render] Song: 750 frames whole, 63836 ms
+[Pipeline] Generated: 1 tracks, 201.4 s
+[Store] Unload DiT (1753.8 MB)
+synth_wall=203.178 synth_peak_rss_kib=3807480
+threads=8 chunk=128 overlap=16 math=strict
+block pre_split_block      -> 128x8x2048  0.829s
+block decoder_stream.0     -> 256x16x1024  0.230s
+block decoder_stream.1     -> 512x32x512  0.184s
+block decoder_stream.2     -> 512x64x512  0.365s
+block decoder_stream.3     -> 512x128x512  0.717s
+block decoder_stream.4     -> 512x512x256  0.723s
+block decoder_stream.5     -> 512x1024x256  1.581s
+block decoder_stream.6     -> 512x2048x128  1.339s
+block decoder_stream.0     -> 256x16x1024  0.116s
+block decoder_stream.1     -> 512x32x512  0.155s
+block decoder_stream.2     -> 512x64x512  0.340s
+block decoder_stream.3     -> 512x128x512  0.817s
+block decoder_stream.4     -> 512x512x256  0.702s
+block decoder_stream.5     -> 512x1024x256  1.451s
+block decoder_stream.6     -> 512x2048x128  1.120s
+block pre_split_block      -> 128x8x2048  0.324s
+block decoder_stream.0     -> 256x16x1024  0.126s
+block decoder_stream.1     -> 512x32x512  0.166s
+block decoder_stream.2     -> 512x64x512  0.427s
+block decoder_stream.3     -> 512x128x512  0.768s
+block decoder_stream.4     -> 512x512x256  0.757s
+block decoder_stream.5     -> 512x1024x256  1.547s
+block decoder_stream.6     -> 512x2048x128  1.126s
+block decoder_stream.0     -> 256x16x1024  0.112s
+block decoder_stream.1     -> 512x32x512  0.150s
+block decoder_stream.2     -> 512x64x512  0.348s
+block decoder_stream.3     -> 512x128x512  0.794s
+block decoder_stream.4     -> 512x512x256  0.705s
+block decoder_stream.5     -> 512x1024x256  1.526s
+block decoder_stream.6     -> 512x2048x128  1.986s
+block pre_split_block      -> 128x8x2048  0.562s
+block decoder_stream.0     -> 256x16x1024  0.132s
+block decoder_stream.1     -> 512x32x512  0.294s
+block decoder_stream.2     -> 512x64x512  0.790s
+block decoder_stream.3     -> 512x128x512  1.297s
+block decoder_stream.4     -> 512x512x256  1.162s
+block decoder_stream.5     -> 512x1024x256  1.605s
+block decoder_stream.6     -> 512x2048x128  1.485s
+block decoder_stream.0     -> 256x16x1024  0.273s
+block decoder_stream.1     -> 512x32x512  0.495s
+block decoder_stream.2     -> 512x64x512  1.718s
+block decoder_stream.3     -> 512x128x512  1.159s
+block decoder_stream.4     -> 512x512x256  0.837s
+block decoder_stream.5     -> 512x1024x256  1.534s
+block decoder_stream.6     -> 512x2048x128  1.097s
+block pre_split_block      -> 128x8x2048  0.333s
+block decoder_stream.0     -> 256x16x1024  0.104s
+block decoder_stream.1     -> 512x32x512  0.138s
+block decoder_stream.2     -> 512x64x512  0.359s
+block decoder_stream.3     -> 512x128x512  0.709s
+block decoder_stream.4     -> 512x512x256  0.946s
+block decoder_stream.5     -> 512x1024x256  1.453s
+block decoder_stream.6     -> 512x2048x128  1.133s
+block decoder_stream.0     -> 256x16x1024  0.160s
+block decoder_stream.1     -> 512x32x512  0.181s
+block decoder_stream.2     -> 512x64x512  0.410s
+block decoder_stream.3     -> 512x128x512  0.723s
+block decoder_stream.4     -> 512x512x256  0.982s
+block decoder_stream.5     -> 512x1024x256  1.486s
+block decoder_stream.6     -> 512x2048x128  1.100s
+block pre_split_block      -> 128x8x2048  0.318s
+block decoder_stream.0     -> 256x16x1024  0.146s
+block decoder_stream.1     -> 512x32x512  0.165s
+block decoder_stream.2     -> 512x64x512  0.367s
+block decoder_stream.3     -> 512x128x512  0.687s
+block decoder_stream.4     -> 512x512x256  0.772s
+block decoder_stream.5     -> 512x1024x256  1.552s
+block decoder_stream.6     -> 512x2048x128  1.098s
+block decoder_stream.0     -> 256x16x1024  0.112s
+block decoder_stream.1     -> 512x32x512  0.148s
+block decoder_stream.2     -> 512x64x512  0.337s
+block decoder_stream.3     -> 512x128x512  0.705s
+block decoder_stream.4     -> 512x512x256  0.691s
+block decoder_stream.5     -> 512x1024x256  1.376s
+block decoder_stream.6     -> 512x2048x128  1.063s
+block pre_split_block      -> 128x8x2048  0.318s
+block decoder_stream.0     -> 256x16x1024  0.121s
+block decoder_stream.1     -> 512x32x512  0.145s
+block decoder_stream.2     -> 512x64x512  0.442s
+block decoder_stream.3     -> 512x128x512  0.738s
+block decoder_stream.4     -> 512x512x256  0.711s
+block decoder_stream.5     -> 512x1024x256  1.457s
+block decoder_stream.6     -> 512x2048x128  1.098s
+block decoder_stream.0     -> 256x16x1024  0.110s
+block decoder_stream.1     -> 512x32x512  0.143s
+block decoder_stream.2     -> 512x64x512  0.336s
+block decoder_stream.3     -> 512x128x512  0.737s
+block decoder_stream.4     -> 512x512x256  0.716s
+block decoder_stream.5     -> 512x1024x256  1.517s
+block decoder_stream.6     -> 512x2048x128  1.117s
+block pre_split_block      -> 128x8x2048  0.309s
+block decoder_stream.0     -> 256x16x1024  0.118s
+block decoder_stream.1     -> 512x32x512  0.166s
+block decoder_stream.2     -> 512x64x512  0.375s
+block decoder_stream.3     -> 512x128x512  1.098s
+block decoder_stream.4     -> 512x512x256  1.607s
+block decoder_stream.5     -> 512x1024x256  1.744s
+block decoder_stream.6     -> 512x2048x128  1.052s
+block decoder_stream.0     -> 256x16x1024  0.125s
+block decoder_stream.1     -> 512x32x512  0.170s
+block decoder_stream.2     -> 512x64x512  0.333s
+block decoder_stream.3     -> 512x128x512  0.732s
+block decoder_stream.4     -> 512x512x256  0.716s
+block decoder_stream.5     -> 512x1024x256  1.453s
+block decoder_stream.6     -> 512x2048x128  1.042s
+pass=0 frames=750 wall=85.330123 prepare=1.852946 conv=75.075507 other=8.401669
+total=85.351832 maxrss_kib=2816468
+decode_wall=85.622 decode_peak_rss_kib=2816468
+e2e_wall_seconds=288.919
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "pcm_s16le",
+            "sample_rate": "48000",
+            "channels": 2
+        }
+    ],
+    "format": {
+        "duration": "30.000000",
+        "size": "5760044"
+    }
+}
+5cbad1cae130142a2a8aebcee315c22ccf3eeb74633fe9f59877f9f5216fd88e  e2e-30s-native-vae/generated.latent.f32
+5cbad1cae130142a2a8aebcee315c22ccf3eeb74633fe9f59877f9f5216fd88e  specialized-30s-15steps-128-16.wav.latent.f32
+E2E COMPLETE
+PCM compare against specialized-30s-15steps-128-16.wav: pcm_snr_db=96.037388 pcm_max_abs_lsb=1 pcm_rmse_lsb=0.08296795
