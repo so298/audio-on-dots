@@ -22,10 +22,10 @@ These are guest-observed specifications, not guarantees about underlying physica
 Original code is [MIT](LICENSE). Third-party components and external model weights have separate terms; see [notices](THIRD_PARTY_NOTICES.md). [ACE Music](https://acemusic.ai) is the model developer, and this project is unaffiliated. No checkpoints or generated audio are distributed.
 
 ## Models
-- [ACE-Music V1 Flash](ace-music/README.md): optimized spectral VAE decoding, independent native C++ / oneDNN implementation, AVX-512 kernels, and baseline benchmarks.
+- [ACE-Music V1 Flash](ace-music/README.md): optimized spectral VAE decoding, independent native C++ / oneDNN implementation, AVX-512 kernels, and baseline benchmarks. [Profile gallery](ace-music/profiles/README.md).
 
 ## Repository conventions
 - `<model>/`: implementation, upstream version pins, dependencies, benchmark scripts and results.
-- Record the actual model revision, hardware, threads, precision, cold/warm state, input length, memory, and numerical error. Separate measured results from estimates.
+- Record the actual model revision, hardware, threads, precision, cold/warm state, input length, memory, and numerical error. Separate measured results from estimates. Include reproducible profile visualizations (timing breakdown, throughput, memory, accuracy) for meaningful benchmark updates.
 - Do not commit weights, generated audio/latents, secrets, or build artifacts. Keep upstream license notices. Follow model-specific license terms.
 - Commit incremental verified improvements; keep alternative implementations for comparison.
