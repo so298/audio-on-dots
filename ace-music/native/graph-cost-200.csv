@@ -1,0 +1,12 @@
+block,nominal_gflops,% of_total
+bottleneck_block,27.682,0.36
+pre_split_block,187.905,2.41
+decoder_stream.0,188.509,2.42
+decoder_stream.1,248.588,3.19
+decoder_stream.2,600.624,7.70
+decoder_stream.3,1191.182,15.28
+decoder_stream.4,1186.149,15.21
+decoder_stream.5,2364.749,30.33
+decoder_stream.6,1718.616,22.04
+output_conv,82.208,1.05
+total,7796.213,100

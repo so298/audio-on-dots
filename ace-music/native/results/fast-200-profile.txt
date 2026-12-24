@@ -1,0 +1,24 @@
+pass=0 frames=200 wall=25.021193 prepare=1.622792 conv=20.765767 other=2.632635
+name,conv_seconds,block_seconds_including_other
+bottleneck_block,0.092605,
+pre_split_block,0.749369,0.994
+decoder_stream.0,0.671281,1.015
+decoder_stream.1,0.892294,1.126
+decoder_stream.2,1.463196,1.590
+decoder_stream.3,2.916955,3.194
+decoder_stream.4,2.769834,3.209
+decoder_stream.5,5.992461,6.819
+decoder_stream.6,3.959790,4.449
+output_conv,1.257983,
+pass=1 frames=200 wall=21.040211 prepare=0.000000 conv=18.737689 other=2.302521
+name,conv_seconds,block_seconds_including_other
+bottleneck_block,0.097523,
+pre_split_block,0.518726,0.546
+decoder_stream.0,0.425426,0.451
+decoder_stream.1,0.578324,0.595
+decoder_stream.2,1.281026,1.332
+decoder_stream.3,2.481906,2.729
+decoder_stream.4,2.571293,2.733
+decoder_stream.5,5.568805,6.520
+decoder_stream.6,3.807592,4.266
+output_conv,1.407067,

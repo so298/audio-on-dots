@@ -1,0 +1,6 @@
+Input model family: ACE-Music-V1-Flash spectral decoder (decoder-F32.gguf, 76 tensors). GGML harness stages weights as IEEE binary16; activations/outputs FP32.
+Original-language runtime and source versions in README. Bench does not create a new song or redistribute any reference. Existing serialized 128-channel 8s latent.
+Single, sequential measurements, 8 GGML CPU threads on the same shared cloud VM. No claim that all host background load or frequency was controlled.
+v1 has stock-GGML/BLAS historical baselines, then V1 BF16 and F32 in that order. v2 runs first F32 + direct head + KC=192, then F32 + direct head + no extra K blocking.
+Full model profiles measure elapsed wall time per conv node from thread 0 including barriers, not summed CPU time. Estimated convolution FLOPs include zero-padded taps and unused phase borders, consistently with the dense kernel shape.
+Microbench: fixed random tensors (not the full model's weights); border/odd-shape point tests versus FP64 reference accumulation. Only full-run waveform checks compare every sample.

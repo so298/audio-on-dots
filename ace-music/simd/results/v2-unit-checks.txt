@@ -1,0 +1,16 @@
+mode=f32 t=2 37x13x13->19 K=3x3 sec=0.02061 gflop/s=0.10 sampled_snr_db=132.666 maxabs=2.98573e-08
+mode=f32 t=2 37x11x13->19 K=3x2 sec=0.01978 gflop/s=0.07 sampled_snr_db=135.506 maxabs=1.89061e-08
+mode=f32 t=2 17x21x19->2 K=7x7 sec=0.01658 gflop/s=0.08 sampled_snr_db=128.437 maxabs=1.44263e-07
+mode=f32 t=2 135x3x3->2 K=7x7 sec=0.01497 gflop/s=0.02 sampled_snr_db=137.696 maxabs=1.09013e-08
+mode=f32 t=2 37x13x13->19 K=3x3 sec=0.03774 gflop/s=0.06 sampled_snr_db=132.666 maxabs=2.98573e-08
+mode=f32 t=2 37x11x13->19 K=3x2 sec=0.01886 gflop/s=0.07 sampled_snr_db=135.506 maxabs=1.89061e-08
+mode=f32 t=2 17x21x19->2 K=7x7 sec=0.01525 gflop/s=0.09 sampled_snr_db=128.437 maxabs=1.44263e-07
+mode=f32 t=2 135x3x3->2 K=7x7 sec=0.01512 gflop/s=0.02 sampled_snr_db=137.696 maxabs=1.09013e-08
+mode=bf16 t=2 37x13x13->19 K=3x3 sec=0.00029 gflop/s=7.29 sampled_snr_db=52.236 maxabs=0.000231962
+mode=bf16 t=2 37x11x13->19 K=3x2 sec=0.00008 gflop/s=15.63 sampled_snr_db=52.742 maxabs=0.000207429
+mode=bf16 t=2 17x21x19->2 K=7x7 sec=0.00013 gflop/s=9.87 sampled_snr_db=128.437 maxabs=1.44263e-07
+mode=bf16 t=2 135x3x3->2 K=7x7 sec=0.00001 gflop/s=29.70 sampled_snr_db=137.696 maxabs=1.09013e-08
+mode=bf16 t=2 37x13x13->19 K=3x3 sec=0.00026 gflop/s=8.31 sampled_snr_db=52.236 maxabs=0.000231962
+mode=bf16 t=2 37x11x13->19 K=3x2 sec=0.00008 gflop/s=17.52 sampled_snr_db=52.742 maxabs=0.000207429
+mode=bf16 t=2 17x21x19->2 K=7x7 sec=0.00007 gflop/s=18.45 sampled_snr_db=128.437 maxabs=1.44263e-07
+mode=bf16 t=2 135x3x3->2 K=7x7 sec=0.00001 gflop/s=28.32 sampled_snr_db=137.696 maxabs=1.09013e-08

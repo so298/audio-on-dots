@@ -1,0 +1,104 @@
+diff --git a/src/ggml-cpu/ops.cpp b/src/ggml-cpu/ops.cpp
+index b38297b..cf3b4e1 100644
+--- a/src/ggml-cpu/ops.cpp
++++ b/src/ggml-cpu/ops.cpp
+@@ -11,6 +11,9 @@
+ #include <algorithm>
+ #include <cfloat>
+ #include <cmath>
++#include <cstdlib>
++#include <dlfcn.h>
++#include <cstring>
+ 
+ // ggml_compute_forward_dup
+ 
+@@ -7501,6 +7504,27 @@ void ggml_compute_forward_col2im_1d(
+ // ggml_compute_forward_conv_2d
+ 
+ 
++// Optional blocked SGEMM experiment: use a system OpenBLAS library only
++// when explicitly enabled. Preserve the regular GGML path as fallback.
++using am_sgemm_fn = void(*)(int,int,int,int,int,int,float,const float*,int,const float*,int,float,float*,int);
++static am_sgemm_fn am_sgemm() {
++    static am_sgemm_fn fn = []() -> am_sgemm_fn {
++        const char * path = std::getenv("AM_BLAS_LIB");
++        if (!path || !*path) return nullptr;
++        void * lib = dlopen(path, RTLD_NOW | RTLD_LOCAL);
++        if (!lib) return nullptr;
++        auto gemm = reinterpret_cast<am_sgemm_fn>(dlsym(lib, "scipy_cblas_sgemm"));
++        if (!gemm) gemm = reinterpret_cast<am_sgemm_fn>(dlsym(lib, "cblas_sgemm"));
++        auto threads = reinterpret_cast<void(*)(int)>(dlsym(lib, "scipy_openblas_set_num_threads"));
++        if (!threads) threads = reinterpret_cast<void(*)(int)>(dlsym(lib, "openblas_set_num_threads"));
++        if (!gemm || !threads) return nullptr;
++        threads(1); // each GGML worker runs separate output rows
++        fprintf(stderr, "[AM] SGEMM convolution enabled (single BLAS thread per GGML worker)\n");
++        return gemm;
++    }();
++    return fn;
++}
++
+ static void ggml_compute_forward_conv_2d_impl(const ggml_compute_params * params,
+                                               const ggml_tensor *         kernel,  // [KW, KH, IC, OC]
+                                               const ggml_tensor *         src,     // [W, H, C, N]
+@@ -7537,13 +7561,29 @@ static void ggml_compute_forward_conv_2d_impl(const ggml_compute_params * params
+     const int64_t patch_total     = dst->ne[3] * dst_w * dst_h;
+ 
+     const int64_t space_per_patch   = knl_n * sizeof(float) + c_out * sizeof(float);
+-    const int64_t batch_size        = params->wsize / space_per_patch;
++    const auto blas = am_sgemm();
++    const size_t header = blas ? 64 : 0;
++    const int64_t batch_size        = (params->wsize - header) / space_per_patch;
+     const int64_t patches_per_batch = batch_size > 8 ? (batch_size / 8) * 8 : batch_size;
+     const int64_t batch_n           = (patch_total + patches_per_batch - 1) / patches_per_batch;
+ 
+     GGML_ASSERT(patches_per_batch > 0 && batch_size >= 1);
+ 
+-    void * tmp = params->wdata;
++    void * tmp = (char *) params->wdata + header;
++    float * converted = nullptr;
++    if (blas) {
++        if (params->ith == 0) {
++            if (kernel_type == GGML_TYPE_F16) {
++                converted = new float[(size_t) knl_n * c_out];
++                ggml_fp16_to_fp32_row((const ggml_fp16_t *)knl_data, converted, knl_n * c_out);
++            } else {
++                converted = (float *) knl_data;
++            }
++            std::memcpy(params->wdata, &converted, sizeof(converted));
++        }
++        ggml_barrier(params->threadpool);
++        std::memcpy(&converted, params->wdata, sizeof(converted));
++    }
+ 
+     for (int64_t batch_i = 0; batch_i < batch_n; ++batch_i) {
+ 
+@@ -7594,7 +7634,17 @@ static void ggml_compute_forward_conv_2d_impl(const ggml_compute_params * params
+         GGML_ASSERT(gemm_output + patch_n * c_out <= (float*)tmp + params->wsize);
+ 
+         // GEMM: patches[patch_n, knl_n] × kernel[knl_n, c_out] = output[patch_n, c_out]
+-        ggml_call_mul_mat(kernel_type, GGML_TYPE_F32, params, patch_n, c_out, knl_n, tmp, knl_data, gemm_output);
++        if (blas) {
++            const int64_t count = patch_end - patch_start;
++            if (count > 0) {
++                const int64_t offset = patch_start - patch_start_batch;
++                blas(101,111,112,(int)count,(int)c_out,(int)knl_n,1.0f,
++                     (float *)tmp+offset*knl_n,(int)knl_n,converted,(int)knl_n,0.0f,
++                     gemm_output+offset*c_out,(int)c_out);
++            }
++        } else {
++            ggml_call_mul_mat(kernel_type, GGML_TYPE_F32, params, patch_n, c_out, knl_n, tmp, knl_data, gemm_output);
++        }
+ 
+         ggml_barrier(params->threadpool);
+ 
+@@ -7617,6 +7667,10 @@ static void ggml_compute_forward_conv_2d_impl(const ggml_compute_params * params
+             }
+         }
+     }
++    if (blas) {
++        ggml_barrier(params->threadpool);
++        if (params->ith == 0 && kernel_type == GGML_TYPE_F16) delete[] converted;
++    }
+ }
+ 
+ void ggml_compute_forward_conv_2d(

@@ -1,0 +1,7 @@
+# First three: direct; next three: generic. Synthetic random arrays (not audio), reduced F=64.
+mode=f32 t=1 800x64x128->2 K=7x7 sec=0.03606 gflop/s=35.62 sampled_snr_db=116.462 maxabs=1.91627e-06
+mode=f32 t=1 800x64x128->2 K=7x7 sec=0.02673 gflop/s=48.06 sampled_snr_db=116.462 maxabs=1.91627e-06
+mode=f32 t=1 800x64x128->2 K=7x7 sec=0.02451 gflop/s=52.42 sampled_snr_db=116.462 maxabs=1.91627e-06
+mode=f32 t=1 800x64x128->2 K=7x7 sec=0.24384 gflop/s=5.27 sampled_snr_db=116.462 maxabs=1.91627e-06
+mode=f32 t=1 800x64x128->2 K=7x7 sec=0.23102 gflop/s=5.56 sampled_snr_db=116.462 maxabs=1.91627e-06
+mode=f32 t=1 800x64x128->2 K=7x7 sec=0.25394 gflop/s=5.06 sampled_snr_db=116.462 maxabs=1.91627e-06

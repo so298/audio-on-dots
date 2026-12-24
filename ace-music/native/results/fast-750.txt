@@ -1,0 +1,11 @@
+ACE-Music-V1-Flash decoder, native-fast (vector Snake + first-write + oneDNN strict F32)
+30.00s, 750 latent frames; seven 128-frame windows, overlap=16, 896 latent-frame evaluations; 6 joins.
+Matched prior 30s source --vae-chunk 128 --vae-overlap 16: 279.761 s VAE decoder only
+No new LM or DiT sampling, no soundtrack or input released here.
+SHA256 latent 5cbad1cae130142a2a8aebcee315c22ccf3eeb74633fe9f59877f9f5216fd88e
+SHA256 reference WAV 2db0eaa3d80cae5eb46ccfe6d1970d09c6c54ea0e6aa2141729f0a61e7725620
+threads=8 chunk=128 overlap=16 math=strict
+pass=0 frames=750 wall=92.582212 prepare=0.760369 conv=80.078311 other=11.743532
+total=92.594333 maxrss_kib=2817784
+frames=1440000 snr_db=96.037388 rmse_lsb=0.082968 max_abs_lsb=1 diff_samples=19825/2880000 ref_rms_lsb=5257.506 peak_candidate_f32=1.045466
+seams_s=4.80,9.28,13.76,18.24,22.72,27.20 seam_band_ms=+-20 snr_db=96.878475 rmse_lsb=0.084881 max_abs_lsb=1

@@ -1,0 +1,103 @@
+command ['build/am-synth', '--lm', 'models/ACE-Music-V1-Flash-lm-Q5_K_M.gguf', '--dit', 'models/ACE-Music-V1-Flash-dit-Q5_K_M.gguf', '--decoder', 'models/ACE-Music-V1-Flash-decoder-F32.gguf', '--device', 'CPU', '--request', 'smoke-request.json', '--duration', '30', '--steps', '15', '--lm-seed', '42', '--seed', '42', '--low-vram', '--vae-chunk', '128', '--vae-overlap', '16', '--out', 'specialized-30s-15steps-128-16.wav', '--latent', 'specialized-30s-15steps-128-16.wav.latent.f32']
+[Request] Parsed smoke-request.json
+[Store] Created (policy=STRICT)
+[BPE] Loaded from GGUF: 280845 vocab (32801 added), 247587 merges
+[BPE] Loaded from GGUF: 248070 vocab (26 added), 247587 merges
+[GGUF] models/ACE-Music-V1-Flash-decoder-F32.gguf: 76 tensors, data at offset 5728
+[GGUF] models/ACE-Music-V1-Flash-lm-Q5_K_M.gguf: 323 tensors, data at offset 11647744
+[Load] LM backend: CPU (CPU threads: 8)
+[WeightCtx] Loaded 324 tensors, 1375.3 MB into backend
+[LM] Loaded: 24L H=2048, layers 8-15 visited 2 times, vocab 280845, F32 activations
+[Store] Load LM: 10973 ms
+[LM] Cache: 1 sets x 32 slots, max_seq=1096, 42.8 MB
+[LM] Graph: 1565 nodes, T=72, N=1, n_kv=256, head rows=248077
+[LM] Plan song 0: 72 tokens prefilled, 1749 ms
+[LM] Plan prefill: 1749 ms, top_k=30, songs=1
+[LM] Plan step 0
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=256, head rows=248077
+[LM] Plan step 100
+[LM] Plan song 0: stop at step 160
+[LM] Plan song 0: 161 tokens
+[LM] Plan: 161 tokens over 1 songs, 160 steps, 37.5 s (234.2 ms/step)
+[LM] Cache: 1 sets x 32 slots, max_seq=1096, 42.8 MB
+[LM] Graph: 1565 nodes, T=214, N=1, n_kv=256, head rows=248077
+[LM] Plan song 0: 214 tokens prefilled, 2987 ms
+[LM] Plan prefill: 2987 ms, top_k=30, songs=1
+[LM] Plan step 0
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=256, head rows=248077
+[LM] Plan song 0: stop at step 17
+[LM] Plan song 0: 160 tokens
+[LM] Plan: 160 tokens over 1 songs, 17 steps, 6.8 s (400.6 ms/step)
+[LM] Cache: 1 sets x 32 slots, max_seq=1096, 42.8 MB
+[LM] Graph: 1565 nodes, T=225, N=1, n_kv=256, head rows=248077
+[LM] Plan song 0: 225 tokens prefilled, 2595 ms
+[LM] Plan prefill: 2595 ms, top_k=30, songs=1
+[LM] Plan step 0
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=256, head rows=248077
+[LM] Plan song 0: stop at step 7
+[LM] Plan song 0: 161 tokens
+[LM] Plan: 161 tokens over 1 songs, 7 steps, 4.1 s (590.4 ms/step)
+[LM] Cache: 1 sets x 32 slots, max_seq=984, 41.1 MB
+[LM] Graph: 1565 nodes, T=234, N=1, n_kv=256, head rows=32801
+[LM] Music song 0: 234 tokens prefilled, 2771 ms
+[LM] Music prefill: 2771 ms, top_k=100, songs=1
+[LM] Music step 0
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=256, head rows=32801
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=512, head rows=32801
+[LM] Music step 100
+[LM] Music step 200
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=768, head rows=32801
+[LM] Music step 300
+[LM] Music step 400
+[LM] Music step 500
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=984, head rows=32801
+[LM] Music step 600
+[LM] Music step 700
+[LM] Music song 0: 750 tokens (budget)
+[LM] Music: 750 tokens over 1 songs, 749 steps, 84.7 s (113.1 ms/step)
+[Store] Unload LM (1375.3 MB)
+[GGUF] models/ACE-Music-V1-Flash-dit-Q5_K_M.gguf: 1008 tensors, data at offset 11024288
+[Load] DiT backend: CPU (CPU threads: 8)
+[WeightCtx] Loaded 1001 tensors, 1753.8 MB into backend
+[DiT] Loaded: backbone 24L H=2048, text encoders 24L H=1024, F32 activations
+[Store] Load DiT: 2703 ms
+[DiT] Encoded: 166 tokens, 1028 nodes, 511 ms
+[DiT] Encoded: 12 tokens, 1028 nodes, 84 ms
+[Render] Conditions: prompt 166 tokens, lyric 12 tokens, 610 ms
+[DiT] Graph: 1187 nodes, S=930 (P=166, L=12, T=750)
+[DiT] Generated: T=750, 16 evaluations, 70812 ms
+[Render] Song: 750 frames whole, 70813 ms
+[Store] Unload DiT (1753.8 MB)
+[GGUF] models/ACE-Music-V1-Flash-decoder-F32.gguf: 76 tensors, data at offset 5728
+[Load] AudioDecoder backend: CPU (CPU threads: 8)
+[AudioDecoder] Backend: CPU, Weight buffer: 352.5 MB
+[AudioDecoder] Loaded: 8 blocks, upsample=1920x, F32 activations
+[Store] Load Decoder: 2401 ms
+[AudioDecoder] Graph: 417 nodes, T_latent=128
+[AM] SGEMM convolution enabled (single BLAS thread per GGML worker)
+[AudioDecoder] Decoded: T_latent=750 -> T_audio=1440000 (30.00s @ 48000 Hz), 279761 ms
+[Render] Audio: frames 0 to 750, 279784 ms
+[Pipeline] Generated: 1 tracks, 501.3 s
+[Store] Unload Decoder (352.5 MB)
+[WAV] Wrote specialized-30s-15steps-128-16.wav: 1440000 samples, 48000 Hz, stereo
+[Synth] Done: 30.0 s of audio, seeds 42 and 42 -> specialized-30s-15steps-128-16.wav
+{"wall_seconds": 503.06432225499884, "max_rss_kib": 3842316, "returncode": 0}
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "pcm_s16le",
+            "sample_rate": "48000",
+            "channels": 2
+        }
+    ],
+    "format": {
+        "duration": "30.000000",
+        "size": "5760044"
+    }
+}

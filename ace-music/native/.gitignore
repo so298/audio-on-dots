@@ -1,0 +1,15 @@
+deps/
+*.deb
+index.html
+native
+*.idx
+*.f32
+*.wav
+*.log
+__pycache__/
+native-fast
+
+# Local benchmark/performance outputs, never commit model inputs or decoded songs.
+strict200/
+fast200/
+fast750/

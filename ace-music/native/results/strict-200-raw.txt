@@ -1,0 +1,134 @@
+threads=8 chunk=200 overlap=0 math=strict
+bottleneck_block.shortcut 200 x 1 -> 8192  0.005636s [brgconv_1x1:avx512_core]
+bottleneck_block.conv1 200 x 1 -> 8192  0.008448s [brgconv_1x1:avx512_core]
+bottleneck_block.conv2 200 x 1 -> 8192  0.065763s [brgconv_1x1:avx512_core]
+pre_split_block.projection 200 x 8 -> 2048  0.017612s [brgconv_1x1:avx512_core]
+pre_split_block.conv1 200 x 8 -> 2048  0.150762s [brg_conv_fwd:avx512_core]
+pre_split_block.transposed_conv 200 x 8 -> 2048  0.380090s [brg_conv_fwd:avx512_core]
+block pre_split_block      -> 200x8x2048  0.786s
+decoder_stream.0.projection 200 x 8 -> 1024  0.008393s [brgconv_1x1:avx512_core]
+decoder_stream.0.conv1 200 x 8 -> 1024  0.074241s [brg_conv_fwd:avx512_core]
+decoder_stream.0.transposed_conv 200 x 8 -> 4096  0.103462s [brg_conv_fwd:avx512_core]
+block decoder_stream.0     -> 400x16x1024  0.322s
+decoder_stream.1.projection 400 x 16 -> 512  0.014058s [brgconv_1x1:avx512_core]
+decoder_stream.1.conv1 400 x 16 -> 512  0.120280s [brg_conv_fwd:avx512_core]
+decoder_stream.1.transposed_conv 400 x 16 -> 2048  0.182499s [brg_conv_fwd:avx512_core]
+block decoder_stream.1     -> 800x32x512  0.503s
+decoder_stream.2.projection 800 x 32 -> 512  0.047658s [brgconv_1x1:avx512_core]
+decoder_stream.2.conv1 800 x 32 -> 512  0.365207s [brg_conv_fwd:avx512_core]
+decoder_stream.2.transposed_conv 800 x 32 -> 1024  0.486978s [brg_conv_fwd:avx512_core]
+block decoder_stream.2     -> 800x64x512  1.081s
+decoder_stream.3.projection 800 x 64 -> 512  0.104174s [brgconv_1x1:avx512_core]
+decoder_stream.3.conv1 800 x 64 -> 512  0.695006s [brg_conv_fwd:avx512_core]
+decoder_stream.3.transposed_conv 800 x 64 -> 1024  1.076880s [brg_conv_fwd:avx512_core]
+block decoder_stream.3     -> 800x128x512  2.299s
+decoder_stream.4.projection 800 x 128 -> 256  0.093786s [brgconv_1x1:avx512_core]
+decoder_stream.4.conv1 800 x 128 -> 256  0.534153s [brg_conv_fwd:avx512_core]
+decoder_stream.4.transposed_conv 800 x 128 -> 1024  1.436061s [brg_conv_fwd:avx512_core]
+block decoder_stream.4     -> 800x512x256  3.066s
+decoder_stream.5.projection 800 x 512 -> 256  0.321859s [brgconv_1x1:avx512_core]
+decoder_stream.5.conv1 800 x 512 -> 256  2.101112s [brg_conv_fwd:avx512_core]
+decoder_stream.5.transposed_conv 800 x 512 -> 512  2.375096s [brg_conv_fwd:avx512_core]
+block decoder_stream.5     -> 800x1024x256  5.480s
+decoder_stream.6.projection 800 x 1024 -> 128  0.403722s [brgconv_1x1:avx512_core]
+decoder_stream.6.conv1 800 x 1024 -> 128  1.223137s [brg_conv_fwd:avx512_core]
+decoder_stream.6.transposed_conv 800 x 1024 -> 256  1.446458s [brg_conv_fwd:avx512_core]
+block decoder_stream.6     -> 800x2048x128  3.820s
+output_conv 800 x 2048 -> 2  0.615342s [brg_conv_fwd:avx512_core]
+decoder_stream.0.projection 200 x 8 -> 1024  0.006183s [brgconv_1x1:avx512_core]
+decoder_stream.0.conv1 200 x 8 -> 1024  0.065549s [brg_conv_fwd:avx512_core]
+decoder_stream.0.transposed_conv 200 x 8 -> 4096  0.121740s [brg_conv_fwd:avx512_core]
+block decoder_stream.0     -> 400x16x1024  0.211s
+decoder_stream.1.projection 400 x 16 -> 512  0.014194s [brgconv_1x1:avx512_core]
+decoder_stream.1.conv1 400 x 16 -> 512  0.136961s [brg_conv_fwd:avx512_core]
+decoder_stream.1.transposed_conv 400 x 16 -> 2048  0.098355s [brg_conv_fwd:avx512_core]
+block decoder_stream.1     -> 800x32x512  0.315s
+decoder_stream.2.projection 800 x 32 -> 512  0.023856s [brgconv_1x1:avx512_core]
+decoder_stream.2.conv1 800 x 32 -> 512  0.283065s [brg_conv_fwd:avx512_core]
+decoder_stream.2.transposed_conv 800 x 32 -> 1024  0.313076s [brg_conv_fwd:avx512_core]
+block decoder_stream.2     -> 800x64x512  0.706s
+decoder_stream.3.projection 800 x 64 -> 512  0.082451s [brgconv_1x1:avx512_core]
+decoder_stream.3.conv1 800 x 64 -> 512  0.428832s [brg_conv_fwd:avx512_core]
+decoder_stream.3.transposed_conv 800 x 64 -> 1024  0.914019s [brg_conv_fwd:avx512_core]
+block decoder_stream.3     -> 800x128x512  1.687s
+decoder_stream.4.projection 800 x 128 -> 256  0.100240s [brgconv_1x1:avx512_core]
+decoder_stream.4.conv1 800 x 128 -> 256  0.501388s [brg_conv_fwd:avx512_core]
+decoder_stream.4.transposed_conv 800 x 128 -> 1024  0.973001s [brg_conv_fwd:avx512_core]
+block decoder_stream.4     -> 800x512x256  2.334s
+decoder_stream.5.projection 800 x 512 -> 256  0.335804s [brgconv_1x1:avx512_core]
+decoder_stream.5.conv1 800 x 512 -> 256  1.470634s [brg_conv_fwd:avx512_core]
+decoder_stream.5.transposed_conv 800 x 512 -> 512  2.689330s [brg_conv_fwd:avx512_core]
+block decoder_stream.5     -> 800x1024x256  5.498s
+decoder_stream.6.projection 800 x 1024 -> 128  0.357566s [brgconv_1x1:avx512_core]
+decoder_stream.6.conv1 800 x 1024 -> 128  1.180800s [brg_conv_fwd:avx512_core]
+decoder_stream.6.transposed_conv 800 x 1024 -> 256  1.291131s [brg_conv_fwd:avx512_core]
+block decoder_stream.6     -> 800x2048x128  3.901s
+output_conv 800 x 2048 -> 2  0.616448s [brg_conv_fwd:avx512_core]
+pass=0 frames=200 wall=34.409674 prepare=1.215487 conv=26.462494 other=6.731694
+bottleneck_block.shortcut 200 x 1 -> 8192  0.018600s [brgconv_1x1:avx512_core]
+bottleneck_block.conv1 200 x 1 -> 8192  0.009102s [brgconv_1x1:avx512_core]
+bottleneck_block.conv2 200 x 1 -> 8192  0.164977s [brgconv_1x1:avx512_core]
+pre_split_block.projection 200 x 8 -> 2048  0.042165s [brgconv_1x1:avx512_core]
+pre_split_block.conv1 200 x 8 -> 2048  0.222731s [brg_conv_fwd:avx512_core]
+pre_split_block.transposed_conv 200 x 8 -> 2048  0.469483s [brg_conv_fwd:avx512_core]
+block pre_split_block      -> 200x8x2048  0.744s
+decoder_stream.0.projection 200 x 8 -> 1024  0.013446s [brgconv_1x1:avx512_core]
+decoder_stream.0.conv1 200 x 8 -> 1024  0.072892s [brg_conv_fwd:avx512_core]
+decoder_stream.0.transposed_conv 200 x 8 -> 4096  0.125885s [brg_conv_fwd:avx512_core]
+block decoder_stream.0     -> 400x16x1024  0.231s
+decoder_stream.1.projection 400 x 16 -> 512  0.014262s [brgconv_1x1:avx512_core]
+decoder_stream.1.conv1 400 x 16 -> 512  0.156091s [brg_conv_fwd:avx512_core]
+decoder_stream.1.transposed_conv 400 x 16 -> 2048  0.154691s [brg_conv_fwd:avx512_core]
+block decoder_stream.1     -> 800x32x512  0.339s
+decoder_stream.2.projection 800 x 32 -> 512  0.043696s [brgconv_1x1:avx512_core]
+decoder_stream.2.conv1 800 x 32 -> 512  0.281183s [brg_conv_fwd:avx512_core]
+decoder_stream.2.transposed_conv 800 x 32 -> 1024  0.393082s [brg_conv_fwd:avx512_core]
+block decoder_stream.2     -> 800x64x512  0.828s
+decoder_stream.3.projection 800 x 64 -> 512  0.096216s [brgconv_1x1:avx512_core]
+decoder_stream.3.conv1 800 x 64 -> 512  0.467217s [brg_conv_fwd:avx512_core]
+decoder_stream.3.transposed_conv 800 x 64 -> 1024  0.793435s [brg_conv_fwd:avx512_core]
+block decoder_stream.3     -> 800x128x512  1.711s
+decoder_stream.4.projection 800 x 128 -> 256  0.097236s [brgconv_1x1:avx512_core]
+decoder_stream.4.conv1 800 x 128 -> 256  0.512042s [brg_conv_fwd:avx512_core]
+decoder_stream.4.transposed_conv 800 x 128 -> 1024  1.009284s [brg_conv_fwd:avx512_core]
+block decoder_stream.4     -> 800x512x256  2.422s
+decoder_stream.5.projection 800 x 512 -> 256  0.324754s [brgconv_1x1:avx512_core]
+decoder_stream.5.conv1 800 x 512 -> 256  1.480303s [brg_conv_fwd:avx512_core]
+decoder_stream.5.transposed_conv 800 x 512 -> 512  2.450784s [brg_conv_fwd:avx512_core]
+block decoder_stream.5     -> 800x1024x256  5.460s
+decoder_stream.6.projection 800 x 1024 -> 128  0.352605s [brgconv_1x1:avx512_core]
+decoder_stream.6.conv1 800 x 1024 -> 128  1.176897s [brg_conv_fwd:avx512_core]
+decoder_stream.6.transposed_conv 800 x 1024 -> 256  1.115977s [brg_conv_fwd:avx512_core]
+block decoder_stream.6     -> 800x2048x128  3.977s
+output_conv 800 x 2048 -> 2  0.687414s [brg_conv_fwd:avx512_core]
+decoder_stream.0.projection 200 x 8 -> 1024  0.008934s [brgconv_1x1:avx512_core]
+decoder_stream.0.conv1 200 x 8 -> 1024  0.072022s [brg_conv_fwd:avx512_core]
+decoder_stream.0.transposed_conv 200 x 8 -> 4096  0.119108s [brg_conv_fwd:avx512_core]
+block decoder_stream.0     -> 400x16x1024  0.216s
+decoder_stream.1.projection 400 x 16 -> 512  0.012704s [brgconv_1x1:avx512_core]
+decoder_stream.1.conv1 400 x 16 -> 512  0.171046s [brg_conv_fwd:avx512_core]
+decoder_stream.1.transposed_conv 400 x 16 -> 2048  0.188069s [brg_conv_fwd:avx512_core]
+block decoder_stream.1     -> 800x32x512  0.424s
+decoder_stream.2.projection 800 x 32 -> 512  0.049287s [brgconv_1x1:avx512_core]
+decoder_stream.2.conv1 800 x 32 -> 512  0.353938s [brg_conv_fwd:avx512_core]
+decoder_stream.2.transposed_conv 800 x 32 -> 1024  0.464974s [brg_conv_fwd:avx512_core]
+block decoder_stream.2     -> 800x64x512  0.951s
+decoder_stream.3.projection 800 x 64 -> 512  0.118897s [brgconv_1x1:avx512_core]
+decoder_stream.3.conv1 800 x 64 -> 512  0.492912s [brg_conv_fwd:avx512_core]
+decoder_stream.3.transposed_conv 800 x 64 -> 1024  1.291887s [brg_conv_fwd:avx512_core]
+block decoder_stream.3     -> 800x128x512  2.105s
+decoder_stream.4.projection 800 x 128 -> 256  0.091919s [brgconv_1x1:avx512_core]
+decoder_stream.4.conv1 800 x 128 -> 256  0.507491s [brg_conv_fwd:avx512_core]
+decoder_stream.4.transposed_conv 800 x 128 -> 1024  0.983742s [brg_conv_fwd:avx512_core]
+block decoder_stream.4     -> 800x512x256  2.379s
+decoder_stream.5.projection 800 x 512 -> 256  0.327731s [brgconv_1x1:avx512_core]
+decoder_stream.5.conv1 800 x 512 -> 256  1.424672s [brg_conv_fwd:avx512_core]
+decoder_stream.5.transposed_conv 800 x 512 -> 512  2.790297s [brg_conv_fwd:avx512_core]
+block decoder_stream.5     -> 800x1024x256  5.565s
+decoder_stream.6.projection 800 x 1024 -> 128  0.332165s [brgconv_1x1:avx512_core]
+decoder_stream.6.conv1 800 x 1024 -> 128  1.187912s [brg_conv_fwd:avx512_core]
+decoder_stream.6.transposed_conv 800 x 1024 -> 256  1.218342s [brg_conv_fwd:avx512_core]
+block decoder_stream.6     -> 800x2048x128  3.982s
+output_conv 800 x 2048 -> 2  0.708998s [brg_conv_fwd:avx512_core]
+pass=1 frames=200 wall=33.376429 prepare=0.000000 conv=25.663499 other=7.712929
+total=67.791473 maxrss_kib=3580364

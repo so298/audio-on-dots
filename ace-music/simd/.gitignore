@@ -1,0 +1,7 @@
+build/
+microbench
+*.wav
+*.pcm*
+*.f32
+*.log
+__pycache__/

@@ -1,0 +1,10 @@
+ACE Music V1 Flash decoder, AVX512 vector-Snake + first-write native FP32 oneDNN 3.7.2
+VM: Intel Xeon Platinum 8573C; OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE; AVX512, no AMX exposed
+Trial: single 200-frame (8.00 s) precomputed latent; matched 48 kHz stereo PCM16; two consecutive passes in one process
+latent SHA256 b6e6f550a8d40f8c65bf953096e13bf45187dc5680ce010abad7aae5bb55b351
+GGML PCM16 reference SHA256 7e3ab6c3747fd0b01f08a1cdc592cbbb868ce67547c26e954a6b0718ba5c2afe
+threads=8 chunk=200 overlap=0 math=strict
+pass=0 frames=200 wall=25.021193 prepare=1.622792 conv=20.765767 other=2.632635
+pass=1 frames=200 wall=21.040211 prepare=0.000000 conv=18.737689 other=2.302521
+total=46.065281 maxrss_kib=3580136
+frames=384000 snr_db=97.247196 rmse_lsb=0.082554 max_abs_lsb=1 diff_samples=5234/768000 ref_rms_lsb=6013.067 peak_candidate_f32=1.080536

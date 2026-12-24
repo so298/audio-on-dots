@@ -1,0 +1,24 @@
+KPAIRBLOCK=0
+mode=f32 t=1 800x16x256->256 K=3x3 sec=0.28151 gflop/s=53.64 sampled_snr_db=120.843 maxabs=6.73076e-07
+mode=f32 t=1 800x16x256->256 K=3x3 sec=0.23077 gflop/s=65.43 sampled_snr_db=120.843 maxabs=6.73076e-07
+mode=f32 t=1 800x16x256->256 K=3x3 sec=0.30597 gflop/s=49.35 sampled_snr_db=120.843 maxabs=6.73076e-07
+KPAIRBLOCK=64
+mode=f32 t=1 800x16x256->256 K=3x3 sec=0.29098 gflop/s=51.89 sampled_snr_db=120.843 maxabs=6.73076e-07
+mode=f32 t=1 800x16x256->256 K=3x3 sec=0.21741 gflop/s=69.45 sampled_snr_db=120.843 maxabs=6.73076e-07
+mode=f32 t=1 800x16x256->256 K=3x3 sec=0.13762 gflop/s=109.72 sampled_snr_db=120.843 maxabs=6.73076e-07
+KPAIRBLOCK=192
+mode=f32 t=1 800x16x256->256 K=3x3 sec=0.13311 gflop/s=113.43 sampled_snr_db=120.843 maxabs=6.73076e-07
+mode=f32 t=1 800x16x256->256 K=3x3 sec=0.12168 gflop/s=124.09 sampled_snr_db=120.843 maxabs=6.73076e-07
+mode=f32 t=1 800x16x256->256 K=3x3 sec=0.11862 gflop/s=127.29 sampled_snr_db=120.843 maxabs=6.73076e-07
+KPAIRBLOCK=0
+mode=bf16 t=1 800x16x256->256 K=3x3 sec=0.22903 gflop/s=65.93 sampled_snr_db=51.907 maxabs=0.00102729
+mode=bf16 t=1 800x16x256->256 K=3x3 sec=0.29285 gflop/s=51.56 sampled_snr_db=51.907 maxabs=0.00102729
+mode=bf16 t=1 800x16x256->256 K=3x3 sec=0.28366 gflop/s=53.23 sampled_snr_db=51.907 maxabs=0.00102729
+KPAIRBLOCK=64
+mode=bf16 t=1 800x16x256->256 K=3x3 sec=0.36370 gflop/s=41.52 sampled_snr_db=51.907 maxabs=0.00102729
+mode=bf16 t=1 800x16x256->256 K=3x3 sec=0.42253 gflop/s=35.74 sampled_snr_db=51.907 maxabs=0.00102729
+mode=bf16 t=1 800x16x256->256 K=3x3 sec=0.23509 gflop/s=64.23 sampled_snr_db=51.907 maxabs=0.00102729
+KPAIRBLOCK=192
+mode=bf16 t=1 800x16x256->256 K=3x3 sec=0.27695 gflop/s=54.52 sampled_snr_db=51.907 maxabs=0.00102729
+mode=bf16 t=1 800x16x256->256 K=3x3 sec=0.22346 gflop/s=67.57 sampled_snr_db=51.907 maxabs=0.00102729
+mode=bf16 t=1 800x16x256->256 K=3x3 sec=0.25120 gflop/s=60.11 sampled_snr_db=51.907 maxabs=0.00102729

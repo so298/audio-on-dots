@@ -1,0 +1,10 @@
+{
+  "snr_db": 95.05033561060897,
+  "rms_error_pcm": 0.10631125685144228,
+  "max_error_pcm": 1.0,
+  "corr": 0.9999999998437107,
+  "exact_percent": 98.86979166666666,
+  "samples": 768000,
+  "sample_rate": 48000,
+  "channels": 2
+}

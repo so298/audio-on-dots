@@ -1,0 +1,11 @@
+command ['build/neural-codec', '--decoder', 'models/ACE-Music-V1-Flash-decoder-F32.gguf', '--decode', '-i', 'specialized-8s-4steps-64-16.wav.latent.f32', '--device', 'CPU', '--vae-chunk', '200', '--format', 'wav16', '-o', 'decode-200-blas.wav']
+[Codec] Read specialized-8s-4steps-64-16.wav.latent.f32 (F32): 200 frames, 8.00s, 102400 bytes (102.4 kbit/s)
+[GGUF] models/ACE-Music-V1-Flash-decoder-F32.gguf: 76 tensors, data at offset 5728
+[Load] AudioDecoder backend: CPU (CPU threads: 8)
+[AudioDecoder] Backend: CPU, Weight buffer: 352.5 MB
+[AudioDecoder] Loaded: 8 blocks, upsample=1920x, F32 activations
+[AudioDecoder] Graph: 417 nodes, T_latent=200
+[AM] SGEMM convolution enabled (single BLAS thread per GGML worker)
+[AudioDecoder] Decoded: T_latent=200 -> T_audio=384000 (8.00s @ 48000 Hz), 53003 ms
+[WAV] Wrote decode-200-blas.wav: 384000 samples, 48000 Hz, stereo
+{"wall_seconds": 56.44559351699718, "max_rss_kib": 3907472, "returncode": 0}

@@ -1,0 +1,10 @@
+command ['build/neural-codec', '--decoder', 'models/ACE-Music-V1-Flash-decoder-F32.gguf', '--decode', '-i', 'specialized-8s-4steps-64-16.wav.latent.f32', '--device', 'CPU', '--vae-chunk', '200', '--format', 'wav16', '-o', 'decode-200.wav']
+[Codec] Read specialized-8s-4steps-64-16.wav.latent.f32 (F32): 200 frames, 8.00s, 102400 bytes (102.4 kbit/s)
+[GGUF] models/ACE-Music-V1-Flash-decoder-F32.gguf: 76 tensors, data at offset 5728
+[Load] AudioDecoder backend: CPU (CPU threads: 8)
+[AudioDecoder] Backend: CPU, Weight buffer: 352.5 MB
+[AudioDecoder] Loaded: 8 blocks, upsample=1920x, F32 activations
+[AudioDecoder] Graph: 417 nodes, T_latent=200
+[AudioDecoder] Decoded: T_latent=200 -> T_audio=384000 (8.00s @ 48000 Hz), 80310 ms
+[WAV] Wrote decode-200.wav: 384000 samples, 48000 Hz, stereo
+{"wall_seconds": 83.50122441200074, "max_rss_kib": 3862916, "returncode": 0}

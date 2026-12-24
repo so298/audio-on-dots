@@ -1,0 +1,18 @@
+# Model assets, audio, latent output and generated builds
+*.gguf
+*.safetensors
+*.wav
+*.mp3
+*.flac
+*.f32
+*.bin
+*.o
+*.a
+*.so
+*.so.*
+*.exe
+build*/
+models/
+outputs/
+__pycache__/
+.env

@@ -1,0 +1,12 @@
+pass=0 frames=750 wall=92.582212 prepare=0.760369 conv=80.078311 other=11.743532
+name,conv_seconds,block_seconds_including_other
+bottleneck_block,0.383617,
+pre_split_block,2.485161,2.742
+decoder_stream.0,1.969530,2.223
+decoder_stream.1,2.451055,2.665
+decoder_stream.2,5.636144,5.949
+decoder_stream.3,10.844240,11.357
+decoder_stream.4,10.824635,12.359
+decoder_stream.5,22.779322,27.517
+decoder_stream.6,16.866352,19.485
+output_conv,5.838255,

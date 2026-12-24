@@ -1,0 +1,36 @@
+--- a/ggml/src/ggml-cpu/ops.cpp
++++ b/ggml/src/ggml-cpu/ops.cpp
+@@ -7501,6 +7501,7 @@
+ // ggml_compute_forward_conv_2d
+ 
+ 
++#include "ace-simd-conv.hpp"
+ static void ggml_compute_forward_conv_2d_impl(const ggml_compute_params * params,
+                                               const ggml_tensor *         kernel,  // [KW, KH, IC, OC]
+                                               const ggml_tensor *         src,     // [W, H, C, N]
+@@ -7536,6 +7537,7 @@
+     const int64_t knl_n           = knl_w * knl_h * c_in;
+     const int64_t patch_total     = dst->ne[3] * dst_w * dst_h;
+ 
++    if (ace_simd_conv(params,kernel,src,dst)) return;
+     const int64_t space_per_patch   = knl_n * sizeof(float) + c_out * sizeof(float);
+     const int64_t batch_size        = params->wsize / space_per_patch;
+     const int64_t patches_per_batch = batch_size > 8 ? (batch_size / 8) * 8 : batch_size;
+--- a/src/backend.h
++++ b/src/backend.h
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ #pragma once
+ // backend.h: GGML backend initialization shared by every model: load all
+ // backends, pick the best GPU, keep CPU beside it.
+@@ -32,6 +33,10 @@
+ // Used for GGML CPU thread count: GEMM shares SIMD units across hyperthreads,
+ // so one thread per physical core is optimal.
+ static int backend_cpu_n_threads(void) {
++    if (const char* setting = std::getenv("AM_CPU_THREADS")) {
++        int n = std::atoi(setting);
++        if (n > 0 && n <= 64) return n;
++    }
+     int n = (int) std::thread::hardware_concurrency() / 2;
+     return n > 0 ? n : 1;
+ }
