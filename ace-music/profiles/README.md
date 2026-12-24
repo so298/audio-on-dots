@@ -8,6 +8,12 @@ All figures are derived from the checked-in measurements; no model, generated au
 
 Same input, seeds, 8 workers, 15 steps/16 evaluations, 128/16 VAE tile: 503.064 s with GGML + SGEMM VAE, 288.919 s with upstream LM/DiT + native-fast VAE. Both runs completed PCM16 stereo WAV output and identical latent bytes. The VAE stage includes setup (baseline load + decode; optimized separate process and PCM conversion). Other is the residual from the measured wall clock. Upstream LM/DiT timing varies by run; this is not a controlled measurement of LM/DiT speedup. [Full breakdown](../docs/architecture.md#54-30秒のe2e推論時間実測) and [raw logs](../benchmarks).
 
+## Compute and memory bandwidth context
+
+![Compute and bandwidth context](figures/compute-bandwidth.svg)
+
+Gold bars show measured synthetic CPU reference performance, not hardware specification or actual model traffic. Model bars are nominal matrix/Conv operations per measured second or logical serialized weight bytes per second. [Detailed derivation](../docs/performance-ceilings.md), [microbenchmark code](cpu_ceiling.cpp), [raw CPU CSV](results/cpu-ceiling.csv), [model costs](results/model-cost.json).
+
 ## VAE — speed, memory, and bottlenecks
 
 ![Matched VAE time and peak RSS](figures/vae-overview.svg)
@@ -53,4 +59,4 @@ python3 -m pip install numpy matplotlib
 python3 plot_profiles.py
 ```
 
-The script parses the repository's raw logs/JSON/CSV files and outputs six SVGs. It does not run inference. Figures are vector graphics for zooming on GitHub. New benchmarks should retain raw measurements, regenerate comparison figures where applicable, and label hardware, precision, workload, cold/warm state, and numerical accuracy. Preserve previous data; do not mix incomparable fixtures as if they were a controlled timing series.
+The script parses the repository's raw logs/JSON/CSV files and outputs seven SVGs. It does not run inference. Figures are vector graphics for zooming on GitHub. New benchmarks should retain raw measurements, regenerate comparison figures where applicable, and label hardware, precision, workload, cold/warm state, and numerical accuracy. Preserve previous data; do not mix incomparable fixtures as if they were a controlled timing series.

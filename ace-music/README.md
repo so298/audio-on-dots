@@ -37,6 +37,14 @@ Decoder inference on the Dot VM: Xeon Platinum 8573C, 8 workers, 9.7 GiB RAM, CP
 
 **1.74× measured E2E speedup**, same request, seeds 42, 750 frames, 15 DiT steps/16 evaluations, loop depth 2, 128/16 decoder tile, 8 worker threads. Optimized run starts from the original text request and uses GGML for LM/DiT, then the native-fast decoder bridge. Both runs produced complete 30 s stereo WAVs. Latents are byte-identical; PCM16 SNR 96.04 dB, max 1 LSB. VM timing varies across runs, so LM/DiT timing changes are not independently attributable to optimization. Fully native LM/DiT integration is not included in this measurement. [Detailed breakdown](docs/architecture.md#54-30秒のe2e推論時間実測) · [reproduce](pipeline/README.md#30-second-end-to-end-benchmark).
 
+## Compute / bandwidth context
+
+[**FLOPs・帯域とrooflineの見通し（日本語）**](docs/performance-ceilings.md)
+
+![Model operation and bandwidth context](profiles/figures/compute-bandwidth.svg)
+
+8-worker synthetic VM medians: 640.5 FP32 GFLOP/s, 2,785 INT8 VNNI GOP/s, 54.01 GB/s read, 51.67 GB/s logical triad. Shape-derived model estimates at the measured 30 s E2E rate: LM 9.90 logical weight GB/s, DiT 640 nominal matrix GOP/s, VAE 409 nominal GFLOP/s (465 in Conv bucket). These are not hardware-counter utilization.
+
 ## LM and DiT (independent runtime experiments)
 
 Both native forward graphs now run without linking GGML or another ML runtime. LM has an opt-in upstream API adapter validated for cache operations. Tokenization, stage sampling and DiT flow solver remain upstream; the full all-native pipeline has not been tested.

@@ -1,0 +1,21 @@
+{
+  "lm_music": {
+    "head_rows": 32801,
+    "matrix_params_per_token_visit": 1901660160,
+    "nominal_matrix_ops_per_token": 3803320320,
+    "serialized_matrix_bytes_per_token": 1342331024
+  },
+  "lm_plan": {
+    "head_rows": 248077,
+    "matrix_params_per_token_visit": 2342545408,
+    "nominal_matrix_ops_per_token": 4685090816,
+    "serialized_matrix_bytes_per_token": 1703994704
+  },
+  "dit": {
+    "sequence": 930,
+    "backbone_matrix_params": 1372717056,
+    "nominal_matrix_ops_per_velocity": 2553253724160,
+    "serialized_backbone_matrix_bytes": 964091904,
+    "nominal_gqa_dot_ops_per_velocity": 42511564800
+  }
+}

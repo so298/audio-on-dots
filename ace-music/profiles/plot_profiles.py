@@ -237,4 +237,32 @@ path=OUT/"e2e-30s.svg"
 path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines())+"\n")
 plt.close(fig)
 
+
+# ---- Hardware reference scale: no performance counters ----
+ceiling_rows = [r for r in csv.DictReader(read("profiles/results/cpu-ceiling.csv").splitlines()) if r["workers"] == "8"]
+def ceiling(name):
+    return float(np.median([float(r[name]) for r in ceiling_rows]))
+cost = obj("profiles/results/model-cost.json")
+lm_music = cost["lm_music"]
+read_ref = ceiling("read_gb_s")
+fma_ref = ceiling("fp32_fma_gflops")
+vnni_ref = ceiling("vnni_int8_gops")
+pre = [floats(r"\[LM\] Music prefill: (\d+) ms",read(p))[0]/1000 for p in ["benchmarks/specialized-30s-15steps.log","benchmarks/e2e-30s-native-vae.log"]]
+rates = [749/(r["music"]-pf) for r,pf in zip(runs,pre)]
+lm_bw = [rate*lm_music["serialized_matrix_bytes_per_token"]/1e9 for rate in rates+[lm_data[0]["rate"],lm_data[2]["rate"]]]
+dit_gops = [cost["dit"]["nominal_matrix_ops_per_velocity"]/(r["dit"]/16)/1e9 for r in runs]
+dit_gops += [cost["dit"]["nominal_matrix_ops_per_velocity"]/min(r[1] for r in nd[1:])/1e9]
+# 128-frame tile, 7 evaluations; includes padded Conv work.
+vae_nominal = 7*float(read("profiles/results/vae-cost-128.csv").strip().splitlines()[-1].split(",")[1])
+native_conv = floats(r"pass=0 frames=750 wall=[\d.]+ prepare=[\d.]+ conv=([\d.]+)",read("benchmarks/e2e-30s-native-vae.log"))[0]
+vae_gflops = [vae_nominal/r["decoder_core"] for r in runs]+[vae_nominal/native_conv]
+fig,ax=plt.subplots(1,3,figsize=(16.3,5.7))
+hbars(ax[0],["E2E ref","E2E now","Short GGML","Short native","Read ceiling"],lm_bw+[read_ref],[BASE,BLUE,BASE,TEAL,GOLD],"Logical GB/s","{:.1f}")
+ax[0].set_title("LM | weight traffic proxy",loc="left",fontweight="bold")
+hbars(ax[1],["E2E ref","E2E now","Native warm","VNNI ceiling"],dit_gops+[vnni_ref],[BASE,BLUE,TEAL,GOLD],"Nominal GOP/s","{:.0f}")
+ax[1].set_title("DiT | backbone projections",loc="left",fontweight="bold")
+hbars(ax[2],["E2E ref","E2E now","Conv bucket","FMA ceiling"],vae_gflops+[fma_ref],[BASE,BLUE,TEAL,GOLD],"Nominal GFLOP/s","{:.0f}")
+ax[2].set_title("VAE | Conv compute",loc="left",fontweight="bold")
+save(fig,"compute-bandwidth.svg","ACE Music | Compute and bandwidth context","8 workers · gold = synthetic VM reference · model values are shape-based estimates / measured time, not hardware-counter utilization")
+
 print(f"Wrote {len(list(OUT.glob('*.svg')))} SVG figures")

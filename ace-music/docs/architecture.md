@@ -330,6 +330,20 @@ CPU-only、8 worker threads、同じリクエスト・LM/DiT seed=42、LM loop d
 - [再現手順](../pipeline/README.md#30-second-end-to-end-benchmark)
 - [ログ集計スクリプト](../profiles/e2e_30s.py)
 
+### 5.5. FLOPs・メモリ帯域から見た性能
+
+同じVM上で8 workersの合成性能を追加測定した。AVX-512 FP32 FMAは640.5 GFLOP/s、VNNI INT8 dotは2.785 TOP/s、512 MiB配列のreadは54.01 GB/s、triadは51.67 GB/s（5回の中央値）。これらはゲスト上の参照性能であり、モデルの実DRAM帯域・実行ユニット利用率ではない。
+
+| ステージ | 30秒最適化後の公称性能 | 見通し |
+|---|---:|---|
+| LM music decode | 28.1 GOP/s、論理weight 9.90 GB/s | 1.342 GB/tokenのweight scan。独立nativeは23.17論理GB/s、合成read 54.01 GB/s。 |
+| DiT backbone射影 | 640 GOP/s | 2.553 TOP/velocity、VNNI参照2.785 TOP/s。長い系列に対する行列積が中心。 |
+| VAE Conv | 409.3 nominal GFLOP/s（decoder全体）、465.3（conv bucket） | 34.929 TFLOP/30秒、FP32 FMA参照640.5 GFLOP/s。 |
+
+![Compute and bandwidth context](../profiles/figures/compute-bandwidth.svg)
+
+**[演算量・帯域の導出、合成ベンチマーク、rooflineの見通し](performance-ceilings.md)** に詳細を記載した。FP32の実FLOP/sと量子化の公称GOP/sを混同しないこと、論理weight bytesをDRAMカウンタ値として扱わないことが重要。
+
 ## 6. リポジトリの対応箇所
 
 | 内容 | パス |
