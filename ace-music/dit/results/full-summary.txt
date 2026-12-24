@@ -1,0 +1,12 @@
+load 3.23951s
+[DiT] Encoded: 166 tokens, 1028 nodes, 443 ms
+[DiT] Encoded: 12 tokens, 1028 nodes, 63 ms
+[DiT] Graph: 1187 nodes, S=930 (P=166, L=12, T=750)
+reference velocity 0 wall 4.03778s
+reference velocity 1 wall 4.19872s
+peak_rss_kib 3685404
+prompt 1.08461s
+lyrics 0.587221s
+native velocity 0 wall 7.6353s mat 5.91857s calls 195
+native velocity 1 wall 5.27951s mat 3.95941s calls 195
+load 0.000864803 peak_rss_kib 3503912

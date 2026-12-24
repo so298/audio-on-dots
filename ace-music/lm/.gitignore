@@ -1,0 +1,20 @@
+native
+baseline
+fixture
+smoke_quant
+smoke_packed
+native-before-group
+*.i32
+*.f32
+*.gguf
+*.idx
+*.log
+*.wav
+*.o
+__pycache__/
+# local instrumentation, not release runtime
+*-debug*
+*_debug.h
+*-before-group*
+Make-debug
+Make-fixture

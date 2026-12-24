@@ -17,8 +17,22 @@ Decoder inference on the Dot VM: Xeon Platinum 8573C, 8 workers, 9.7 GiB RAM, CP
 
 Full pipeline historical Q5_K_M test (30s, 15 DiT steps, loop depth 2) took 503.06 s: LM music tokens 84.7 s, DiT 70.8 s, VAE 279.76 s. Replacing only the measured decoder time gives an estimated ~316 s, not a measured integrated speed.
 
+## LM and DiT (independent runtime experiments)
+
+Both native forward graphs now run without linking GGML or another ML runtime. Tokenization/sampling and flow solver integration remain to be implemented.
+
+| Stage / test fixture | GGML | Native | Accuracy |
+|---|---:|---:|---|
+| LM 233-token prefill + 32 teacher-forced steps, cold total | 7.258 s | 5.484 s | logits Pearson mean 0.999234; argmax 29/33 |
+| LM steady decode | 14.776 tok/s | 13.658 tok/s | not bit-exact; sampling may differ |
+| DiT velocity, 750 frames + 166/12 text tokens, warm | 4.199 s | 5.280 s | all 96,000 velocity floats bit-exact; both text encoders bit-exact |
+
+Native LM peak RSS 2.051 GiB (GGML 2.721 GiB); native DiT 3.342 GiB (GGML 3.515 GiB). These are preliminary controlled fixtures, not end-to-end timing. Ongoing kernel tuning; native runtime is not yet faster for steady decode/velocity.
+
 ## Layout
 
+- [lm/](lm/README.md): independent Qwen3.5 LM graph and custom quantized AVX-512 VNNI kernels; teacher-forced test harness.
+- [dit/](dit/README.md): independent strict DiT velocity and text encoder graph, native quantized kernels, exact numerical comparisons.
 - [native/](native/README.md): standalone GGML-free decoder (explicit NHWC graph, oneDNN FP32 JIT conv, prepacked weights, fused phase gather and residual, in-place vector Snake). Fast variant requires AVX-512F and glibc libmvec.
 - [simd/](simd/README.md): alternative GGML convolution overlay, custom AVX-512 FP32/BF16, direct small-channel output head, numerical tests. Not integrated into native decoder.
 - [patches/](patches/): original threading and optional blocked SGEMM patches.

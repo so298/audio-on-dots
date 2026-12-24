@@ -1,0 +1,251 @@
+// Standalone native CPU ACE DiT. Does not link GGML or BLAS.
+#include "mat.hpp"
+#include <chrono>
+#include <iostream>
+#include <sys/resource.h>
+#include <iomanip>
+using namespace native_dit;
+using std::string;
+static double now(){return std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();}
+static V read(const string&p,size_t n){V v(n);std::ifstream f(p,std::ios::binary);f.read((char*)v.data(),n*4);if(!f)throw std::runtime_error("read "+p);return v;}
+static void wr(const string&p,const V&v){std::ofstream f(p,std::ios::binary);f.write((char*)v.data(),v.size()*4);if(!f)throw std::runtime_error("write "+p);}
+static inline float silu(float x){return x/(1.f+expf(-x));}
+static inline float sigm(float x){return 1.f/(1.f+expf(-x));}
+static V add(V a,const V&b){
+    if(a.size()!=b.size())throw std::runtime_error("add");
+#pragma omp parallel for 
+    for(size_t i=0;i<a.size();i++)a[i]+=b[i];
+    return a;}
+static void rms(float*x,const float*w,int D,bool one,float eps=1e-6f){
+    double s=0;
+    for(int i=0;i<D;i++)s+=double(x[i]*x[i]);
+    float v=1.f/sqrtf(float(s/D)+eps);
+    for(int i=0;i<D;i++)x[i]=(x[i]*v)*(w[i]+(one?1.f:0.f));
+}
+static void l2(float*x,int D){
+    double s=0;for(int i=0;i<D;i++)s+=double(x[i]*x[i]);float v=1.f/std::max(1e-6f,sqrtf(float(s)));
+    for(int i=0;i<D;i++)x[i]*=v;
+}
+static V norm(V a,const V&w,int D,bool one){
+#pragma omp parallel for
+    for(size_t t=0;t<a.size()/D;t++)rms(a.data()+t*D,w.data(),D,one);
+    return a;
+}
+static void rope(float* x,int t,int D){
+    constexpr int R=64;
+    float fac=float(t),scale=powf(10000000.f,-2.f/R);
+    for(int i=0;i<R/2;i++,fac*=scale){
+        float ang=fac,cs=cosf(ang),sn=sinf(ang);float x0=x[i],x1=x[i+R/2];x[i]=x0*cs-x1*sn;x[i+R/2]=x0*sn+x1*cs;
+    }
+}
+static inline void attend_head(float* output,const float*q,const float*k,const float*v,int nk,int kstride,int D,int active=0){
+    if(!active)active=nk;
+    V score(nk);
+    float mx=-INFINITY,scale=1.f/sqrtf(float(D));
+    for(int t=0;t<nk;t++){
+        score[t]=t<active?dot_compatible(q,k+(size_t)t*kstride,D)*scale:-INFINITY;mx=std::max(mx,score[t]);}
+    double sum=0;int i=0;
+    for(;i+15<nk;i+=16){auto e=compatible_v_expf(_mm512_sub_ps(_mm512_loadu_ps(score.data()+i),_mm512_set1_ps(mx)));sum+=double(_mm512_reduce_add_ps(e));_mm512_storeu_ps(score.data()+i,e);}
+    for(;i<nk;i++){score[i]=expf(score[i]-mx);sum+=score[i];}
+    float inv=float(1.0/sum);for(float&x:score)x*=inv;
+    for(int j=0;j<D;j++)output[j]=dot_compatible(v+(size_t)j*nk,score.data(),nk);
+}
+static void scan_head(const V&qkv,const V&decay,const V&beta,V&out,int T,int head){
+    constexpr int G=16,D=128,W=G*D,C=3*W;
+    alignas(64) float state[D][D]={};
+    const float scale=1.f/sqrtf(D);
+    for(int t=0;t<T;t++){
+        const float* q=qkv.data()+(size_t)t*C+head*D;
+        const float* k=q+W,*v=q+2*W;
+        __m512 qq[8],kk[8];for(int i=0;i<8;i++){qq[i]=_mm512_loadu_ps(q+16*i);kk[i]=_mm512_loadu_ps(k+16*i);}
+        auto df=_mm512_set1_ps(decay[(size_t)t*G+head]);float bf=beta[(size_t)t*G+head];
+        for(int j=0;j<D;j++){
+            __m512 sv[8],d[4]={_mm512_setzero_ps(),_mm512_setzero_ps(),_mm512_setzero_ps(),_mm512_setzero_ps()};
+#pragma GCC unroll 8
+            for(int i=0;i<8;i++){sv[i]=_mm512_mul_ps(_mm512_load_ps(state[j]+16*i),df);d[i%4]=_mm512_fmadd_ps(sv[i],kk[i],d[i%4]);}
+            auto delta=_mm512_set1_ps((v[j]-_mm512_reduce_add_ps(_mm512_add_ps(_mm512_add_ps(d[0],d[2]),_mm512_add_ps(d[1],d[3]))))*bf);
+            __m512 r[4]={_mm512_setzero_ps(),_mm512_setzero_ps(),_mm512_setzero_ps(),_mm512_setzero_ps()};
+#pragma GCC unroll 8
+            for(int i=0;i<8;i++){
+                sv[i]=_mm512_fmadd_ps(kk[i],delta,sv[i]);_mm512_store_ps(state[j]+16*i,sv[i]);r[i%4]=_mm512_fmadd_ps(sv[i],qq[i],r[i%4]);
+            }
+            out[(size_t)t*W+head*D+j]=_mm512_reduce_add_ps(_mm512_add_ps(_mm512_add_ps(r[0],r[2]),_mm512_add_ps(r[1],r[3])))*scale;
+        }
+    }
+}
+struct Model {
+    Bank bank;
+    std::unordered_map<string,std::unique_ptr<Mat>> mats;
+    bool verbose;bool dbg=false;
+    void dump(const char*name,const V&v){if(dbg&&getenv("DIT_DUMP"))wr(string(getenv("DIT_DUMP"))+"."+name,v);}
+    double mat_s=0;int calls=0;
+    Model(const string&p,const string&i):bank(p,i),verbose(getenv("DIT_PROFILE")!=nullptr){}
+    const W& w(const string& n){return bank[n];}
+    V weights(const string& n){return dense(w(n));}
+    V linear(const string& n,const V&x,int T,int n0=0,int m0=0){
+        auto it=mats.find(n);
+        if(it==mats.end())it=mats.emplace(n,std::make_unique<Mat>(w(n),m0,n0)).first;
+        double st=now();V out=project(*it->second,x,T);double s=now()-st;mat_s+=s;calls++;
+        if(verbose)fprintf(stderr,"mat %s %dx%d->%d %.6f\n",n.c_str(),T,it->second->n,it->second->m,s);
+        return out;
+    }
+    V affine(const string&p,const V&x,int T,int n0=0,int m0=0){
+        V y=linear(p+".weight",x,T,n0,m0),b=weights(p+".bias");int D=b.size();
+        if(y.size()!=size_t(T)*D)throw std::runtime_error("bias shape "+p);
+#pragma omp parallel for
+        for(int t=0;t<T;t++)for(int j=0;j<D;j++)y[(size_t)t*D+j]+=b[j];return y;
+    }
+    static V rev(const V&x,int T,int H){
+        V out(x.size());for(int t=0;t<T;t++)memcpy(out.data()+(size_t)(T-1-t)*H,x.data()+(size_t)t*H,H*4);return out;
+    }
+    V attn(const string&p,const V&h,int T,bool causal,V&query){
+        constexpr int G=8,D=256,H=G*D,KH=2*D;
+        V qg=linear(p+"q_proj.weight",h,T),k=linear(p+"k_proj.weight",h,T),v=linear(p+"v_proj.weight",h,T);
+        query.resize((size_t)T*H);
+        V vt(v.size());
+#pragma omp parallel for
+        for(int d=0;d<KH;d++)for(int t=0;t<T;t++)vt[(size_t)d*T+t]=v[(size_t)t*KH+d];
+        V qn=weights(p+"q_norm.weight"),kn=weights(p+"k_norm.weight"),o((size_t)T*H);
+#pragma omp parallel for
+        for(int t=0;t<T;t++){
+            for(int g=0;g<G;g++){float*q=query.data()+(size_t)t*H+g*D;memcpy(q,qg.data()+(size_t)t*2*H+g*2*D,D*4);rms(q,qn.data(),D,true);rope(q,t,D);}
+            for(int g=0;g<2;g++){float*q=k.data()+(size_t)t*KH+g*D;rms(q,kn.data(),D,true);rope(q,t,D);}
+        }
+#pragma omp parallel for collapse(2) schedule(dynamic,4)
+        for(int t=0;t<T;t++)for(int g=0;g<G;g++){
+            float* out=o.data()+(size_t)t*H+g*D;
+            attend_head(out,query.data()+(size_t)t*H+g*D,k.data()+(g/4)*D,vt.data()+(size_t)(g/4)*D*T,T,KH,D,causal?t+1:T);
+            for(int z=0;z<D;z++)out[z]*=sigm(qg[(size_t)t*2*H+g*2*D+D+z]);
+        }
+        return linear(p+"o_proj.weight",o,T);
+    }
+    V gdn(const string&p,const V&h,int T,int H,V&query){
+        constexpr int G=16,D=128,W=G*D,C=3*W;
+        V z=linear(p+"in_proj_qkv.weight",h,T);
+        dump("qkv-proj",z);
+        V conv=weights(p+"conv1d.weight"),qkv(z.size()),a=linear(p+"in_proj_a.weight",h,T),b=linear(p+"in_proj_b.weight",h,T);
+        V dt=weights(p+"dt_bias"),A=weights(p+"A_log"),gn=weights(p+"norm.weight");
+        query.resize((size_t)T*W);
+        V debug_conv; if(dbg)debug_conv.resize(qkv.size());
+#pragma omp parallel for
+        for(int t=0;t<T;t++){
+            for(int c=0;c<C;c++){
+                float v=0;
+                for(int j=0;j<4;j++){int k=t+j-3;if(k>=0){volatile float prod=z[(size_t)k*C+c]*conv[c*4+j];v+=prod;}}
+                qkv[(size_t)t*C+c]=v;
+            }
+            compatible_silu(qkv.data()+(size_t)t*C,C);
+            if(dbg)memcpy(debug_conv.data()+(size_t)t*C,qkv.data()+(size_t)t*C,C*4);
+            memcpy(query.data()+(size_t)t*W,qkv.data()+(size_t)t*C,W*4);
+            for(int i=0;i<2*G;i++)l2(qkv.data()+(size_t)t*C+i*D,D);
+            for(int g=0;g<G;g++){
+                size_t p0=(size_t)t*G+g;float f=a[p0]+dt[g];float sp=f>20.f?f:log1pf(expf(f));a[p0]=expf(-expf(A[g])*sp);b[p0]=sigm(b[p0]);}
+        }
+        if(dbg)dump("conv",debug_conv);dump("unit-qk",qkv);dump("g-exp",a);dump("beta",b);
+        V out((size_t)T*W);
+#pragma omp parallel for
+        for(int g=0;g<G;g++)scan_head(qkv,a,b,out,T,g);
+        dump("scan",out);
+        z=linear(p+"in_proj_z.weight",h,T);
+#pragma omp parallel for
+        for(int t=0;t<T;t++){
+            for(int g=0;g<G;g++)rms(out.data()+(size_t)t*W+g*D,gn.data(),D,false);
+            compatible_silu(z.data()+(size_t)t*W,W);
+            for(int j=0;j<W;j++)out[(size_t)t*W+j]*=z[(size_t)t*W+j];
+        }
+        dump("gated",out);V yy=linear(p+"out_proj.weight",out,T);dump("mixed",yy);return yy;
+    }
+    void refine(const string&p,const V&q,V&x,int T,int start,int D){
+        if(!bank.w.count(p+"refiner_key"))return;
+        V k=weights(p+"refiner_key"),v=weights(p+"refiner_value");
+        const float scale=weights(p+"refiner_scale")[0];
+        constexpr int H=2048;
+        int rows=k.size()/H;V vt(v.size());
+        for(int d=0;d<H;d++)for(int r=0;r<rows;r++)vt[(size_t)d*rows+r]=v[(size_t)r*H+d];
+#pragma omp parallel for collapse(2) schedule(dynamic,4)
+        for(int t=start;t<T;t++)for(int g=0;g<H/D;g++){
+            float out[256];
+            attend_head(out,q.data()+(size_t)t*H+g*D,k.data()+g*D,vt.data()+(size_t)g*D*rows,rows,H,D);
+            for(int d=0;d<D;d++){volatile float val=scale*out[d];x[(size_t)t*H+g*D+d]+=val;}
+        }
+    }
+    V tower(string pre,const string& fin,V x,int T,int H,bool causal,int audio_start){
+        if(!causal && getenv("DIT_FORCE_INPUT"))x=read(getenv("DIT_FORCE_INPUT"),x.size());
+        if(!causal && getenv("DIT_DUMP"))wr(string(getenv("DIT_DUMP"))+".input",x);
+        for(int i=0;i<24;i++){
+            double st=now(),mat_before=mat_s;string p=pre+"layers."+std::to_string(i)+".";
+            dbg=!causal&&i==0;V h=norm(x,weights(p+"input_layernorm.weight"),H,true),q,mixed;dump("norm1",h);
+            bool full=bank.w.count(p+"self_attn.q_proj.weight");
+            if(full)mixed=attn(p+"self_attn.",h,T,causal,q);
+            else if(!causal && i%2){mixed=rev(gdn(p+"linear_attn.",rev(h,T,H),T,H,q),T,H);q=rev(q,T,2048);}
+            else mixed=gdn(p+"linear_attn.",h,T,H,q);
+            if(!causal)refine(p,q,mixed,T,audio_start,full?256:128);
+            x=add(std::move(x),mixed);h=norm(x,weights(p+"post_attention_layernorm.weight"),H,true);
+            dump("norm2",h);V gate=linear(p+"mlp.gate_proj.weight",h,T),up=linear(p+"mlp.up_proj.weight",h,T);
+#pragma omp parallel for
+            for(size_t j=0;j<gate.size()/16;j++){auto v=compatible_v_silu(_mm512_loadu_ps(gate.data()+16*j));_mm512_storeu_ps(gate.data()+16*j,_mm512_mul_ps(v,_mm512_loadu_ps(up.data()+16*j)));}
+            dump("swiglu",gate);
+            x=add(std::move(x),linear(p+"mlp.down_proj.weight",gate,T));
+            if(!causal && getenv("DIT_DUMP"))wr(string(getenv("DIT_DUMP"))+".L"+std::to_string(i),x);
+            dbg=false;if(verbose)fprintf(stderr,"layer %s T=%d %.6f mat %.6f\n",p.c_str(),T,now()-st,mat_s-mat_before);
+        }
+        return norm(std::move(x),weights(fin),H,true);
+    }
+    V encode(const string& p,int T,const std::vector<int32_t>& ids){
+        V x((size_t)T*1024);
+        for(int t=0;t<T;t++)dequant_row(w(p+".embed_tokens.weight"),ids[t],x.data()+(size_t)t*1024);
+        auto y=tower(p+".transformer.",p+".norm.weight",std::move(x),T,1024,true,0);
+        // Clear one-shot text encoder packs; backbone remains warm across denoising evaluations.
+        for(auto it=mats.begin();it!=mats.end();)if(it->first.rfind(p+".",0)==0)it=mats.erase(it);else++it;
+        return y;
+    }
+    V velocity(const V& x,const V& prompt,const V& lyrics,int T,int P,int L,float time){
+        constexpr int H=2048;int S=P+L+2+T;
+        V src((size_t)T*128);memcpy(src.data(),w("silence_latents").ptr,src.size()*4);
+        V ta=affine("model.target_proj",x,T),sa=affine("model.src_proj",src,T),z((size_t)T*H*4);
+        V mask(H);dequant_row(w("model.embeddings.mask_embed.weight"),1,mask.data());
+        const auto& marks=w("model.embeddings.time_embed.weight"),music=w("model.embeddings.ace_music_token_embed.weight");
+        V mus((size_t)T*music.n);
+#pragma omp parallel for
+        for(int t=0;t<T;t++){
+            float*dst=z.data()+(size_t)t*H*4;memcpy(dst,ta.data()+(size_t)t*H,H*4);memcpy(dst+H,sa.data()+(size_t)t*H,H*4);memcpy(dst+2*H,mask.data(),H*4);
+            dequant_row(marks,t%5?0:std::min(t/5+1,(int)marks.rows-1),dst+3*H);
+            dequant_row(music,(t*31+7)%16384,mus.data()+(size_t)t*music.n);
+        }
+        z=add(affine("model.proj_in",z,T,4*H,H),linear("model.embeddings.ace_music_token_proj.weight",mus,T));
+        V te(256);
+        for(int i=0;i<128;i++){float arg=time*expf(-logf(10000.f)*float(i)/128.f);te[i]=cosf(arg);te[128+i]=sinf(arg);}
+        te=affine("model.t_embed.mlp.0",te,1);compatible_silu(te.data(),te.size());
+        te=affine("model.t_embed.mlp.2",te,1);
+        V seq=affine("model.prompt_proj",prompt,P),l=affine("model.lyric_proj",lyrics,L),null=weights("model.vocal_ref_encoder.null_token");
+        seq.insert(seq.end(),l.begin(),l.end());seq.insert(seq.end(),null.begin(),null.end());seq.insert(seq.end(),te.begin(),te.end());seq.insert(seq.end(),z.begin(),z.end());
+        auto out=tower("model.transformer.","model.final_norm.weight",std::move(seq),S,H,false,S-T);
+        V body(out.begin()+(size_t)(S-T)*H,out.end());
+        // ConvTranspose1d 1x1 is [1, output, input] in the file. Upstream converts to
+        // an FP32 linear of shape [input,output], not BF16 dot. Preserve that choice.
+        V trans=weights("model.proj_out.weight"),f((size_t)H*H),y((size_t)T*H),bias=weights("model.proj_out.bias");
+#pragma omp parallel for
+        for(int o=0;o<H;o++)for(int k=0;k<H;k++)f[(size_t)o*H+k]=trans[(size_t)k*H+o];
+#pragma omp parallel for collapse(2)
+        for(int t=0;t<T;t++)for(int j=0;j<H;j++)y[(size_t)t*H+j]=dot_compatible(f.data()+(size_t)j*H,body.data()+(size_t)t*H,H)+bias[j];
+        return affine("model.flow_head",y,T);
+    }
+};
+int main(int argc,char**argv){
+    if(argc!=11){std::cerr<<"native DIT.gguf index existing.latent.f32 T P L threads repeats prefix reference-prefix-or-'-'\n";return 1;}
+    try{
+        int T=atoi(argv[4]),P=atoi(argv[5]),L=atoi(argv[6]),threads=atoi(argv[7]),runs=atoi(argv[8]);string pre=argv[9],ref=argv[10];
+        if(T<1||P<1||L<1||runs<1||threads<1)throw std::runtime_error("invalid dims");
+        omp_set_num_threads(threads);double st=now();Model m(argv[1],argv[2]);double load=now()-st;
+        auto x=read(argv[3],(size_t)T*128);
+        V p,l;std::vector<int32_t> ids(std::max(P,L));for(size_t i=0;i<ids.size();i++)ids[i]=100+((i*13+7)%501);
+        if(ref=="-"){
+            st=now();p=m.encode("prompt_encoder",P,ids);std::cerr<<"prompt "<<now()-st<<"s\n";
+            st=now();l=m.encode("lyrics_encoder",L,ids);std::cerr<<"lyrics "<<now()-st<<"s\n";
+            wr(pre+".prompt",p);wr(pre+".lyric",l);
+        } else {p=read(ref+".prompt",(size_t)P*1024);l=read(ref+".lyric",(size_t)L*1024);}
+        V out;
+        for(int i=0;i<runs;i++){m.mat_s=0;m.calls=0;st=now();out=m.velocity(x,p,l,T,P,L,0.55f);std::cerr<<"native velocity "<<i<<" wall "<<now()-st<<"s mat "<<m.mat_s<<"s calls "<<m.calls<<"\n";}
+        wr(pre+".vel",out);rusage u{};getrusage(RUSAGE_SELF,&u);std::cerr<<"load "<<load<<" peak_rss_kib "<<u.ru_maxrss<<"\n";
+    }catch(const std::exception&e){std::cerr<<"ERROR "<<e.what()<<"\n";return 1;}
+}

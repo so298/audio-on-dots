@@ -1,0 +1,3 @@
+[BPE] Loaded from GGUF: 280845 vocab (32801 added), 247587 merges
+prefill=233 available=200 row0=248044 rows=32801 first_code=248077
+5aaa7bcabf897851abeb12796036900e9ac7223dba5d1d231183ee474491b471  fixture-real.i32

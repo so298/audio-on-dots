@@ -1,0 +1,1 @@
+mat model.transformer.layers.0.mlp.gate_proj.weight T=930 2048x6144 type=13 cold=0.324417 warm=0.212636 s SNR=143.278 dB max=3.09728e-07

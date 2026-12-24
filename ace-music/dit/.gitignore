@@ -1,0 +1,10 @@
+native
+reference
+mat-test
+*.idx
+*.vel
+*.prompt
+*.lyric
+*.f32
+*.log
+__pycache__/

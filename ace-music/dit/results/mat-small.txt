@@ -1,0 +1,3 @@
+mat model.transformer.layers.0.mlp.gate_proj.weight T=34 2048x6144 type=13 cold=0.0449479 warm=0.00491607 s SNR=144.273 dB max=2.74838e-07
+mat model.transformer.layers.0.mlp.down_proj.weight T=34 6144x2048 type=14 cold=0.0670111 warm=0.00594483 s SNR=139.52 dB max=1.45847e-06
+mat model.embeddings.ace_music_token_proj.weight T=34 512x2048 type=30 cold=0.00314622 warm=0.00140604 s SNR=136.472 dB max=2.5332e-06
