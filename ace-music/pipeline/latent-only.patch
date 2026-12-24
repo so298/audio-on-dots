@@ -1,0 +1,78 @@
+--- a/src/pipeline.h
++++ b/src/pipeline.h
+@@ -47,6 +47,7 @@
+     int  max_batch   = 1;             // song batch limit, one cache set of the language model per song
+     int  vae_chunk   = -1;            // latent frames per tile of the audio decoder, -1: those of the model
+     int  vae_overlap = -1;            // latent frames two tiles share, -1: those of the model
++    bool latent_only = false;        // return DiT latents without loading the audio decoder
+     bool no_fa       = false;         // disable flash attention
+     bool clamp_fp16  = false;         // clamp what the attention reads in F16 on sub-Ampere CUDA
+ 
+@@ -707,6 +708,10 @@
+         cut -= first;
+     }
+     const bool     resident = store_policy(p->store) == EVICT_NEVER;
++    if (p->params.latent_only && (resident || r.streaming || continued || sink || p->dumper.enabled)) {
++        fprintf(stderr, "[Pipeline] FATAL: latent-only requires strict offload and non-streaming, no continuation, sink or debug dump\n");
++        return false;
++    }
+     const bool     live     = r.music && r.streaming && r.music_tokens.empty() && resident;
+     PipelineRender render   = {};
+     render.params           = { (uint64_t) r.seed, steps, sampler, r.redo };
+@@ -786,7 +791,7 @@
+             return false;
+         }
+     }
+-    if (!resident) {
++    if (!resident && !p->params.latent_only) {
+         // the DiT leaves the store before the decoder enters it
+         dit_handle.reset();
+         dec = require_decoder(p);
+--- a/tools/am-synth.cpp
++++ b/tools/am-synth.cpp
+@@ -53,6 +53,7 @@
+             "  --lm-seed <N>          Token sampling seed\n"
+             "  --seed <N>             Flow noise seed\n"
+             "  --steps <N>            Flow matching steps\n"
++            "  --latent-only          Skip VAE; requires --low-vram --latent and non-streaming request\n"
+             "  --low-vram             Keep one model in VRAM at a time\n"
+             "                         (default: every model stays resident)\n"
+             "  --vae-chunk <N>        Latent frames per tile of the audio decoder\n"
+@@ -121,6 +122,8 @@
+             r.seed = atoll(argv[++i]);
+         } else if (!strcmp(argv[i], "--steps") && !last) {
+             r.steps = atoi(argv[++i]);
++        } else if (!strcmp(argv[i], "--latent-only")) {
++            params.latent_only = true;
+         } else if (!strcmp(argv[i], "--low-vram")) {
+             low_vram = true;
+         } else if (!strcmp(argv[i], "--plan") && !last) {
+@@ -149,6 +152,10 @@
+         }
+     }
+ 
++    if (params.latent_only && (!low_vram || !latent_path || !r.music || r.streaming || source_path || params.dump_dir)) {
++        fprintf(stderr, "[Synth] FATAL: --latent-only requires --low-vram --latent, music=true, streaming=false, no source or dump\n");
++        return 1;
++    }
+     if (!lm_path || !dit_path || !decoder_path) {
+         print_usage(argv[0]);
+         return 1;
+@@ -231,7 +238,7 @@
+             return 1;
+         }
+ 
+-        if (r.music && !audio_write(path.c_str(), song.audio.data(), song.T_audio, AUDIO_DECODER_SAMPLE_RATE, is_mp3,
++        if (r.music && !params.latent_only && !audio_write(path.c_str(), song.audio.data(), song.T_audio, AUDIO_DECODER_SAMPLE_RATE, is_mp3,
+                                     wav_fmt, r.mp3_bitrate)) {
+             return 1;
+         }
+@@ -243,7 +250,7 @@
+             return 1;
+         }
+ 
+-        if (!r.music) {
++        if (!r.music || params.latent_only) {
+             continue;
+         }
+         fprintf(stderr, "[Synth] Done: %.1f s of audio, seeds %lld and %lld -> %s\n",

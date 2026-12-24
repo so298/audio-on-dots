@@ -1,0 +1,7 @@
+model.language_model.layers.0.mlp.gate_proj.weight T=232 tile=4 threads=8 time=0.008966s Gop/s=651.180 checksum=-152.52641
+model.language_model.layers.0.mlp.down_proj.weight T=232 tile=4 threads=8 time=0.013002s Gop/s=449.045 checksum=10.130528
+model.language_model.layers.0.mlp.gate_proj.weight T=232 tile=6 threads=8 time=0.010230s Gop/s=570.724 checksum=-152.52641
+model.language_model.layers.0.mlp.down_proj.weight T=232 tile=6 threads=8 time=0.009749s Gop/s=598.884 checksum=10.130528
+model.language_model.layers.0.mlp.gate_proj.weight T=232 tile=8 threads=8 time=0.007343s Gop/s=795.128 checksum=-152.52641
+model.language_model.layers.0.mlp.down_proj.weight T=232 tile=8 threads=8 time=0.010005s Gop/s=583.578 checksum=10.130528
+tile4 and tile8 logits bit-identical

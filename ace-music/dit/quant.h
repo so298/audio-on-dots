@@ -32,7 +32,13 @@ struct Q8Block {float d;alignas(64) int8_t q[256];int16_t sums[16];};
 inline void quant8(const float*x,Q8Block*y,int n){
   for(int b=0;b<n/256;b++,x+=256){
     auto& a=y[b];float m=0,am=0;
-    for(int j=0;j<256;j++)if(fabsf(x[j])>am){m=x[j];am=fabsf(m);}
+    __m512 mmax=_mm512_setzero_ps();
+    for(int j=0;j<256;j+=16)mmax=_mm512_max_ps(mmax,_mm512_abs_ps(_mm512_loadu_ps(x+j)));
+    am=_mm512_reduce_max_ps(mmax);
+    if(am>0.f)for(int j=0;j<256;j+=16){
+        unsigned mask=_mm512_cmp_ps_mask(_mm512_abs_ps(_mm512_loadu_ps(x+j)),_mm512_set1_ps(am),_CMP_EQ_OQ);
+        if(mask){m=x[j+__builtin_ctz(mask)];break;}
+    }
     if(am==0){a.d=0;memset(a.q,0,256);memset(a.sums,0,32);continue;}
     float inv=-127.f/m;a.d=1.f/inv;__m512 v=_mm512_set1_ps(inv);
     for(int i=0;i<16;i++){

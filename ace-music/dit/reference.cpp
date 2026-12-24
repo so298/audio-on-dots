@@ -22,7 +22,7 @@ int main(int argc,char**argv){
  std::vector<int32_t> codes(T),mask(T,1);for(int i=0;i<T;i++) codes[i]=(i*31+7)%16384;
  auto x=read(argv[2],T*128);std::vector<float> out(x.size());
  if(!dit_set_window(&m,prompt.data(),P,lyric.data(),L,m.silence,codes.data(),mask.data(),T))return 3;
- for(int r=0;r<runs;r++){st=now();dit_velocity(&m,x.data(),0.55f,out.data());std::cerr<<"reference velocity "<<r<<" wall "<<now()-st<<"s\n";}
+ for(int r=0;r<runs;r++){st=now();dit_velocity(&m,x.data(),getenv("DIT_TIME")?std::stof(getenv("DIT_TIME")):0.55f,out.data());std::cerr<<"reference velocity "<<r<<" wall "<<now()-st<<"s\n";}
  wr(pre+".vel",out);
  rusage u{};getrusage(RUSAGE_SELF,&u);std::cerr<<"peak_rss_kib "<<u.ru_maxrss<<"\n";dit_free(&m);
 }

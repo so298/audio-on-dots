@@ -2,7 +2,7 @@
 
 Independent ACE-Music V1 Flash DiT inference implementation; no GGML, BLAS, oneDNN, Torch or external ML library linked by the native executable. GGUF is mapped read-only; a Python stdlib helper indexes file offsets. Q5_K/Q6_K weights are unpacked into byte-stored cache panels in RAM, while activations use the original Q8_K quantization. VNNI accumulates exact int32 group products before float32 scaling. BF16 and float32 projections use the upstream-compatible reduction/rounding order. The optional `reference` executable alone links the original GGML runtime for comparison.
 
-Implemented independently: both 24-layer causal Qwen-style text towers; 24-layer DiT backbone with bidirectional GDN alternating forward/backward scans, GQA with partial RoPE, RMSNorm, SwiGLU, and six refiner layers; input target/source/mask/time/code projections, sinusoidal time token, linear flow-head velocity. No LM, solver integration, tokenization, audio generation, audio decoder or API in this executable. CLI currently runs deterministic, fixed input conditions for verification (existing latent prefix, source silence, test IDs and masks), and one velocity at a specified fixed flow time (0.55). This is the core velocity graph, not a complete song pipeline.
+Implemented independently: both 24-layer causal Qwen-style text towers; 24-layer DiT backbone with bidirectional GDN alternating forward/backward scans, GQA with partial RoPE, RMSNorm, SwiGLU, and six refiner layers; input target/source/mask/time/code projections, sinusoidal time token, linear flow-head velocity. No LM, solver integration, tokenization, audio generation, audio decoder or API in this executable. The CLI runs deterministic verification conditions (existing latent prefix, source silence, test IDs and masks) with one or more repeated velocity evaluations at a chosen flow time (default 0.55, set `DIT_TIME` to override). The generalized C++ API accepts arbitrary matching caption/lyrics hidden arrays, source latent, music codes and generation masks; it caches the static projections in a window and evaluates a supplied noisy latent/value at arbitrary flow time. This is the core velocity graph, not a complete song pipeline.
 
 ## Build and reproduce
 Linux x86-64 AVX512F/AVX512VNNI/AVX512BF16, GCC 14.2, OpenMP.
@@ -23,18 +23,20 @@ Input is the existing serialized FP32 latent [frames,128], exactly the same byte
 
 ## Results (Dec 25, 2026 JST)
 
-Intel Xeon Platinum 8573C as exposed by VM (9 visible vCPUs); 8 compute threads. Same actual DiT Q5_K_M GGUF and existing 30-second latent (T=750, P=166, L=12; S=930), deterministic token/codes fixture and fixed flow time. Both own text towers run. Two velocity evaluations, no solver.
+Intel Xeon Platinum 8573C as exposed by VM (9 visible vCPUs); 8 compute threads. Same actual DiT Q5_K_M GGUF and existing 30-second latent (T=750, P=166, L=12; S=930), deterministic token/codes fixture and fixed flow time. Both own text towers run. Two reference/v1 evaluations, three tuned/final evaluations, no solver.
 
-| | GGML reference | Native strict |
-|---|---:|---:|
-| Prompt encode | 0.443 s | 1.085 s |
-| Lyric encode | 0.063 s | 0.587 s |
-| First velocity (includes pack work in native) | 4.038 s | 7.635 s |
-| Second velocity (warm) | 4.199 s | 5.280 s |
-| Peak RSS KiB | 3,685,404 | 3,503,912 |
-| Caption/lyric/full velocity FP32 error | reference | **all elements bit-identical** |
+| | GGML reference | Native strict (v1) | Native window-cached (final) |
+|---|---:|---:|---:|
+| Prompt encode | 0.443 s | 1.085 s | 1.203 s |
+| Lyric encode | 0.063 s | 0.587 s | 0.603 s |
+| Native fixed-window preparation | — | — | 0.037 s |
+| First velocity (includes pack work in native) | 4.038 s | 7.635 s | 8.341 s |
+| Second velocity (warm) | 4.199 s | 5.280 s | 5.000 s |
+| Third velocity (warm) | not measured | not measured | 4.668 s |
+| Peak RSS KiB | 3,685,404 | 3,503,912 | 3,542,156 |
+| Caption/lyric/full velocity FP32 error | reference | **all elements bit-identical** | **all elements bit-identical** |
 
-This strict checkpoint is slower than upstream: 1.26× the second-velocity wall time. Real model matrices independently checked versus scalar double arithmetic after Q8_K activation quantization (Q5 ~144 dB, Q6 ~140 dB). Full numerical comparison checks all 96,000 velocity floats and all 182,272 text-hidden floats. One fixture and one sequence length; not a universal exactness guarantee. Measured prefix/fixed conditions are not a benchmark of end-to-end music quality. Shared VM single runs; no controlled median.
+The native graph is still slower than the already highly optimized upstream reference (second-velocity wall 5.000 s vs 4.199 s; final third warm 4.668 s). Do not replace the upstream DiT by default on this performance evidence. The standalone implementation is useful for future optimization and exact regression tests. Real model matrices independently checked versus scalar double arithmetic after Q8_K activation quantization (Q5 ~144 dB, Q6 ~140 dB). Full numerical comparison checks all 96,000 velocity floats and all 182,272 text-hidden floats. One fixture and one sequence length; not a universal exactness guarantee. Measured prefix/fixed conditions are not a benchmark of end-to-end music quality. Shared VM single runs; no controlled median.
 
 ## Important numerical lessons
 
@@ -42,4 +44,22 @@ Using mathematically equivalent but differently rounded operations produced only
 
 `compatible.hpp` includes an AVX512 exp/SiLU polynomial adapted from MIT-licensed GGML (license included); no GGML runtime dependency in native. Q5/Q6 parsing and scalar reference/dot primitives are shared with the independently developed native LM experiment. See the numerical profiles and matrix checks in results.
 
-Potential next steps: larger VNNI token microtile, optimized Q6 scale correction, reuse conditions/common projections across velocity evaluations, efficient exact BF16 and FP32 batched dot, one-time packing and fixture tests over multiple latent/time/length/mask conditions.
+## Final optimization and integration
+- Vectorized exact Q8 block argmax (tie picks first absolute maximum, preserving signed scale), share the quantized input buffer across gate/up, q/k/v and GDN qkv/z.
+- Cache-local output-channel grouping for BF16 and F32 dot products; keep the final transposed projection weights and static window conditioning across evaluations.
+- Actual gate-projection and down-projection matrix tests at T=930 with microtiles of 4/6/8 input rows favored 4 on this machine in a small, noisy benchmark. See `results/tune-m.txt`.
+- The strict path is preserved: no extra weight quantization or reduced precision and no fast-math. A separately-rounded refiner multiply is especially important.
+
+```cpp
+// Include native.cpp once in an application translation unit:
+#define DIT_NO_MAIN
+#include "native.cpp"
+Model d("decoder-model-DiT.gguf", "model.idx");
+auto p = d.encode("prompt_encoder", P, caption_ids);
+auto l = d.encode("lyrics_encoder", L, lyric_ids);
+auto w = d.prepare_window(p, l, source_latent, music_codes, output_mask);
+auto velocity = d.velocity(noisy_latent, w, flow_time);
+```
+All arrays are row-major token/frame-major float32 except IDs/codes/masks (int32); source/noisy latent width 128; caption and lyric hidden width 1024. Use model-family-specific valid IDs and source rather than fixture tokens. The CLI/reference harness demonstrates condition creation; upstream sampler owns its own conditioning, padding/cropping and solver step policy. The code pins the actual Flash architecture/config: not a generic GGUF engine.
+
+Next steps: packed Q6/VNNI correction and memory layout, exact fused projections beyond current window caching, production solver/pipeline integration, and regression across additional time/length/mask settings. No end-to-end speedup claimed for DiT yet.

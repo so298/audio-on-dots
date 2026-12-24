@@ -17,6 +17,10 @@ Experiments in efficient CPU inference for audio models on the OpenAI's Dot clou
 
 These are guest-observed specifications, not guarantees about underlying physical core count, clock frequency under load, cache allocation, memory bandwidth, or future Dot VM configurations. Record the number of workers and contention for each benchmark.
 
+## License
+
+Original code is [MIT](LICENSE). Third-party components and external model weights have separate terms; see [notices](THIRD_PARTY_NOTICES.md). [ACE Music](https://acemusic.ai) is the model developer, and this project is unaffiliated. No checkpoints or generated audio are distributed.
+
 ## Models
 - [ACE-Music V1 Flash](ace-music/README.md): optimized spectral VAE decoding, independent native C++ / oneDNN implementation, AVX-512 kernels, and baseline benchmarks.
 

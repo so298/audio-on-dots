@@ -1,0 +1,8 @@
+Existing 8s replay request, 200 latent frames, same music token IDs and seeds; no new LM sampling.
+Reference: acemusic.cpp GGML CPU, pinned upstream as described in docs. --latent-only skips VAE.
+DiT stage and loading wall: 17.714 s, DiT 5 evaluations 9.348 s. Generated latent byte-for-byte identical to historical latent.
+Native-fast decoder one 200-frame tile: 21.723341 s decoder (prep 1.006235, conv 18.703369, other 2.013737); wall with metadata/PCM conversion 22.224 s; 3,580,020 KiB native peak RSS.
+Output valid PCM16 48000 Hz stereo 384000 pairs.
+Matched GGML full-200 original WAV vs native output:
+frames=384000 snr_db=97.247196 rmse_lsb=0.082554 max_abs_lsb=1 diff_samples=5234/768000 ref_rms_lsb=6013.067 peak_candidate_f32=1.080536
+Not an end-to-end text-to-audio benchmark. LM not loaded; no new song.

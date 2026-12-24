@@ -344,6 +344,11 @@ static V decode_owned(Decoder &dec, const Tensor &x, int chunk, int ov, int spl)
 }
 int main(int argc, char **argv) {
     try {
+        if (argc == 2 && (std::string(argv[1]) == "--help" || std::string(argv[1]) == "--version")) {
+            fprintf(stderr, "ACE Music https://acemusic.ai — independent VAE decoder\n");
+            fprintf(stderr, "native MODEL.gguf MODEL.idx LATENT.f32 output.channels.f32 [frame_limit] [warm_reps]\n");
+            return 0;
+        }
         if (argc < 5 || argc > 7) {
             fprintf(stderr,
                     "native MODEL.gguf MODEL.idx LATENT.f32 output.channels.f32 [frame_limit] [warm_reps]\n");

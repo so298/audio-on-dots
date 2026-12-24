@@ -1,0 +1,203 @@
+--- a/src/lm.h
++++ b/src/lm.h
+@@ -34,6 +34,9 @@
+ #include "static-graph.h"
+ #include "torch-cpu-rng.h"
+ #include "yyjson.h"
++#ifdef ACE_NATIVE_LM
++#include "native_lm.h"
++#endif
+ 
+ #include <cmath>
+ #include <cstdio>
+@@ -49,6 +52,9 @@
+ 
+ // The cache of n_sets sequences, owned apart from the weights
+ struct LMCache {
++#ifdef ACE_NATIVE_LM
++    std::vector<ace_native::Cache> native_sets;
++#endif
+     std::vector<Qwen35Slot>                        slots;  // one per layer visit, in the order a token crosses them
+     std::vector<int>                               pos;    // tokens held, per set
+     // the tensors of each slot seen one set at a time, for the copy of a set
+@@ -73,6 +79,10 @@
+ };
+ 
+ struct LM {
++#ifdef ACE_NATIVE_LM
++    std::unique_ptr<ace_native::Bank> native_bank;
++    std::unique_ptr<ace_native::NativeLM> native;
++#endif
+     Qwen35Tower          tower;
+     struct ggml_tensor * embed;                    // [H, vocab]: token rows and output head
+     struct ggml_tensor * loop_proj;                // [H, H]
+@@ -121,6 +131,31 @@
+ 
+ // Load model
+ static bool lm_load(LM * m, const char * path) {
++#ifdef ACE_NATIVE_LM
++    if (const char * index = getenv("AM_NATIVE_LM_INDEX")) {
++        if (!g_backend_device || strcmp(g_backend_device, "CPU")) {
++            fprintf(stderr, "[LM-native] require explicit --device CPU\n");
++            return false;
++        }
++        try {
++            m->native_bank = std::make_unique<ace_native::Bank>(path, index);
++            m->native = std::make_unique<ace_native::NativeLM>(*m->native_bank);
++            m->layout = m->native->layout;
++            m->prelude = 8;
++            m->core = 8;
++            m->depth = 2;
++            omp_set_num_threads(backend_cpu_n_threads());
++            fprintf(stderr, "[LM-native] independent CPU path, threads=%d, packed=%d, grouped=%d\n",
++                    omp_get_max_threads(), m->native->use_packed, m->native->grouped);
++            return true;
++        } catch (const std::exception & e) {
++            fprintf(stderr, "[LM-native] load failed: %s\n", e.what());
++            m->native.reset();
++            m->native_bank.reset();
++            return false;
++        }
++    }
++#endif
+     GGUFModel gf = {};
+     if (!gf_load(&gf, path)) {
+         fprintf(stderr, "[LM] FATAL: cannot load %s\n", path);
+@@ -191,6 +226,16 @@
+ 
+ // Allocate the cache of n_sets empty sequences of at most max_seq tokens
+ static bool lm_cache_alloc(const LM * m, LMCache * c, int n_sets, int max_seq) {
++#ifdef ACE_NATIVE_LM
++    if (m->native) {
++        *c = {};
++        c->n_sets = n_sets;
++        c->max_seq = max_seq;
++        c->pos.assign(n_sets, 0);
++        for (int i=0; i<n_sets; ++i) c->native_sets.emplace_back(m->native->layout.size());
++        return true;
++    }
++#endif
+     const Qwen35Config &    cfg = m->tower.cfg;
+     struct ggml_init_params p   = { ggml_tensor_overhead() * m->layout.size() * 2 * (1 + (size_t) n_sets), NULL, true };
+     *c                          = {};
+@@ -239,6 +284,13 @@
+ 
+ // Empty one set: zero GDN states. The K/V rows past the position are masked.
+ static void lm_cache_reset(LMCache * c, int set) {
++#ifdef ACE_NATIVE_LM
++    if (!c->native_sets.empty()) {
++        c->native_sets[set] = ace_native::Cache(c->native_sets[set].slots.size());
++        c->pos[set] = 0;
++        return;
++    }
++#endif
+     for (Qwen35Slot & slot : c->slots) {
+         if (slot.conv) {
+             ggml_backend_tensor_memset(slot.conv, 0, (size_t) set * slot.conv->nb[2], slot.conv->nb[2]);
+@@ -251,6 +303,13 @@
+ // Replicate one set into another, position included: a prefix shared by several
+ // sequences prefills once
+ static void lm_cache_copy(LMCache * c, int src, int dst) {
++#ifdef ACE_NATIVE_LM
++    if (!c->native_sets.empty()) {
++        c->native_sets[dst] = c->native_sets[src];
++        c->pos[dst] = c->pos[src];
++        return;
++    }
++#endif
+     for (size_t i = 0; i < c->views[src].size(); i++) {
+         ggml_backend_tensor_copy(c->views[src][i], c->views[dst][i]);
+     }
+@@ -354,6 +413,27 @@
+ // [row0, row0 + rows): [N, rows] flat. Returns false on error.
+ static bool
+ lm_eval(LM * m, LMCache * cache, const int32_t * ids, int T, int N, int set0, int row0, int rows, float * logits) {
++#ifdef ACE_NATIVE_LM
++    if (m->native) {
++        try {
++            if (set0 < 0 || N < 1 || T < 1 || set0 + N > cache->n_sets)
++                throw std::runtime_error("native cache range");
++            std::vector<ace_native::Cache*> sets;
++            for (int i=0; i<N; ++i) {
++                if (cache->pos[set0+i] + T > cache->max_seq)
++                    throw std::runtime_error("native sequence exceeds maximum");
++                sets.push_back(&cache->native_sets[set0+i]);
++            }
++            auto out = m->native->forward(ids, T, sets, row0, rows);
++            memcpy(logits, out.v.data(), out.v.size()*sizeof(float));
++            for(int i=0; i<N; ++i) cache->pos[set0+i] += T;
++            return true;
++        } catch (const std::exception & e) {
++            fprintf(stderr, "[LM-native] eval failed: %s\n", e.what());
++            return false;
++        }
++    }
++#endif
+     const int H = m->tower.cfg.hidden_size, X = T * N;
+     int       longest = 0;
+     for (int s = 0; s < N; s++) {
+@@ -428,6 +508,13 @@
+ 
+ // Free
+ static void lm_free(LM * m) {
++#ifdef ACE_NATIVE_LM
++    if (m->native) {
++        m->native.reset();
++        m->native_bank.reset();
++        return;
++    }
++#endif
+     static_graph_release(&m->graph.graph, m->sched);
+     graph_arena_free(&m->arena);
+     ggml_backend_sched_free(m->sched);
+--- a/src/audio-tokenizer.h
++++ b/src/audio-tokenizer.h
+@@ -262,6 +262,12 @@
+                           const std::string &  caption,
+                           const std::string &  lyrics,
+                           std::vector<int> *   codes) {
++#ifdef ACE_NATIVE_LM
++    if (lm->native) {
++        fprintf(stderr, "[AudioTokenizer] FATAL: native LM does not support audio-conditioned / LoRA input; unset AM_NATIVE_LM_INDEX\n");
++        return false;
++    }
++#endif
+     Timer    timer;
+     LMTokens t;
+     if (!lm_tokens_load(tok, &t)) {
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -115,6 +115,16 @@
+ target_link_libraries(am-synth PRIVATE yyjson)
+ link_ggml_backends(am-synth)
+ 
++# Optional native LM forward path for the CPU-only prompt pipeline.
++set(ACE_NATIVE_LM_DIR "" CACHE PATH "Path to the native ACE-Music CPU LM source")
++if(ACE_NATIVE_LM_DIR)
++    find_package(OpenMP REQUIRED)
++    target_compile_definitions(am-synth PRIVATE ACE_NATIVE_LM=1)
++    target_include_directories(am-synth PRIVATE "${ACE_NATIVE_LM_DIR}")
++    target_compile_options(am-synth PRIVATE -march=native)
++    target_link_libraries(am-synth PRIVATE OpenMP::OpenMP_CXX)
++endif()
++
+ # webui: convert tools/public/index.html.gz to a C header for embedding.
+ # the .gz is committed to git so the C++ build works without npm.
+ # to update: cd tools/webui && npm install && npm run build, then rebuild am-server.
+--- a/src/model-store.cpp
++++ b/src/model-store.cpp
+@@ -199,7 +199,13 @@
+         delete m;
+         return nullptr;
+     }
+-    install_entry(s, k, m, bytes_of(m->wctx), "LM", del_lm);
++    size_t lm_bytes = bytes_of(m->wctx);
++#ifdef ACE_NATIVE_LM
++    // Conservative memory accounting for mmap + lazy compressed repacking.
++    // This includes shared file-backed pages and is not a resident-byte measure.
++    if (m->native) lm_bytes = (size_t)(m->native_bank->size * 2.5);
++#endif
++    install_entry(s, k, m, lm_bytes, "LM", del_lm);
+     fprintf(stderr, "[Store] Load LM: %.0f ms\n", t.ms());
+     return m;
+ }

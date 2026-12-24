@@ -1,0 +1,36 @@
+tile=4 rep=1
+mat model.transformer.layers.0.mlp.gate_proj.weight T=930 2048x6144 type=13 cold=0.0598411 warm=0.0484837 s SNR=143.278 dB max=3.09728e-07
+tile=4 rep=2
+mat model.transformer.layers.0.mlp.gate_proj.weight T=930 2048x6144 type=13 cold=0.0508003 warm=0.0557789 s SNR=143.278 dB max=3.09728e-07
+tile=4 rep=3
+mat model.transformer.layers.0.mlp.gate_proj.weight T=930 2048x6144 type=13 cold=0.0536166 warm=0.0455329 s SNR=143.278 dB max=3.09728e-07
+tile=6 rep=1
+mat model.transformer.layers.0.mlp.gate_proj.weight T=930 2048x6144 type=13 cold=0.0698256 warm=0.0568507 s SNR=143.278 dB max=3.09728e-07
+tile=6 rep=2
+mat model.transformer.layers.0.mlp.gate_proj.weight T=930 2048x6144 type=13 cold=0.074766 warm=0.068403 s SNR=143.278 dB max=3.09728e-07
+tile=6 rep=3
+mat model.transformer.layers.0.mlp.gate_proj.weight T=930 2048x6144 type=13 cold=0.0810932 warm=0.0718623 s SNR=143.278 dB max=3.09728e-07
+tile=8 rep=1
+mat model.transformer.layers.0.mlp.gate_proj.weight T=930 2048x6144 type=13 cold=0.0645905 warm=0.0526753 s SNR=143.278 dB max=3.09728e-07
+tile=8 rep=2
+mat model.transformer.layers.0.mlp.gate_proj.weight T=930 2048x6144 type=13 cold=0.0641491 warm=0.0506667 s SNR=143.278 dB max=3.09728e-07
+tile=8 rep=3
+mat model.transformer.layers.0.mlp.gate_proj.weight T=930 2048x6144 type=13 cold=0.0591728 warm=0.0718965 s SNR=143.278 dB max=3.09728e-07
+tile=4 rep=1
+mat model.transformer.layers.0.mlp.down_proj.weight T=930 6144x2048 type=14 cold=0.0475366 warm=0.0332206 s SNR=139.762 dB max=1.364e-06
+tile=4 rep=2
+mat model.transformer.layers.0.mlp.down_proj.weight T=930 6144x2048 type=14 cold=0.0543885 warm=0.0376751 s SNR=139.762 dB max=1.364e-06
+tile=4 rep=3
+mat model.transformer.layers.0.mlp.down_proj.weight T=930 6144x2048 type=14 cold=0.0488011 warm=0.0322629 s SNR=139.762 dB max=1.364e-06
+tile=6 rep=1
+mat model.transformer.layers.0.mlp.down_proj.weight T=930 6144x2048 type=14 cold=0.0872088 warm=0.0805005 s SNR=139.762 dB max=1.364e-06
+tile=6 rep=2
+mat model.transformer.layers.0.mlp.down_proj.weight T=930 6144x2048 type=14 cold=0.0674014 warm=0.0606032 s SNR=139.762 dB max=1.364e-06
+tile=6 rep=3
+mat model.transformer.layers.0.mlp.down_proj.weight T=930 6144x2048 type=14 cold=0.0672226 warm=0.0539983 s SNR=139.762 dB max=1.364e-06
+tile=8 rep=1
+mat model.transformer.layers.0.mlp.down_proj.weight T=930 6144x2048 type=14 cold=0.0926461 warm=0.083167 s SNR=139.762 dB max=1.364e-06
+tile=8 rep=2
+mat model.transformer.layers.0.mlp.down_proj.weight T=930 6144x2048 type=14 cold=0.0615158 warm=0.046992 s SNR=139.762 dB max=1.364e-06
+tile=8 rep=3
+mat model.transformer.layers.0.mlp.down_proj.weight T=930 6144x2048 type=14 cold=0.0730181 warm=0.0476298 s SNR=139.762 dB max=1.364e-06

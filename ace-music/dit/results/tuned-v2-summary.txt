@@ -1,0 +1,8 @@
+Before introducing explicit static window API but after fused shared Q8 packing and cache-local BF16/F32 projection loops.
+Prompt encode 1.55953 s
+Lyric encode 0.684038 s
+Velocity cold 8.96264 s
+Velocity warm1 5.23063 s
+Velocity warm2 4.88372 s
+Peak RSS 3521968 KiB
+All 96000 output velocity floats equal to GGML reference, RMSE 0, maxabs 0.

@@ -19,15 +19,15 @@ Full pipeline historical Q5_K_M test (30s, 15 DiT steps, loop depth 2) took 503.
 
 ## LM and DiT (independent runtime experiments)
 
-Both native forward graphs now run without linking GGML or another ML runtime. Tokenization/sampling and flow solver integration remain to be implemented.
+Both native forward graphs now run without linking GGML or another ML runtime. LM has an opt-in upstream API adapter validated for cache operations. Tokenization, stage sampling and DiT flow solver remain upstream; the full all-native pipeline has not been tested.
 
 | Stage / test fixture | GGML | Native | Accuracy |
 |---|---:|---:|---|
-| LM 233-token prefill + 32 teacher-forced steps, cold total | 7.258 s | 5.484 s | logits Pearson mean 0.999234; argmax 29/33 |
-| LM steady decode | 14.776 tok/s | 13.658 tok/s | not bit-exact; sampling may differ |
-| DiT velocity, 750 frames + 166/12 text tokens, warm | 4.199 s | 5.280 s | all 96,000 velocity floats bit-exact; both text encoders bit-exact |
+| LM 233-token prefill + 32 teacher-forced steps, cold total | 7.258 s | 4.191 s (tile8) | logits Pearson mean 0.999277; argmax 30/33 |
+| LM steady decode | 14.776 tok/s | **17.264 tok/s** (tile4) | not bit-exact; sampling may differ |
+| DiT velocity, 750 frames + 166/12 text tokens, warm | 4.038–4.199 s | 4.668–5.000 s | all 96,000 velocity floats bit-exact; both text encoders bit-exact |
 
-Native LM peak RSS 2.051 GiB (GGML 2.721 GiB); native DiT 3.342 GiB (GGML 3.515 GiB). These are preliminary controlled fixtures, not end-to-end timing. Ongoing kernel tuning; native runtime is not yet faster for steady decode/velocity.
+Native LM peak RSS 2.035 GiB (GGML 2.721 GiB); native DiT 3.378 GiB (GGML 3.515 GiB). These are preliminary controlled fixtures, not end-to-end timing. LM steady decode improved 1.17×; prefill remains slower and logits not bit-exact. Native DiT is still slower than optimized GGML. Keep upstream DiT default.
 
 ## Layout
 
@@ -35,10 +35,13 @@ Native LM peak RSS 2.051 GiB (GGML 2.721 GiB); native DiT 3.342 GiB (GGML 3.515 
 - [dit/](dit/README.md): independent strict DiT velocity and text encoder graph, native quantized kernels, exact numerical comparisons.
 - [native/](native/README.md): standalone GGML-free decoder (explicit NHWC graph, oneDNN FP32 JIT conv, prepacked weights, fused phase gather and residual, in-place vector Snake). Fast variant requires AVX-512F and glibc libmvec.
 - [simd/](simd/README.md): alternative GGML convolution overlay, custom AVX-512 FP32/BF16, direct small-channel output head, numerical tests. Not integrated into native decoder.
+- [pipeline/](pipeline/README.md): verified bridge from upstream DiT latent-only CLI to native-fast VAE; no LM sampling in replay test.
 - [patches/](patches/): original threading and optional blocked SGEMM patches.
 - [benchmarks/](benchmarks/README.md): baseline logs and smoke request.
 - [docs/initial-optimization.md](docs/initial-optimization.md): historical setup, pinned upstream source/model revisions (initial log, superseded by later benchmark notes).
 - [docs/graph-cost.md](docs/graph-cost.md): shape/FLOP analysis.
 - [docs/second-optimization.md](docs/second-optimization.md): matched-input benchmark interpretation and next steps.
 
-[ACE Music V1 Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) by TimeDomain, Inc. Model files remain subject to the upstream [license](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE); [acemusic.cpp](https://github.com/ServeurpersoCom/acemusic.cpp) and its GGML fork are separate upstream projects. No affiliation implied.
+[ACE Music V1 Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) by TimeDomain, Inc. Model files remain subject to the upstream [Community License](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE); [acemusic.cpp](https://github.com/ServeurpersoCom/acemusic.cpp) and its GGML fork are separate upstream projects. No affiliation implied.
+
+Original code here is MIT; [third-party notices](../THIRD_PARTY_NOTICES.md) cover adapted code and separately licensed external assets.

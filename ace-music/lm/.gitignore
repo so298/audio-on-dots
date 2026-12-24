@@ -18,3 +18,8 @@ __pycache__/
 *-before-group*
 Make-debug
 Make-fixture
+tile_bench
+smoke_bf
+integration/local-headers/
+integration/adapter-smoke
+integration/adapter-check

@@ -114,7 +114,15 @@ static inline void kernel_b(const uint32_t* w,const uint32_t* x,int k,float* y,i
     for(int t=0;t<count;t++)_mm512_mask_storeu_ps(y+(size_t)t*ldc,mask,acc[t]);
 }
 inline uint16_t rn_bf(float v){uint32_t u;memcpy(&u,&v,4);return (u+0x7fffu+((u>>16)&1u))>>16;}
-static V project(Mat& mat,const V& x,int T){
+static std::vector<Q8Block> quant_rows(const V&x,int K,int T){
+    int nb=K/256;
+    constexpr int M=4; // padded for the default 4-row kernel
+    std::vector<Q8Block>a((size_t)((T+M-1)/M*M)*nb);
+#pragma omp parallel for
+    for(int i=0;i<T*nb;i++)ace_native::quant8(x.data()+(size_t)i*256,a.data()+i,256);
+    return a;
+}
+static V project(Mat& mat,const V& x,int T,const std::vector<Q8Block>* shared=nullptr){
     int K=mat.n,O=mat.m;
     if((size_t)T*K!=x.size())throw std::runtime_error("project shape");
     V y((size_t)T*O);
@@ -130,16 +138,22 @@ static V project(Mat& mat,const V& x,int T){
         std::vector<uint16_t> a((size_t)T*K);
 #pragma omp parallel for
         for(size_t i=0;i<a.size();i++)a[i]=rn_bf(x[i]);
-#pragma omp parallel for collapse(2)
-        for(int t=0;t<T;t++)for(int c=0;c<O;c++)y[(size_t)t*O+c]=dot_bf_compatible((const uint16_t*)mat.w.ptr+(size_t)c*K,a.data()+(size_t)t*K,K);
+        // Partition output groups, not token rows: each row of BF16 weights
+        // remains resident while all tokens reuse it. Preserve exact dot order.
+#pragma omp parallel for schedule(static)
+        for(int group=0;group<(O+7)/8;group++){
+            int first=group*8,last=std::min(O,first+8);
+            for(int t=0;t<T;t++)for(int c=first;c<last;c++)
+                y[(size_t)t*O+c]=dot_bf_compatible((const uint16_t*)mat.w.ptr+(size_t)c*K,a.data()+(size_t)t*K,K);
+        }
         return y;
     }
     mat.prepare();
     constexpr int M=4;int groups=(O+15)/16;
     if(mat.quant){
-        int nb=K/256;std::vector<Q8Block>a((size_t)((T+M-1)/M*M)*nb);
-#pragma omp parallel for
-        for(int i=0;i<T*nb;i++)ace_native::quant8(x.data()+(size_t)i*256,a.data()+i,256);
+        int nb=K/256;
+        std::vector<Q8Block> own; if(!shared)own=quant_rows(x,K,T);
+        const auto& a=shared?*shared:own;
         int parts=groups<8?8:1;parts=std::min(parts,(T+M-1)/M);
 #pragma omp parallel for schedule(static)
         for(int job=0;job<groups*parts;job++){

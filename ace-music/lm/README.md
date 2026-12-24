@@ -29,7 +29,7 @@ fixtures, or raw input/output token/logit dumps.
   this validation procedure.
 - Strictly tested on the particular checkpoint geometry H=2048, D=256,
   8 query / 2 KV heads, 16 GDN heads each dim128, 24 physical layers.
-  x86-64 Linux with AVX512F/BW/VL/VNNI + FMA/F16C is required.
+  x86-64 Linux with AVX512F/BW/VL/VNNI/BF16 + FMA/F16C is required.
 
 ## Build
 
@@ -57,7 +57,7 @@ libraries + static yyjson. Then `make baseline fixture UPSTREAM=/path/to/acemusi
 # fixture reports actual prefill token count, row0, rows and available IDs.
 # Example from the 8s model smoke, prefill=233, music head row0=248044, rows=32801:
 AM_CPU_THREADS=8 ./baseline "$MODEL" fixture.i32 233 248044 32801 32 baseline.f32
-OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE LM_PACKED=1 ./native "$MODEL" model.idx fixture.i32 233 248044 32801 32 native.f32
+OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE LM_PACKED=1 LM_GROUPED=1 LM_NOZERO=1 LM_TILE=8 ./native "$MODEL" model.idx fixture.i32 233 248044 32801 32 native.f32
 python3 compare.py baseline.f32 native.f32 --rows 32801
 ```
 
@@ -81,9 +81,7 @@ read-only mmap + lazy prepacking. Timings include disk/cache variability.
 | GGML upstream | 1.362 s | 2.166 s (14.776 tok/s) | 7.258 s | 2.721 GiB |
 | C++ native packed VNNI | 3.135 s (0.845 s prepack included) | 2.343 s (13.658 tok/s) | 5.484 s | 2.051 GiB |
 
-Native overall short-run wall time is lower due to mmap/prepacking cost;
-warm LM decode is **not yet faster** in this experiment. Native prefill
-excluding prepack is also slower (2.290s vs 1.362s). The actual model is
+In the first implementation, native overall short-run wall time was lower due to mmap/prepacking cost, but warm LM decode and prefill were slower. Native prefill excluding prepack took 2.290s versus 1.362s. The actual model is
 memory bandwidth-limited on autoregressive matrix-vector multiplies.
 Upstream already has optimized/repacked CPU kernels.
 
@@ -102,3 +100,75 @@ Q8_K rounding switches bins for close-to-threshold values. The independent
 integer VNNI projection math itself compares to scalar dequantized
 Q8_K activations within ~1e-6 absolute on tested weight rows. These tests
 are not broad distribution-level parity across all songs/models.
+
+## Second optimization iteration (measured)
+
+- Q5_K/Q6_K are still in compressed released precision. The native pack
+  transposes four weight bytes across 16 output channels (one per i32 VNNI
+  lane); low nibble and high bitplanes remain packed. Four, six or eight
+  activation tokens can reuse a loaded/decomposed weight vector.
+- Q/K/V, GDN projections and gate/up pairs read the same activation. With
+  LM_GROUPED=1 they share Q8 activation quantization and one combined
+  parallel work queue, reducing repeated thread rendezvous.
+- Small BF16 projections convert input once into BF16 and use the native
+  AVX-512 BF16 dot product. The unit test confirms all 521 test conversions
+  matched scalar round-to-nearest-even and dot error <4e-7.
+- LM_NOZERO=1 removes redundant serial pre-zero writes to buffers whose
+  contents are fully produced by compute workers. Recurrent state, attention
+  accumulators and partial tile padding remain explicitly zero-initialized.
+- LM_TILE=8 reuses weight decoding across eight prefill activation rows;
+  measured 232-token MLP gate and down microkernels: Q5 gate 795 vs 651 nominal
+  GOP/s for tile 4, Q6 down 584 vs 449. Tiles 4/8 use the exact same one-token
+  kernel for T=1. Run timings vary with scheduling/frequency/cache.
+
+Same 233-token prefix + 32 held-out existing music IDs as above (one
+sequential run per setting):
+
+| Configuration | Prefill incl. pack | Pack only | 32 decode steps | Cold process total | Peak RSS |
+|---|---:|---:|---:|---:|---:|
+| GGML pinned baseline | 1.362 s | inside upstream load | 2.166 s / 14.776 tok/s | 7.258 s | 2.721 GiB |
+| Native packed first iteration | 3.135 s | 0.845 s | 2.343 s / 13.658 tok/s | 5.484 s | 2.051 GiB |
+| Native grouped + BF16 + nozero, tile 4 | 3.854 s | 1.515 s | **1.854 s / 17.264 tok/s** | 5.781 s | 2.035 GiB |
+| Native grouped + BF16 + nozero, tile 8 | **2.236 s** | 0.226 s | 1.944 s / 16.457 tok/s | **4.191 s** | 2.035 GiB |
+
+The updated native path achieved a measured 1.11–1.17x warm decode
+throughput increase. Native packed hot prefill is still slower than the
+upstream baseline (2.010 s excluding pack, versus 1.362 s). One run per
+setting and different file cache temperatures: the process-wall gain cannot
+be wholly attributed to kernels, nor the tile 4/8 decode difference.
+
+Tile 4 and tile 8 have **identical logits** in this benchmark. Across the
+33 reference comparisons: Pearson average 0.999277/min 0.998560; mean
+raw-logit RMSE 0.13773 (max 0.19759 across calls); 30/33 argmax matches;
+top100 candidate overlap mean 96.18/min92; full-window temp1 softmax total
+variation mean 0.03834/max0.06448, not necessarily equal to actual masked
+top-k sampler TV. This confirms close numerical agreement but **not
+bit-identical token distributions**. Reproducing a particular generation
+seed's original sampling trajectory is not guaranteed.
+
+Raw timings in `results/opt-{4,8}-real.txt`, detailed metrics in
+`results/opt-{4,8}-accuracy.json`. Prior first-iteration timings and logs
+are retained for an honest development history. Current source includes
+the second iteration.
+
+## Optional pipeline adapter
+
+See [integration/README.md](integration/README.md). The standalone core is
+fully independent of GGML. The optional patch lets the pinned acemusic.cpp
+prompt-text generator reuse native LM cache/eval APIs while retaining its
+existing tokenizer, sampler and other model backends. Tested with
+teacher-forced IDs only, including cache copy/reset and N=2 batch.
+A full patched song synthesis has **not** been executed here.
+
+## Attribution and model license
+
+The algorithm/release tensor interpretation were implemented from public
+[ACE-Music V1 Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)
+and [acemusic.cpp](https://github.com/ServeurpersoCom/acemusic.cpp)
+pinned above. The linked upstream project uses MIT, its model-adapted
+portions Apache 2.0, and GGML MIT. Their notices are bundled in
+`notices/`; patch context and test-only reference/fixture harness are
+subject to those respective notices. **The model checkpoint is governed
+separately by the [ACE Music v1 Flash Community License Agreement](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE), not by the source-code licenses**. No model weights, raw prompts,
+token/logit fixtures, audio files or proprietary datasets are shipped here.
+Users must independently obtain and comply with the model license.

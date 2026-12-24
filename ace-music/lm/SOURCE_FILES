@@ -1,3 +1,4 @@
+.clang-format
 .gitignore
 Makefile
 README.md
@@ -5,13 +6,19 @@ SOURCE_FILES
 bank.h
 quant.h
 packed.h
+write_first.h
 native_lm.h
 native.cpp
 fixture.cpp
 baseline.cpp
 smoke_quant.cpp
 smoke_packed.cpp
+smoke_bf.cpp
+tile_bench.cpp
 inspect.py
 compare.py
 notices/
 results/
+integration/README.md
+integration/native-lm-adapter.patch
+integration/adapter_check.cpp

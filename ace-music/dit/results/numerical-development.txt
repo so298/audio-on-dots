@@ -1,0 +1,7 @@
+Same existing short 16-frame latent, P=8/L=8, 2-thread runs.
+First complete native implementation velocity SNR 17.57 dB. Independent Q5/Q6 matrix tests vs scalar Q8-dequantized reference 139–144 dB. Instrumentation captured native/reference layer activations.
+Feeding exact initial hidden input: first Q5 QKV projection and normalization bit-identical; GDN scan/mixed differed ~134–140 dB, but Q8 activation rounding changed bins after residual/MLP, eventually 20.50 dB velocity.
+After compatible 4-way FP32 dot reduction, BF16 2-way reduction, and AVX512 exp/SiLU, teacher forced layer0/1/2 SNR 148/140/134 dB, then layer3 SNR 71.6 dB.
+Separate rounding of depthwise conv products: exact input and layers 0–17, SNR 163.9 dB at layer18 (first refiner), eventually 31.08 dB velocity.
+Separate rounding of refiner scale multiply before residual add: all layer outputs and velocity bit-identical, no teacher-forcing required.
+Full realistic 750-frame, P166/L12, 8-thread independent native text encoder + backbone test also bit-identical. No fixture values or binary outputs included.
