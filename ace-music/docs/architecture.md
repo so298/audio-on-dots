@@ -1,0 +1,316 @@
+# ACE Music V1 Flash のアーキテクチャ
+
+**2026-12-25 / CPU実装・性能解析向け**
+
+ACE Music V1 Flashは、テキストから直接48 kHzの波形を生成する単一ネットワークではない。楽曲構成を決める自己回帰LM、連続的な音声潜在表現を作るDiT、潜在表現から実際の波形を復元する畳み込みデコーダの3段に分かれている。
+
+本稿の対象は [ACE Music V1 Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) と、このリポジトリで検証しているQ5_K_M GGUF版。公式仕様と、固定リビジョンの [acemusic.cpp](https://github.com/ServeurpersoCom/acemusic.cpp/tree/53bc029db12cd8568658e71c077afa3a62274df2)、実際のモデルメタデータ、および独自C++実装を区別して説明する。ACE-Stepなど別モデルにはそのまま当てはまらない。
+
+## 1. システム全体
+
+```mermaid
+flowchart TD
+    A["ユーザ入力: 曲調・歌詞・生成条件"] --> LM
+    subgraph LM["LM: Looped Qwen3.5 2B"]
+        P["Plan: BPM・キー・拍子・長さ"] --> C["任意の楽譜条件（ABCテキスト）"]
+        C --> M["Music tokens: 25個/秒"]
+    end
+    A --> E["Prompt / Lyrics text encoders"]
+    M --> D["DiT: flow matching"]
+    P --> E
+    E --> D
+    N["正規分布ノイズ / flow time / mask"] --> D
+    D --> Z["連続潜在表現 T × 128"]
+    Z --> V["畳み込みデコーダ"]
+    V --> S["左右の複素STFT: 4T × 2048 × 2 / ear"]
+    S --> I["iSTFT・overlap-add"]
+    I --> O["48 kHz stereo PCM: 1920T × 2"]
+```
+
+| 表現 | 1秒あたり | 30秒の場合 | データ型の例 |
+|---|---:|---:|---|
+| Music token | 25個 | 750 | 整数ID |
+| DiT出力（latent） | 25×128 | 750×128 | FP32（実行系依存） |
+| STFT | 100×2048 complex / ear | 3000×2048 complex / ear | real/imag FP32 |
+| 波形 | 48,000 samples / ear | 1,440,000 samples / ear | PCM16またはFP32 |
+
+潜在表現上の1フレームは40 ms、波形では1,920サンプルに相当する。音声1秒を48,000個の自己回帰トークンで書く必要がない点が重要。LMは音楽コードの時系列を扱い、DiTとデコーダに高い時間解像度の信号合成を任せる。
+
+## 2. LM — 音楽コードを書く自己回帰モデル
+
+### 2.1. テキストの段階と音楽トークン
+
+LMはQwen3.5-2B由来のハイブリッドTransformer。入力条件に応じて、まず楽曲の属性を表すplanを生成し、任意の楽譜条件を挟んで音楽コード列を出力する。各段階で許されるトークンの種類は個別に制御される。
+
+音楽コードは32,768種類の離散IDを25 Hzで出す。通常の文章トークンとは用途が異なり、音楽コード1個が楽譜上の単一音符に対応するわけではない。メロディ、リズム、歌唱、編曲の情報を集約した表現としてDiTに渡る。
+
+実測のLM評価では、音楽生成用headの対象範囲を32,801行に限定した。これはモデルの音楽コードに加え制御用の追加語彙を含む実装上の範囲であり、音楽コード種類数32,768とは区別する。
+
+### 2.2. Looped Transformer
+
+```mermaid
+flowchart LR
+    I["Token embedding"] --> A["Prelude: layers 0–7"]
+    A --> W["学習済み write projection"]
+    X["初期loop状態"] --> J["状態を更新"]
+    W --> J
+    J --> B["Recurrent: layers 8–15"]
+    B -->|"次のpass: 重み共有・状態は別"| J
+    B -->|"最後のpass"| C["Coda: layers 16–23"]
+    C --> O["RMSNorm + tied output head"]
+```
+
+| パラメータ | 対象モデル |
+|---|---:|
+| 物理レイヤ数 | 24 |
+| hidden size | 2048 |
+| MLP intermediate | 6144 |
+| Loop対象 | layer 8–15 |
+| Loop pass | 1 / 2 / 3（公式の既定値2） |
+| 計算上のレイヤ訪問数 | 16 + 8×pass = 24 / 32 / 40 |
+| GQA | query head 8、KV head 2、head dim 256 |
+| GDN | 16 heads、key/value dim 128、depthwise Conv1d kernel 4 |
+| RoPE | partial rotary factor 0.25（head dimの64次元） |
+
+8層の中間ブロックを再利用して深く計算する。重みは増えないが、実行回数と各pass専用のキャッシュは増える。単純に同じTransformerを直列に2回通すだけではなく、preludeから作ったwriteベクトルと学習済み状態遷移により各passの入力を更新する。
+
+独自LM実装では `NativeLM::forward` 内でloop開始時にwriteを計算し、各pass前に減衰、write方向の成分除去、write加算を行っている。現在の独自実装が明示的に検証済みなのはdepth 2のチェックポイント。
+
+- [NativeLMの実装](../lm/native_lm.h)
+- [LMのビルド・評価条件](../lm/README.md)
+- [公式仕様: loop構造とdraft model](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/HOW_IT_WORKS.md#the-looped-transformer)
+
+### 2.3. Gated Delta Network（GDN）とGQA
+
+各4層のうち3層がGDN、残り1層がフルアテンション（GQA）。それぞれのブロックはpre-normalization、token mixing、残差接続、SwiGLU MLP、残差接続で構成される。
+
+GDNは固定サイズの行列状態に過去の情報を蓄積する。1ヘッドあたりの概念式は、状態行列を `S`、正規化キー・クエリを `k,q`、値を `v`、減衰係数を `a`、更新ゲートを `β` とすると次の通り（行列の向きは実装の格納形式に合わせて簡略化）。
+
+```text
+S_decayed = a * S_prev
+delta     = β * (v - S_decayed * k)
+S         = S_decayed + delta * k^T
+y         = S * q / sqrt(head_dim)
+```
+
+実際はこの前にQ/K/V射影と4タップのdepthwise causal convolution、後ろにRMSNorm・SiLUゲート・出力射影がある。各ヘッドの状態は128×128のFP32行列。次のトークンを計算するために全履歴を毎回走査する必要がない。一方GQAではKV cacheを保存し、現在のクエリは過去のキーとのアテンションを計算する。
+
+depth 2ではGDNを24回、GQAを8回訪問するので、状態も訪問ごとに分ける。GDN状態だけで `24 × 16 × 128 × 128 × 4 bytes = 24 MiB`（1系列、畳み込みtailなどを除く）。GQAキャッシュは系列長とともに増える。GDNは長い曲の自己回帰に有利だが、FFNや量子化行列積の重み読み出しは毎トークン必要。
+
+公式版にはDSparkによる投機的デコードもある。この仕組みは本リポジトリのLM teacher-forced測定には含めていない。
+
+## 3. DiT — 離散コードから連続latentへ
+
+### 3.1. 条件付けとテンソルの形
+
+DiTはflow matchingに基づく2B級モデル。Music tokensだけではなく曲調テキスト・歌詞・時間情報を別経路から受け取る。ここでは30秒（T=750）の実測形状を使う：prompt P=166、lyrics L=12。
+
+```mermaid
+flowchart TD
+    P["Prompt ids: P"] --> PE["24層 text tower: P × 1024"]
+    L["Lyrics ids: L"] --> LE["24層 text tower: L × 1024"]
+    PE --> PR["Projection: P × 2048"]
+    LE --> LR["Projection: L × 2048"]
+    X["Noisy latent: T × 128"] --> X2["target projection: T × 2048"]
+    Y["Source latent: T × 128"] --> Y2["source projection: T × 2048"]
+    MS["Mask / time mark"] --> MY["各 T × 2048"]
+    X2 --> CAT["concat: T × 8192"]
+    Y2 --> CAT
+    MY --> CAT
+    CAT --> Z["proj_in: T × 2048"]
+    MC["Music token embedding"] --> Z
+    PR --> SEQ["sequence: (P+L+2+T) × 2048"]
+    LR --> SEQ
+    Z --> SEQ
+    NT["Null vocal-ref + flow-time embedding"] --> SEQ
+    SEQ --> TOWER["DiT backbone 24 layers"]
+    TOWER --> HEAD["音声位置だけ → proj_out → flow head"]
+    HEAD --> V["velocity: T × 128"]
+```
+
+| モジュール | hidden | MLP intermediate | 層数 |
+|---|---:|---:|---:|
+| Prompt text tower | 1024 | 3584 | 24 |
+| Lyrics text tower | 1024 | 3584 | 24 |
+| DiT backbone | 2048 | 6144 | 24 |
+
+各text towerは独立したテキストエンコーダとして動き、音声系列と同じhidden sizeに射影して前置される。さらに2個の条件トークン（vocal-ref null tokenとflow-time）を入れる。30秒の実測では総系列長 `S = 166 + 12 + 2 + 750 = 930`。
+
+DiTにも3 GDN + 1 GQAの組み合わせがあるが、LMと違い、音声backboneでは全窓を一括で処理する。GQAは非因果的で窓内の前後を参照し、GDNは層ごとに順方向/逆方向を切り替える。最後の6層（18–23）には音声位置に対する学習済みrefiner K/Vの追加アテンションがある。音声以外の前置条件の位置は、最終のvelocity出力から取り除く。
+
+上図の各射影と系列構築は [`Model::prepare_window` と `velocity`](../dit/native.cpp) に対応する。
+
+### 3.2. Flow matchingと反復
+
+概念的にはnoiseからlatentへ向かって学習された速度場 `vθ(x_t,t,condition)` に沿うODEを解く。ネットワーク1回の出力は最終音声でもlatent完成品でもなく、現在の状態を更新するためのvelocity。
+
+固定済みのテキスト埋め込み・音楽コード・source/maskに対し、各flow timeでnoisy latentを変えながらDiTを繰り返す。対象C++実装では `t=1 → 0` のshift付き時間グリッドで、AB3（可変刻みAdams–Bashforth、初回midpoint補助）またはEulerを用いる。既定のAB3は15区間・16回のモデル評価、Eulerは16区間・16回。反復間でtext towerを再実行する必要はない。
+
+独自版は固定条件を `Window` に保存し、`velocity` を個別に呼べるようにした。flow solverそのものと完全な生成への統合はまだ独自実装の検証範囲外。実測比較は既存latent・固定timeにおけるforwardの一致である。
+
+- [上流のflow solver (dit-sample.h)](https://github.com/ServeurpersoCom/acemusic.cpp/blob/53bc029db12cd8568658e71c077afa3a62274df2/src/dit-sample.h)
+- [独自DiTのREADME](../dit/README.md)
+
+### 3.3. 長尺化とDiTの窓
+
+通常のstreamingは最大768 latent frames（30.72秒）を一単位にする。次の窓は256 frames（10.24秒）を前の窓と共有し、512 frames（20.48秒）の新規範囲を進める。
+
+```text
+frame    0          512       768         1024      1280
+window 0 |-----------+---------|
+window 1            |----------+-----------|
+window 2                                 …（同じstrideで前進）
+           768 frames     256 overlap / 512 stride
+```
+
+重複があるN個のフル窓でカバーする長さは `768 + 512(N-1)` frames。窓評価時間が一定であれば、重複を無視した単純なフレーム効率は `(2N+1)/(3N)` で、長尺時は2/3に近付く（新規1秒あたり約1.5倍の演算）。最終窓が短い場合や実装によるpaddingは別。
+
+継続窓では重なった既存latentの大部分をsolver途中から固定し、境界側の一部を再生成して連続性を確保する。上流のstreaming音声出力は保留したPCMを境界でcrossfadeする。後述するVAE単体の内部tileとは別の処理である。
+
+非streamingのwhole-contextモードではT全体を一度にDiTへ流すこともできる。GQAの計算は系列長に対し概ね二次、GDNとMLPは概ね線形なので、長尺で固定窓を用いることにはメモリ・計算量両面の利点がある。
+
+## 4. VAE decoder — latentから48 kHz stereo波形へ
+
+ここでいうVAEは生成時に使うaudio decoderを指す（encoderを実行しているわけではない）。従来の波形を直接生成する畳み込みデコーダと違い、このモデルは複素時間周波数表現を予測し、明示的な逆STFTで波形に戻す。
+
+### 4.1. latentから共通特徴、左右の分岐
+
+```mermaid
+flowchart TD
+    I["Latent: T × 128"] --> B["bottleneck residual: T × 8192"]
+    B --> R["reshape: T × 8 × 1024"]
+    R --> P["pre_split block: T × 8 × 2048"]
+    P --> L["Left: T × 8 × 1024"]
+    P --> Q["Right: T × 8 × 1024"]
+    L --> LS["7 blocks: decoder_stream.0–6"]
+    Q --> RS["同じ7 blocksと重み"]
+    LS --> LC["output Conv: 4T × 2048 × 2"]
+    RS --> RC["output Conv: 4T × 2048 × 2"]
+    LC --> LI["iSTFT"]
+    RC --> RI["iSTFT"]
+    LI --> O["1920T stereo samples"]
+    RI --> O
+```
+
+bottleneckは1×1畳み込みのresidual MLPに近い処理で、128 → 8192チャネルへ展開する。8192を8周波数ビン×1024特徴チャネルに組み直し、pre_splitで両耳分の特徴を用意する。左右はそれぞれ同じネットワークと重みで処理する。独自版は片耳ずつ処理して中間活性のピークサイズを抑えている。
+
+### 4.2. decoder_streamの形状
+
+`decoder_stream` はストリーミング生成の窓ではなく、デコーダ内の**残差アップサンプリングブロックの名前**。テンソルを `[時間, 周波数, 特徴チャネル]`（NHWC的表示、batch=1）で示す。以下は片耳8秒分（T=200）の実モデル形状。
+
+| ブロック出力 | T軸 | F軸 | C軸 | 一般形 |
+|---|---:|---:|---:|---|
+| latent | 200 | 1 | 128 | T × 1 × 128 |
+| bottleneck（reshape後） | 200 | 8 | 1024 | T × 8 × 1024 |
+| pre_split（両耳） | 200 | 8 | 2048 | T × 8 × 2048 |
+| stream 0 | 400 | 16 | 1024 | 2T × 16 × 1024 |
+| stream 1 | 800 | 32 | 512 | 4T × 32 × 512 |
+| stream 2 | 800 | 64 | 512 | 4T × 64 × 512 |
+| stream 3 | 800 | 128 | 512 | 4T × 128 × 512 |
+| stream 4 | 800 | 512 | 256 | 4T × 512 × 256 |
+| stream 5 | 800 | 1024 | 256 | 4T × 1024 × 256 |
+| stream 6 | 800 | 2048 | 128 | 4T × 2048 × 128 |
+| output_conv | 800 | 2048 | 2 | 4T × 2048 × 2 (real, imag) |
+
+各streamブロックの主経路はSnake → Conv → Snake → transposed convolution。skip経路はチャネル射影とnearest upsamplingで、主経路に加算する。Snakeは学習済みパラメータを持つ周期的な非線形写像 `x + sin²(αx) × inverse_beta`。単独のConv層ではない。
+
+```mermaid
+flowchart LR
+    X["Input feature"] --> A["Snake"]
+    A --> C["3×3 Conv"]
+    C --> B["Snake"]
+    B --> U["Transposed Conv: scale time/frequency"]
+    X --> K["1×1 projection"]
+    K --> V["Nearest upsample"]
+    U --> S["Residual add"]
+    V --> S
+```
+
+例えばstream 6の出力だけでも8秒・片耳で `800×2048×128×4 bytes = 800 MiB`。このサイズの活性を複数同時に確保すればRAMを圧迫する。実装によってはパディングや一時領域も増えるため、ピークRSSはさらに大きくなる。
+
+### 4.3. 逆STFTのサイズ
+
+周波数表現は片耳ごとに2048周波数bin × 実部/虚部の2値。FFT sizeは4096、hopは480サンプル（48 kHzで10 ms）、Nyquist binをゼロとして扱う。
+
+- 1 latentフレーム（40 ms）が4 STFTフレーム（各10 ms）へ展開される。
+- 8秒: 200 latent frames → 800 STFT frames → 384,000 PCM samples/ear（800×480）。
+- periodic Hann window・inverse real FFT・overlap-add・窓の包絡補正により復元する。
+
+[独自デコーダの `Decoder::decode`](../native/native.cpp)、[逆STFT](../native/vendor/istft.h) を参照。
+
+### 4.4. VAEの内部tileとDiTの窓は別
+
+DiTの窓サイズは意味・音の連続性と自己回帰スケジュールに関係する。一方VAEのtileは既に完成したlatentを局所畳み込みで処理するときのメモリ制御。
+
+| | DiT streaming window | VAE decode tile |
+|---|---|---|
+| 典型的な大きさ | 768 frames (30.72s) | 128 frames (5.12s) |
+| 重複 | 256 frames (10.24s) | モデル既定32 frames (1.28s)、実測16 (0.64s) |
+| 処理 | noise→latentの反復 | latent→spectrogram→PCM |
+| 重複の目的 | 既存信号と新規区間の整合 | Convの境界条件 |
+| 出力側の合成 | conditioning + PCM crossfade | 各tileで中央付近までを担当・境界切り替え |
+
+VAEの独自版では `decode_owned` が固定幅tileを重ね、中点で出力を分担する。重複16なら通常stride112 frames。750 frame全体では末尾を合わせた7個の128-frame窓、合計896 frame分を評価した。タイルを小さくすると最大活性メモリが減る一方、重複・カーネル呼び出しの比率が高くなる。重複幅を減らすと境界の差が生じ得るため品質比較が必要。
+
+## 5. CPU実装と計算特性
+
+### 5.1. 量子化とメモリレイアウト
+
+本リポジトリの実験用モデルは [GGUF変換版](https://huggingface.co/Serveurperso/ACE-Music-V1-Flash-GGUF)（固定リビジョンは[初期最適化](initial-optimization.md)）。公式PyTorch版一般のprecision設定と混同しない。
+
+| ステージ | 重みファイル | 主な実行精度 | 実装 |
+|---|---|---|---|
+| LM | Q5_K_M | Q5/Q6重み × 動的Q8_K活性、int32 dot→float32 scale; 一部BF16/FP32 | 独自AVX-512 VNNI |
+| DiT | Q5_K_M | 同上、正規化・状態更新などFP32 | 独自AVX-512 VNNI |
+| VAE | F32 GGUF | 上流の重みstagingに合わせFP16丸め→FP32展開、FP32 Conv/Snake | oneDNN + 独自融合処理 |
+
+Q5_K_Mはモデル全体を一律に5bitにするのではなく、異なる精度を混ぜたファイル。Q8_Kは行列積用の入力活性の一時量子化であり、すべての活性を常にINT8で保持する意味ではない。
+
+VAEの独自実装は各畳み込みをNHWCで保持し、oneDNNが要求するweight packingとprimitiveを再利用する。transposed convolutionを位相別の通常Convとして表現、位相gatherとcrop・residual加算を融合する。Snakeはin-placeでSIMD化し、書き込み前のバッファ初期化を減らした。これはGGMLグラフを除いただけではなく、演算プリミティブ・データレイアウト・メモリアクセスの変更を含む。
+
+### 5.2. 性能上の支配項
+
+| | ボトルネック | 改善の方向 |
+|---|---|---|
+| LM decode | 量子化重みを1トークンずつ読むmatvec、KV/GDN state | 重みpack、VNNI、sibling projection融合、prefill batch化 |
+| DiT | 長い系列の量子化行列積、GQA、GDN scan | matmul microtile、固定条件cache、attention最適化 |
+| VAE | 高解像度2D Conv、活性メモリ、Snake/transpose | NHWC、oneDNN、専用output head、tile、融合 |
+
+VAEのstream 5/6は8秒フルtileの推定密行列演算量の52.37%（計算上のFLOPs）。output_convは128→2チャネルだけだが、空間サイズが大きく実効演算性能が低い。DiTの測定ではGQA層の行列積以外の時間もGDNより長い。実装のプロファイルを見ながら最適化すべきで、量子化精度を一律に落とせば高速化するとは限らない。
+
+![VAE block profile](../profiles/figures/vae-block-profile.svg)
+
+![DiT layer profile](../profiles/figures/dit-profile.svg)
+
+### 5.3. Dot VMの実測と境界
+
+| 試験（8 worker threads） | GGML基準 | 独自版 |
+|---|---:|---:|
+| LM decode, 233-token prefix + 32 teacher-forced steps | 14.78 tok/s | 17.26 tok/s |
+| DiT warm velocity, 750 latent frames / S=930 | 4.04–4.20 s | 4.67–5.00 s |
+| VAE warm full 200-frame decode | 80.31 s | 21.04 s |
+| VAE 750 frames, tile 128/16 | 279.76 s (SGEMM版) | 92.58 s (cold) |
+
+LMはlogitが完全一致せず、32,801行の平均相関係数0.99928・argmax一致30/33。DiTは固定時間・条件で96,000出力要素および両text towerがビット一致。VAEは同一入力のPCM16出力との差が最大1 LSB。分離された比較結果であり、全段統合した新規楽曲生成の速度・知覚的品質を保証しない。
+
+さらに詳しい検証条件・可視化は [profile gallery](../profiles/README.md) を参照。
+
+## 6. リポジトリの対応箇所
+
+| 内容 | パス |
+|---|---|
+| LM独自アーキテクチャ・量子化 | [lm/native_lm.h](../lm/native_lm.h), [lm/quant.h](../lm/quant.h), [lm/packed.h](../lm/packed.h) |
+| DiT条件付け・backbone・velocity | [dit/native.cpp](../dit/native.cpp), [dit/mat.hpp](../dit/mat.hpp) |
+| VAE Decoderとtime/frequency block | [native/native.cpp](../native/native.cpp), [native/cpu_fast.h](../native/cpu_fast.h) |
+| iSTFT | [native/vendor/istft.h](../native/vendor/istft.h) |
+| 上流のDiT窓 / sampler | [render.h](https://github.com/ServeurpersoCom/acemusic.cpp/blob/53bc029db12cd8568658e71c077afa3a62274df2/src/render.h), [dit-sample.h](https://github.com/ServeurpersoCom/acemusic.cpp/blob/53bc029db12cd8568658e71c077afa3a62274df2/src/dit-sample.h) |
+| 上流から独自VAEへの接続 | [pipeline/README.md](../pipeline/README.md) |
+| Profile・性能評価 | [profiles/README.md](../profiles/README.md), [graph-cost.md](graph-cost.md) |
+
+## 参考資料
+
+- [ACE Music V1 Flash 公式モデルカード](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash)
+- [公式 HOW_IT_WORKS](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/docs/HOW_IT_WORKS.md)
+- [公式バックエンド解説](https://github.com/ACE-Music/ACE-Music-V1-Flash/blob/main/acemusic/backend/README.md)
+- [固定リビジョン acemusic.cpp](https://github.com/ServeurpersoCom/acemusic.cpp/tree/53bc029db12cd8568658e71c077afa3a62274df2)
+- [ACE Music](https://acemusic.ai)（モデル開発元）。コード・モデルのライセンスは [第三者ライセンスの説明](../../THIRD_PARTY_NOTICES.md) を参照。

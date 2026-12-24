@@ -2,6 +2,8 @@
 
 Decoder inference on the Dot VM: Xeon Platinum 8573C, 8 workers, 9.7 GiB RAM, CPU only. AVX-512F/BF16/FP16 available; AMX not exposed. No model weights or generated audio included. Current best decoder is **native-fast**.
 
+[**ACE Music V1 Flash アーキテクチャ解説（日本語）**](docs/architecture.md)
+
 [**Profile gallery: layer timing, throughput, memory and numerical error**](profiles/README.md)
 
 ![VAE speed and memory overview](profiles/figures/vae-overview.svg)
