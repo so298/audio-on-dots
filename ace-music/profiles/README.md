@@ -42,6 +42,12 @@ Tile 4 gives the best sustained decode in the trial while tile 8 has a much lowe
 
 See [LM results](../lm/results).
 
+### LM — matched long-context replay
+
+![749-step latency and cold-process stage comparison](figures/lm-long-replay.svg)
+
+ABBA replay of the identical 234-token prefix and 749 forced steps, no sampling. Two runs per backend: GGML decode mean 44.52 s, native 43.67 s (1.019×; overlapping timing variation); native peak RSS 2.103 GiB vs 2.721 GiB. The short-fixture 1.17× does not generalize directly. The 50-token median timeline highlights the guest VM variability without attributing it to the model. See [conditions and accuracy](../lm/README.md#matched-30-second-music-token-replay-2026-12-25) and [raw per-token latency](../lm/results/long-replay). Plot separately with `python3 plot_long_replay.py`.
+
 ## DiT — bit-exact velocity and per-layer profile
 
 ![DiT velocity, memory, and layer breakdown](figures/dit-profile.svg)
@@ -59,4 +65,4 @@ python3 -m pip install numpy matplotlib
 python3 plot_profiles.py
 ```
 
-The script parses the repository's raw logs/JSON/CSV files and outputs seven SVGs. It does not run inference. Figures are vector graphics for zooming on GitHub. New benchmarks should retain raw measurements, regenerate comparison figures where applicable, and label hardware, precision, workload, cold/warm state, and numerical accuracy. Preserve previous data; do not mix incomparable fixtures as if they were a controlled timing series.
+The script parses the repository's raw logs/JSON/CSV files and outputs seven SVGs (plus the separate long-replay plotter). It does not run inference. Figures are vector graphics for zooming on GitHub. New benchmarks should retain raw measurements, regenerate comparison figures where applicable, and label hardware, precision, workload, cold/warm state, and numerical accuracy. Preserve previous data; do not mix incomparable fixtures as if they were a controlled timing series.

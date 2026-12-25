@@ -172,3 +172,41 @@ subject to those respective notices. **The model checkpoint is governed
 separately by the [ACE Music v1 Flash Community License Agreement](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE), not by the source-code licenses**. No model weights, raw prompts,
 token/logit fixtures, audio files or proprietary datasets are shipped here.
 Users must independently obtain and comply with the model license.
+
+## Matched 30-second music-token replay (2026-12-25)
+
+![Long-context LM replay](../profiles/figures/lm-long-replay.svg)
+
+The earlier 32-step fixture indicated a 1.17× steady-decode speedup. To check whether that extends to the whole 30-second music stage, replayed the **same existing 234-token prefix and 749 forced tokens** (from the previously generated 30-second request; 750 music tokens available, first output from prefill) with the same Q5_K_M model, loop depth 2, same 32,801-row music head, 8 CPU workers. Separate processes in ABBA order: GGML, native tile4, native tile4, GGML. No new sampling, plan generation or audio production. OS page cache was not explicitly dropped; load timing is sensitive to run order.
+
+| Run | Prefill (s) | Decode (s) | tok/s | Total (s) | Peak RSS (GiB) | Per-step p50/p95 (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| GGML #1 | 1.379 | 44.895 | 16.683 | 55.713 | 2.721 | 54.43 / 82.85 |
+| Native #1 | 3.166 | 46.094 | 16.249 | 49.270 | 2.103 | 53.87 / 99.08 |
+| Native #2 | 2.060 | 41.246 | 18.159 | 43.310 | 2.103 | 52.11 / 66.77 |
+| GGML #2 | 1.388 | 44.139 | 16.969 | 47.729 | 2.721 | 54.36 / 81.99 |
+| GGML mean | 1.384 | 44.517 | 16.826 | 51.721 | 2.721 | — |
+| Native mean | 2.613 | 43.670 | 17.204 | 46.290 | 2.103 | — |
+
+**Decode duration only 1.019× faster on average, with overlapping run-to-run variation.** Native prefill is slower even subtracting reported packing (0.885 / 0.242 s); cold-process total was 10.5% lower on average, with significant model-load variability. Peak process RSS was about 22.7% lower. The previous short-fixture 1.17× should not be assumed for longer sequences. The historical full E2E GGML music timers (84.7/105.1 s) include actual sampling and variable VM conditions; do not directly compare to this teacher-forced replay. Both repeat runs within each backend produced byte-identical logits. Cross-backend mean Pearson 0.99935; 703/750 argmax matches; mean full-window softmax TV 0.03856 (temperature 1), RMSE 0.1543. Not sample-for-sample parity.
+
+Each forward-call duration is logged separately from result-writing; aggregate decode includes writes. The harness now writes a `.csv` timing file next to the specified logits file. Data: [raw logs, timing CSVs and numeric accuracy summary](results/long-replay).
+
+### Reproduce
+
+Use the pinned upstream build and already existing model-produced replay JSON from a 30 s run. Raw token IDs and logits are not included in this repository. The original [request](../benchmarks/smoke-request.json) is committed; the reader needs their own matching existing replay JSON. From this directory, assuming model and index are already available:
+
+```sh
+make UPSTREAM=/path/to/acemusic.cpp fixture baseline native
+./fixture "$LM" ../benchmarks/smoke-request.json "$EXISTING_REPLAY_JSON" fixture.i32
+# Fixture prints the actual prefix and head ranges; the values below are those from this run.
+export AM_CPU_THREADS=8 OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE OPENBLAS_NUM_THREADS=1
+export LM_PACKED=1 LM_GROUPED=1 LM_NOZERO=1 LM_TILE=4
+./baseline "$LM" fixture.i32 234 248044 32801 749 ref-1.f32
+./native "$LM" "$LM_INDEX" fixture.i32 234 248044 32801 749 native-1.f32
+./native "$LM" "$LM_INDEX" fixture.i32 234 248044 32801 749 native-2.f32
+./baseline "$LM" fixture.i32 234 248044 32801 749 ref-2.f32
+python compare.py ref-1.f32 native-1.f32 --rows 32801
+```
+
+If the existing replay produces different prefix/head sizes, use the printed sizes rather than forcing 234. Replot checked-in measurements: from `ace-music/profiles`, `python3 plot_long_replay.py`. Native API integration and full text-to-music quality/speed remain separate validation tasks.

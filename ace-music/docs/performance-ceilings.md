@@ -49,6 +49,8 @@ E2Eは750 music tokensのうち749回のdecode stepを、ログのmusic timerか
 
 Readベンチの54.01 GB/sを論理weight scanで全て活用できた場合、music stageの上限を単純化すると `54.01/1.342 ≈ 40.2 tok/s`。native短窓の17.26 tok/sはこの参照値の43%、今回E2Eは18%。VNNI演算能力より、1 tokenずつの重みアクセス・unpack/量子化とhead/samplingの最適化が優先。40 tok/sは目標の参考であり、実現可能と保証する値ではない。
 
+追加検証：同一の234-token prefixと749-stepをABBA順にreplayした結果、GGML 16.68/16.97 tok/s、native 16.25/18.16 tok/s（平均17.20 tok/s、論理weight約23.09 GB/s）。decode平均は44.52→43.67秒で約1.9%高速だが変動範囲が重なる。長尺に短いfixtureの1.17×を適用するのは適切でない。nativeはpeak RSSを約22.7%減らした。詳細は [比較ログ・token別レイテンシ](../lm/README.md#matched-30-second-music-token-replay-2026-12-25)。
+
 ## 3. DiT — GEMMの演算効率が重要
 
 30秒窓のS=930（audio750 + prompt166 + lyric12 + 条件2）について、24層backbone内の2D射影行列（refiner除外）を集計。

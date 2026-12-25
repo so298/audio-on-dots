@@ -57,6 +57,10 @@ Both native forward graphs now run without linking GGML or another ML runtime. L
 
 Native LM peak RSS 2.035 GiB (GGML 2.721 GiB); native DiT 3.378 GiB (GGML 3.515 GiB). These are preliminary controlled fixtures, not end-to-end timing. LM steady decode improved 1.17×; prefill remains slower and logits not bit-exact. Native DiT is still slower than optimized GGML. Keep upstream DiT default.
 
+### Matched long music-stage replay
+
+A separate ABBA experiment replayed the same 234-token prefix and all 749 teacher-forced steps from the previous 30-second fixture. GGML mean decode 44.52 s vs native 43.67 s (1.019×, overlapping variation); peak RSS 2.721 vs 2.103 GiB. Native prefill remained slower; cold total averaged 51.72 vs 46.29 s. This does not demonstrate the short 1.17× speedup at full length. [Details and per-token plot](lm/README.md#matched-30-second-music-token-replay-2026-12-25).
+
 ## Layout
 
 - [lm/](lm/README.md): independent Qwen3.5 LM graph and custom quantized AVX-512 VNNI kernels; teacher-forced test harness.

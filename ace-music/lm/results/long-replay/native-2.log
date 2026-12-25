@@ -1,0 +1,1 @@
+threads=8 prefill=234 2.059976s decode_steps=749 41.246200s (18.159 tok/s) packed=1 grouped=1 pack=0.241627s matvec=38.090516s head=1.365293s gdn=1.724188s attention=1.631185s total=43.309692s peak_rss_kib=2205208

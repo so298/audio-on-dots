@@ -1,0 +1,2 @@
+[BPE] Loaded from GGUF: 280845 vocab (32801 added), 247587 merges
+prefill=234 available=750 row0=248044 rows=32801 first_code=248077

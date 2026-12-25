@@ -1,0 +1,99 @@
+{
+  "pearson": {
+    "mean": 0.9993549442352322,
+    "min": 0.9963289129549322,
+    "max": 0.99984632532044
+  },
+  "rmse": {
+    "mean": 0.1543082473292509,
+    "min": 0.09048461767456482,
+    "max": 0.30496562296982505
+  },
+  "max_abs": {
+    "mean": 0.6310564220084343,
+    "min": 0.3549818992614746,
+    "max": 1.6178977489471436
+  },
+  "top100_common": {
+    "mean": 96.432,
+    "min": 88.0,
+    "max": 100.0
+  },
+  "total_variation": {
+    "mean": 0.038557420684209844,
+    "min": 0.004987499246403702,
+    "max": 0.08442299598552606
+  },
+  "top1_matches": 703,
+  "evaluations": 750,
+  "vocab_rows": 32801,
+  "softmax_temperature": 1.0,
+  "per_run_same_backend_byte_identical": true,
+  "range_size": 100,
+  "ranges": [
+    {
+      "first_eval": 0,
+      "last_eval": 99,
+      "count": 100,
+      "pearson_mean": 0.9992824889581682,
+      "argmax_matches": 94,
+      "tv_mean": 0.04039027541268173
+    },
+    {
+      "first_eval": 100,
+      "last_eval": 199,
+      "count": 100,
+      "pearson_mean": 0.9993549868223576,
+      "argmax_matches": 93,
+      "tv_mean": 0.04162559884261556
+    },
+    {
+      "first_eval": 200,
+      "last_eval": 299,
+      "count": 100,
+      "pearson_mean": 0.9993895513963603,
+      "argmax_matches": 97,
+      "tv_mean": 0.039684695918648545
+    },
+    {
+      "first_eval": 300,
+      "last_eval": 399,
+      "count": 100,
+      "pearson_mean": 0.9994508119925043,
+      "argmax_matches": 97,
+      "tv_mean": 0.03647433345182334
+    },
+    {
+      "first_eval": 400,
+      "last_eval": 499,
+      "count": 100,
+      "pearson_mean": 0.9993156294576185,
+      "argmax_matches": 94,
+      "tv_mean": 0.03916675987768076
+    },
+    {
+      "first_eval": 500,
+      "last_eval": 599,
+      "count": 100,
+      "pearson_mean": 0.9993176588557823,
+      "argmax_matches": 91,
+      "tv_mean": 0.036822373140184834
+    },
+    {
+      "first_eval": 600,
+      "last_eval": 699,
+      "count": 100,
+      "pearson_mean": 0.9993420593135034,
+      "argmax_matches": 90,
+      "tv_mean": 0.035889398153303095
+    },
+    {
+      "first_eval": 700,
+      "last_eval": 749,
+      "count": 50,
+      "pearson_mean": 0.9994177899358921,
+      "argmax_matches": 47,
+      "tv_mean": 0.038254440669271944
+    }
+  ]
+}

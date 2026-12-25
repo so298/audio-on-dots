@@ -33,12 +33,15 @@ int main(int argc, char **argv) {
         Cache cache(lm.layout.size());
         std::vector<Cache *> cc{&cache};
         double s = clock_s();
+        std::ofstream timing(std::string(argv[8])+".csv"); timing << "step,forward_seconds\n";
         Mat a = lm.forward(ids.data(), T, cc, row0, rows);
         out.write((char *)a.v.data(), a.v.size() * 4);
         double pre = clock_s() - s;
         double deco = clock_s();
         for (int i = 0; i < steps; i++) {
+            double step_start=clock_s();
             Mat a = lm.forward(ids.data() + T + i, 1, cc, row0, rows);
+            timing << i << "," << clock_s()-step_start << "\n";
             out.write((char *)a.v.data(), a.v.size() * 4);
         }
         double decode = clock_s() - deco;

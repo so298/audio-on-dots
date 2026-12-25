@@ -295,6 +295,8 @@ LMはlogitが完全一致せず、32,801行の平均相関係数0.99928・argmax
 
 さらに詳しい検証条件・可視化は [profile gallery](../profiles/README.md) を参照。
 
+追加の長尺LM比較では、既存の30秒fixtureを234-token prefill＋749-stepで両実装2回ずつABBA順に評価した。GGML平均44.52秒、native43.67秒（約1.02×、変動範囲が重なる）、peak RSS 2.721→2.103 GiB。短い32-step試験の1.17×は長尺の確定値ではない。[詳細とtoken単位タイミング](../lm/README.md#matched-30-second-music-token-replay-2026-12-25)。
+
 ### 5.4. 30秒のE2E推論時間（実測）
 
 CPU-only、8 worker threads、同じリクエスト・LM/DiT seed=42、LM loop depth 2、DiT 15 steps / 16 evaluations、750 latent frames、VAE tile 128 / overlap 16。どちらもLMのplan生成から開始し、48 kHz・ステレオ・PCM16の30.000秒WAVを出力するまでを実行した。既存latentのみを使った再生試験ではない。

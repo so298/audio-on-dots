@@ -30,14 +30,17 @@ int main(int argc, char **argv) {
     vector<float> y(rows);
     ofstream out(argv[7], ios::binary);
     double t = stamp();
+    ofstream timing(string(argv[7])+".csv"); timing << "step,forward_seconds\n";
     if (!lm_eval(&lm, &c, ids.data(), T, 1, 0, r0, rows, y.data()))
         return 1;
     out.write((char *)y.data(), y.size() * 4);
     double pre = stamp() - t;
     t = stamp();
     for (int i = 0; i < steps; i++) {
+        double step_start=stamp();
         if (!lm_eval(&lm, &c, ids.data() + T + i, 1, 1, 0, r0, rows, y.data()))
             return 1;
+        timing << i << "," << stamp()-step_start << "\n";
         out.write((char *)y.data(), y.size() * 4);
     }
     double dec = stamp() - t;
