@@ -69,3 +69,5 @@ Next steps: packed Q6/VNNI correction and memory layout, exact fused projections
 Separate experimental hybrid: fused Q5 SwiGLU gate/up, token-lane Q6, cache blocking, exact batched BF16/F32 and checked SIMD normalization. The first final warm median was 3.536 s (1.36× GGML, 1.49× earlier strict native), but a repeated sequential comparison measured 4.993 s (GGML 4.862 s, prior native 4.642 s). Both match reference bytes on T=750 and an additional T=200 fixture. The isolated gate/up fusion improved 52.91→31.62 ms (1.67×). Repeatable full-stage 1.5× **not achieved**; retain the previous default. [Standalone experimental backend, all raw profiles and reproduction](experiments/ultra/README.md).
 
 ![DiT ultra results](../profiles/figures/dit-ultra.svg)
+
+[Exact quantized kernel lab](kernel-lab/README.md) — direct assembly, grouped projections, compact Q5 layouts and controlled negative results.

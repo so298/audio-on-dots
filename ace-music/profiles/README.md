@@ -110,6 +110,12 @@ Paired 8 s / 30 s request-to-latent replay, same flags and fixed inputs, Q5_K_M,
 
 All-on warm median 4.186→3.652 s (1.15×); tuned reversed pair 4.807→3.871 s (1.24×), exact output. Both benefit versus previous Ultra; host steal differs, comparison does not establish tuned over all-on. [Raw profiles, local ablations and scripts](../dit/experiments/ultra2/README.md).
 
+### DiT — exact quantized kernel laboratory
+
+![Kernel configuration distributions](../dit/kernel-lab/kernel-comparison.svg)
+
+Hand-allocated AVX512 VNNI assembly and grouped/broadcast-reuse kernels are bit-exact, but most configurations are neutral/slower. Best Q5 pair isolated CPU ratio 1.124×; VBMI compact Q5 panel 41.5% smaller but slower. [Source, unit cases, 104 shape configs and results](../dit/kernel-lab/README.md). No global speed/default claim.
+
 ## VM CPU entitlement and scaling
 
 ![Guest-observed CPU scaling and steal time](figures/cpu-scaling.svg)

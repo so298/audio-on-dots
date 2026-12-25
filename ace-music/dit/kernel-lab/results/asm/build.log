@@ -1,0 +1,4 @@
+asm-bench.cpp: In function ‘int main(int, char**)’:
+asm-bench.cpp:21:65: error: inconsistent deduction for ‘auto’: ‘std::vector<ace_native::Q8Block, ace_native::WriteFirst<ace_native::Q8Block> >’ and then ‘std::vector<native_dit::AP16, ace_native::WriteFirst<native_dit::AP16> >’
+   21 |  Mat gate(wg),up(wu),down(wd);V h=input(wg.n,T),x=input(wd.n,T);auto a=quant_rows(h,wg.n,T),p=pack_act(quant_rows(x,wd.n,T),wd.n/256,T);
+      |                                                                 ^~~~
