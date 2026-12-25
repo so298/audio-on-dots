@@ -27,3 +27,10 @@ ace-music/pipeline/full-e2e/native-pair-parity.json
 ace-music/pipeline/full-e2e/native-results.md
 ace-music/pipeline/full-e2e/native-pair.svg
 ace-music/pipeline/full-e2e/native-build-info.json
+ace-music/pipeline/full-e2e/lm-only.cpp
+ace-music/pipeline/full-e2e/build-lm-only.sh
+ace-music/pipeline/full-e2e/run-lm-only.py
+ace-music/pipeline/full-e2e/lm-only-report.py
+ace-music/pipeline/full-e2e/lm-only-abba.json
+ace-music/pipeline/full-e2e/lm-only-results.md
+ace-music/pipeline/full-e2e/lm-only-abba.svg

@@ -69,3 +69,21 @@ python3 "$REPO/ace-music/profiles/vm-scaling/monitor.py" full "$W/monitor" -- \
 ## native LMを既定にしない理由
 
 ネイティブLMは30秒要求に対して今回727コードで終了し、出力は29.08秒。streamを有効・無効どちらにしても同じnative出力（plan、全727コード、全latent、最終WAVまで一致）だが、GGMLの元リクエストの750コードとは異なる。OFF/ONの単発の正規E2Eと、先に走ったONのMusic時間でも方向が安定しない。既定の推奨はGGML LM + native DiT + native VAEの本線で、native LMは明示的な実験オプション。
+
+
+### LMだけを実サンプリングして交互測定する
+
+[LM stage-only ABBAの数値と見方](lm-only-results.md)。元のテキストから通常のPlanとMusicを生成し、生成後にのみ既存native E2Eのリプレイを読み、一致を検査する。サンプル結果を再生するベンチとは異なる。DiTおよびVAEの処理は行わず、音声は生成しない。4回ごとではなく、**各1回**の測定が終わるたびに共有ロックを解放する。
+
+```bash
+# $W/lm-app: build.py --lm-kernel-dir ... で構築済みのnative LM有効ディレクトリ
+# $LM_IDX: inspect.pyで得た同じLMのindex、$PRIOR: native版で先に実生成したリプレイJSON (非公開)
+bash "$HERE/build-lm-only.sh" "$UP" "$W/lm-app" "$W/lm-only"
+for trial in 1-off 2-on 3-on 4-off; do
+  python3 "$REPO/ace-music/profiles/vm-scaling/monitor.py" "lm-only-$trial" "$W/lm-only-$trial" -- \
+    python3 "$HERE/run-lm-only.py" "$W/lm-only" "$REPO" "$UP" "$LM_IDX" "$PRIOR" "${trial#*-}"
+done
+python3 "$HERE/lm-only-report.py" "$W" "$W"
+```
+
+既存の749トークンteacher-forced計測はCPU 0–7固定、今回の実生成は統合アプリと同じVM既定affinity（8ワーカー）で、実行経路・入力・計測範囲も異なる。両者の絶対差からstream単体の効果を逆算しない。

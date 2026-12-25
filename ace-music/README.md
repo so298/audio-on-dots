@@ -102,6 +102,8 @@ The second sprint did not establish repeatable 1.5× improvements for LM/DiT at 
 
 ![Exact native LM stream layout](lm/experiments/stream-exact/results/benchmark.svg)
 
+The [native LM-only real sampler ABBA](pipeline/full-e2e/lm-only-results.md) also verified the same plan/727 codes across stream OFF/ON/ON/OFF: 1.275× music-stage wall, 1.274× CPU ratio. This is a 29.08 s native output, not the original 30 s GGML result; ON trials had lower steal.
+
 ### DiT: exact phase 2 kernels
 
 [Second Ultra kernel optimization](dit/experiments/ultra2/README.md) — direct activation panels, FFN packing fusion, query batching, register accumulation and invariant BF16 window cache. Fixed 750-frame velocity fixture: warm median 4.186→3.652 s (1.15×), exact prompt/lyric/velocity arrays. A reversed tuned pair showed 4.807→3.871 s (1.24×), exact; VM steal differs. Local attention batch4 1.87×. The first all-on path now passed both 8 s and 30 s real AB3 parity. All options off by default.

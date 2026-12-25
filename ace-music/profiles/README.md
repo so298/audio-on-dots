@@ -20,6 +20,12 @@ Fresh old configuration 257.684 s vs exact plan/codes/latent candidate A/B 238.0
 
 Both native LM paths stop at 727 codes / 29.08 s on the 30 s request; GGML output is different. Native stream on/off plan, code sequence, latent, PCM and WAV all identical. OFF 223.932 s, ON 249.858 s under different VM steal; first ON music stage faster but not repeated. No stable E2E speedup. [Numeric results and caution](../pipeline/full-e2e/native-results.md).
 
+### Native LM — real sampling without DiT/VAE (ABBA)
+
+![Real LM-only ABBA](../pipeline/full-e2e/lm-only-abba.svg)
+
+Same text/seed, all 727 codes and plan exact across OFF/ON/ON/OFF. Music wall 50.30/38.67/41.24/51.62 s; means 1.275× wall, 1.274× process CPU. Native output is 29.08 s, stage-only real sampling, not exact GGML or E2E speed claim. VM steal lower on ON trials. [Detailed results](../pipeline/full-e2e/lm-only-results.md).
+
 ## Compute and memory bandwidth context
 
 ![Compute and bandwidth context](figures/compute-bandwidth.svg)

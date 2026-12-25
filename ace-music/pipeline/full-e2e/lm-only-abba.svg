@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 382" role="img" aria-label="Actual free-sampling LM ABBA: wall time and CPU per acoustic code for four equal-output runs">
+<rect width="1000" height="382" fill="#f4f6fa"/>
+<g fill="#102745" font-family="system-ui,sans-serif"><text x="28" y="39" font-size="24" font-weight="700">Native LM · four equal-output free generations</text><text x="28" y="64" font-size="14">727 sampled codes per run; native reference matched. Text → plan → codes; no DiT, VAE or teacher forcing.</text>
+<text x="150" y="104" font-size="16" font-weight="650">Music stage: wall seconds</text>
+<text x="30" y="141" font-size="14">Run 1 · OFF</text>
+<rect x="150" y="126" width="257.42" height="22" rx="3" fill="#7c91a9"/><text x="415.42" y="142" font-size="13">50.3</text>
+<text x="30" y="188" font-size="14">Run 2 · ON</text>
+<rect x="150" y="173" width="197.90" height="22" rx="3" fill="#007c86"/><text x="355.90" y="189" font-size="13">38.7</text>
+<text x="30" y="235" font-size="14">Run 3 · ON</text>
+<rect x="150" y="220" width="211.07" height="22" rx="3" fill="#007c86"/><text x="369.07" y="236" font-size="13">41.2</text>
+<text x="30" y="282" font-size="14">Run 4 · OFF</text>
+<rect x="150" y="267" width="264.15" height="22" rx="3" fill="#7c91a9"/><text x="422.15" y="283" font-size="13">51.6</text>
+<text x="585" y="104" font-size="16" font-weight="650">Process CPU ms per acoustic code</text>
+<rect x="585" y="126" width="260.31" height="22" rx="3" fill="#7c91a9"/><text x="853.31" y="142" font-size="13">543.6</text>
+<rect x="585" y="173" width="201.75" height="22" rx="3" fill="#007c86"/><text x="794.75" y="189" font-size="13">421.3</text>
+<rect x="585" y="220" width="209.87" height="22" rx="3" fill="#007c86"/><text x="802.87" y="236" font-size="13">438.2</text>
+<rect x="585" y="267" width="264.15" height="22" rx="3" fill="#7c91a9"/><text x="857.15" y="283" font-size="13">551.6</text>
+<text x="28" y="340" font-size="14">Off / On / On / Off; one separate process and benchmark lock per run. CPU time includes runtime/synchronization.</text><text x="28" y="361" font-size="14">VM steal and other stages vary across runs. Four observations are not a hardware ceiling or a guaranteed speedup.</text></g></svg>

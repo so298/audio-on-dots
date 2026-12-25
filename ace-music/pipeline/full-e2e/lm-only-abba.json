@@ -1,0 +1,196 @@
+{
+  "checkpoints": "matching Q5_K_M quantized GGUF and native index; native reference differs vs GGML",
+  "order": [
+    "off",
+    "on",
+    "on",
+    "off"
+  ],
+  "duration_requested_s": 30,
+  "stage_only": true,
+  "teacher_forcing": false,
+  "reference_after_generation": true,
+  "runs": [
+    {
+      "trial": 1,
+      "mode": "off",
+      "sampled_code_count": 727,
+      "exact_plan": true,
+      "exact_all_codes": true,
+      "wall_s": 74.92614758499258,
+      "cpu_s": 572.243158,
+      "rss_gib": 2.924304962158203,
+      "vm_steal_pct": 9.707775393948362,
+      "stages": {
+        "Plan": {
+          "wall_s": 22.951992999999998,
+          "cpu_s": 175.291841,
+          "prefill_wall": 6.3256250000000005,
+          "prefill_cpu": 47.705162,
+          "eval_wall": 16.030495000000002,
+          "eval_cpu": 123.187528,
+          "draw_wall": 0.586681,
+          "draw_cpu": 4.368817,
+          "steal_pct": 10.318188402298295,
+          "calls": 3,
+          "sample_steps_per_call": [
+            159,
+            17,
+            7
+          ]
+        },
+        "Music": {
+          "wall_s": 50.303469,
+          "cpu_s": 395.164876,
+          "prefill_wall": 2.034138,
+          "prefill_cpu": 14.966282,
+          "eval_wall": 47.890726,
+          "eval_cpu": 377.031538,
+          "draw_wall": 0.368223,
+          "draw_cpu": 3.132546,
+          "steal_pct": 9.706426871198095,
+          "calls": 1,
+          "sample_steps_per_call": [
+            727
+          ]
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "mode": "on",
+      "sampled_code_count": 727,
+      "exact_plan": true,
+      "exact_all_codes": true,
+      "wall_s": 57.513823072993546,
+      "cpu_s": 441.20560700000004,
+      "rss_gib": 2.905994415283203,
+      "vm_steal_pct": 7.067396668723011,
+      "stages": {
+        "Plan": {
+          "wall_s": 16.99752,
+          "cpu_s": 132.993703,
+          "prefill_wall": 5.3513280000000005,
+          "prefill_cpu": 41.39741,
+          "eval_wall": 11.076553,
+          "eval_cpu": 87.335523,
+          "draw_wall": 0.562861,
+          "draw_cpu": 4.237686999999999,
+          "steal_pct": 6.901950551242742,
+          "calls": 3,
+          "sample_steps_per_call": [
+            159,
+            17,
+            7
+          ]
+        },
+        "Music": {
+          "wall_s": 38.672592,
+          "cpu_s": 306.266899,
+          "prefill_wall": 1.895479,
+          "prefill_cpu": 14.912095,
+          "eval_wall": 36.399692,
+          "eval_cpu": 288.490209,
+          "draw_wall": 0.364514,
+          "draw_cpu": 2.8288,
+          "steal_pct": 7.377143184815643,
+          "calls": 1,
+          "sample_steps_per_call": [
+            727
+          ]
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "mode": "on",
+      "sampled_code_count": 727,
+      "exact_plan": true,
+      "exact_all_codes": true,
+      "wall_s": 59.864409068992245,
+      "cpu_s": 453.446069,
+      "rss_gib": 2.9058685302734375,
+      "vm_steal_pct": 7.632021589249737,
+      "stages": {
+        "Plan": {
+          "wall_s": 17.120654000000002,
+          "cpu_s": 133.288838,
+          "prefill_wall": 5.884004,
+          "prefill_cpu": 44.566358,
+          "eval_wall": 10.597128999999999,
+          "eval_cpu": 84.259833,
+          "draw_wall": 0.63451,
+          "draw_cpu": 4.448208,
+          "steal_pct": 6.956127863336353,
+          "calls": 3,
+          "sample_steps_per_call": [
+            159,
+            17,
+            7
+          ]
+        },
+        "Music": {
+          "wall_s": 41.24442,
+          "cpu_s": 318.591566,
+          "prefill_wall": 1.82725,
+          "prefill_cpu": 14.183365,
+          "eval_wall": 39.005751,
+          "eval_cpu": 301.637788,
+          "draw_wall": 0.394756,
+          "draw_cpu": 2.700494,
+          "steal_pct": 8.023383658255343,
+          "calls": 1,
+          "sample_steps_per_call": [
+            727
+          ]
+        }
+      }
+    },
+    {
+      "trial": 4,
+      "mode": "off",
+      "sampled_code_count": 727,
+      "exact_plan": true,
+      "exact_all_codes": true,
+      "wall_s": 72.94487858201319,
+      "cpu_s": 553.21718,
+      "rss_gib": 2.924640655517578,
+      "vm_steal_pct": 8.557498063399,
+      "stages": {
+        "Plan": {
+          "wall_s": 19.377902,
+          "cpu_s": 150.133106,
+          "prefill_wall": 5.118551,
+          "prefill_cpu": 38.27013,
+          "eval_wall": 13.654332,
+          "eval_cpu": 107.304491,
+          "draw_wall": 0.5942069999999999,
+          "draw_cpu": 4.47731,
+          "steal_pct": 7.6439311645989365,
+          "calls": 3,
+          "sample_steps_per_call": [
+            159,
+            17,
+            7
+          ]
+        },
+        "Music": {
+          "wall_s": 51.61788,
+          "cpu_s": 400.989069,
+          "prefill_wall": 1.899669,
+          "prefill_cpu": 14.519625,
+          "eval_wall": 49.352932,
+          "eval_cpu": 383.339326,
+          "draw_wall": 0.356217,
+          "draw_cpu": 3.125313,
+          "steal_pct": 9.176773639583557,
+          "calls": 1,
+          "sample_steps_per_call": [
+            727
+          ]
+        }
+      }
+    }
+  ],
+  "notes": "Elapsed process includes command setup, request/model index checks, tokenizer/model loading, sampling, model release and equality check; no DiT or VAE. CPU is scheduled user+system, guest steal from /proc/stat is aggregate, not a per-CPU hardware counter."
+}

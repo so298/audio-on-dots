@@ -17,6 +17,7 @@ p.add_argument('--experimental-lm-index',type=Path,help='native LM is NOT bit-eq
 p.add_argument('--same-tile-planar-reference',type=Path,help='existing trusted reference with this exact latent and chunk/overlap schedule; stays private')
 p.add_argument('--verified-dit-v1',action='store_true',help='expand the 19 exact-verified flags; requires matching ultra2 source')
 p.add_argument('--verified-strip512',action='store_true',help='use verified four-band in-place decoder at 383/16; requires current native VAE')
+p.add_argument('--verified-arena1280',action='store_true',help='exact verified 383/16 + time512/freq80 arena/THP/native-final-fuse2; requires the corresponding VAE binary')
 p.add_argument('--verified-lm-stream',action='store_true',help='experimental native LM v1 interleaved Q5/Q6; requires matched sidecar and known header snapshot')
 a=p.parse_args()
 if a.verified_dit_v1:
@@ -25,6 +26,9 @@ if a.verified_dit_v1:
 if a.verified_strip512:
  if (a.chunk,a.head,a.trim)!=(383,'direct','off'):raise SystemExit('four-band profile requires --chunk 383 --head direct --trim off')
  a.kernel_env+='NATIVE_TAIL_STRIP=512 NATIVE_TAIL_FROM=4 NATIVE_INPLACE_PHASE=1'.split()
+if a.verified_arena1280:
+ if a.verified_strip512 or (a.chunk,a.head,a.trim)!=(383,'direct','off'):raise SystemExit('arena1280 requires --chunk 383 --head direct --trim off; do not duplicate older strip profile')
+ a.kernel_env+='NATIVE_TAIL_STRIP=512 NATIVE_TAIL_FROM=4 NATIVE_INPLACE_PHASE=1 NATIVE_FREQ_STRIP=80 NATIVE_PACK_DIRECT=1 NATIVE_SHARE_PACKED=1 NATIVE_DROP_PACKED_WEIGHTS=1 NATIVE_ARENA_MIB=1280 NATIVE_ARENA_HUGE=1 NATIVE_FINAL_FUSE=2 NATIVE_POOL_MIB=0'.split()
 if a.verified_lm_stream:
  if not a.experimental_lm_index:raise SystemExit('LM sidecar is required')
  a.kernel_env+='LM_PACKED=1 LM_GROUPED=1 LM_NOZERO=1 LM_TILE=8 LM_TILE2=1 LM_STREAM=1'.split()
@@ -53,7 +57,7 @@ env.update(OMP_NUM_THREADS='8',AM_CPU_THREADS='8',OMP_DYNAMIC='FALSE',OPENBLAS_N
 if not a.ggml_dit:env['AM_DIT_NATIVE_INDEX']=str(a.index)
 if a.head=='direct':env['NATIVE_HEAD']='direct'
 env['NATIVE_TRIM']=a.trim
-allowed={'NATIVE_TAIL_STRIP','NATIVE_TAIL_FROM','NATIVE_TAIL_COMPACT','NATIVE_TAIL_INPLACE','NATIVE_INPLACE_PHASE','DIT_QUANT_FAST','DIT_NOZERO','DIT_DIRECT_QPACK','DIT_FFN_FUSE','DIT_ATTN_BATCH','DIT_SCAN_PAIR','DIT_CACHE_BF_WINDOW','DIT_ROPE_CACHE','DIT_GDN_CONST','DIT_PANEL_ACC','DIT_PAIR_ACC','DIT_PAIR_KBLOCK','DIT_TURN_ACC','DIT_TURN_M','DIT_TURN_KBLOCK','DIT_TURN','DIT_PAIR','DIT_SCAN_VALUES','DIT_NORM_VECTOR','LM_TILE','LM_TILE2','LM_NOZERO','LM_GROUPED','LM_PACKED','LM_STREAM','LM_STREAM_TILE8'}
+allowed={'NATIVE_FREQ_STRIP','NATIVE_PACK_DIRECT','NATIVE_SHARE_PACKED','NATIVE_DROP_PACKED_WEIGHTS','NATIVE_FINAL_FUSE','NATIVE_ARENA_MIB','NATIVE_ARENA_HUGE','NATIVE_HUGE_ALLOC','NATIVE_POOL_MIB','DIT_WEIGHT_PACK','DIT_ATTN_HEADGROUP','DIT_GDN_FUSE','DIT_GDN_REVERSE','NATIVE_TAIL_STRIP','NATIVE_TAIL_FROM','NATIVE_TAIL_COMPACT','NATIVE_TAIL_INPLACE','NATIVE_INPLACE_PHASE','DIT_QUANT_FAST','DIT_NOZERO','DIT_DIRECT_QPACK','DIT_FFN_FUSE','DIT_ATTN_BATCH','DIT_SCAN_PAIR','DIT_CACHE_BF_WINDOW','DIT_ROPE_CACHE','DIT_GDN_CONST','DIT_PANEL_ACC','DIT_PAIR_ACC','DIT_PAIR_KBLOCK','DIT_TURN_ACC','DIT_TURN_M','DIT_TURN_KBLOCK','DIT_TURN','DIT_PAIR','DIT_SCAN_VALUES','DIT_NORM_VECTOR','LM_TILE','LM_TILE2','LM_NOZERO','LM_GROUPED','LM_PACKED','LM_STREAM','LM_STREAM_TILE8'}
 kernel_env={}
 for spec in a.kernel_env:
  k,sep,v=spec.partition('=')
