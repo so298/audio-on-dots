@@ -332,6 +332,21 @@ CPU-only、8 worker threads、同じリクエスト・LM/DiT seed=42、LM loop d
 - [再現手順](../pipeline/README.md#30-second-end-to-end-benchmark)
 - [ログ集計スクリプト](../profiles/e2e_30s.py)
 
+#### 追加の実生成E2E（12月25日 12時台）
+
+GGML LM + 新native DiT + native VAE 383/16の実生成を2回、旧構成（GGML LM/DiT＋旧native VAE 128/16）を同じVMで再測定した。
+
+| 段階 | 旧構成再測定 | 新構成 A | 新構成 B |
+|---|---:|---:|---:|
+| Plan | 19.623 | 17.150 | 20.037 |
+| Music | 60.948 | 56.044 | 56.650 |
+| DiT | 75.139 | 65.894 | 63.553 |
+| VAE・PCM | 90.452 | 86.618 | 90.236 |
+| その他 | 11.517 | 12.344 | 12.717 |
+| **E2E秒** | **257.684** | **238.062** | **243.204** |
+
+新構成平均240.633秒、CPU秒1831.34→1601.50（12.6%減）。同じリクエストとseedでplan・750コード・96,000 latentが完全一致。新383/16同partitionのPCMはbit一致、旧128/16からは最大7 LSB差。VM変動により未変更LMにも時間差が出ているため、観測比をカーネル単独の倍率に帰属させない。詳細・FLOPs/帯域換算・再現は[統合実測](../pipeline/full-e2e/RESULTS.md)。
+
 ### 5.5. FLOPs・メモリ帯域から見た性能
 
 同じVM上で8 workersの合成性能を追加測定した。AVX-512 FP32 FMAは640.5 GFLOP/s、VNNI INT8 dotは2.785 TOP/s、512 MiB配列のreadは54.01 GB/s、triadは51.67 GB/s（5回の中央値）。これらはゲスト上の参照性能であり、モデルの実DRAM帯域・実行ユニット利用率ではない。

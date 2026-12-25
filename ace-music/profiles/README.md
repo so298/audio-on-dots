@@ -8,6 +8,12 @@ All figures are derived from the checked-in measurements; no model, generated au
 
 Same input, seeds, 8 workers, 15 steps/16 evaluations, 128/16 VAE tile: 503.064 s with GGML + SGEMM VAE, 288.919 s with upstream LM/DiT + native-fast VAE. Both runs completed PCM16 stereo WAV output and identical latent bytes. The VAE stage includes setup (baseline load + decode; optimized separate process and PCM conversion). Other is the residual from the measured wall clock. Upstream LM/DiT timing varies by run; this is not a controlled measurement of LM/DiT speedup. [Full breakdown](../docs/architecture.md#54-30秒のe2e推論時間実測) and [raw logs](../benchmarks).
 
+### New integrated 30 s E2E
+
+![New full E2E benchmark](../pipeline/full-e2e/e2e-chart.svg)
+
+Fresh old configuration 257.684 s vs exact plan/codes/latent candidate A/B 238.062/243.204 s. VAE partition differs (383/16 vs 128/16), same-partition float parity. [Detailed measured per-stage wall/CPU and nominal operations](../pipeline/full-e2e/RESULTS.md).
+
 ## Compute and memory bandwidth context
 
 ![Compute and bandwidth context](figures/compute-bandwidth.svg)

@@ -1,0 +1,24 @@
+{
+  "input": "stored 8s plan+codes, no LM or VAE; actual integrated am-synth CLI",
+  "steps": 4,
+  "frames": 200,
+  "latent_fp32_elems": 25600,
+  "bitwise_vs_original": true,
+  "dit_wall_s": 13.657037,
+  "dit_cpu_s": 83.135286,
+  "process_wall_s": 18.156135532000917,
+  "process_cpu_s": 104.73808199999999,
+  "process_peak_kib": 3706924,
+  "guest_steal_pct": 9.444072337575351,
+  "variant": "previous ultra",
+  "new_all_on": {
+    "bitwise_vs_original": true,
+    "latent_fp32_elems": 25600,
+    "dit_wall_s": 10.359976,
+    "dit_cpu_s": 71.515296,
+    "process_wall_s": 13.773067957008607,
+    "process_cpu_s": 88.860704,
+    "process_peak_kib": 3697804,
+    "guest_steal_pct": 8.790854934793108
+  }
+}

@@ -37,6 +37,12 @@ Decoder inference on the Dot VM: Xeon Platinum 8573C, 8 workers, 9.7 GiB RAM, CP
 
 **1.74× measured E2E speedup**, same request, seeds 42, 750 frames, 15 DiT steps/16 evaluations, loop depth 2, 128/16 decoder tile, 8 worker threads. Optimized run starts from the original text request and uses GGML for LM/DiT, then the native-fast decoder bridge. Both runs produced complete 30 s stereo WAVs. Latents are byte-identical; PCM16 SNR 96.04 dB, max 1 LSB. VM timing varies across runs, so LM/DiT timing changes are not independently attributable to optimization. Fully native LM/DiT integration is not included in this measurement. [Detailed breakdown](docs/architecture.md#54-30秒のe2e推論時間実測) · [reproduce](pipeline/README.md#30-second-end-to-end-benchmark).
 
+### New integrated 30 s benchmark (actual generation, matched recent baseline)
+
+[Full E2E integration and results](pipeline/full-e2e/README.md) — GGML LM + new native DiT + native VAE 383/16: 238.062 / 243.204 s; fresh GGML LM/DiT + previous native VAE 128/16: 257.684 s. Mean 240.633 s (1.071× wall, 12.6% lower CPU-seconds); same plan, 750 music codes and 96,000 latent floats. Same-partition PCM exact; original 128/16 reference vs new 383/16 max 7 PCM16 LSB. Single fresh baseline, no attribution of unchanged LM variation to optimization.
+
+![New E2E measured breakdown](pipeline/full-e2e/e2e-chart.svg)
+
 ## Compute / bandwidth context
 
 [**FLOPs・帯域とrooflineの見通し（日本語）**](docs/performance-ceilings.md)

@@ -1,0 +1,153 @@
+{
+  "type": "actual non-streaming text-to-PCM16 E2E; not replay",
+  "condition": {
+    "request_sha256": "90878fbd28eb405f2228916947bed0c2259013b119b7d94cab930616e319c28d",
+    "lm": "GGML Q5_K_M",
+    "dit": "GGML Q5_K_M",
+    "duration_s": 30,
+    "plan_seed": 42,
+    "seed": 42,
+    "steps": 15,
+    "dit_evaluations": 16,
+    "vae_chunk": 128,
+    "vae_overlap": 16,
+    "vae_head": "default",
+    "vae_trim": "off",
+    "workers": 8,
+    "kernel_env": {},
+    "synth_binary_sha256": "2172df2bce1d2cb80f214a719019f1911c0a113793e02d32728d804f9be59e69",
+    "vae_binary_sha256": "eadf9a2994b972a987a2b1a5f41b5a01b2c32a9dcb1ca5cf1572ee2acc6314c7"
+  },
+  "e2e": {
+    "wall_s": 257.68385945299815,
+    "cpu_s": 1831.340166,
+    "peak_child_rss_kib": 3807816,
+    "guest_steal_pct": 10.484145411624832,
+    "cpu_equivalents": 7.106926176468723
+  },
+  "stage": {
+    "Plan": {
+      "wall_s": 19.622596,
+      "cpu_s": 153.67357900000002,
+      "calls": 3,
+      "logged_tokens_per_call": [
+        161,
+        160,
+        161
+      ],
+      "sample_steps_per_call": [
+        160,
+        17,
+        7
+      ]
+    },
+    "Music": {
+      "wall_s": 60.947734,
+      "cpu_s": 468.225757,
+      "calls": 1,
+      "logged_tokens_per_call": [
+        750
+      ],
+      "sample_steps_per_call": [
+        749
+      ]
+    },
+    "DiT": {
+      "wall_s": 75.138646,
+      "cpu_s": 584.079395,
+      "calls": 1
+    },
+    "Process / load / other": {
+      "wall_s": 11.517342492990679,
+      "cpu_s": 15.76430500000015
+    },
+    "VAE (process + format)": {
+      "wall_s": 90.45200473100704,
+      "cpu_s": 609.5971299999999,
+      "guest_steal_pct": 9.52316694677184
+    }
+  },
+  "lm_detail_s": {
+    "Plan": {
+      "prefill_wall": 3.995133,
+      "prefill_cpu": 30.654953,
+      "eval_wall": 14.901631,
+      "eval_cpu": 117.259358,
+      "draw_wall": 0.7193820000000001,
+      "draw_cpu": 5.703597
+    },
+    "Music": {
+      "prefill_wall": 2.727064,
+      "prefill_cpu": 19.3763,
+      "eval_wall": 57.794922,
+      "eval_cpu": 445.448766,
+      "draw_wall": 0.404393,
+      "draw_cpu": 3.335323
+    }
+  },
+  "synthesis_process": {
+    "wall_s": 167.22631849299069,
+    "cpu_s": 1221.743036,
+    "guest_steal_pct": 11.004441611727449,
+    "guest_steal_ticks": 16575,
+    "guest_total_ticks": 150621
+  },
+  "vae_process": {
+    "wall_s": 90.45200473100704,
+    "cpu_s": 609.5971299999999,
+    "guest_steal_pct": 9.52316694677184,
+    "guest_steal_ticks": 7763,
+    "guest_total_ticks": 81517
+  },
+  "quality_vs_original_ggml": {
+    "plan_identical": true,
+    "tokens_original": 750,
+    "tokens_generated": 750,
+    "tokens_equal_same_pos": 750,
+    "first_divergent_acoustic_code_index": null,
+    "latent_bit_exact": true,
+    "latent_max_abs": 0.0,
+    "pcm16_exact_fraction": 0.9931163194444445,
+    "pcm16_snr_db": 96.03738828468857,
+    "pcm16_max_abs_lsb": 1,
+    "pcm16_total_samples": 2880000
+  },
+  "same_tile_float_pcm": {
+    "schedule": "128/16",
+    "bytes": 11520000,
+    "same_input_as_reference": true,
+    "bitwise_identical": true
+  },
+  "started_utc": "2026-12-25T03:17:01.586546+00:00",
+  "conditions_shape": {
+    "audio_frames": 750,
+    "prompt_tokens": 166,
+    "lyric_tokens": 12,
+    "combined": 930,
+    "evaluations": 16
+  },
+  "derived_from_shape_not_hardware_counters": {
+    "lm_acoustic_serial_forward_calls": 749,
+    "lm_acoustic_forward_only_tok_s": 12.959616071460395,
+    "lm_acoustic_forward_only_logical_weight_GB_s": 17.391804767899853,
+    "lm_acoustic_including_draw_excluding_prefill_tok_s": 12.864846797537714,
+    "lm_acoustic_including_draw_excluding_prefill_logical_weight_GB_s": 17.264624402295613,
+    "dit_backbone_matrix_nominal_GOP_s": 543.8011219951982
+  },
+  "guest_steal_scope": "guest-wide tick differences; total, synthesis and VAE process available; per-substage only when present",
+  "technical_pcm_checks": {
+    "channels": 2,
+    "frames": 1440000,
+    "rate_hz": 48000,
+    "stereo_rms_dbfs": [
+      -16.012410720577254,
+      -15.77757049103251
+    ],
+    "stereo_abs_peak_lsb": [
+      32767,
+      32767
+    ],
+    "at_or_above_32767_fraction": 6.944444444444445e-07,
+    "scope": "format/non-silence/clipping indicators only, not a subjective music-quality evaluation"
+  }
+}

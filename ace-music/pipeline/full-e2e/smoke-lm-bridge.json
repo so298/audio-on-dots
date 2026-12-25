@@ -1,0 +1,11 @@
+{
+  "scope": "native vs itself only, teacher forced 3 existing IDs; no sampling or audio",
+  "threads": 2,
+  "head_rows_checked": 64,
+  "cache_positions": [
+    3,
+    3
+  ],
+  "copy_then_two_sequence_decode_max_abs": 0.0,
+  "reset_and_whole_prefill_vs_cached_incremental_max_abs": 0.0
+}
