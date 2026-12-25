@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650">
+<rect width="960" height="650" fill="#f8fbfd"/>
+<text x="35" y="32" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#203449">ACE-Music DiT native CPU: exact phase 2</text>
+<text x="35" y="57" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#203449">T750 / P166 / L12 / S930, 8 vCPU. Prompt, lyric and velocity hashes match.</text>
+<text x="35" y="91" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#203449">Warm velocity median, seconds (lower is better)</text>
+<text x="35" y="126" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#203449">Previous Ultra, pair1</text>
+<rect x="278.00" y="112.00" width="535.84" height="22" rx="3" fill="#969fae"/>
+<text x="822.84064" y="127" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#203449">4.186s</text>
+<text x="835" y="127" font-family="Arial,sans-serif" font-size="12" font-weight="normal" fill="#203449">steal 8.1%</text>
+<text x="35" y="164" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#203449">All-on, pair1</text>
+<rect x="278.00" y="150.00" width="467.42" height="22" rx="3" fill="#127d8c"/>
+<text x="754.4176" y="165" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#203449">3.652s</text>
+<text x="835" y="165" font-family="Arial,sans-serif" font-size="12" font-weight="normal" fill="#203449">steal 7.4%</text>
+<text x="35" y="202" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#203449">Previous Ultra, reversed pair2</text>
+<rect x="278.00" y="188.00" width="615.26" height="22" rx="3" fill="#969fae"/>
+<text x="902.25888" y="203" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#203449">4.807s</text>
+<text x="835" y="203" font-family="Arial,sans-serif" font-size="12" font-weight="normal" fill="#203449">steal 11.7%</text>
+<text x="35" y="240" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#203449">Tuned phase2, reversed pair2</text>
+<rect x="278.00" y="226.00" width="495.44" height="22" rx="3" fill="#127d8c"/>
+<text x="782.44192" y="241" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#203449">3.871s</text>
+<text x="835" y="241" font-family="Arial,sans-serif" font-size="12" font-weight="normal" fill="#203449">steal 9.0%</text>
+<text x="35" y="290" font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="#203449">Mean warm layer decomposition, profile-enabled runs</text>
+<text x="35" y="329" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#203449">Previous Ultra, pair1</text>
+<rect x="278.00" y="315.00" width="210.37" height="22" rx="3" fill="#1e789c"/>
+<rect x="488.37" y="315.00" width="103.93" height="22" rx="3" fill="#53a6b5"/>
+<rect x="592.31" y="315.00" width="67.60" height="22" rx="3" fill="#a1d3c5"/>
+<rect x="659.90" y="315.00" width="26.18" height="22" rx="3" fill="#e2a15f"/>
+<rect x="686.08" y="315.00" width="92.06" height="22" rx="3" fill="#f1c88a"/>
+<rect x="778.14" y="315.00" width="17.52" height="22" rx="3" fill="#acafd0"/>
+<text x="35" y="368" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#203449">All-on, pair1</text>
+<rect x="278.00" y="354.00" width="183.70" height="22" rx="3" fill="#1e789c"/>
+<rect x="461.70" y="354.00" width="95.51" height="22" rx="3" fill="#53a6b5"/>
+<rect x="557.21" y="354.00" width="94.91" height="22" rx="3" fill="#a1d3c5"/>
+<rect x="652.12" y="354.00" width="20.26" height="22" rx="3" fill="#e2a15f"/>
+<rect x="672.38" y="354.00" width="48.54" height="22" rx="3" fill="#f1c88a"/>
+<rect x="720.92" y="354.00" width="16.73" height="22" rx="3" fill="#acafd0"/>
+<text x="35" y="407" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#203449">Previous Ultra, reversed pair2</text>
+<rect x="278.00" y="393.00" width="260.83" height="22" rx="3" fill="#1e789c"/>
+<rect x="538.83" y="393.00" width="129.96" height="22" rx="3" fill="#53a6b5"/>
+<rect x="668.79" y="393.00" width="80.60" height="22" rx="3" fill="#a1d3c5"/>
+<rect x="749.39" y="393.00" width="30.32" height="22" rx="3" fill="#e2a15f"/>
+<rect x="779.71" y="393.00" width="103.98" height="22" rx="3" fill="#f1c88a"/>
+<rect x="883.69" y="393.00" width="23.19" height="22" rx="3" fill="#acafd0"/>
+<text x="35" y="446" font-family="Arial,sans-serif" font-size="14" font-weight="normal" fill="#203449">Tuned phase2, reversed pair2</text>
+<rect x="278.00" y="432.00" width="203.71" height="22" rx="3" fill="#1e789c"/>
+<rect x="481.71" y="432.00" width="101.35" height="22" rx="3" fill="#53a6b5"/>
+<rect x="583.05" y="432.00" width="91.43" height="22" rx="3" fill="#a1d3c5"/>
+<rect x="674.49" y="432.00" width="22.04" height="22" rx="3" fill="#e2a15f"/>
+<rect x="696.53" y="432.00" width="50.93" height="22" rx="3" fill="#f1c88a"/>
+<rect x="747.46" y="432.00" width="17.28" height="22" rx="3" fill="#acafd0"/>
+<rect x="35.00" y="487.00" width="18.00" height="12" rx="3" fill="#1e789c"/>
+<text x="61" y="498" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#203449">FFN</text>
+<rect x="327.00" y="487.00" width="18.00" height="12" rx="3" fill="#53a6b5"/>
+<text x="353" y="498" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#203449">GDN mat</text>
+<rect x="619.00" y="487.00" width="18.00" height="12" rx="3" fill="#a1d3c5"/>
+<text x="645" y="498" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#203449">GDN other</text>
+<rect x="35.00" y="513.00" width="18.00" height="12" rx="3" fill="#e2a15f"/>
+<text x="61" y="524" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#203449">Attention mat</text>
+<rect x="327.00" y="513.00" width="18.00" height="12" rx="3" fill="#f1c88a"/>
+<text x="353" y="524" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#203449">Attention other</text>
+<rect x="619.00" y="513.00" width="18.00" height="12" rx="3" fill="#acafd0"/>
+<text x="645" y="524" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#203449">Other mat</text>
+<text x="35" y="557" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#203449">No audio or sampler generated; paired isolated velocity, not whole-song throughput.</text>
+<text x="35" y="583" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#203449">Individual exact kernel: batch4 attention ~1.87× paired median; fused FFN/local Q5 improvements vary.</text>
+<text x="35" y="608" font-family="Arial,sans-serif" font-size="13" font-weight="normal" fill="#203449">VM steal, weight-pack cold cost and changing host load limit claims from single pairs.</text>
+</svg>

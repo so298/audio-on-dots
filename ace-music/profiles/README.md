@@ -98,6 +98,12 @@ Fused gate/up isolated improvement is 1.67×. The first final hybrid warm median
 
 Paired 8 s / 30 s request-to-latent replay, same flags and fixed inputs, Q5_K_M, eight workers. Final latents bit-identical; 30 s solver 77.181 → 63.090 s (1.22×). CPU time and guest steal are available in [raw results](../pipeline/dit-ultra/results). [Integration and parity](../pipeline/dit-ultra/integration/README.md). Replot with `python3 plot_dit_solver.py`.
 
+### DiT — phase 2 kernel and velocity results
+
+![Exact phase 2 paired results](../dit/experiments/ultra2/results/summary.svg)
+
+All-on warm median 4.186→3.652 s (1.15×); tuned reversed pair 4.807→3.871 s (1.24×), exact output. Both benefit versus previous Ultra; host steal differs, comparison does not establish tuned over all-on. [Raw profiles, local ablations and scripts](../dit/experiments/ultra2/README.md).
+
 ## VM CPU entitlement and scaling
 
 ![Guest-observed CPU scaling and steal time](figures/cpu-scaling.svg)

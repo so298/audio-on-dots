@@ -115,3 +115,49 @@ FFN 1.644→1.435s, GDN matvec0.812→0.746s, attention matvec0.205→0.158s,
 attention nonmat0.719→0.379s, GDN nonmat0.528→0.741s. GDN paired scan likely
 a regression, to test independently. Profile categorization and paired
 VM limitations should be preserved.
+
+## Isolated ablations (fixed real matrices or synthetic attention/state)
+
+All tested local outputs remained byte-identical. Paired median (excluding
+first observation) of projection-kernel timing on selected real weights:
+Q5 panel-acc M4/KB2 1.12×, M6/KB8 1.14×, M8/KB2 1.19×, M8/KB4 1.16×.
+Some variants regressed; Q6 turn-acc M8/KB2 0.92×, M12 variants ~0.95–0.98×.
+The fused FFN producer results were noisy (baseline outliers); actual
+whole-velocity FFN time fell 1.644→1.435s with all-on flags. Direct pack
+and pair-acc-only cases were not reliably faster. See local-summary.csv.
+
+Attention synthetic S930, D256, 8 heads: batch2 90.85→74.12ms median,
+1.226× paired; batch4 94.98→52.06ms, 1.871× paired, all exact. This is
+consistent with the real nonmat attention profile improvement.
+GDN scan pair64 0.994× paired, pair32 1.054× (noise), pair128 0.942×,
+and actual all-on profile had slower GDN nonmat; pair scan is experimental,
+not the preferred tuned path.
+
+The reversed-screen candidate (`run-tuned.sh`) disables direct separate
+qpack, GDN pair scan, Q6 turn-acc and restores original Q6 M16, retains
+the fused SwiGLU producer and other structural exact flags. The phase2
+source itself remains immutable for the original all-on E2E reproduction.
+
+### Reversed tuned screen (second whole-velocity pair)
+
+Bit-exact all three output arrays again. New tuned config disables separate
+direct qpack, scan pair, Q6 turn-acc/M8; retains Q5 register ACC and fused
+FFN/attention/cache features. Candidate first, old Ultra second.
+
+| Metric | Previous Ultra | Tuned phase2 |
+|---|---:|---:|
+| Cold velocity | 11.261 s | 8.242 s |
+| Warm samples | 5.696 / 4.807 / 4.734 s | 3.871 / 3.935 / 3.804 s |
+| Warm median | 4.807 s | 3.871 s |
+| Process wall | 30.182 s | 22.349 s |
+| Guest steal | 11.75% | 9.01% |
+
+This pair's medians favor tuned phase2 by 1.242×, but the old baseline was
+slower than in the first pair and VM steal differs. The original all-on pair
+showed 1.146×. These two whole-velocity comparisons support meaningful
+improvement over the previous Ultra but do NOT establish that tuned is
+faster than all-on (not paired head-to-head) or that 1.5× is achieved.
+The exact all-on configuration has subsequently passed full 8s and 30s
+AB3 original-latent parity in the separate integrated application testing.
+The phase2 source remains unchanged; further graph/packing experiments
+are separately versioned. The numeric CSV and SVG distinguish both pairs.
