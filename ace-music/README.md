@@ -21,6 +21,15 @@ Decoder inference on the Dot VM: Xeon Platinum 8573C, 8 workers, 9.7 GiB RAM, CP
 
 30 s (750 latent frames, 128/16 windows): patched SGEMM **279.761 s** → native-fast **92.582 s**, including setup, **3.02× faster**, peak RSS 2.687 GiB, 96.04 dB SNR, max 1 LSB. Around all six window joins: 96.88 dB, max 1 LSB. This is a matched-latent decoder benchmark, not a new end-to-end generation run. No claim of real-time inference or quality across all songs.
 
+## Current recommended application configurations (Dec 25)
+
+- **Exact within 383/16 VAE ownership:** previous exact DiT + VAE V2 arena, 30.00s in **198.75 s** (one observation). Plan/codes/latent match original GGML; same-partition float PCM matches prior exact VAE. [Measured strict hybrid](pipeline/full-e2e/hybrid-results.md).
+- **Tiny numerical error allowed:** same 30.00s request and identical plan/codes/latent, F4 group2048 **166.26 / 190.85 s** (mean 178.56 s), max 1 PCM16 LSB vs exact 383/16 and SNR 95.416 dB; VAE peak RSS 2.715 GiB. [Repeated complete pipeline](pipeline/full-e2e/f4-application-results.md).
+- **Experimental native LM:** V1 interleaved static + exact DiT + F4, **181.32 s** at actual output 29.08 s; matching previous native plan/codes/latent but not the GGML 30 s output. [Separate native result](pipeline/full-e2e/native-f4-results.md).
+- **Memory first:** standalone exact 383/16 offline planned arena 1.546 GiB peak decoder RSS, separate opt-in. [Memory plan](benchmarks/vae-arena-plan/README.md).
+
+All figures above use real model execution on the CPU VM. Do not compare the different native LM output as if it were the same 30 s song. No universal speedup or listening-equivalence guarantee. [Full quick start and configuration details](pipeline/full-e2e/README.md).
+
 ## 30 s end-to-end (measured)
 
 ![Full 30-second inference timing](profiles/figures/e2e-30s.svg)

@@ -1,12 +1,14 @@
 # 30秒・実テキスト生成の統合ベンチマーク
 
-**[最終の30秒 C／旧版再測定／D比較（全出力一致）](final-results.md)**
+## どの構成を使うか
 
-**30秒の新規生成:** 旧方式の再測定257.684秒、本線は238.062秒と243.204秒（中央値1.071×）。plan・750コード・96,000個のlatentは元と同一。新383/16のfloat PCMは同タイルの既存参照に全バイト一致し、元128/16のGGML PCM16とは最大7 LSB差。過去の288.919秒との比較だけで改善を大きく見積もらない。
+- **波形のビット一致を優先：** [旧DiT＋strict 383/16 arena VAE](hybrid-results.md)。30.00秒を実測 **198.75秒**（1回）。同じ383/16の参照float PCM全11,520,000バイトと一致。元GGML 128/16との既知のタイル差は最大7 PCM16 LSB。
+- **同じ曲をなるべく速く：** [近似F(4,3) cap2048](f4-application-results.md)。同じ30.00秒を **166.26秒、190.85秒**。同じPlan・750コード・latentのまま、対strict 383/16でPCM16最大1 LSB。デコーダ系統peakは約2.71GiB（strictでは約1.95GiB）。全体の差をデコーダ単独の改善とはしない。
+- **native LMも試す：** [interleaved static＋F4](native-f4-results.md) は **181.32秒**、要求30秒に対し実出力は **29.08秒**。同じnativeで727コードを再現したが、元GGMLが出した曲とは別なので、上2行に対する速度比は出さない。
 
-**[30.00秒を再現した本線](RESULTS.md) · [実験的native LM同士の29.08秒比較](native-results.md) · [本線の比較図](e2e-chart.svg)**
+[同日C／旧版／Dの厳密比較](final-results.md) ・ [LM重みレイアウトの実サンプリング](lm-only-results.md) ・ [動的スケジュールの実サンプリング](schedule-actual-results.md) ・ [初期の厳密E2E](RESULTS.md)。共有VMのwallにはばらつきがあるため単発の最速値ではなく、CPU秒・steal・同じ出力かを併せて読む。
 
-![30s measured E2E](e2e-chart.svg)
+![Full application time, decoder memory and precision](f4-actual.svg)
 
 これは **リプレイではない**。同じチェックイン済みの短いテキスト要求から上流の実サンプラーを起動し、本線ではplan、750コード、DiTのlatent、30秒の48 kHzステレオPCM16 WAVまでを逐次生成する。native LMの実験版は終了トークンの位置が異なる場合があり、要求した長さと実際の長さを分けて記録する。CPUのみ、8スレッド、LM/flowのseed=42、15 steps / AB3 16 evaluations、非ストリーミング。元の成果物を読み戻すのは、計測終了後に参照値と照合する時だけ。
 
@@ -109,3 +111,51 @@ python3 "$HERE/add-context.py" "$W/strict-result.json" "$W/private-30" "$W/stric
 ```
 
 戻す場合は前の統合版に `--verified-dit-v1 --verified-strip512` と旧VAEバイナリを指定。元のGGML DiTの比較には `--ggml-dit` を使う。特にnativeカーネル実験の多くは環境変数について「有無」を見るため、OFFにしたい場合は値を0にするのではなく**指定しない**。ラッパーは親プロセスの `DIT_*`/`LM_*`/`NATIVE_*` を破棄して、この実験で明示したものだけを渡す。
+
+### Native LMだけで動的スケジュールを試す
+
+[実サンプリングABBAの結果](schedule-actual-results.md)。前節の `on/off` はインターリーブ有無の比較、こちらの `static/dynamic8` は両方ともインターリーブ有効で、OpenMPの作業割当だけを変える。元GGMLではなく、同じnative参照と全コード・計画が一致することを検査する。
+
+```bash
+SCHED="$REPO/ace-music/lm/experiments/stream-exact/schedule-v1"
+(cd "$SCHED" && sha256sum -c SHA256SUMS)
+python3 "$HERE/build.py" "$UP" "$REPO" "$W/sched-app" --lm-kernel-dir "$SCHED"
+mkdir -p "$W/sched"
+bash "$HERE/build-lm-only.sh" "$UP" "$W/sched-app" "$W/sched/lm-only"
+for trial in 1-static 2-dynamic8 3-dynamic8 4-static; do
+  python3 "$REPO/ace-music/profiles/vm-scaling/monitor.py" "schedule-$trial" "$W/sched/$trial" -- \
+    python3 "$HERE/run-lm-only.py" "$W/sched/lm-only" "$REPO" "$UP" "$LM_IDX" "$PRIOR" "${trial#*-}"
+done
+python3 "$HERE/schedule-actual-report.py" "$W/sched" "$W"
+```
+
+ネイティブ側の[固定749ステップの検証とソース](../../lm/experiments/stream-exact/schedule-v1/)とは測定範囲を区別する。実コードではstopを含むサンプリングまで行い、既存のコードを入力には使わない。
+
+### ビット厳密と近似許容を混ぜない
+
+|目的|LM / 実出力|デコーダ|どの結果を見るか|
+|---|---|---|---|
+|元の曲を保持したまま軽量化|GGML・30.00秒|厳密383/16 arena|[strict hybrid](hybrid-results.md)|
+|同じPlan・latentで微小な波形差を許容|GGML・30.00秒|近似F(4,3) cap2048|[F4実アプリ](f4-application-results.md)|
+|全体にnative LMも使用|native V1 interleaved / static・このseedでは29.08秒|近似F(4,3) cap2048|[同じnative曲内だけの比較](native-f4-results.md)|
+
+近似デコーダは[Winograd V2の別ビルド手順](../../benchmarks/vae-winograd-v2/README.md)で作り、[cap2048の復元レシピ](../../benchmarks/vae-winograd-v2/tilegroup-followup/tools/replay.sh)で確認する。元モデルの量子化を変更するのではなく、最後の畳み込みの計算順が異なる。下のローカル参照ファイルは**実生成後の数値検査**にだけ使われ、音響コードやlatentとして入力されることはない。
+
+```bash
+# GGML LM + かつてのall-on DiT構成の実アプリ; 用意済みのモデル重み・元の正規フィクスチャを使用
+# $HYBRID_DIR: 同じテキストを厳密版で生成した作業用出力
+# $F4_REFERENCE: 同じ元latentをcap2048のデコーダで独立処理した比較用planar float32
+python3 "$REPO/ace-music/profiles/vm-scaling/monitor.py" approx30 "$W/approx-mon" -- \
+  python3 "$HERE/run.py" "$OLD_DIT_APP" "$REPO" "$UP" "$F4_NATIVE" "$IDX" "$W/private-f4" "$W/f4.json" \
+  --verified-dit-v1 --chunk 383 --head direct --trim off \
+  --experimental-f4-refs "$HYBRID_DIR/decode/decoded-planar.f32" "$F4_REFERENCE"
+```
+
+native版では同一native LMを使った前のフル生成結果 `$NATIVE_REF`（厳密383/16で自然に終了した同じ曲）を指定する。749 forced steps等の固定列を生成の入力にしない。この条件ではnativeと元GGMLでtrackが分岐するので、PCMの誤差は元GGMLではなく同じnativeの厳密出力に対し算出する。
+
+```bash
+python3 "$REPO/ace-music/profiles/vm-scaling/monitor.py" native-real "$W/native-f4-mon" -- \
+  python3 "$HERE/run.py" "$NATIVE_LM_OLD_DIT_APP" "$REPO" "$UP" "$F4_NATIVE" "$IDX" "$W/private-native-f4" "$W/native-f4.json" \
+  --verified-dit-v1 --experimental-lm-index "$LM_IDX" --verified-lm-stream --chunk 383 --head direct --trim off \
+  --experimental-native-f4-reference "$NATIVE_REF"
+```

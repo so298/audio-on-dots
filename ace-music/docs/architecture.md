@@ -366,6 +366,21 @@ GGML LM + 新native DiT + native VAE 383/16の実生成を2回、旧構成（GGM
 
 [全実測値・品質・再現条件](../pipeline/full-e2e/final-results.md)
 
+#### 最新の用途別構成（同日実生成）
+
+| 構成 | 実出力 | E2E wall | Plan | Music | DiT | VAE＋形式 | その他 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 旧DiT＋厳密V2 | 30.00秒 | 198.75 | 21.47 | 48.52 | 55.19 | 60.90 | 12.67 |
+| 旧DiT＋F4 A | 30.00秒 | 166.26 | 15.11 | 44.88 | 57.01 | 34.85 | 14.40 |
+| 旧DiT＋F4 B | 30.00秒 | 190.85 | 16.11 | 46.75 | 77.54 | 37.33 | 13.12 |
+| native V1 LM＋旧DiT＋F4 | 29.08秒 | 181.32 | 28.08 | 43.51 | 64.11 | 41.88 | 3.74 |
+
+F4平均178.56秒（同日厳密比1.113×、初期503.064秒比2.82×の歴史比較）。同じGGML LMとDiT、同じPlan/750コード/latentのままVAE＋形式変換1.687×、CPU秒1.625×、VAE peak RSS 1.955→2.715GiB。直接畳み込みとの同383/16比較は最大1 PCM16 LSB・95.416 dB、F4二回はfloat PCMも一致。native LMは同nativeの以前の727コード/latentと同一だが元GGMLとは違う曲。native LMの固定入力スケジュール試験で得た1.25×は、実サンプラーのMusic段では再現せず、静的を既定として維持する。
+
+![F4 actual application](../pipeline/full-e2e/f4-actual.svg)
+
+[厳密hybrid](../pipeline/full-e2e/hybrid-results.md) · [F4二回の実測・精度](../pipeline/full-e2e/f4-application-results.md) · [native別結果](../pipeline/full-e2e/native-f4-results.md) · [動的スケジュールの実サンプリング](../pipeline/full-e2e/schedule-actual-results.md)。
+
 ### 5.5. FLOPs・メモリ帯域から見た性能
 
 同じVM上で8 workersの合成性能を追加測定した。AVX-512 FP32 FMAは640.5 GFLOP/s、VNNI INT8 dotは2.785 TOP/s、512 MiB配列のreadは54.01 GB/s、triadは51.67 GB/s（5回の中央値）。これらはゲスト上の参照性能であり、モデルの実DRAM帯域・実行ユニット利用率ではない。

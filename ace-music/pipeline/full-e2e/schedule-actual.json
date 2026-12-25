@@ -1,0 +1,168 @@
+{
+  "scope": "LM-only real free sampling; no DiT, VAE, teacher forcing, PCM or E2E audio generation",
+  "target_duration_s": 30,
+  "actual_code_duration_s": 29.08,
+  "order": [
+    "static",
+    "dynamic8",
+    "dynamic8",
+    "static"
+  ],
+  "threads": 8,
+  "cpu_affinity": "VM default; no manual pinning",
+  "stream_layout_all_trials": true,
+  "dynamic_arm": [
+    "LM_PROJECTION_SCHEDULE=1",
+    "OMP_SCHEDULE=dynamic,8"
+  ],
+  "static_arm": "both unset, production direct schedule(static)",
+  "repeatable_sha256": {
+    "binary": "4c9e46bfbab803defe8a8e1ead808c40a18d84448bdd0cc8abc2b840ce5fdf38"
+  },
+  "runs": [
+    {
+      "trial": 1,
+      "schedule": "static",
+      "exact_reference_plan": true,
+      "matched_reference_codes": 727,
+      "wall_s": 63.21830529799627,
+      "cpu_s": 479.729374,
+      "guest_steal_pct": 8.386655680802201,
+      "peak_rss_kib": 3047132,
+      "stages": {
+        "Plan": {
+          "calls": 3,
+          "wall_s": 19.0695,
+          "cpu_s": 146.06332700000002,
+          "guest_steal_pct": 9.329768063709817,
+          "prefill_wall": 5.4272089999999995,
+          "prefill_cpu": 41.41916,
+          "eval_wall": 13.055636999999999,
+          "eval_cpu": 100.426769,
+          "draw_wall": 0.575307,
+          "draw_cpu": 4.162753
+        },
+        "Music": {
+          "calls": 1,
+          "wall_s": 42.516955,
+          "cpu_s": 331.871358,
+          "guest_steal_pct": 8.260348243144614,
+          "prefill_wall": 1.840415,
+          "prefill_cpu": 14.049258,
+          "eval_wall": 40.321713,
+          "eval_cpu": 314.950217,
+          "draw_wall": 0.346645,
+          "draw_cpu": 2.84944
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "schedule": "dynamic8",
+      "exact_reference_plan": true,
+      "matched_reference_codes": 727,
+      "wall_s": 71.01561750800465,
+      "cpu_s": 524.470863,
+      "guest_steal_pct": 12.27725244203102,
+      "peak_rss_kib": 3047916,
+      "stages": {
+        "Plan": {
+          "calls": 3,
+          "wall_s": 17.292535,
+          "cpu_s": 132.625951,
+          "guest_steal_pct": 10.322745901639344,
+          "prefill_wall": 4.977776,
+          "prefill_cpu": 38.505879,
+          "eval_wall": 11.667272,
+          "eval_cpu": 89.128591,
+          "draw_wall": 0.6378229999999999,
+          "draw_cpu": 4.954646
+        },
+        "Music": {
+          "calls": 1,
+          "wall_s": 52.378885,
+          "cpu_s": 390.358132,
+          "guest_steal_pct": 13.20439299997884,
+          "prefill_wall": 2.247265,
+          "prefill_cpu": 15.742153,
+          "eval_wall": 49.71817,
+          "eval_cpu": 371.478274,
+          "draw_wall": 0.402564,
+          "draw_cpu": 3.133421
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "schedule": "dynamic8",
+      "exact_reference_plan": true,
+      "matched_reference_codes": 727,
+      "wall_s": 52.41054703498958,
+      "cpu_s": 401.72843700000004,
+      "guest_steal_pct": 7.899799175562837,
+      "peak_rss_kib": 3048888,
+      "stages": {
+        "Plan": {
+          "calls": 3,
+          "wall_s": 15.054612,
+          "cpu_s": 115.824579,
+          "guest_steal_pct": 6.938625505328923,
+          "prefill_wall": 5.022286,
+          "prefill_cpu": 38.693056,
+          "eval_wall": 9.502864,
+          "eval_cpu": 73.266036,
+          "draw_wall": 0.502931,
+          "draw_cpu": 3.793448
+        },
+        "Music": {
+          "calls": 1,
+          "wall_s": 36.043605,
+          "cpu_s": 284.49868,
+          "guest_steal_pct": 8.566508824795523,
+          "prefill_wall": 1.670845,
+          "prefill_cpu": 13.158844,
+          "eval_wall": 34.081019,
+          "eval_cpu": 269.109348,
+          "draw_wall": 0.28504,
+          "draw_cpu": 2.218651
+        }
+      }
+    },
+    {
+      "trial": 4,
+      "schedule": "static",
+      "exact_reference_plan": true,
+      "matched_reference_codes": 727,
+      "wall_s": 61.590621426992584,
+      "cpu_s": 472.436859,
+      "guest_steal_pct": 8.056130250966987,
+      "peak_rss_kib": 3049064,
+      "stages": {
+        "Plan": {
+          "calls": 3,
+          "wall_s": 17.183373,
+          "cpu_s": 134.49690800000002,
+          "guest_steal_pct": 8.676299832279707,
+          "prefill_wall": 4.374532,
+          "prefill_cpu": 33.88821,
+          "eval_wall": 12.206495,
+          "eval_cpu": 96.150165,
+          "draw_wall": 0.599089,
+          "draw_cpu": 4.456456
+        },
+        "Music": {
+          "calls": 1,
+          "wall_s": 43.017956,
+          "cpu_s": 336.424395,
+          "guest_steal_pct": 8.02276766167873,
+          "prefill_wall": 1.905106,
+          "prefill_cpu": 14.617732,
+          "eval_wall": 40.743548,
+          "eval_cpu": 318.840025,
+          "draw_wall": 0.357637,
+          "draw_cpu": 2.962074
+        }
+      }
+    }
+  ]
+}

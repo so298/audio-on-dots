@@ -1,0 +1,219 @@
+{
+  "type": "actual full 30s text-to-PCM16 E2E; approximate VAE only, not a strict PCM match",
+  "condition": {
+    "request_sha256": "90878fbd28eb405f2228916947bed0c2259013b119b7d94cab930616e319c28d",
+    "lm": "GGML Q5_K_M",
+    "dit": "native ultra Q5_K_M",
+    "duration_s": 30,
+    "plan_seed": 42,
+    "seed": 42,
+    "steps": 15,
+    "dit_evaluations": 16,
+    "vae_chunk": 383,
+    "vae_overlap": 16,
+    "vae_head": "direct",
+    "vae_trim": "off",
+    "workers": 8,
+    "kernel_env": {
+      "DIT_QUANT_FAST": "1",
+      "DIT_NOZERO": "1",
+      "DIT_DIRECT_QPACK": "1",
+      "DIT_FFN_FUSE": "1",
+      "DIT_ATTN_BATCH": "4",
+      "DIT_SCAN_PAIR": "1",
+      "DIT_CACHE_BF_WINDOW": "1",
+      "DIT_ROPE_CACHE": "1",
+      "DIT_GDN_CONST": "1",
+      "DIT_PANEL_ACC": "1",
+      "DIT_PAIR_ACC": "1",
+      "DIT_PAIR_KBLOCK": "2",
+      "DIT_TURN_ACC": "1",
+      "DIT_TURN_M": "8",
+      "DIT_TURN_KBLOCK": "2",
+      "DIT_TURN": "2",
+      "DIT_PAIR": "1",
+      "DIT_SCAN_VALUES": "0",
+      "DIT_NORM_VECTOR": "1",
+      "NATIVE_TAIL_STRIP": "768",
+      "NATIVE_TAIL_FROM": "2",
+      "NATIVE_INPLACE_PHASE": "1",
+      "NATIVE_FREQ_STRIP": "0",
+      "NATIVE_PACK_DIRECT": "1",
+      "NATIVE_SHARE_PACKED": "1",
+      "NATIVE_DROP_PACKED_WEIGHTS": "1",
+      "NATIVE_ARENA_MIB": "2560",
+      "NATIVE_ARENA_HUGE": "1",
+      "NATIVE_FINAL_FUSE": "2",
+      "NATIVE_POOL_MIB": "0",
+      "NATIVE_WINO_BATCH": "23456",
+      "NATIVE_WINO_PHASE": "23456",
+      "NATIVE_WINO_VARIANT": "f4",
+      "NATIVE_WINO_PHASE_VARIANT": "f4",
+      "NATIVE_WINO_TILES": "2048"
+    },
+    "synth_binary_sha256": "2172df2bce1d2cb80f214a719019f1911c0a113793e02d32728d804f9be59e69",
+    "vae_binary_sha256": "62e88e2a96bb4041d166a563400e423e2305c22ddd6fddce84e889061c71f3e3"
+  },
+  "e2e": {
+    "wall_s": 190.85282198800996,
+    "cpu_s": 1265.203929,
+    "peak_child_rss_kib": 3863112,
+    "guest_steal_pct": 8.817001894005415,
+    "cpu_equivalents": 6.6292125828743815
+  },
+  "stage": {
+    "Plan": {
+      "wall_s": 16.114975,
+      "cpu_s": 127.77489299999999,
+      "calls": 3,
+      "logged_tokens_per_call": [
+        161,
+        160,
+        161
+      ],
+      "sample_steps_per_call": [
+        160,
+        17,
+        7
+      ]
+    },
+    "Music": {
+      "wall_s": 46.748049,
+      "cpu_s": 370.885805,
+      "calls": 1,
+      "logged_tokens_per_call": [
+        750
+      ],
+      "sample_steps_per_call": [
+        749
+      ]
+    },
+    "DiT": {
+      "wall_s": 77.543568,
+      "cpu_s": 480.649388,
+      "calls": 1
+    },
+    "Process / load / other": {
+      "wall_s": 13.11528035398743,
+      "cpu_s": 24.626081
+    },
+    "VAE (process + format)": {
+      "wall_s": 37.32616868999321,
+      "cpu_s": 261.26776200000006,
+      "guest_steal_pct": 7.368389727107699
+    }
+  },
+  "lm_detail_s": {
+    "Plan": {
+      "prefill_wall": 3.367926,
+      "prefill_cpu": 26.591391,
+      "eval_wall": 12.146929,
+      "eval_cpu": 96.629242,
+      "draw_wall": 0.595814,
+      "draw_cpu": 4.544123000000001
+    },
+    "Music": {
+      "prefill_wall": 1.507628,
+      "prefill_cpu": 11.81283,
+      "eval_wall": 44.872205,
+      "eval_cpu": 356.424138,
+      "draw_wall": 0.354815,
+      "draw_cpu": 2.644011
+    }
+  },
+  "synthesis_process": {
+    "wall_s": 153.52187235398742,
+    "peak_process_tree_rss_kib": 3863112,
+    "fs_input_blocks": 121672,
+    "fs_output_blocks": 792,
+    "cpu_s": 1003.936167,
+    "user_cpu_s": 990.165901,
+    "system_cpu_s": 13.770266,
+    "minor_faults": 1443613,
+    "major_faults": 352,
+    "voluntary_ctx_switches": 7684,
+    "involuntary_ctx_switches": 6538,
+    "guest_steal_pct": 9.168549708700015,
+    "guest_steal_ticks": 12700,
+    "guest_total_ticks": 138517
+  },
+  "vae_process": {
+    "wall_s": 37.32616868999321,
+    "peak_process_tree_rss_kib": 2846924,
+    "fs_input_blocks": 22656,
+    "fs_output_blocks": 33784,
+    "cpu_s": 261.26776200000006,
+    "user_cpu_s": 258.70301800000004,
+    "system_cpu_s": 2.564744000000001,
+    "minor_faults": 320096,
+    "major_faults": 180,
+    "voluntary_ctx_switches": 2926,
+    "involuntary_ctx_switches": 2403,
+    "guest_steal_pct": 7.368389727107699,
+    "guest_steal_ticks": 2476,
+    "guest_total_ticks": 33603
+  },
+  "quality_vs_original_ggml": {
+    "plan_identical": true,
+    "tokens_original": 750,
+    "tokens_generated": 750,
+    "tokens_equal_same_pos": 750,
+    "first_divergent_acoustic_code_index": null,
+    "latent_bit_exact": true,
+    "latent_max_abs": 0.0,
+    "pcm16_exact_fraction": 0.9912059027777778,
+    "pcm16_snr_db": 94.58346845493699,
+    "pcm16_max_abs_lsb": 7,
+    "pcm16_total_samples": 2880000
+  },
+  "output_duration": {
+    "requested_s": 30,
+    "actual_s": 30.0,
+    "returned_full_requested_duration": true,
+    "generated_codes": 750,
+    "acoustic_stop_logged": false
+  },
+  "approximate_decoder_vs_strict": {
+    "scope": "approximate F(4,3) 2048-tile-group vs strict 383/16 SAME latent; no gain/time alignment",
+    "float_bit_identical_to_strict_383": false,
+    "float_bit_identical_to_same_F4_standalone": true,
+    "pcm16_compared_samples": 2880000,
+    "pcm16_differing_samples": 22873,
+    "pcm16_max_abs_lsb": 1,
+    "pcm16_snr_db": 95.41628922267057,
+    "float_max_abs": 4.090368747711182e-06
+  },
+  "started_utc": "2026-12-25T04:45:46.692429+00:00",
+  "conditions_shape": {
+    "audio_frames": 750,
+    "prompt_tokens": 166,
+    "lyric_tokens": 12,
+    "audio_padded_frames": 750,
+    "combined": 930,
+    "evaluations": 16
+  },
+  "derived_from_shape_not_hardware_counters": {
+    "lm_acoustic_serial_forward_calls": 749,
+    "lm_acoustic_forward_only_tok_s": 16.69184743651443,
+    "lm_acoustic_forward_only_logical_weight_GB_s": 22.400459259802364,
+    "lm_acoustic_including_draw_excluding_prefill_tok_s": 16.555990935628117,
+    "lm_acoustic_including_draw_excluding_prefill_logical_weight_GB_s": 22.218139835612934,
+    "dit_backbone_matrix_nominal_GOP_s": 526.9357737059507
+  },
+  "guest_steal_scope": "guest-wide tick differences; total, synthesis and VAE process available; per-substage only when present",
+  "technical_pcm_checks": {
+    "channels": 2,
+    "frames": 1440000,
+    "rate_hz": 48000,
+    "stereo_rms_dbfs": [
+      -16.012407317628103,
+      -15.777568139183924
+    ],
+    "stereo_abs_peak_lsb": [
+      32767,
+      32767
+    ],
+    "at_or_above_32767_fraction": 6.944444444444445e-07,
+    "scope": "format/non-silence/clipping indicators only, not a subjective music-quality evaluation"
+  }
+}

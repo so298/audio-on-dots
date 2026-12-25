@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 452" role="img" aria-label="Exact and approximate 30 second outputs measured separately: elapsed time, decoder time and memory">
+<rect width="1120" height="452" fill="#f5f7fb"/>
+<g font-family="system-ui,sans-serif" fill="#142a47"><text x="30" y="41" font-size="26" font-weight="700">Identical acoustic codes; different waveform arithmetic</text><text x="30" y="71" font-size="15">Real 30.00 s text-to-WAV generations · same GGML LM + native DiT, 8 CPU workers · no replay or truncation.</text><text x="180" y="112" font-size="16" font-weight="650">Full generation · seconds</text><text x="565" y="112" font-size="16" font-weight="650">Decoder + output · s</text><text x="851" y="112" font-size="16" font-weight="650">Decoder peak · GiB</text>
+<text x="28" y="160" font-size="15">Strict hybrid</text>
+<rect x="180" y="142" width="246.67" height="24" fill="#286a86" rx="3"/><text x="433.67" y="160" font-size="14">198.75</text>
+<rect x="565" y="142" width="161.90" height="24" fill="#286a86" rx="3"/><text x="733.90" y="160" font-size="14">60.90</text>
+<rect x="851" y="142" width="82.93" height="24" fill="#286a86" rx="3"/><text x="940.93" y="160" font-size="14">1.95</text>
+<text x="28" y="228" font-size="15">Approx. F4 A</text>
+<rect x="180" y="210" width="206.34" height="24" fill="#a75d29" rx="3"/><text x="393.34" y="228" font-size="14">166.26</text>
+<rect x="565" y="210" width="92.66" height="24" fill="#a75d29" rx="3"/><text x="664.66" y="228" font-size="14">34.85</text>
+<rect x="851" y="210" width="115.17" height="24" fill="#a75d29" rx="3"/><text x="973.17" y="228" font-size="14">2.71</text>
+<text x="28" y="296" font-size="15">Approx. F4 B</text>
+<rect x="180" y="278" width="236.86" height="24" fill="#a75d29" rx="3"/><text x="423.86" y="296" font-size="14">190.85</text>
+<rect x="565" y="278" width="99.24" height="24" fill="#a75d29" rx="3"/><text x="671.24" y="296" font-size="14">37.33</text>
+<rect x="851" y="278" width="115.18" height="24" fill="#a75d29" rx="3"/><text x="973.18" y="296" font-size="14">2.72</text>
+<text x="29" y="367" font-size="16" font-weight="650">Accuracy boundary</text>
+<text x="29" y="392" font-size="14">Strict: exact 383/16 reference. F4: maximum 1 PCM16 LSB; 22,873 of 2,880,000 samples differ; SNR 95.42 dB versus strict.</text>
+<text x="29" y="421" font-size="14">Each row is an observation, not a guaranteed speed. The unchanged LM/DiT times move with host load.</text></g></svg>

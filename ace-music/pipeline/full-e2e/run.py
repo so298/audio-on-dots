@@ -19,6 +19,8 @@ p.add_argument('--verified-dit-v1',action='store_true',help='expand the 19 exact
 p.add_argument('--final-stable-dit',action='store_true',help='tuned phase2 + verified SIMD cold weight pack, strict5 source; explicitly excludes the neutral Q5-fuse branch')
 p.add_argument('--verified-strip512',action='store_true',help='use verified four-band in-place decoder at 383/16; requires current native VAE')
 p.add_argument('--verified-arena1280',action='store_true',help='exact verified 383/16 + time512/freq80 arena/THP/native-final-fuse2; requires the corresponding VAE binary')
+p.add_argument('--experimental-native-f4-reference',type=Path,help='private original full native run directory (plan, 727 codes, latent, strict PCM); compare after actual native free sampling ONLY, never a 30s GGML claim')
+p.add_argument('--experimental-f4-refs',nargs=2,type=Path,metavar=('STRICT_383_F32','MATCHING_STANDALONE_F4_F32'),help='separate approximate F(4,3) experiment; requires both same-latent 383/16 refs and checks 1-LSB bound')
 p.add_argument('--verified-lm-stream',action='store_true',help='experimental native LM v1 interleaved Q5/Q6; requires matched sidecar and known header snapshot')
 a=p.parse_args()
 if a.verified_dit_v1:
@@ -33,6 +35,16 @@ if a.verified_strip512:
 if a.verified_arena1280:
  if a.verified_strip512 or (a.chunk,a.head,a.trim)!=(383,'direct','off'):raise SystemExit('arena1280 requires --chunk 383 --head direct --trim off; do not duplicate older strip profile')
  a.kernel_env+='NATIVE_TAIL_STRIP=512 NATIVE_TAIL_FROM=4 NATIVE_INPLACE_PHASE=1 NATIVE_FREQ_STRIP=80 NATIVE_PACK_DIRECT=1 NATIVE_SHARE_PACKED=1 NATIVE_DROP_PACKED_WEIGHTS=1 NATIVE_ARENA_MIB=1280 NATIVE_ARENA_HUGE=1 NATIVE_FINAL_FUSE=2 NATIVE_POOL_MIB=0'.split()
+if a.experimental_native_f4_reference:
+ if a.experimental_f4_refs or not a.experimental_lm_index or not a.verified_lm_stream:raise SystemExit('native F4 requires separate prior-native reference, immutable interleaved native LM and no 30s-specific F4 references')
+ if a.verified_strip512 or a.verified_arena1280 or a.same_tile_planar_reference or (a.chunk,a.head,a.trim)!=(383,'direct','off'):raise SystemExit('invalid mix of strict and approximate decoder profiles')
+ for item in ['song.latent','unused.json','decode/decoded.wav','decode/decoded-planar.f32']:
+  if not (a.experimental_native_f4_reference/item).is_file():raise SystemExit('existing native free-generation reference missing')
+if a.experimental_f4_refs:
+ if a.experimental_lm_index or a.verified_strip512 or a.verified_arena1280 or a.same_tile_planar_reference or (a.chunk,a.head,a.trim)!=(383,'direct','off'):raise SystemExit('approximate decoder is a separate original-GGML-LM experiment; do not mix strict decoder flags or refs')
+ if not all(p.is_file() and p.stat().st_size==11520000 for p in a.experimental_f4_refs): raise SystemExit('two matching full-length float references required')
+if a.experimental_f4_refs or a.experimental_native_f4_reference:
+ a.kernel_env+='NATIVE_TAIL_STRIP=768 NATIVE_TAIL_FROM=2 NATIVE_INPLACE_PHASE=1 NATIVE_FREQ_STRIP=0 NATIVE_PACK_DIRECT=1 NATIVE_SHARE_PACKED=1 NATIVE_DROP_PACKED_WEIGHTS=1 NATIVE_ARENA_MIB=2560 NATIVE_ARENA_HUGE=1 NATIVE_FINAL_FUSE=2 NATIVE_POOL_MIB=0 NATIVE_WINO_BATCH=23456 NATIVE_WINO_PHASE=23456 NATIVE_WINO_VARIANT=f4 NATIVE_WINO_PHASE_VARIANT=f4 NATIVE_WINO_TILES=2048'.split()
 if a.verified_lm_stream:
  if not a.experimental_lm_index:raise SystemExit('LM sidecar is required')
  a.kernel_env+='LM_PACKED=1 LM_GROUPED=1 LM_NOZERO=1 LM_TILE=8 LM_TILE2=1 LM_STREAM=1'.split()
@@ -61,11 +73,12 @@ env.update(OMP_NUM_THREADS='8',AM_CPU_THREADS='8',OMP_DYNAMIC='FALSE',OPENBLAS_N
 if not a.ggml_dit:env['AM_DIT_NATIVE_INDEX']=str(a.index)
 if a.head=='direct':env['NATIVE_HEAD']='direct'
 env['NATIVE_TRIM']=a.trim
-allowed={'DIT_FFN_Q5_FUSE','NATIVE_FREQ_STRIP','NATIVE_PACK_DIRECT','NATIVE_SHARE_PACKED','NATIVE_DROP_PACKED_WEIGHTS','NATIVE_FINAL_FUSE','NATIVE_ARENA_MIB','NATIVE_ARENA_HUGE','NATIVE_HUGE_ALLOC','NATIVE_POOL_MIB','DIT_WEIGHT_PACK','DIT_ATTN_HEADGROUP','DIT_GDN_FUSE','DIT_GDN_REVERSE','NATIVE_TAIL_STRIP','NATIVE_TAIL_FROM','NATIVE_TAIL_COMPACT','NATIVE_TAIL_INPLACE','NATIVE_INPLACE_PHASE','DIT_QUANT_FAST','DIT_NOZERO','DIT_DIRECT_QPACK','DIT_FFN_FUSE','DIT_ATTN_BATCH','DIT_SCAN_PAIR','DIT_CACHE_BF_WINDOW','DIT_ROPE_CACHE','DIT_GDN_CONST','DIT_PANEL_ACC','DIT_PAIR_ACC','DIT_PAIR_KBLOCK','DIT_TURN_ACC','DIT_TURN_M','DIT_TURN_KBLOCK','DIT_TURN','DIT_PAIR','DIT_SCAN_VALUES','DIT_NORM_VECTOR','LM_TILE','LM_TILE2','LM_NOZERO','LM_GROUPED','LM_PACKED','LM_STREAM','LM_STREAM_TILE8'}
+allowed={'NATIVE_WINO_BATCH','NATIVE_WINO_PHASE','NATIVE_WINO_VARIANT','NATIVE_WINO_PHASE_VARIANT','NATIVE_WINO_TILES','DIT_FFN_Q5_FUSE','NATIVE_FREQ_STRIP','NATIVE_PACK_DIRECT','NATIVE_SHARE_PACKED','NATIVE_DROP_PACKED_WEIGHTS','NATIVE_FINAL_FUSE','NATIVE_ARENA_MIB','NATIVE_ARENA_HUGE','NATIVE_HUGE_ALLOC','NATIVE_POOL_MIB','DIT_WEIGHT_PACK','DIT_ATTN_HEADGROUP','DIT_GDN_FUSE','DIT_GDN_REVERSE','NATIVE_TAIL_STRIP','NATIVE_TAIL_FROM','NATIVE_TAIL_COMPACT','NATIVE_TAIL_INPLACE','NATIVE_INPLACE_PHASE','DIT_QUANT_FAST','DIT_NOZERO','DIT_DIRECT_QPACK','DIT_FFN_FUSE','DIT_ATTN_BATCH','DIT_SCAN_PAIR','DIT_CACHE_BF_WINDOW','DIT_ROPE_CACHE','DIT_GDN_CONST','DIT_PANEL_ACC','DIT_PAIR_ACC','DIT_PAIR_KBLOCK','DIT_TURN_ACC','DIT_TURN_M','DIT_TURN_KBLOCK','DIT_TURN','DIT_PAIR','DIT_SCAN_VALUES','DIT_NORM_VECTOR','LM_TILE','LM_TILE2','LM_NOZERO','LM_GROUPED','LM_PACKED','LM_STREAM','LM_STREAM_TILE8'}
 kernel_env={}
 for spec in a.kernel_env:
  k,sep,v=spec.partition('=')
- if k not in allowed or not sep or not re.fullmatch(r'[0-9]{1,5}|on|off|parallel',v): raise SystemExit('invalid kernel flag')
+ if k.startswith('NATIVE_WINO_') and not (a.experimental_f4_refs or a.experimental_native_f4_reference):raise SystemExit('approximate decoder flag requires its two explicit references')
+ if k not in allowed or not sep or not (re.fullmatch(r'[0-9]{1,5}|on|off|parallel',v) or (k in ('NATIVE_WINO_VARIANT','NATIVE_WINO_PHASE_VARIANT') and v=='f4')): raise SystemExit('invalid kernel flag')
  if k in kernel_env: raise SystemExit('duplicate kernel flag')
  kernel_env[k]=v
 env.update(kernel_env)
@@ -164,9 +177,36 @@ if a.same_tile_planar_reference and latbit:
     if x!=y:return False
     if not x:return True
  data['same_tile_float_pcm']={'schedule':f'{a.chunk}/16','bytes':actual.stat().st_size,'same_input_as_reference':bool(latbit),'bitwise_identical':identical(actual,expected)}
+if a.experimental_f4_refs:
+ if not latbit:raise SystemExit('inapplicable approx waveform comparison: upstream latent differs')
+ strict_ref,f4_ref=a.experimental_f4_refs;act=f/'decode/decoded-planar.f32'
+ strictf=np.fromfile(strict_ref,dtype='<f4').reshape(2,-1);appf=np.fromfile(act,dtype='<f4').reshape(2,-1)
+ assert strictf.shape==appf.shape==(2,1440000) and np.isfinite(appf).all()
+ strict16=(np.clip(strictf.T,-1,1)*32767).astype('<i2').ravel()
+ err=pcm1.astype(np.int32)-strict16.astype(np.int32);rms=float(np.sqrt(np.mean(err.astype(np.float64)**2)))
+ q={'scope':'approximate F(4,3) 2048-tile-group vs strict 383/16 SAME latent; no gain/time alignment','float_bit_identical_to_strict_383':np.array_equal(appf.view(np.uint32),strictf.view(np.uint32)),'float_bit_identical_to_same_F4_standalone':act.read_bytes()==f4_ref.read_bytes(),'pcm16_compared_samples':int(err.size),'pcm16_differing_samples':int(np.count_nonzero(err)),'pcm16_max_abs_lsb':int(np.max(np.abs(err))),'pcm16_snr_db':float(20*np.log10(np.sqrt(np.mean(strict16.astype(np.float64)**2))/rms)) if rms else None,'float_max_abs':float(np.max(np.abs(appf-strictf)))}
+ data['approximate_decoder_vs_strict']=q
+ data['type']='actual full 30s text-to-PCM16 E2E; approximate VAE only, not a strict PCM match'
+if a.experimental_native_f4_reference:
+ refdir=a.experimental_native_f4_reference
+ prev=json.loads((refdir/'unused.json').read_text());prev_codes=prev['music_tokens'].split(',')
+ bytes_match=(f/'song.latent').read_bytes()==(refdir/'song.latent').read_bytes()
+ proof={'scope':'against same historical native (free-sampled, not GGML) strict 383/16; prior reference opened only after actual generation','plan_exact':a1['plan']==prev['plan'],'current_codes':len(tokens1),'reference_codes':len(prev_codes),'codes_all_equal':tokens1==prev_codes,'latent_bit_exact':bytes_match,'latent_f32_elements':int(latent1.size),'output_s':len(tokens1)/25}
+ if not (proof['plan_exact'] and proof['codes_all_equal'] and bytes_match and len(tokens1)==len(prev_codes)==727 and latent1.size==93056):raise SystemExit('native E2E sampled different text/code/latent; waveform comparison not applicable')
+ rnative=pcm(refdir/'decode/decoded.wav',727*1920)
+ ef=pcm1.astype(np.int32)-rnative.astype(np.int32);rr=float(np.sqrt(np.mean(ef.astype(np.float64)**2)))
+ ac=np.fromfile(f/'decode/decoded-planar.f32',dtype='<f4');basef=np.fromfile(refdir/'decode/decoded-planar.f32',dtype='<f4')
+ assert ac.shape==basef.shape==(727*1920*2,) and np.isfinite(ac).all()
+ proof.update(float_pcm_bytes_compared=ac.nbytes,float_bit_exact_vs_native_strict=bool(np.array_equal(ac.view(np.uint32),basef.view(np.uint32))),pcm16_compared_samples=int(ef.size),pcm16_differing_samples=int(np.count_nonzero(ef)),pcm16_max_abs_lsb=int(np.max(np.abs(ef))),pcm16_snr_db=float(20*np.log10(np.sqrt(np.mean(rnative.astype(np.float64)**2))/rr)) if rr else None)
+ data['same_native_f4_quality']=proof
+ data['type']='actual 30s request to 29.08s native outcome; native free sampling + approximate VAE, not a GGML 30s equivalent'
 a.results.parent.mkdir(parents=True,exist_ok=True)
 a.results.write_text(json.dumps(data,indent=2,allow_nan=False)+'\n')
 print(json.dumps(data['e2e'],sort_keys=True),flush=True)
 if not a.experimental_lm_index and not (plan_eq and match==len(tokens0)==len(tokens1)==750 and latbit): raise SystemExit('completion succeeded; strict pre-decoder numeric gate FAILED (see numeric.json)')
 
 if a.same_tile_planar_reference and latbit and not data['same_tile_float_pcm']['bitwise_identical']: raise SystemExit('same-tiling decoder parity gate failed')
+
+if a.experimental_f4_refs and not (data['approximate_decoder_vs_strict']['float_bit_identical_to_same_F4_standalone'] and data['approximate_decoder_vs_strict']['pcm16_max_abs_lsb']<=1):raise SystemExit('approximation regression: standalone equality or strict-383 error bound not met')
+
+if a.experimental_native_f4_reference and data['same_native_f4_quality']['pcm16_max_abs_lsb']>1:raise SystemExit('native 29.08s output exceeded the observed 1-LSB target; inspect measured numeric result before claiming the same error bound')

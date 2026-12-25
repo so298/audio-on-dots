@@ -248,3 +248,10 @@ Exact placement reaches the 829.31 MiB peak live floor rather than 1,247.05 MiB 
 ![Repeated 30s exact vs F4](../benchmarks/vae-winograd-v2/tilegroup-followup/f4-paired-30s.svg)
 
 Two replays per path: 61.708→39.751 s mean wall; 431.901→263.740 aggregate CPU s; PCM16 max 1 LSB vs same-partition direct convolution. **Not bitwise-identical** to direct. [All timings, quality metrics and reproduction](../benchmarks/vae-winograd-v2/tilegroup-followup/README.md).
+
+
+### F4 integrated application
+
+![Actual 30s application time, memory and error](../pipeline/full-e2e/f4-actual.svg)
+
+Two actual 30.00 s generations: 166.26 / 190.85 s (vs single same-day strict 198.75 s). Same GGML plan/codes/latent; maximum 1 PCM16 LSB vs exact 383/16. Independent native sampler result is 29.08 s and different from original GGML. [Repeated E2E](../pipeline/full-e2e/f4-application-results.md) · [Native](../pipeline/full-e2e/native-f4-results.md).
