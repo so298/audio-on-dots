@@ -1,0 +1,17 @@
+quant,0,ref,0.002693767
+quant,0,fast,0.004496825
+quant,1,fast,0.002608467
+quant,1,ref,0.002547780
+quant,2,ref,0.002055171
+quant,2,fast,0.001726678
+quant,3,fast,0.003879378
+quant,3,ref,0.002975899
+quant,4,ref,0.002378250
+quant,4,fast,0.001662937
+quant,5,fast,0.001650587
+quant,5,ref,0.001537104
+quant,6,ref,0.001807145
+quant,6,fast,0.001444576
+quant,7,fast,0.002316089
+quant,7,ref,0.001624021
+quant_blocks=65536 mismatches=0

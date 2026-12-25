@@ -1,0 +1,21 @@
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/include/immintrin.h:31,
+                 from quant.h:3,
+                 from quant-test.cpp:1:
+quant.h: In function ‘void ace_native::quant8_fast(const float*, Q8Block*, int)’:
+quant.h:83:63: error: invalid conversion from ‘int’ to ‘_MM_PERM_ENUM’ [-fpermissive]
+   83 |             sum=_mm512_add_epi32(sum,_mm512_shuffle_epi32(sum,_MM_SHUFFLE(2,3,0,1)));
+      |                                                               ^~~~~~~~~~~
+      |                                                               |
+      |                                                               int
+In file included from /usr/lib/gcc/x86_64-linux-gnu/14/include/immintrin.h:55:
+/usr/lib/gcc/x86_64-linux-gnu/14/include/avx512fintrin.h:7609:50: note:   initializing argument 2 of ‘__m512i _mm512_shuffle_epi32(__m512i, _MM_PERM_ENUM)’
+ 7609 | _mm512_shuffle_epi32 (__m512i __A, _MM_PERM_ENUM __mask)
+      |                                    ~~~~~~~~~~~~~~^~~~~~
+quant.h:84:63: error: invalid conversion from ‘int’ to ‘_MM_PERM_ENUM’ [-fpermissive]
+   84 |             sum=_mm512_add_epi32(sum,_mm512_shuffle_epi32(sum,_MM_SHUFFLE(1,0,3,2)));
+      |                                                               ^~~~~~~~~~~
+      |                                                               |
+      |                                                               int
+/usr/lib/gcc/x86_64-linux-gnu/14/include/avx512fintrin.h:7609:50: note:   initializing argument 2 of ‘__m512i _mm512_shuffle_epi32(__m512i, _MM_PERM_ENUM)’
+ 7609 | _mm512_shuffle_epi32 (__m512i __A, _MM_PERM_ENUM __mask)
+      |                                    ~~~~~~~~~~~~~~^~~~~~

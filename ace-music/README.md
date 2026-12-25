@@ -90,6 +90,10 @@ The second sprint did not establish repeatable 1.5× improvements for LM/DiT at 
 
 ![Quantized drafter and actual round profile](lm/experiments/speculative-quant/results/summary.svg)
 
+### DiT: exact phase 2 kernels (initial screen)
+
+[Second Ultra kernel optimization](dit/experiments/ultra2/README.md) — direct activation panels, FFN packing fusion, query batching, register accumulation and invariant BF16 window cache. Fixed 750-frame velocity fixture: warm median 4.186→3.652 s (1.15×), exact prompt/lyric/velocity arrays. Single matched screen, additional repeats and real solver evaluation pending. All options off by default.
+
 ### DiT: real solver integration
 
 [Optional Ultra backend overlay](pipeline/dit-ultra/integration/README.md): the existing request-to-latent AB3 solver unchanged. For 30 s, 16 evaluations, same Q5_K_M/8 workers and compiler flags, solver **77.181 → 63.090 s (1.22×)**; process **82.843 → 65.273 s**; all 96,000 FP32 latent values identical. Single paired runs, different guest steal rates. A separate rebuild using original generic upstream solver flags with native SIMD kernel flags also matched the original historical 30 s latent exactly. Full application targets provided but not independently tested; no new E2E measurement.
