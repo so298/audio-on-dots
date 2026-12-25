@@ -68,6 +68,12 @@ See [DiT profiles](../dit/results).
 
 Fused gate/up isolated improvement is 1.67×. The first final hybrid warm median was 3.536 s, compared with GGML 4.793 s and prior native 5.277 s. Repeat paired medians were 4.993 / 4.862 / 4.642 s, respectively: no robust full-stage speedup, despite exact velocity and text tower output. The variant remains experimental. [Full source and raw numerical profiles](../dit/experiments/ultra/README.md). Replot with `python3 plot_dit_ultra.py`.
 
+### DiT — actual AB3 solver replay
+
+![Actual AB3 solver comparison](figures/dit-solver.svg)
+
+Paired 8 s / 30 s request-to-latent replay, same flags and fixed inputs, Q5_K_M, eight workers. Final latents bit-identical; 30 s solver 77.181 → 63.090 s (1.22×). CPU time and guest steal are available in [raw results](../pipeline/dit-ultra/results). [Integration and parity](../pipeline/dit-ultra/integration/README.md). Replot with `python3 plot_dit_solver.py`.
+
 ## VM CPU entitlement and scaling
 
 ![Guest-observed CPU scaling and steal time](figures/cpu-scaling.svg)

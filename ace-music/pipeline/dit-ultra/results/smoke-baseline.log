@@ -1,0 +1,18 @@
+[Request] Parsed <workspace>/ace-music-test/acemusic-cpp/specialized-8s-4steps-64-16.json
+[Store] Created (policy=NEVER)
+[GGUF] <workspace>/ace-music-test/acemusic-cpp/models/ACE-Music-V1-Flash-dit-Q5_K_M.gguf: 1008 tensors, data at offset 11024288
+[Load] DiT backend: CPU (CPU threads: 8)
+[WeightCtx] Loaded 1001 tensors, 1753.8 MB into backend
+[DiT] Loaded: backbone 24L H=2048, text encoders 24L H=1024, F32 activations
+[Store] Load DiT: 10207 ms
+[BPE] Loaded from GGUF: 248070 vocab (26 added), 247587 merges
+[Replay] Load/tokenizer 10417 ms; T=200 steps=4 sampler=ab3 seed=42
+[DiT] Encoded: 165 tokens, 1028 nodes, 1054 ms
+[DiT] Encoded: 12 tokens, 1028 nodes, 391 ms
+[Render] Conditions: prompt 165 tokens, lyric 12 tokens, 1450 ms
+[Replay] Encode 1450 ms P=165 L=12
+[DiT] Graph: 1187 nodes, S=379 (P=165, L=12, T=200)
+[DiT] Generated: T=200, 5 evaluations, 19543 ms
+[Render] Song: 200 frames whole, 19550 ms
+[Replay] Solve 19550 ms; latent elements=25600
+[Replay] Total before free 31422 ms

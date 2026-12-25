@@ -1,0 +1,32 @@
+[Request] Parsed <workspace>/ace-music-test/acemusic-cpp/specialized-30s-15steps-128-16.json
+[Store] Created (policy=NEVER)
+[GGUF] <workspace>/ace-music-test/acemusic-cpp/models/ACE-Music-V1-Flash-dit-Q5_K_M.gguf: 1008 tensors, data at offset 11024288
+[DiT Ultra] Native CPU backend, 8 workers; original GGUF quantities, F32 activations.
+[Store] Load DiT: 114 ms
+[BPE] Loaded from GGUF: 248070 vocab (26 added), 247587 merges
+[Replay] Load/tokenizer 332 ms; T=750 steps=15 sampler=ab3 seed=42
+[DiT Ultra] Encoded 166 tokens in 1570 ms
+[DiT Ultra] Encoded 12 tokens in 771 ms
+[Render] Conditions: prompt 166 tokens, lyric 12 tokens, 2342 ms
+[Replay] Encode 2342 ms P=166 L=12
+[DiT Ultra] Prepared T=750 P=166 L=12 in 74 ms
+[DiT Ultra] Velocity time=1 8390 ms
+[DiT Ultra] Velocity time=0.966666698 8006 ms
+[DiT Ultra] Velocity time=0.933333337 3786 ms
+[DiT Ultra] Velocity time=0.866666675 4321 ms
+[DiT Ultra] Velocity time=0.800000012 5589 ms
+[DiT Ultra] Velocity time=0.733333349 4074 ms
+[DiT Ultra] Velocity time=0.666666627 4016 ms
+[DiT Ultra] Velocity time=0.600000024 3791 ms
+[DiT Ultra] Velocity time=0.533333302 3855 ms
+[DiT Ultra] Velocity time=0.466666639 3827 ms
+[DiT Ultra] Velocity time=0.399999976 3968 ms
+[DiT Ultra] Velocity time=0.333333313 3871 ms
+[DiT Ultra] Velocity time=0.266666651 3977 ms
+[DiT Ultra] Velocity time=0.199999988 3967 ms
+[DiT Ultra] Velocity time=0.133333325 4402 ms
+[DiT Ultra] Velocity time=0.0666666627 4145 ms
+[DiT] Generated: T=750, 16 evaluations, 74168 ms
+[Render] Song: 750 frames whole, 74169 ms
+[Replay] Solve 74169 ms; latent elements=96000
+[Replay] Total before free 76847 ms

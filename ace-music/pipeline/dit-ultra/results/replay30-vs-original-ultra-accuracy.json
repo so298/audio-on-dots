@@ -1,0 +1,10 @@
+{
+  "elements": 96000,
+  "bytes_equal": false,
+  "nonidentical_elements": 96000,
+  "max_abs": 0.29160624742507935,
+  "rms": 0.007688903355186805,
+  "snr_db": 35.110837264993854,
+  "reference_sha256": "5cbad1cae130142a2a8aebcee315c22ccf3eeb74633fe9f59877f9f5216fd88e",
+  "candidate_sha256": "87f678a20aba244326df54c3f7fc25e700a7c55b341f521375702283763905ad"
+}

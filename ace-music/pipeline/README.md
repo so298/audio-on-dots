@@ -50,3 +50,7 @@ time (
 ```
 
 Measured synthesis process 203.178 s, decoder wrapper 85.622 s, total wall 288.919 s, peak RSS 3.631 GiB. Verified 30 seconds, 48 kHz stereo PCM16 and byte-identical latent to the original 503.064 s run. PCM16 difference: 96.04 dB SNR, 1 LSB max. The two subprocess times do not sum exactly to total wall because of process dispatch/bookkeeping. See [actual run log](../benchmarks/e2e-30s-native-vae.log) and [full breakdown](../docs/architecture.md#54-30秒のe2e推論時間実測). Both LM and DiT remain upstream in this benchmark.
+
+## Optional native DiT integration
+
+[Ultra DiT backend overlay and exact real-solver replay](dit-ultra/integration/README.md) retains the upstream request/solver path. Full application CMake targets are provided but not tested end-to-end.
