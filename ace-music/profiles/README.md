@@ -122,6 +122,12 @@ All-on warm median 4.186→3.652 s (1.15×); tuned reversed pair 4.807→3.871 s
 
 Hand-allocated AVX512 VNNI assembly and grouped/broadcast-reuse kernels are bit-exact, but most configurations are neutral/slower. Best Q5 pair isolated CPU ratio 1.124×; VBMI compact Q5 panel 41.5% smaller but slower. [Source, unit cases, 104 shape configs and results](../dit/kernel-lab/README.md). No global speed/default claim.
 
+### DiT — phase 3 SIMD cold packing and graph ablations
+
+![Phase 3 setup, warm and per-layer profile](../dit/experiments/ultra3/results/phase3-overview.svg)
+
+Packed KPanel/WB bytes exact. Same-steal fresh pair: cold velocity 8.286→7.312 s, prompt/lyrics 2.206→1.221 s, warm median 3.743→3.723 s, process 21.924→19.983 s. Warm graph ablations do not establish robust improvement. [Source, direct byte comparisons and numeric logs](../dit/experiments/ultra3/README.md).
+
 ## VM CPU entitlement and scaling
 
 ![Guest-observed CPU scaling and steal time](figures/cpu-scaling.svg)

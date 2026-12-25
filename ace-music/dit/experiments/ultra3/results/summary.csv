@@ -1,0 +1,9 @@
+log,variant,repeats,all_exact,baseline_ms,candidate_ms,paired_wall_speedup,baseline_cpu_ms,candidate_cpu_ms,paired_cpu_speedup
+weight-pack-unit,model.transformer.layers.0.mlp.down_proj.weight/panel,5,True,10.122591,0.7724,14.780960654423994,,,
+weight-pack-unit,model.transformer.layers.0.mlp.down_proj.weight/turn,5,True,16.308355,7.203204,2.0560153509466064,,,
+weight-pack-unit,model.transformer.layers.0.mlp.gate_proj.weight/panel,5,True,11.838091,6.7373579999999995,2.8680077147164313,,,
+weight-pack-unit,model.transformer.layers.0.mlp.gate_proj.weight/turn,5,True,15.285788,7.175559,1.952364864731633,,,
+weight-pack-unit,model.transformer.layers.3.self_attn.v_proj.weight/panel,5,True,1.075412,0.041353,28.80979425632233,,,
+weight-pack-unit,model.transformer.layers.3.self_attn.v_proj.weight/turn,5,True,0.962514,0.132905,7.606461249101068,,,
+weight-pack-unit,prompt_encoder.transformer.layers.0.mlp.gate_proj.weight/panel,5,True,2.744294,0.151624,21.753331838676733,,,
+weight-pack-unit,prompt_encoder.transformer.layers.0.mlp.gate_proj.weight/turn,5,True,2.5740749999999997,0.521252,4.752165938931649,,,
