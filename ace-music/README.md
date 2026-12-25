@@ -104,6 +104,12 @@ The second sprint did not establish repeatable 1.5× improvements for LM/DiT at 
 
 [New opt-in VAE head / tiling experiments](benchmarks/vae-head-and-tiling/README.md): direct 2-channel spectral head and downstream owned-row trimming preserve the original 128/16 ownership schedule. 30 s decoder observed 80.65 s at 2.68 GiB; trimmed vs direct-head-only identical float PCM, direct-head vs prior native ≤1 PCM16 LSB. Larger 383/16 tiles gave 71.85/76.59 s at 5.01/5.20 GiB, with up to 7 LSB difference against the prior windowing (local seam reference shows differences in both directions). All changes opt-in; no default or E2E speedup claim.
 
+### VAE: large-tile memory optimization
+
+[Exact temporal striping and in-place phase compaction](benchmarks/vae-memory/README.md) preserve the 383/16 ownership partition and match all 2,880,000 FP32 PCM samples. Four-band serial variant 71.28/89.70 s across two runs, peak RSS 2.617/2.612 GiB (previous same partition 5.01–5.20 GiB). Three-band parallel 68.65 s / 2.883 GiB (single observation). VM scheduling varies. Opt-in flags, previous partition and default behavior retained.
+
+![VAE memory and speed tradeoff](benchmarks/vae-memory/memory-speed.svg)
+
 ## Layout
 
 - [lm/](lm/README.md): independent Qwen3.5 LM graph and custom quantized AVX-512 VNNI kernels; teacher-forced test harness.

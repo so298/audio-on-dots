@@ -1,0 +1,22 @@
+{
+  "model": "ACE Music V1 Flash decoder",
+  "model_repo": "Serveurperso/ACE-Music-V1-Flash-GGUF",
+  "model_revision": "ecafd84bdfeb3335ef97736c56b1cd21bada8000",
+  "filename": "ACE-Music-V1-Flash-decoder-F32.gguf",
+  "upstream_graph": "ServeurpersoCom/acemusic.cpp@53bc029db12cd8568658e71c077afa3a62274df2",
+  "native_baseline_commit": "pre-existing direct spectral head + temporal ownership crop",
+  "guest_cpu": "Intel Xeon Platinum 8573C",
+  "guest_vcpu_count": 9,
+  "benchmark_workers": 8,
+  "compiler": "GCC 14.2.0",
+  "compile_flags": "-O3 -march=native -fno-math-errno -std=gnu++17 -fopenmp -mavx512f -mfma -DNATIVE_FAST",
+  "latent_dtype": "little-endian IEEE float32, [time,128]",
+  "latents": [
+    {
+      "frames": 750,
+      "duration_s": 30,
+      "bytes": 384000,
+      "sha256": "5cbad1cae130142a2a8aebcee315c22ccf3eeb74633fe9f59877f9f5216fd88e"
+    }
+  ]
+}

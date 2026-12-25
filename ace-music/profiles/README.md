@@ -114,6 +114,12 @@ Same native-fast decoder, exact float PCM across workers. 8 s process medians 26
 
 [Benchmark and quality detail](../benchmarks/vae-head-and-tiling/README.md). The direct 2-channel output head and exact owned-row trim are separate opt-in changes from the larger tile scheduling experiment. Raw monitor data records strong VM variation. Larger tiles use more memory and move ownership boundaries, not a general quality regression or improvement.
 
+## VAE: exact large-tile memory reduction
+
+![Temporal striping and in-place phase compaction](../benchmarks/vae-memory/memory-speed.svg)
+
+383/16 four-band serial variant 71.28/89.70 s / 2.617/2.612 GiB. Same partition reference output bit-identical. Three-band parallel 68.65 s / 2.883 GiB in one run. [Source and measurement protocol](../benchmarks/vae-memory/README.md).
+
 ## Reproduce
 
 From this directory, in a Python environment containing NumPy and Matplotlib:

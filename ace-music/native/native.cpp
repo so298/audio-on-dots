@@ -12,6 +12,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <cstdint>
 #include <cstring>
 #include <fstream>
 #include <map>
@@ -21,6 +22,7 @@
 #include <string>
 #include <vector>
 #include "vendor/istft.h"
+#include "compact_phase.hpp"
 #ifdef NATIVE_FAST
 #include "cpu_fast.h"
 #endif
@@ -201,6 +203,80 @@ struct Decoder {
     double prep = 0, convt = 0, other = 0;
     bool detail = getenv("PROFILE_OPS");
     bool eagerFree = getenv("EVICT_W") != nullptr;
+    // Limit late, spatially expanded activations without changing the latent windows.
+    // NATIVE_TAIL_STRIP counts input rows, not audio samples or latent frames.
+    static int strip_limit() {
+        const char *mode = getenv("NATIVE_TAIL_STRIP");
+        return mode ? stoi(mode) : 0;
+    }
+    static int strip_from() {
+        const char *mode = getenv("NATIVE_TAIL_FROM");
+        return mode ? stoi(mode) : 4;
+    }
+    void check_tail(int first) {
+        if (first < 2 || first > 6)
+            throw runtime_error("NATIVE_TAIL_FROM must be 2..6");
+        const auto &head = bank["output_conv.weight"].dim;
+        if (head.size() != 4 || head[2] != 7)
+            throw runtime_error("tail-strip requires temporal 7-tap spectrum head");
+        for (int i = first; i < 7; i++) {
+            const string p = "decoder_stream." + to_string(i);
+            if (bank[p + ".conv1.weight"].dim.size() != 4 || bank[p + ".conv1.weight"].dim[2] != 3 ||
+                bank[p + ".transposed_conv.weight"].dim.size() != 4 ||
+                bank[p + ".transposed_conv.weight"].dim[2] != 3 || bank[p + ".projection.weight"].dim.size() != 2)
+                throw runtime_error("tail-strip requires time-stride-one Flash 3-tap residual blocks");
+        }
+    }
+    // Given the exact full-prefix tensor, run the late blocks on balanced fixed-size
+    // time strips. Internal zero-padding contaminates at most 'radius' on each side.
+    // Copy only the uncontaminated core into planar spectrum buffers. There is still
+    // ONE inverse STFT over each original latent window; no waveform overlap-add splice.
+    V tail(Tensor y, int first, int limit, int bins) {
+        const int T = y.t, R = 2 * (7 - first) + 3;
+        if (limit <= 2 * R || T <= 0)
+            throw runtime_error("tail-strip rows must exceed twice its halo");
+        check_tail(first);
+        const int count = max(1, (max(1, T - 2 * R) + limit - 2 * R - 1) / (limit - 2 * R));
+        const int rows = min(T, (max(1, T - 2 * R) + count - 1) / count + 2 * R), core = rows - 2 * R;
+        V spec((size_t)2 * T * bins);
+        fprintf(stderr, "tail first=%d input_time=%d max_rows=%d halo=%d rows=%d stripes=%d\n", first, T, limit, R,
+                rows, count);
+        int owned = 0, last = T - rows;
+        for (int start = 0; owned < T; start += max(1, core)) {
+            start = min(start, last);
+            int end = start == last ? T : start + rows - R;
+            if (end <= owned || (start && owned - start < R))
+                throw runtime_error("tail ownership");
+            Tensor slab;
+            if (rows == T) {
+                slab = std::move(y);
+            } else {
+                slab = Tensor(rows, y.f, y.c);
+                const size_t n = (size_t)y.f * y.c;
+// Copy because the first block applies its Snake activation in-place.
+#pragma omp parallel for schedule(static)
+                for (int t = 0; t < rows; t++)
+                    memcpy(slab.row(t, 0), y.row(start + t, 0), n * 4);
+            }
+            for (int i = first; i < 7; i++)
+                slab = block(std::move(slab), "decoder_stream." + to_string(i));
+            auto out = conv("output_conv", slab, "output_conv.bias");
+            slab.release();
+            if (out.t != rows || out.f != bins || out.c != 2)
+                throw runtime_error("tail spectrum shape");
+#pragma omp parallel for schedule(static)
+            for (int t = owned; t < end; t++)
+                for (int f = 0; f < bins; f++) {
+                    auto *pixel = out.row(t - start, f);
+                    const size_t pos = (size_t)t * bins + f;
+                    spec[pos] = pixel[0];
+                    spec[(size_t)T * bins + pos] = pixel[1];
+                }
+            fprintf(stderr, "tail span [%d,%d) -> committed [%d,%d)\n", start, start + rows, owned, end);
+            owned = end;
+        }
+        return spec;
+    }
     explicit Decoder(Bank &b) : bank(b) {}
     Tensor conv(const string &key, const Tensor &x, const string &bias = "", const string &extra = "",
                 bool transp = false) {
@@ -282,6 +358,26 @@ struct Decoder {
         auto main = conv(p + ".transposed_conv", mid, "", "", true);
         mid.release();
         int c = skip.c;
+        // The late phase-packed convolutions already contain output pixels in
+        // frequency order. Reuse their allocation rather than allocating the
+        // entire upsample+skip tensor a second time.
+        const char *ip = getenv("NATIVE_INPLACE_PHASE");
+        if (ip && string(ip) != "off" && string(ip) != "1" && string(ip) != "parallel")
+            throw runtime_error("NATIVE_INPLACE_PHASE must be off, 1, or parallel");
+        if (ip && (string(ip) == "1" || string(ip) == "parallel") && st == 1 && main.t == skip.t) {
+            const int of = skip.f * sf, shift = sf / 2;
+            const size_t oldstride = (size_t)main.f * main.c, newstride = (size_t)of * c;
+            if (main.c != sf * c || oldstride < (size_t)(shift + of) * c)
+                throw runtime_error("phase layout cannot be compacted");
+            compact_phase(main.data(), skip.data(), skip.t, skip.f, c, sf, main.f, string(ip) == "parallel");
+            skip.release();
+            main.f = of;
+            main.c = c;
+            main.x.resize((size_t)main.t * newstride);
+            fprintf(stderr, "block %-20s -> %dx%dx%d  %.3fs [inplace phase]\n", p.c_str(), main.t, main.f, main.c,
+                    now() - stime);
+            return main;
+        }
         Tensor out(skip.t * st, skip.f * sf, c);
 #pragma omp parallel for schedule(static)
         for (int t = 0; t < out.t; t++)
@@ -350,11 +446,17 @@ struct Decoder {
             for (int pos = 0; pos < both.t * both.f; pos++)
                 memcpy(y.x.data() + (size_t)pos * nc, both.x.data() + (size_t)pos * both.c + side * nc, nc * 4);
             int grid_start = 0;
-            for (int i = 0; i < 7; i++) {
+            const int strip = strip_limit(), first = strip_from();
+            if (strip < 0)
+                throw runtime_error("NATIVE_TAIL_STRIP must be >=0");
+            const int split = strip ? first : 7;
+            if (strip) {
+                if (fft != 4096 || hop != 480 || spl != 1920)
+                    throw runtime_error("tail-strip supported only on Flash");
+                check_tail(first);
+            }
+            for (int i = 0; i < split; i++) {
                 y = block(std::move(y), "decoder_stream." + to_string(i));
-                // Acemusic Flash time scale is four STFT frames per latent after block 1.
-                // Each subsequent stream block can enlarge temporal support by at most 2 frames.
-                // Head adds radius 3; centered 4096/480 overlap-add needs at most 5 on each side.
                 if (trim && (i == 1 || i == 4)) {
                     if (i == 1 && y.t != 4 * T)
                         throw runtime_error("unexpected time expansion");
@@ -364,19 +466,30 @@ struct Decoder {
                     grid_start = lo;
                 }
             }
-            auto out = conv("output_conv", y, "output_conv.bias");
-            y.release();
-            if (out.f * 2 != fft || out.c != 2 || (!trim && out.t * hop != T * spl))
-                throw runtime_error("spectrum dimensions");
-            V spec(out.x.size());
-            size_t n = (size_t)out.t * out.f;
-            for (size_t pos = 0; pos < n; pos++) {
-                spec[pos] = out.x[2 * pos];
-                spec[n + pos] = out.x[2 * pos + 1];
+            V spec;
+            const int bins = fft / 2;
+            int spec_frames;
+            if (strip) {
+                if (y.t + grid_start > 4 * T || (!trim && y.t != 4 * T))
+                    throw runtime_error("tail time lattice");
+                spec_frames = y.t;
+                spec = tail(std::move(y), first, strip, bins);
+            } else {
+                auto out = conv("output_conv", y, "output_conv.bias");
+                y.release();
+                spec_frames = out.t;
+                if (out.f * 2 != fft || out.c != 2 || (!trim && out.t * hop != T * spl))
+                    throw runtime_error("spectrum dimensions");
+                spec.resize(out.x.size());
+                size_t n = (size_t)out.t * out.f;
+                for (size_t pos = 0; pos < n; pos++) {
+                    spec[pos] = out.x[2 * pos];
+                    spec[n + pos] = out.x[2 * pos + 1];
+                }
             }
-            istft_set_frames(&inv, out.t);
+            istft_set_frames(&inv, spec_frames);
             int begin = owned_l * spl - grid_start * hop, end = owned_r * spl - grid_start * hop;
-            if (begin < 0 || end > out.t * hop)
+            if (begin < 0 || end > spec_frames * hop)
                 throw runtime_error("cropped ISTFT ownership bounds");
             istft_run(inv, spec.data(), begin, end, pcm.data() + (size_t)side * (owned_r - owned_l) * spl);
         }

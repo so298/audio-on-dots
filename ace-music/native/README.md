@@ -70,3 +70,18 @@ schedule but removes downstream time rows that cannot affect the emitted PCM.
 `NATIVE_TRIM=off` is the default. Larger `NATIVE_CHUNK` values are a
 separate memory/conditioning tradeoff. See
 [paired timings, peak RSS and PCM16 error at both old and new seams](../benchmarks/vae-head-and-tiling/README.md).
+
+## Large-window memory control (optional)
+
+The decoder can preserve the exact latent-window partition while limiting late
+activation memory. `NATIVE_TAIL_STRIP=N` splits the later time-expanded graph
+into balanced strips of at most N STFT rows, with deterministic per-side halo;
+it reconstructs one continuous spectrum per original window before inverse STFT.
+`NATIVE_TAIL_FROM=4` is the default starting block (allowed 2–6).
+`NATIVE_TAIL_STRIP=0` disables the path. No wave stitching is introduced.
+
+`NATIVE_INPLACE_PHASE=parallel` compacts time-stride-one phase outputs in their
+own allocation, fusing skip addition with row copies. The `1` mode performs a
+parallel add followed by ascending serial compaction; `off` (default) leaves
+the disjoint-buffer graph unchanged. These are independent, strict-FP32 options.
+See [memory measurements, quality checks, plots and replay commands](../benchmarks/vae-memory/README.md).

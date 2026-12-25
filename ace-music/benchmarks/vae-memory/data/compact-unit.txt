@@ -1,0 +1,1 @@
+PASS 1080 shape/thread cases; both compaction modes bitwise equal to disjoint reference
