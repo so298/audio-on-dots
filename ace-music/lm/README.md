@@ -220,3 +220,5 @@ Tested lossless VBMI bitstream, mask bitplanes, expanded U8, wide-row VNNI, dire
 ## Experimental DSpark verification
 
 [Source, exact target rollback, real-proposal audit and throughput results](experiments/speculative/README.md). No measured speedup on this VM; sequential remains default.
+
+[Exact BF16 drafter kernels and target rollback improvements](experiments/speculative-bf16/README.md).

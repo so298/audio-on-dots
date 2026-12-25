@@ -60,6 +60,12 @@ Multiple bit-identical packing and execution alternatives failed to beat the pri
 
 Known-token verification is a throughput upper bound for a hypothetical perfect draft; actual proposal evaluation includes draft, verify and rollback. Target parity and rollback passed exactly. Best warm real-proposal audit 12.17 equivalent tok/s vs bracketing sequential 13.80–15.60. Not a free-running production test. [Implementation and data](../lm/experiments/speculative/README.md). Replot with `python3 plot_lm_speculative.py`.
 
+### LM — exact BF16 drafter and rollback optimization
+
+![Drafter kernel and verifier profiles](../lm/experiments/speculative-bf16/results/summary.svg)
+
+K4 proposal mean 1.42×, K1 matched-steal repeat 1.15×; rejected-prefix restore 1.83–4.03×, all tested target states and proposal traces exact. Overall speculative speedup not established. [Raw results, scripts, and design](../lm/experiments/speculative-bf16/README.md).
+
 ## DiT — bit-exact velocity and per-layer profile
 
 ![DiT velocity, memory, and layer breakdown](figures/dit-profile.svg)

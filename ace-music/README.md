@@ -78,6 +78,12 @@ The second sprint did not establish repeatable 1.5× improvements for LM/DiT at 
 
 ![Speculative decoding performance](profiles/figures/lm-speculative.svg)
 
+### DSpark: exact BF16 drafter and verifier optimizations
+
+[BF16 fusion, row-block kernels, and GDN rollback optimization](lm/experiments/speculative-bf16/README.md): actual K4 proposal 38.12 → 26.88 ms (1.42×), matched-steal K1 20.12 → 17.56 ms (1.15×), identical proposal trace/acceptance and target logits. Verifier rejected-prefix restore is 1.83–4.03× faster with ~25 MiB less snapshot storage; numerical and retained-cache traces match across widths 2/3/5. Overall speculative throughput is not consistently faster than sequential. Keep changes opt-in.
+
+![BF16 draft and target profile](lm/experiments/speculative-bf16/results/summary.svg)
+
 ### DiT: real solver integration
 
 [Optional Ultra backend overlay](pipeline/dit-ultra/integration/README.md): the existing request-to-latent AB3 solver unchanged. For 30 s, 16 evaluations, same Q5_K_M/8 workers and compiler flags, solver **77.181 → 63.090 s (1.22×)**; process **82.843 → 65.273 s**; all 96,000 FP32 latent values identical. Single paired runs, different guest steal rates. A separate rebuild using original generic upstream solver flags with native SIMD kernel flags also matched the original historical 30 s latent exactly. Full application targets provided but not independently tested; no new E2E measurement.

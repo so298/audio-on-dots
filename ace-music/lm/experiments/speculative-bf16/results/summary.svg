@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="570" viewBox="0 0 960 570">
+<rect width="960" height="570" fill="#f9fbfd"/>
+<text x="40" y="33" font-family="Arial,sans-serif" font-size="24" font-weight="bold" text-anchor="start" fill="#25364a">DSpark BF16: exact CPU kernel and rollback optimization</text>
+<text x="40" y="57" font-family="Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#25364a">Measured fixed fixture, unchanged weights. Whole speculative throughput varied with VM load.</text>
+<text x="40" y="96" font-family="Arial,sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#25364a">A. Actual warm proposal time (ms; lower is better)</text>
+<text x="40" y="130" font-family="Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#25364a">K4 first pair</text>
+<rect x="206.0" y="118.0" width="419.3" height="14" rx="3" fill="#9ba9b9"/>
+<rect x="206.0" y="141.0" width="295.7" height="14" rx="3" fill="#157f8d"/>
+<text x="635.3027956451613" y="129" font-family="Arial,sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#25364a">38.12</text>
+<text x="511.67708145161293" y="152" font-family="Arial,sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#25364a">26.88</text>
+<text x="742" y="142" font-family="Arial,sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#25364a">1.42×</text>
+<text x="40" y="194" font-family="Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#25364a">K1 reversed pair</text>
+<rect x="206.0" y="182.0" width="221.4" height="14" rx="3" fill="#9ba9b9"/>
+<rect x="206.0" y="205.0" width="193.1" height="14" rx="3" fill="#157f8d"/>
+<text x="437.3676033870968" y="193" font-family="Arial,sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#25364a">20.12</text>
+<text x="409.123416483871" y="216" font-family="Arial,sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#25364a">17.56</text>
+<text x="742" y="206" font-family="Arial,sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#25364a">1.15×</text>
+<text x="40" y="251" font-family="Arial,sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#25364a">B. Rejected-prefix restore time (ms; lower is better)</text>
+<text x="40" y="273" font-family="Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#25364a">Width 2</text>
+<rect x="40.0" y="283.0" width="198.0" height="14" rx="3" fill="#9ba9b9"/>
+<rect x="40.0" y="307.0" width="108.1" height="14" rx="3" fill="#157f8d"/>
+<text x="246.01838500000002" y="294" font-family="Arial,sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#25364a">5.66</text>
+<text x="156.13888500000002" y="318" font-family="Arial,sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#25364a">3.09</text>
+<text x="40" y="343" font-family="Arial,sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#25364a">1.83×</text>
+<text x="342" y="273" font-family="Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#25364a">Width 3</text>
+<rect x="342.0" y="283.0" width="177.6" height="14" rx="3" fill="#9ba9b9"/>
+<rect x="342.0" y="307.0" width="61.6" height="14" rx="3" fill="#157f8d"/>
+<text x="527.6180735" y="294" font-family="Arial,sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#25364a">5.07</text>
+<text x="411.6005355" y="318" font-family="Arial,sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#25364a">1.76</text>
+<text x="342" y="343" font-family="Arial,sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#25364a">2.88×</text>
+<text x="644" y="273" font-family="Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#25364a">Width 5</text>
+<rect x="644.0" y="283.0" width="181.4" height="14" rx="3" fill="#9ba9b9"/>
+<rect x="644.0" y="307.0" width="45.0" height="14" rx="3" fill="#157f8d"/>
+<text x="833.4249354166667" y="294" font-family="Arial,sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#25364a">5.18</text>
+<text x="697.0392191666666" y="318" font-family="Arial,sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#25364a">1.29</text>
+<text x="644" y="343" font-family="Arial,sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#25364a">4.03×</text>
+<text x="40" y="379" font-family="Arial,sans-serif" font-size="17" font-weight="bold" text-anchor="start" fill="#25364a">C. Selected BF16 projection microkernels (paired median speedup)</text>
+<text x="40" y="412" font-family="Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#25364a">Fused gate/up T4</text>
+<rect x="241.0" y="398.0" width="365.3" height="17" rx="3" fill="#157f8d"/>
+<text x="615.3331516934214" y="412" font-family="Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#25364a">2.03×</text>
+<text x="40" y="439" font-family="Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#25364a">Row-block down T4</text>
+<rect x="241.0" y="425.0" width="406.4" height="17" rx="3" fill="#157f8d"/>
+<text x="656.4413818910023" y="439" font-family="Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#25364a">2.26×</text>
+<text x="40" y="466" font-family="Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#25364a">Row-block Q T4</text>
+<rect x="241.0" y="452.0" width="297.0" height="17" rx="3" fill="#157f8d"/>
+<text x="546.9801522373195" y="466" font-family="Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#25364a">1.65×</text>
+<text x="40" y="493" font-family="Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#25364a">FC append T16</text>
+<rect x="241.0" y="479.0" width="333.8" height="17" rx="3" fill="#157f8d"/>
+<text x="583.7814872430667" y="493" font-family="Arial,sans-serif" font-size="14" font-weight="normal" text-anchor="start" fill="#25364a">1.85×</text>
+<rect x="40.0" y="531.0" width="16.0" height="12" rx="3" fill="#9ba9b9"/>
+<text x="64" y="541" font-family="Arial,sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#25364a">baseline</text>
+<rect x="156.0" y="531.0" width="16.0" height="12" rx="3" fill="#157f8d"/>
+<text x="180" y="541" font-family="Arial,sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#25364a">optimized</text>
+<text x="300" y="541" font-family="Arial,sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#25364a">A/B: warm fixture stages; C: repeated selected matrices, cache hot. All checks exact.</text>
+</svg>
