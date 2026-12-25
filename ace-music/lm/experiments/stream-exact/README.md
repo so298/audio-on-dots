@@ -171,3 +171,5 @@ B8; profile prefill independently rather than hiding it.
 The public initial snapshot excludes auxiliary local .f32-named per-step CSVs; the aggregate numeric summary, run logs and SVG are included. Regenerate per-step timings by running the harness.
 
 [Optional exact tied-head packing reuse](README-head-reuse.md): 401.2 MiB less packed storage when both plan and ABC request overlapping Q6_K prefixes, byte-identical tested projections. No benefit when ABC is disabled.
+
+[Further exact tuning](README-tuning.md) — bandwidth analysis, width/prefill kernels, mask/correction negatives, and one-model dynamic scheduling checkpoint.

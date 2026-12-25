@@ -1,0 +1,17 @@
+quant_exact_blocks=294912 vector_max_sad_exact=1 n=6144 batch=4096
+quant_run mode=0 trial=0 wall_s=0.021778978 cpu_s=0.150785437 elements_per_s=1155509868.281 checksum=-120
+quant_run mode=1 trial=0 wall_s=0.005001786 cpu_s=0.024905679 elements_per_s=5031367590.598 checksum=-120
+quant_run mode=2 trial=0 wall_s=0.026967283 cpu_s=0.143020652 elements_per_s=933198350.394 checksum=-120
+quant_run mode=3 trial=0 wall_s=0.006787100 cpu_s=0.047440810 elements_per_s=3707890553.548 checksum=-120
+quant_run mode=3 trial=1 wall_s=0.006683899 cpu_s=0.052038766 elements_per_s=3765141273.234 checksum=-120
+quant_run mode=2 trial=1 wall_s=0.010770692 cpu_s=0.076943907 elements_per_s=2336509484.352 checksum=-120
+quant_run mode=1 trial=1 wall_s=0.002703320 cpu_s=0.028555194 elements_per_s=9309228694.769 checksum=-120
+quant_run mode=0 trial=1 wall_s=0.009793834 cpu_s=0.065879312 elements_per_s=2569557947.327 checksum=-120
+quant_run mode=0 trial=2 wall_s=0.010872513 cpu_s=0.090596263 elements_per_s=2314628087.535 checksum=-120
+quant_run mode=1 trial=2 wall_s=0.006063582 cpu_s=0.066079913 elements_per_s=4150323028.735 checksum=-120
+quant_run mode=2 trial=2 wall_s=0.009345724 cpu_s=0.065327173 elements_per_s=2692763449.890 checksum=-120
+quant_run mode=3 trial=2 wall_s=0.002358146 cpu_s=0.030361618 elements_per_s=10671868505.620 checksum=-120
+quant_run mode=3 trial=3 wall_s=0.002322734 cpu_s=0.002324104 elements_per_s=10834569955.977 checksum=-120
+quant_run mode=2 trial=3 wall_s=0.009034074 cpu_s=0.067444596 elements_per_s=2785656172.731 checksum=-120
+quant_run mode=1 trial=3 wall_s=0.002445512 cpu_s=0.027668060 elements_per_s=10290615625.171 checksum=-120
+quant_run mode=0 trial=3 wall_s=0.009847949 cpu_s=0.063802914 elements_per_s=2555438092.494 checksum=-120

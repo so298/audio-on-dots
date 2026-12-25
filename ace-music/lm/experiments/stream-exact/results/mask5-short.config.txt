@@ -1,0 +1,7 @@
+label=mask5-short
+steps=128
+width=1
+workers=8
+cpus=0-7
+control_flags=
+experiment_flags=LM_STREAM_MASK5=1

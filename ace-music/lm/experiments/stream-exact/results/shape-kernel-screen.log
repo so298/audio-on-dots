@@ -1,0 +1,394 @@
+shape=gate typ=13 in=2048 out=6144
+shape_parity shape=gate width=1 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=gate width=1 mode=stream mismatches=0 max_abs=0
+shape_parity shape=gate width=1 mode=stream-g2 mismatches=0 max_abs=0
+shape_parity shape=gate width=1 mode=stream-g4 mismatches=0 max_abs=0
+shape_parity shape=gate width=1 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=gate width=1 trial=0 mode=legacy reps=128 wall_s=0.022590461 cpu_s=0.160616220 per_call_wall_s=0.000176488 per_call_cpu_s=0.001254814 checksum=6.90094042
+shape_run shape=gate width=1 trial=0 mode=stream reps=128 wall_s=0.016514550 cpu_s=0.127946982 per_call_wall_s=0.000129020 per_call_cpu_s=0.000999586 checksum=6.90094042
+shape_run shape=gate width=1 trial=0 mode=stream-g2 reps=128 wall_s=0.013714168 cpu_s=0.125133728 per_call_wall_s=0.000107142 per_call_cpu_s=0.000977607 checksum=6.90094042
+shape_run shape=gate width=1 trial=0 mode=stream-g4 reps=128 wall_s=0.012387198 cpu_s=0.096509330 per_call_wall_s=0.000096775 per_call_cpu_s=0.000753979 checksum=6.90094042
+shape_run shape=gate width=1 trial=0 mode=corr-prepared reps=128 wall_s=0.009971016 cpu_s=0.065754731 per_call_wall_s=0.000077899 per_call_cpu_s=0.000513709 checksum=6.90094042
+shape_run shape=gate width=1 trial=1 mode=corr-prepared reps=128 wall_s=0.022583587 cpu_s=0.191904922 per_call_wall_s=0.000176434 per_call_cpu_s=0.001499257 checksum=6.90094042
+shape_run shape=gate width=1 trial=1 mode=stream-g4 reps=128 wall_s=0.014799478 cpu_s=0.125231241 per_call_wall_s=0.000115621 per_call_cpu_s=0.000978369 checksum=6.90094042
+shape_run shape=gate width=1 trial=1 mode=stream-g2 reps=128 wall_s=0.016036328 cpu_s=0.127617814 per_call_wall_s=0.000125284 per_call_cpu_s=0.000997014 checksum=6.90094042
+shape_run shape=gate width=1 trial=1 mode=stream reps=128 wall_s=0.011671594 cpu_s=0.095764907 per_call_wall_s=0.000091184 per_call_cpu_s=0.000748163 checksum=6.90094042
+shape_run shape=gate width=1 trial=1 mode=legacy reps=128 wall_s=0.019568758 cpu_s=0.159299250 per_call_wall_s=0.000152881 per_call_cpu_s=0.001244525 checksum=6.90094042
+shape_run shape=gate width=1 trial=2 mode=legacy reps=128 wall_s=0.074640449 cpu_s=0.536042871 per_call_wall_s=0.000583129 per_call_cpu_s=0.004187835 checksum=6.90094042
+shape_run shape=gate width=1 trial=2 mode=stream reps=128 wall_s=0.025942228 cpu_s=0.221491011 per_call_wall_s=0.000202674 per_call_cpu_s=0.001730399 checksum=6.90094042
+shape_run shape=gate width=1 trial=2 mode=stream-g2 reps=128 wall_s=0.012982494 cpu_s=0.096994712 per_call_wall_s=0.000101426 per_call_cpu_s=0.000757771 checksum=6.90094042
+shape_run shape=gate width=1 trial=2 mode=stream-g4 reps=128 wall_s=0.016682416 cpu_s=0.129082454 per_call_wall_s=0.000130331 per_call_cpu_s=0.001008457 checksum=6.90094042
+shape_run shape=gate width=1 trial=2 mode=corr-prepared reps=128 wall_s=0.017516768 cpu_s=0.155918915 per_call_wall_s=0.000136850 per_call_cpu_s=0.001218117 checksum=6.90094042
+shape_run shape=gate width=1 trial=3 mode=corr-prepared reps=128 wall_s=0.018280570 cpu_s=0.129897639 per_call_wall_s=0.000142817 per_call_cpu_s=0.001014825 checksum=6.90094042
+shape_run shape=gate width=1 trial=3 mode=stream-g4 reps=128 wall_s=0.013513157 cpu_s=0.125506525 per_call_wall_s=0.000105572 per_call_cpu_s=0.000980520 checksum=6.90094042
+shape_run shape=gate width=1 trial=3 mode=stream-g2 reps=128 wall_s=0.015407713 cpu_s=0.099390138 per_call_wall_s=0.000120373 per_call_cpu_s=0.000776485 checksum=6.90094042
+shape_run shape=gate width=1 trial=3 mode=stream reps=128 wall_s=0.028138240 cpu_s=0.204677708 per_call_wall_s=0.000219830 per_call_cpu_s=0.001599045 checksum=6.90094042
+shape_run shape=gate width=1 trial=3 mode=legacy reps=128 wall_s=0.159737419 cpu_s=0.890167760 per_call_wall_s=0.001247949 per_call_cpu_s=0.006954436 checksum=6.90094042
+shape_parity shape=gate width=2 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=gate width=2 mode=stream mismatches=0 max_abs=0
+shape_parity shape=gate width=2 mode=stream-g2 mismatches=0 max_abs=0
+shape_parity shape=gate width=2 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=gate width=2 trial=0 mode=legacy reps=128 wall_s=0.018233326 cpu_s=0.149698356 per_call_wall_s=0.000142448 per_call_cpu_s=0.001169518 checksum=22.2244473
+shape_run shape=gate width=2 trial=0 mode=stream reps=128 wall_s=0.014497318 cpu_s=0.126466128 per_call_wall_s=0.000113260 per_call_cpu_s=0.000988017 checksum=22.2244473
+shape_run shape=gate width=2 trial=0 mode=stream-g2 reps=128 wall_s=0.037280923 cpu_s=0.289208795 per_call_wall_s=0.000291257 per_call_cpu_s=0.002259444 checksum=22.2244473
+shape_run shape=gate width=2 trial=0 mode=corr-prepared reps=128 wall_s=0.018007351 cpu_s=0.156682583 per_call_wall_s=0.000140682 per_call_cpu_s=0.001224083 checksum=22.2244473
+shape_run shape=gate width=2 trial=1 mode=corr-prepared reps=128 wall_s=0.012629317 cpu_s=0.096696827 per_call_wall_s=0.000098667 per_call_cpu_s=0.000755444 checksum=22.2244473
+shape_run shape=gate width=2 trial=1 mode=stream-g2 reps=128 wall_s=0.017353789 cpu_s=0.129060072 per_call_wall_s=0.000135576 per_call_cpu_s=0.001008282 checksum=22.2244473
+shape_run shape=gate width=2 trial=1 mode=stream reps=128 wall_s=0.015587544 cpu_s=0.127479543 per_call_wall_s=0.000121778 per_call_cpu_s=0.000995934 checksum=22.2244473
+shape_run shape=gate width=2 trial=1 mode=legacy reps=128 wall_s=0.027580976 cpu_s=0.223560404 per_call_wall_s=0.000215476 per_call_cpu_s=0.001746566 checksum=22.2244473
+shape_run shape=gate width=2 trial=2 mode=legacy reps=128 wall_s=0.025413891 cpu_s=0.193404579 per_call_wall_s=0.000198546 per_call_cpu_s=0.001510973 checksum=22.2244473
+shape_run shape=gate width=2 trial=2 mode=stream reps=128 wall_s=0.018689324 cpu_s=0.158159319 per_call_wall_s=0.000146010 per_call_cpu_s=0.001235620 checksum=22.2244473
+shape_run shape=gate width=2 trial=2 mode=stream-g2 reps=128 wall_s=0.015803964 cpu_s=0.127677837 per_call_wall_s=0.000123468 per_call_cpu_s=0.000997483 checksum=22.2244473
+shape_run shape=gate width=2 trial=2 mode=corr-prepared reps=128 wall_s=0.014319057 cpu_s=0.098371931 per_call_wall_s=0.000111868 per_call_cpu_s=0.000768531 checksum=22.2244473
+shape_run shape=gate width=2 trial=3 mode=corr-prepared reps=128 wall_s=0.021168491 cpu_s=0.186094141 per_call_wall_s=0.000165379 per_call_cpu_s=0.001453860 checksum=22.2244473
+shape_run shape=gate width=2 trial=3 mode=stream-g2 reps=128 wall_s=0.029566517 cpu_s=0.225377197 per_call_wall_s=0.000230988 per_call_cpu_s=0.001760759 checksum=22.2244473
+shape_run shape=gate width=2 trial=3 mode=stream reps=128 wall_s=0.016874494 cpu_s=0.128811808 per_call_wall_s=0.000131832 per_call_cpu_s=0.001006342 checksum=22.2244473
+shape_run shape=gate width=2 trial=3 mode=legacy reps=128 wall_s=0.015124051 cpu_s=0.127779195 per_call_wall_s=0.000118157 per_call_cpu_s=0.000998275 checksum=22.2244473
+shape_parity shape=gate width=3 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=gate width=3 mode=stream mismatches=0 max_abs=0
+shape_parity shape=gate width=3 mode=stream-g2 mismatches=0 max_abs=0
+shape_parity shape=gate width=3 mode=legacy-split mismatches=0 max_abs=0
+shape_parity shape=gate width=3 mode=stream-split mismatches=0 max_abs=0
+shape_parity shape=gate width=3 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=gate width=3 trial=0 mode=legacy reps=128 wall_s=0.016059273 cpu_s=0.127782202 per_call_wall_s=0.000125463 per_call_cpu_s=0.000998298 checksum=37.258316
+shape_run shape=gate width=3 trial=0 mode=stream reps=128 wall_s=0.047542028 cpu_s=0.345382312 per_call_wall_s=0.000371422 per_call_cpu_s=0.002698299 checksum=37.258316
+shape_run shape=gate width=3 trial=0 mode=stream-g2 reps=128 wall_s=0.035029844 cpu_s=0.256466867 per_call_wall_s=0.000273671 per_call_cpu_s=0.002003647 checksum=37.258316
+shape_run shape=gate width=3 trial=0 mode=legacy-split reps=128 wall_s=0.034036628 cpu_s=0.283901384 per_call_wall_s=0.000265911 per_call_cpu_s=0.002217980 checksum=37.258316
+shape_run shape=gate width=3 trial=0 mode=stream-split reps=128 wall_s=0.040138007 cpu_s=0.319868023 per_call_wall_s=0.000313578 per_call_cpu_s=0.002498969 checksum=37.258316
+shape_run shape=gate width=3 trial=0 mode=corr-prepared reps=128 wall_s=0.015803721 cpu_s=0.127724051 per_call_wall_s=0.000123467 per_call_cpu_s=0.000997844 checksum=37.258316
+shape_run shape=gate width=3 trial=1 mode=corr-prepared reps=128 wall_s=0.014263125 cpu_s=0.098345372 per_call_wall_s=0.000111431 per_call_cpu_s=0.000768323 checksum=37.258316
+shape_run shape=gate width=3 trial=1 mode=stream-split reps=128 wall_s=0.028360518 cpu_s=0.221317510 per_call_wall_s=0.000221567 per_call_cpu_s=0.001729043 checksum=37.258316
+shape_run shape=gate width=3 trial=1 mode=legacy-split reps=128 wall_s=0.053263372 cpu_s=0.392937454 per_call_wall_s=0.000416120 per_call_cpu_s=0.003069824 checksum=37.258316
+shape_run shape=gate width=3 trial=1 mode=stream-g2 reps=128 wall_s=0.018712204 cpu_s=0.159221392 per_call_wall_s=0.000146189 per_call_cpu_s=0.001243917 checksum=37.258316
+shape_run shape=gate width=3 trial=1 mode=stream reps=128 wall_s=0.019275866 cpu_s=0.130397731 per_call_wall_s=0.000150593 per_call_cpu_s=0.001018732 checksum=37.258316
+shape_run shape=gate width=3 trial=1 mode=legacy reps=128 wall_s=0.020895446 cpu_s=0.188833323 per_call_wall_s=0.000163246 per_call_cpu_s=0.001475260 checksum=37.258316
+shape_run shape=gate width=3 trial=2 mode=legacy reps=128 wall_s=0.035021224 cpu_s=0.258903974 per_call_wall_s=0.000273603 per_call_cpu_s=0.002022687 checksum=37.258316
+shape_run shape=gate width=3 trial=2 mode=stream reps=128 wall_s=0.020030666 cpu_s=0.160205017 per_call_wall_s=0.000156490 per_call_cpu_s=0.001251602 checksum=37.258316
+shape_run shape=gate width=3 trial=2 mode=stream-g2 reps=128 wall_s=0.017448294 cpu_s=0.156565061 per_call_wall_s=0.000136315 per_call_cpu_s=0.001223165 checksum=37.258316
+shape_run shape=gate width=3 trial=2 mode=legacy-split reps=128 wall_s=0.041285447 cpu_s=0.313385273 per_call_wall_s=0.000322543 per_call_cpu_s=0.002448322 checksum=37.258316
+shape_run shape=gate width=3 trial=2 mode=stream-split reps=128 wall_s=0.031932616 cpu_s=0.255592927 per_call_wall_s=0.000249474 per_call_cpu_s=0.001996820 checksum=37.258316
+shape_run shape=gate width=3 trial=2 mode=corr-prepared reps=128 wall_s=0.014880312 cpu_s=0.126789342 per_call_wall_s=0.000116252 per_call_cpu_s=0.000990542 checksum=37.258316
+shape_run shape=gate width=3 trial=3 mode=corr-prepared reps=128 wall_s=0.014761885 cpu_s=0.126416481 per_call_wall_s=0.000115327 per_call_cpu_s=0.000987629 checksum=37.258316
+shape_run shape=gate width=3 trial=3 mode=stream-split reps=128 wall_s=0.036760827 cpu_s=0.286729861 per_call_wall_s=0.000287194 per_call_cpu_s=0.002240077 checksum=37.258316
+shape_run shape=gate width=3 trial=3 mode=legacy-split reps=128 wall_s=0.036356635 cpu_s=0.287457216 per_call_wall_s=0.000284036 per_call_cpu_s=0.002245759 checksum=37.258316
+shape_run shape=gate width=3 trial=3 mode=stream-g2 reps=128 wall_s=0.021765767 cpu_s=0.160980761 per_call_wall_s=0.000170045 per_call_cpu_s=0.001257662 checksum=37.258316
+shape_run shape=gate width=3 trial=3 mode=stream reps=128 wall_s=0.029887246 cpu_s=0.251067560 per_call_wall_s=0.000233494 per_call_cpu_s=0.001961465 checksum=37.258316
+shape_run shape=gate width=3 trial=3 mode=legacy reps=128 wall_s=0.027781068 cpu_s=0.223638271 per_call_wall_s=0.000217040 per_call_cpu_s=0.001747174 checksum=37.258316
+shape_parity shape=gate width=5 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=gate width=5 mode=stream mismatches=0 max_abs=0
+shape_parity shape=gate width=5 mode=legacy-split mismatches=0 max_abs=0
+shape_parity shape=gate width=5 mode=stream-split mismatches=0 max_abs=0
+shape_parity shape=gate width=5 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=gate width=5 trial=0 mode=legacy reps=98 wall_s=0.020592113 cpu_s=0.160518330 per_call_wall_s=0.000210124 per_call_cpu_s=0.001637942 checksum=54.8205872
+shape_run shape=gate width=5 trial=0 mode=stream reps=98 wall_s=0.023977818 cpu_s=0.192511677 per_call_wall_s=0.000244672 per_call_cpu_s=0.001964405 checksum=54.8205872
+shape_run shape=gate width=5 trial=0 mode=legacy-split reps=98 wall_s=0.038136263 cpu_s=0.288040980 per_call_wall_s=0.000389146 per_call_cpu_s=0.002939194 checksum=54.8205872
+shape_run shape=gate width=5 trial=0 mode=stream-split reps=98 wall_s=0.036352518 cpu_s=0.286120604 per_call_wall_s=0.000370944 per_call_cpu_s=0.002919598 checksum=54.8205872
+shape_run shape=gate width=5 trial=0 mode=corr-prepared reps=98 wall_s=0.017527775 cpu_s=0.157399802 per_call_wall_s=0.000178855 per_call_cpu_s=0.001606120 checksum=54.8205872
+shape_run shape=gate width=5 trial=1 mode=corr-prepared reps=98 wall_s=0.018465847 cpu_s=0.128924356 per_call_wall_s=0.000188427 per_call_cpu_s=0.001315555 checksum=54.8205872
+shape_run shape=gate width=5 trial=1 mode=stream-split reps=98 wall_s=0.027327584 cpu_s=0.199113133 per_call_wall_s=0.000278853 per_call_cpu_s=0.002031767 checksum=54.8205872
+shape_run shape=gate width=5 trial=1 mode=legacy-split reps=98 wall_s=0.041702222 cpu_s=0.348188978 per_call_wall_s=0.000425533 per_call_cpu_s=0.003552949 checksum=54.8205872
+shape_run shape=gate width=5 trial=1 mode=stream reps=98 wall_s=0.023014474 cpu_s=0.190861714 per_call_wall_s=0.000234842 per_call_cpu_s=0.001947569 checksum=54.8205872
+shape_run shape=gate width=5 trial=1 mode=legacy reps=98 wall_s=0.022044854 cpu_s=0.162101113 per_call_wall_s=0.000224947 per_call_cpu_s=0.001654093 checksum=54.8205872
+shape_run shape=gate width=5 trial=2 mode=legacy reps=98 wall_s=0.021043230 cpu_s=0.160953039 per_call_wall_s=0.000214727 per_call_cpu_s=0.001642378 checksum=54.8205872
+shape_run shape=gate width=5 trial=2 mode=stream reps=98 wall_s=0.031770998 cpu_s=0.255592421 per_call_wall_s=0.000324194 per_call_cpu_s=0.002608086 checksum=54.8205872
+shape_run shape=gate width=5 trial=2 mode=legacy-split reps=98 wall_s=0.024804445 cpu_s=0.220357866 per_call_wall_s=0.000253107 per_call_cpu_s=0.002248550 checksum=54.8205872
+shape_run shape=gate width=5 trial=2 mode=stream-split reps=98 wall_s=0.033429569 cpu_s=0.254581169 per_call_wall_s=0.000341118 per_call_cpu_s=0.002597767 checksum=54.8205872
+shape_run shape=gate width=5 trial=2 mode=corr-prepared reps=98 wall_s=0.025078731 cpu_s=0.192919737 per_call_wall_s=0.000255905 per_call_cpu_s=0.001968569 checksum=54.8205872
+shape_run shape=gate width=5 trial=3 mode=corr-prepared reps=98 wall_s=0.022607220 cpu_s=0.190529641 per_call_wall_s=0.000230686 per_call_cpu_s=0.001944180 checksum=54.8205872
+shape_run shape=gate width=5 trial=3 mode=stream-split reps=98 wall_s=0.029127264 cpu_s=0.225133119 per_call_wall_s=0.000297217 per_call_cpu_s=0.002297277 checksum=54.8205872
+shape_run shape=gate width=5 trial=3 mode=legacy-split reps=98 wall_s=0.032531803 cpu_s=0.256062391 per_call_wall_s=0.000331957 per_call_cpu_s=0.002612882 checksum=54.8205872
+shape_run shape=gate width=5 trial=3 mode=stream reps=98 wall_s=0.026474232 cpu_s=0.222386134 per_call_wall_s=0.000270145 per_call_cpu_s=0.002269246 checksum=54.8205872
+shape_run shape=gate width=5 trial=3 mode=legacy reps=98 wall_s=0.022377386 cpu_s=0.190025892 per_call_wall_s=0.000228341 per_call_cpu_s=0.001939040 checksum=54.8205872
+shape=down typ=14 in=6144 out=2048
+shape_parity shape=down width=1 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=down width=1 mode=stream mismatches=0 max_abs=0
+shape_parity shape=down width=1 mode=stream-g2 mismatches=0 max_abs=0
+shape_parity shape=down width=1 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=down width=1 trial=0 mode=legacy reps=94 wall_s=0.018768999 cpu_s=0.158037463 per_call_wall_s=0.000199670 per_call_cpu_s=0.001681250 checksum=6.15267277
+shape_run shape=down width=1 trial=0 mode=stream reps=94 wall_s=0.011952213 cpu_s=0.095786137 per_call_wall_s=0.000127151 per_call_cpu_s=0.001019001 checksum=6.15267277
+shape_run shape=down width=1 trial=0 mode=stream-g2 reps=94 wall_s=0.067629866 cpu_s=0.470396579 per_call_wall_s=0.000719467 per_call_cpu_s=0.005004219 checksum=6.15267277
+shape_run shape=down width=1 trial=0 mode=corr-prepared reps=94 wall_s=0.010370797 cpu_s=0.066393853 per_call_wall_s=0.000110328 per_call_cpu_s=0.000706318 checksum=6.15267277
+shape_run shape=down width=1 trial=1 mode=corr-prepared reps=94 wall_s=0.100135199 cpu_s=0.661923519 per_call_wall_s=0.001065268 per_call_cpu_s=0.007041740 checksum=6.15267277
+shape_run shape=down width=1 trial=1 mode=stream-g2 reps=94 wall_s=0.019998628 cpu_s=0.121735771 per_call_wall_s=0.000212751 per_call_cpu_s=0.001295061 checksum=6.15267277
+shape_run shape=down width=1 trial=1 mode=stream reps=94 wall_s=0.015788519 cpu_s=0.127836501 per_call_wall_s=0.000167963 per_call_cpu_s=0.001359963 checksum=6.15267277
+shape_run shape=down width=1 trial=1 mode=legacy reps=94 wall_s=0.061939105 cpu_s=0.476439858 per_call_wall_s=0.000658927 per_call_cpu_s=0.005068509 checksum=6.15267277
+shape_run shape=down width=1 trial=2 mode=legacy reps=94 wall_s=0.017144339 cpu_s=0.128851295 per_call_wall_s=0.000182387 per_call_cpu_s=0.001370758 checksum=6.15267277
+shape_run shape=down width=1 trial=2 mode=stream reps=94 wall_s=0.014302096 cpu_s=0.126348659 per_call_wall_s=0.000152150 per_call_cpu_s=0.001344135 checksum=6.15267277
+shape_run shape=down width=1 trial=2 mode=stream-g2 reps=94 wall_s=0.015696078 cpu_s=0.099601790 per_call_wall_s=0.000166980 per_call_cpu_s=0.001059594 checksum=6.15267277
+shape_run shape=down width=1 trial=2 mode=corr-prepared reps=94 wall_s=0.019288434 cpu_s=0.158876762 per_call_wall_s=0.000205196 per_call_cpu_s=0.001690178 checksum=6.15267277
+shape_run shape=down width=1 trial=3 mode=corr-prepared reps=94 wall_s=0.019032628 cpu_s=0.155669907 per_call_wall_s=0.000202475 per_call_cpu_s=0.001656063 checksum=6.15267277
+shape_run shape=down width=1 trial=3 mode=stream-g2 reps=94 wall_s=0.014172080 cpu_s=0.125805984 per_call_wall_s=0.000150767 per_call_cpu_s=0.001338362 checksum=6.15267277
+shape_run shape=down width=1 trial=3 mode=stream reps=94 wall_s=0.011139908 cpu_s=0.067087452 per_call_wall_s=0.000118510 per_call_cpu_s=0.000713696 checksum=6.15267277
+shape_run shape=down width=1 trial=3 mode=legacy reps=94 wall_s=0.087945754 cpu_s=0.478260025 per_call_wall_s=0.000935593 per_call_cpu_s=0.005087873 checksum=6.15267277
+shape_parity shape=down width=2 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=down width=2 mode=stream mismatches=0 max_abs=0
+shape_parity shape=down width=2 mode=stream-g2 mismatches=0 max_abs=0
+shape_parity shape=down width=2 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=down width=2 trial=0 mode=legacy reps=48 wall_s=0.015207833 cpu_s=0.126434930 per_call_wall_s=0.000316830 per_call_cpu_s=0.002634061 checksum=6.06282616
+shape_run shape=down width=2 trial=0 mode=stream reps=48 wall_s=0.007864419 cpu_s=0.063863896 per_call_wall_s=0.000163842 per_call_cpu_s=0.001330498 checksum=6.06282616
+shape_run shape=down width=2 trial=0 mode=stream-g2 reps=48 wall_s=0.009092942 cpu_s=0.065271608 per_call_wall_s=0.000189436 per_call_cpu_s=0.001359825 checksum=6.06282616
+shape_run shape=down width=2 trial=0 mode=corr-prepared reps=48 wall_s=0.010049595 cpu_s=0.068233138 per_call_wall_s=0.000209367 per_call_cpu_s=0.001421524 checksum=6.06282616
+shape_run shape=down width=2 trial=1 mode=corr-prepared reps=48 wall_s=0.007515928 cpu_s=0.061050099 per_call_wall_s=0.000156582 per_call_cpu_s=0.001271877 checksum=6.06282616
+shape_run shape=down width=2 trial=1 mode=stream-g2 reps=48 wall_s=0.007981262 cpu_s=0.068145970 per_call_wall_s=0.000166276 per_call_cpu_s=0.001419708 checksum=6.06282616
+shape_run shape=down width=2 trial=1 mode=stream reps=48 wall_s=0.006715951 cpu_s=0.058342302 per_call_wall_s=0.000139916 per_call_cpu_s=0.001215465 checksum=6.06282616
+shape_run shape=down width=2 trial=1 mode=legacy reps=48 wall_s=0.011903172 cpu_s=0.092951929 per_call_wall_s=0.000247983 per_call_cpu_s=0.001936499 checksum=6.06282616
+shape_run shape=down width=2 trial=2 mode=legacy reps=48 wall_s=0.010044784 cpu_s=0.093916050 per_call_wall_s=0.000209266 per_call_cpu_s=0.001956584 checksum=6.06282616
+shape_run shape=down width=2 trial=2 mode=stream reps=48 wall_s=0.013382528 cpu_s=0.096046209 per_call_wall_s=0.000278803 per_call_cpu_s=0.002000963 checksum=6.06282616
+shape_run shape=down width=2 trial=2 mode=stream-g2 reps=48 wall_s=0.013201110 cpu_s=0.099637104 per_call_wall_s=0.000275023 per_call_cpu_s=0.002075773 checksum=6.06282616
+shape_run shape=down width=2 trial=2 mode=corr-prepared reps=48 wall_s=0.010677339 cpu_s=0.091981241 per_call_wall_s=0.000222445 per_call_cpu_s=0.001916276 checksum=6.06282616
+shape_run shape=down width=2 trial=3 mode=corr-prepared reps=48 wall_s=0.007977865 cpu_s=0.063819236 per_call_wall_s=0.000166206 per_call_cpu_s=0.001329567 checksum=6.06282616
+shape_run shape=down width=2 trial=3 mode=stream-g2 reps=48 wall_s=0.023863860 cpu_s=0.128097721 per_call_wall_s=0.000497164 per_call_cpu_s=0.002668703 checksum=6.06282616
+shape_run shape=down width=2 trial=3 mode=stream reps=48 wall_s=0.010306726 cpu_s=0.068845222 per_call_wall_s=0.000214723 per_call_cpu_s=0.001434275 checksum=6.06282616
+shape_run shape=down width=2 trial=3 mode=legacy reps=48 wall_s=0.010701951 cpu_s=0.090540443 per_call_wall_s=0.000222957 per_call_cpu_s=0.001886259 checksum=6.06282616
+shape_parity shape=down width=3 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=down width=3 mode=stream mismatches=0 max_abs=0
+shape_parity shape=down width=3 mode=stream-g2 mismatches=0 max_abs=0
+shape_parity shape=down width=3 mode=legacy-split mismatches=0 max_abs=0
+shape_parity shape=down width=3 mode=stream-split mismatches=0 max_abs=0
+shape_parity shape=down width=3 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=down width=3 trial=0 mode=legacy reps=99 wall_s=0.019804601 cpu_s=0.159831676 per_call_wall_s=0.000200046 per_call_cpu_s=0.001614461 checksum=24.093462
+shape_run shape=down width=3 trial=0 mode=stream reps=99 wall_s=0.025263461 cpu_s=0.191426969 per_call_wall_s=0.000255186 per_call_cpu_s=0.001933606 checksum=24.093462
+shape_run shape=down width=3 trial=0 mode=stream-g2 reps=99 wall_s=0.034622450 cpu_s=0.224129949 per_call_wall_s=0.000349722 per_call_cpu_s=0.002263939 checksum=24.093462
+shape_run shape=down width=3 trial=0 mode=legacy-split reps=99 wall_s=0.041832413 cpu_s=0.319904208 per_call_wall_s=0.000422550 per_call_cpu_s=0.003231356 checksum=24.093462
+shape_run shape=down width=3 trial=0 mode=stream-split reps=99 wall_s=0.023924571 cpu_s=0.190013033 per_call_wall_s=0.000241662 per_call_cpu_s=0.001919324 checksum=24.093462
+shape_run shape=down width=3 trial=0 mode=corr-prepared reps=99 wall_s=0.034125618 cpu_s=0.279478506 per_call_wall_s=0.000344703 per_call_cpu_s=0.002823015 checksum=24.093462
+shape_run shape=down width=3 trial=1 mode=corr-prepared reps=99 wall_s=0.020315831 cpu_s=0.157977922 per_call_wall_s=0.000205210 per_call_cpu_s=0.001595737 checksum=24.093462
+shape_run shape=down width=3 trial=1 mode=stream-split reps=99 wall_s=0.018390461 cpu_s=0.158398552 per_call_wall_s=0.000185762 per_call_cpu_s=0.001599985 checksum=24.093462
+shape_run shape=down width=3 trial=1 mode=legacy-split reps=99 wall_s=0.038535853 cpu_s=0.290504031 per_call_wall_s=0.000389251 per_call_cpu_s=0.002934384 checksum=24.093462
+shape_run shape=down width=3 trial=1 mode=stream-g2 reps=99 wall_s=0.025561523 cpu_s=0.216646991 per_call_wall_s=0.000258197 per_call_cpu_s=0.002188353 checksum=24.093462
+shape_run shape=down width=3 trial=1 mode=stream reps=99 wall_s=0.019762121 cpu_s=0.159081582 per_call_wall_s=0.000199617 per_call_cpu_s=0.001606885 checksum=24.093462
+shape_run shape=down width=3 trial=1 mode=legacy reps=99 wall_s=0.041671237 cpu_s=0.316531031 per_call_wall_s=0.000420922 per_call_cpu_s=0.003197283 checksum=24.093462
+shape_run shape=down width=3 trial=2 mode=legacy reps=99 wall_s=0.022164720 cpu_s=0.188672637 per_call_wall_s=0.000223886 per_call_cpu_s=0.001905784 checksum=24.093462
+shape_run shape=down width=3 trial=2 mode=stream reps=99 wall_s=0.028756467 cpu_s=0.224610492 per_call_wall_s=0.000290469 per_call_cpu_s=0.002268793 checksum=24.093462
+shape_run shape=down width=3 trial=2 mode=stream-g2 reps=99 wall_s=0.020303457 cpu_s=0.160511572 per_call_wall_s=0.000205085 per_call_cpu_s=0.001621329 checksum=24.093462
+shape_run shape=down width=3 trial=2 mode=legacy-split reps=99 wall_s=0.040078275 cpu_s=0.319559778 per_call_wall_s=0.000404831 per_call_cpu_s=0.003227877 checksum=24.093462
+shape_run shape=down width=3 trial=2 mode=stream-split reps=99 wall_s=0.036671799 cpu_s=0.285089796 per_call_wall_s=0.000370422 per_call_cpu_s=0.002879695 checksum=24.093462
+shape_run shape=down width=3 trial=2 mode=corr-prepared reps=99 wall_s=0.017745132 cpu_s=0.157719254 per_call_wall_s=0.000179244 per_call_cpu_s=0.001593124 checksum=24.093462
+shape_run shape=down width=3 trial=3 mode=corr-prepared reps=99 wall_s=0.021171931 cpu_s=0.161134197 per_call_wall_s=0.000213858 per_call_cpu_s=0.001627618 checksum=24.093462
+shape_run shape=down width=3 trial=3 mode=stream-split reps=99 wall_s=0.023263477 cpu_s=0.191152542 per_call_wall_s=0.000234985 per_call_cpu_s=0.001930834 checksum=24.093462
+shape_run shape=down width=3 trial=3 mode=legacy-split reps=99 wall_s=0.040291081 cpu_s=0.320180652 per_call_wall_s=0.000406981 per_call_cpu_s=0.003234148 checksum=24.093462
+shape_run shape=down width=3 trial=3 mode=stream-g2 reps=99 wall_s=0.019402311 cpu_s=0.159196973 per_call_wall_s=0.000195983 per_call_cpu_s=0.001608050 checksum=24.093462
+shape_run shape=down width=3 trial=3 mode=stream reps=99 wall_s=0.015380220 cpu_s=0.099413725 per_call_wall_s=0.000155356 per_call_cpu_s=0.001004179 checksum=24.093462
+shape_run shape=down width=3 trial=3 mode=legacy reps=99 wall_s=0.033447552 cpu_s=0.285094161 per_call_wall_s=0.000337854 per_call_cpu_s=0.002879739 checksum=24.093462
+shape_parity shape=down width=5 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=down width=5 mode=stream mismatches=0 max_abs=0
+shape_parity shape=down width=5 mode=legacy-split mismatches=0 max_abs=0
+shape_parity shape=down width=5 mode=stream-split mismatches=0 max_abs=0
+shape_parity shape=down width=5 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=down width=5 trial=0 mode=legacy reps=61 wall_s=0.033780143 cpu_s=0.283009825 per_call_wall_s=0.000553773 per_call_cpu_s=0.004639505 checksum=30.9681778
+shape_run shape=down width=5 trial=0 mode=stream reps=61 wall_s=0.013855121 cpu_s=0.097701411 per_call_wall_s=0.000227133 per_call_cpu_s=0.001601662 checksum=30.9681778
+shape_run shape=down width=5 trial=0 mode=legacy-split reps=61 wall_s=0.021120430 cpu_s=0.188472628 per_call_wall_s=0.000346237 per_call_cpu_s=0.003089715 checksum=30.9681778
+shape_run shape=down width=5 trial=0 mode=stream-split reps=61 wall_s=0.017175184 cpu_s=0.129152164 per_call_wall_s=0.000281560 per_call_cpu_s=0.002117249 checksum=30.9681778
+shape_run shape=down width=5 trial=0 mode=corr-prepared reps=61 wall_s=0.017315622 cpu_s=0.129336410 per_call_wall_s=0.000283863 per_call_cpu_s=0.002120269 checksum=30.9681778
+shape_run shape=down width=5 trial=1 mode=corr-prepared reps=61 wall_s=0.022519735 cpu_s=0.187643364 per_call_wall_s=0.000369176 per_call_cpu_s=0.003076121 checksum=30.9681778
+shape_run shape=down width=5 trial=1 mode=stream-split reps=61 wall_s=0.028278185 cpu_s=0.223422790 per_call_wall_s=0.000463577 per_call_cpu_s=0.003662669 checksum=30.9681778
+shape_run shape=down width=5 trial=1 mode=legacy-split reps=61 wall_s=0.025346452 cpu_s=0.194882241 per_call_wall_s=0.000415516 per_call_cpu_s=0.003194791 checksum=30.9681778
+shape_run shape=down width=5 trial=1 mode=stream reps=61 wall_s=0.020218043 cpu_s=0.158163968 per_call_wall_s=0.000331443 per_call_cpu_s=0.002592852 checksum=30.9681778
+shape_run shape=down width=5 trial=1 mode=legacy reps=61 wall_s=0.020572138 cpu_s=0.185480249 per_call_wall_s=0.000337248 per_call_cpu_s=0.003040660 checksum=30.9681778
+shape_run shape=down width=5 trial=2 mode=legacy reps=61 wall_s=0.028410498 cpu_s=0.224378897 per_call_wall_s=0.000465746 per_call_cpu_s=0.003678343 checksum=30.9681778
+shape_run shape=down width=5 trial=2 mode=stream reps=61 wall_s=0.014615989 cpu_s=0.098466064 per_call_wall_s=0.000239606 per_call_cpu_s=0.001614198 checksum=30.9681778
+shape_run shape=down width=5 trial=2 mode=legacy-split reps=61 wall_s=0.025134752 cpu_s=0.220867057 per_call_wall_s=0.000412045 per_call_cpu_s=0.003620771 checksum=30.9681778
+shape_run shape=down width=5 trial=2 mode=stream-split reps=61 wall_s=0.015236100 cpu_s=0.099173730 per_call_wall_s=0.000249772 per_call_cpu_s=0.001625799 checksum=30.9681778
+shape_run shape=down width=5 trial=2 mode=corr-prepared reps=61 wall_s=0.014427894 cpu_s=0.126563446 per_call_wall_s=0.000236523 per_call_cpu_s=0.002074811 checksum=30.9681778
+shape_run shape=down width=5 trial=3 mode=corr-prepared reps=61 wall_s=0.027262404 cpu_s=0.222902702 per_call_wall_s=0.000446925 per_call_cpu_s=0.003654143 checksum=30.9681778
+shape_run shape=down width=5 trial=3 mode=stream-split reps=61 wall_s=0.019621823 cpu_s=0.159572563 per_call_wall_s=0.000321669 per_call_cpu_s=0.002615944 checksum=30.9681778
+shape_run shape=down width=5 trial=3 mode=legacy-split reps=61 wall_s=0.030377192 cpu_s=0.225762259 per_call_wall_s=0.000497987 per_call_cpu_s=0.003701021 checksum=30.9681778
+shape_run shape=down width=5 trial=3 mode=stream reps=61 wall_s=0.015568010 cpu_s=0.124783203 per_call_wall_s=0.000255213 per_call_cpu_s=0.002045626 checksum=30.9681778
+shape_run shape=down width=5 trial=3 mode=legacy reps=61 wall_s=0.027065520 cpu_s=0.223030123 per_call_wall_s=0.000443697 per_call_cpu_s=0.003656232 checksum=30.9681778
+shape=qkv typ=13 in=2048 out=6144
+shape_parity shape=qkv width=1 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=qkv width=1 mode=stream mismatches=0 max_abs=0
+shape_parity shape=qkv width=1 mode=stream-g2 mismatches=0 max_abs=0
+shape_parity shape=qkv width=1 mode=stream-g4 mismatches=0 max_abs=0
+shape_parity shape=qkv width=1 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=qkv width=1 trial=0 mode=legacy reps=128 wall_s=0.015851653 cpu_s=0.127992558 per_call_wall_s=0.000123841 per_call_cpu_s=0.000999942 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=0 mode=stream reps=128 wall_s=0.011017483 cpu_s=0.094841601 per_call_wall_s=0.000086074 per_call_cpu_s=0.000740950 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=0 mode=stream-g2 reps=128 wall_s=0.017485338 cpu_s=0.129453839 per_call_wall_s=0.000136604 per_call_cpu_s=0.001011358 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=0 mode=stream-g4 reps=128 wall_s=0.020779985 cpu_s=0.160840277 per_call_wall_s=0.000162344 per_call_cpu_s=0.001256565 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=0 mode=corr-prepared reps=128 wall_s=0.017891194 cpu_s=0.157373350 per_call_wall_s=0.000139775 per_call_cpu_s=0.001229479 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=1 mode=corr-prepared reps=128 wall_s=0.012051572 cpu_s=0.095730950 per_call_wall_s=0.000094153 per_call_cpu_s=0.000747898 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=1 mode=stream-g4 reps=128 wall_s=0.012895823 cpu_s=0.096816231 per_call_wall_s=0.000100749 per_call_cpu_s=0.000756377 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=1 mode=stream-g2 reps=128 wall_s=0.012698431 cpu_s=0.096772703 per_call_wall_s=0.000099206 per_call_cpu_s=0.000756037 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=1 mode=stream reps=128 wall_s=0.011247907 cpu_s=0.095036945 per_call_wall_s=0.000087874 per_call_cpu_s=0.000742476 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=1 mode=legacy reps=128 wall_s=0.023433917 cpu_s=0.183390495 per_call_wall_s=0.000183077 per_call_cpu_s=0.001432738 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=2 mode=legacy reps=128 wall_s=0.022010927 cpu_s=0.161773900 per_call_wall_s=0.000171960 per_call_cpu_s=0.001263859 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=2 mode=stream reps=128 wall_s=0.020937097 cpu_s=0.188432944 per_call_wall_s=0.000163571 per_call_cpu_s=0.001472132 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=2 mode=stream-g2 reps=128 wall_s=0.015682200 cpu_s=0.127680977 per_call_wall_s=0.000122517 per_call_cpu_s=0.000997508 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=2 mode=stream-g4 reps=128 wall_s=0.012980273 cpu_s=0.096431713 per_call_wall_s=0.000101408 per_call_cpu_s=0.000753373 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=2 mode=corr-prepared reps=128 wall_s=0.011907048 cpu_s=0.095888098 per_call_wall_s=0.000093024 per_call_cpu_s=0.000749126 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=3 mode=corr-prepared reps=128 wall_s=0.010675462 cpu_s=0.066593368 per_call_wall_s=0.000083402 per_call_cpu_s=0.000520261 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=3 mode=stream-g4 reps=128 wall_s=0.012368250 cpu_s=0.124388479 per_call_wall_s=0.000096627 per_call_cpu_s=0.000971785 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=3 mode=stream-g2 reps=128 wall_s=0.013571452 cpu_s=0.097481317 per_call_wall_s=0.000106027 per_call_cpu_s=0.000761573 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=3 mode=stream reps=128 wall_s=0.018714473 cpu_s=0.158731326 per_call_wall_s=0.000146207 per_call_cpu_s=0.001240088 checksum=-14.5074472
+shape_run shape=qkv width=1 trial=3 mode=legacy reps=128 wall_s=0.026191950 cpu_s=0.194185489 per_call_wall_s=0.000204625 per_call_cpu_s=0.001517074 checksum=-14.5074472
+shape_parity shape=qkv width=2 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=qkv width=2 mode=stream mismatches=0 max_abs=0
+shape_parity shape=qkv width=2 mode=stream-g2 mismatches=0 max_abs=0
+shape_parity shape=qkv width=2 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=qkv width=2 trial=0 mode=legacy reps=128 wall_s=0.020658430 cpu_s=0.160451246 per_call_wall_s=0.000161394 per_call_cpu_s=0.001253525 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=0 mode=stream reps=128 wall_s=0.022875142 cpu_s=0.160492237 per_call_wall_s=0.000178712 per_call_cpu_s=0.001253846 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=0 mode=stream-g2 reps=128 wall_s=0.017042440 cpu_s=0.155909423 per_call_wall_s=0.000133144 per_call_cpu_s=0.001218042 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=0 mode=corr-prepared reps=128 wall_s=0.023815344 cpu_s=0.192208758 per_call_wall_s=0.000186057 per_call_cpu_s=0.001501631 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=1 mode=corr-prepared reps=128 wall_s=0.017204152 cpu_s=0.128685155 per_call_wall_s=0.000134407 per_call_cpu_s=0.001005353 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=1 mode=stream-g2 reps=128 wall_s=0.019503117 cpu_s=0.159142576 per_call_wall_s=0.000152368 per_call_cpu_s=0.001243301 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=1 mode=stream reps=128 wall_s=0.017822933 cpu_s=0.129711922 per_call_wall_s=0.000139242 per_call_cpu_s=0.001013374 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=1 mode=legacy reps=128 wall_s=0.018841526 cpu_s=0.158542937 per_call_wall_s=0.000147199 per_call_cpu_s=0.001238617 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=2 mode=legacy reps=128 wall_s=0.023154517 cpu_s=0.191142112 per_call_wall_s=0.000180895 per_call_cpu_s=0.001493298 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=2 mode=stream reps=128 wall_s=0.018177398 cpu_s=0.130227382 per_call_wall_s=0.000142011 per_call_cpu_s=0.001017401 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=2 mode=stream-g2 reps=128 wall_s=0.028287935 cpu_s=0.230931076 per_call_wall_s=0.000220999 per_call_cpu_s=0.001804149 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=2 mode=corr-prepared reps=128 wall_s=0.022773513 cpu_s=0.179386467 per_call_wall_s=0.000177918 per_call_cpu_s=0.001401457 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=3 mode=corr-prepared reps=128 wall_s=0.014982404 cpu_s=0.126912516 per_call_wall_s=0.000117050 per_call_cpu_s=0.000991504 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=3 mode=stream-g2 reps=128 wall_s=0.023805495 cpu_s=0.191793895 per_call_wall_s=0.000185980 per_call_cpu_s=0.001498390 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=3 mode=stream reps=128 wall_s=0.021199737 cpu_s=0.161064178 per_call_wall_s=0.000165623 per_call_cpu_s=0.001258314 checksum=-10.1755409
+shape_run shape=qkv width=2 trial=3 mode=legacy reps=128 wall_s=0.025374128 cpu_s=0.212823257 per_call_wall_s=0.000198235 per_call_cpu_s=0.001662682 checksum=-10.1755409
+shape_parity shape=qkv width=3 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=qkv width=3 mode=stream mismatches=0 max_abs=0
+shape_parity shape=qkv width=3 mode=stream-g2 mismatches=0 max_abs=0
+shape_parity shape=qkv width=3 mode=legacy-split mismatches=0 max_abs=0
+shape_parity shape=qkv width=3 mode=stream-split mismatches=0 max_abs=0
+shape_parity shape=qkv width=3 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=qkv width=3 trial=0 mode=legacy reps=128 wall_s=0.025184423 cpu_s=0.195139831 per_call_wall_s=0.000196753 per_call_cpu_s=0.001524530 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=0 mode=stream reps=128 wall_s=0.020218302 cpu_s=0.156887157 per_call_wall_s=0.000157955 per_call_cpu_s=0.001225681 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=0 mode=stream-g2 reps=128 wall_s=0.030602265 cpu_s=0.234924632 per_call_wall_s=0.000239080 per_call_cpu_s=0.001835349 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=0 mode=legacy-split reps=128 wall_s=0.130045828 cpu_s=0.831820874 per_call_wall_s=0.001015983 per_call_cpu_s=0.006498601 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=0 mode=stream-split reps=128 wall_s=0.027942062 cpu_s=0.224771537 per_call_wall_s=0.000218297 per_call_cpu_s=0.001756028 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=0 mode=corr-prepared reps=128 wall_s=0.022630472 cpu_s=0.161668628 per_call_wall_s=0.000176801 per_call_cpu_s=0.001263036 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=1 mode=corr-prepared reps=128 wall_s=0.019374429 cpu_s=0.162967401 per_call_wall_s=0.000151363 per_call_cpu_s=0.001273183 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=1 mode=stream-split reps=128 wall_s=0.033377544 cpu_s=0.281337887 per_call_wall_s=0.000260762 per_call_cpu_s=0.002197952 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=1 mode=legacy-split reps=128 wall_s=0.033795039 cpu_s=0.257665257 per_call_wall_s=0.000264024 per_call_cpu_s=0.002013010 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=1 mode=stream-g2 reps=128 wall_s=0.021818508 cpu_s=0.189864013 per_call_wall_s=0.000170457 per_call_cpu_s=0.001483313 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=1 mode=stream reps=128 wall_s=0.032973981 cpu_s=0.251610053 per_call_wall_s=0.000257609 per_call_cpu_s=0.001965704 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=1 mode=legacy reps=128 wall_s=0.032408865 cpu_s=0.219805788 per_call_wall_s=0.000253194 per_call_cpu_s=0.001717233 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=2 mode=legacy reps=128 wall_s=0.017110339 cpu_s=0.129318857 per_call_wall_s=0.000133675 per_call_cpu_s=0.001010304 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=2 mode=stream reps=128 wall_s=0.023176209 cpu_s=0.191365576 per_call_wall_s=0.000181064 per_call_cpu_s=0.001495044 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=2 mode=stream-g2 reps=128 wall_s=0.029434932 cpu_s=0.222965013 per_call_wall_s=0.000229960 per_call_cpu_s=0.001741914 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=2 mode=legacy-split reps=128 wall_s=0.035197990 cpu_s=0.283237194 per_call_wall_s=0.000274984 per_call_cpu_s=0.002212791 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=2 mode=stream-split reps=128 wall_s=0.040013589 cpu_s=0.314230048 per_call_wall_s=0.000312606 per_call_cpu_s=0.002454922 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=2 mode=corr-prepared reps=128 wall_s=0.023301130 cpu_s=0.191130187 per_call_wall_s=0.000182040 per_call_cpu_s=0.001493205 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=3 mode=corr-prepared reps=128 wall_s=0.019407526 cpu_s=0.159443554 per_call_wall_s=0.000151621 per_call_cpu_s=0.001245653 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=3 mode=stream-split reps=128 wall_s=0.031969362 cpu_s=0.256001035 per_call_wall_s=0.000249761 per_call_cpu_s=0.002000008 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=3 mode=legacy-split reps=128 wall_s=0.037729069 cpu_s=0.292955766 per_call_wall_s=0.000294758 per_call_cpu_s=0.002288717 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=3 mode=stream-g2 reps=128 wall_s=0.031520042 cpu_s=0.243894522 per_call_wall_s=0.000246250 per_call_cpu_s=0.001905426 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=3 mode=stream reps=128 wall_s=0.017502376 cpu_s=0.157448554 per_call_wall_s=0.000136737 per_call_cpu_s=0.001230067 checksum=-3.48779297
+shape_run shape=qkv width=3 trial=3 mode=legacy reps=128 wall_s=0.022930483 cpu_s=0.163173392 per_call_wall_s=0.000179144 per_call_cpu_s=0.001274792 checksum=-3.48779297
+shape_parity shape=qkv width=5 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=qkv width=5 mode=stream mismatches=0 max_abs=0
+shape_parity shape=qkv width=5 mode=legacy-split mismatches=0 max_abs=0
+shape_parity shape=qkv width=5 mode=stream-split mismatches=0 max_abs=0
+shape_parity shape=qkv width=5 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=qkv width=5 trial=0 mode=legacy reps=87 wall_s=0.026918879 cpu_s=0.217073751 per_call_wall_s=0.000309412 per_call_cpu_s=0.002495101 checksum=10.9356794
+shape_run shape=qkv width=5 trial=0 mode=stream reps=87 wall_s=0.024203347 cpu_s=0.191804020 per_call_wall_s=0.000278199 per_call_cpu_s=0.002204644 checksum=10.9356794
+shape_run shape=qkv width=5 trial=0 mode=legacy-split reps=87 wall_s=0.021782762 cpu_s=0.161650012 per_call_wall_s=0.000250377 per_call_cpu_s=0.001858046 checksum=10.9356794
+shape_run shape=qkv width=5 trial=0 mode=stream-split reps=87 wall_s=0.019103832 cpu_s=0.159249828 per_call_wall_s=0.000219584 per_call_cpu_s=0.001830458 checksum=10.9356794
+shape_run shape=qkv width=5 trial=0 mode=corr-prepared reps=87 wall_s=0.029163369 cpu_s=0.252027625 per_call_wall_s=0.000335211 per_call_cpu_s=0.002896869 checksum=10.9356794
+shape_run shape=qkv width=5 trial=1 mode=corr-prepared reps=87 wall_s=0.031495566 cpu_s=0.224776338 per_call_wall_s=0.000362018 per_call_cpu_s=0.002583636 checksum=10.9356794
+shape_run shape=qkv width=5 trial=1 mode=stream-split reps=87 wall_s=0.023802262 cpu_s=0.191712231 per_call_wall_s=0.000273589 per_call_cpu_s=0.002203589 checksum=10.9356794
+shape_run shape=qkv width=5 trial=1 mode=legacy-split reps=87 wall_s=0.025078952 cpu_s=0.220846018 per_call_wall_s=0.000288264 per_call_cpu_s=0.002538460 checksum=10.9356794
+shape_run shape=qkv width=5 trial=1 mode=stream reps=87 wall_s=0.025188823 cpu_s=0.190430939 per_call_wall_s=0.000289527 per_call_cpu_s=0.002188861 checksum=10.9356794
+shape_run shape=qkv width=5 trial=1 mode=legacy reps=87 wall_s=0.025653892 cpu_s=0.193575232 per_call_wall_s=0.000294872 per_call_cpu_s=0.002225003 checksum=10.9356794
+shape_run shape=qkv width=5 trial=2 mode=legacy reps=87 wall_s=0.022143534 cpu_s=0.185417320 per_call_wall_s=0.000254523 per_call_cpu_s=0.002131234 checksum=10.9356794
+shape_run shape=qkv width=5 trial=2 mode=stream reps=87 wall_s=0.017623045 cpu_s=0.129621735 per_call_wall_s=0.000202564 per_call_cpu_s=0.001489905 checksum=10.9356794
+shape_run shape=qkv width=5 trial=2 mode=legacy-split reps=87 wall_s=0.022919144 cpu_s=0.191395339 per_call_wall_s=0.000263438 per_call_cpu_s=0.002199946 checksum=10.9356794
+shape_run shape=qkv width=5 trial=2 mode=stream-split reps=87 wall_s=0.043793195 cpu_s=0.350822998 per_call_wall_s=0.000503370 per_call_cpu_s=0.004032448 checksum=10.9356794
+shape_run shape=qkv width=5 trial=2 mode=corr-prepared reps=87 wall_s=0.023635251 cpu_s=0.191525051 per_call_wall_s=0.000271670 per_call_cpu_s=0.002201437 checksum=10.9356794
+shape_run shape=qkv width=5 trial=3 mode=corr-prepared reps=87 wall_s=0.018338398 cpu_s=0.158101393 per_call_wall_s=0.000210786 per_call_cpu_s=0.001817257 checksum=10.9356794
+shape_run shape=qkv width=5 trial=3 mode=stream-split reps=87 wall_s=0.027806843 cpu_s=0.223740006 per_call_wall_s=0.000319619 per_call_cpu_s=0.002571724 checksum=10.9356794
+shape_run shape=qkv width=5 trial=3 mode=legacy-split reps=87 wall_s=0.031580570 cpu_s=0.227498769 per_call_wall_s=0.000362995 per_call_cpu_s=0.002614928 checksum=10.9356794
+shape_run shape=qkv width=5 trial=3 mode=stream reps=87 wall_s=0.017885698 cpu_s=0.157893675 per_call_wall_s=0.000205583 per_call_cpu_s=0.001814870 checksum=10.9356794
+shape_run shape=qkv width=5 trial=3 mode=legacy reps=87 wall_s=0.016930451 cpu_s=0.128921599 per_call_wall_s=0.000194603 per_call_cpu_s=0.001481857 checksum=10.9356794
+shape=head typ=14 in=2048 out=32801
+shape_parity shape=head width=1 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=head width=1 mode=stream mismatches=0 max_abs=0
+shape_parity shape=head width=1 mode=stream-g2 mismatches=0 max_abs=0
+shape_parity shape=head width=1 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=head width=1 trial=0 mode=legacy reps=24 wall_s=0.022206715 cpu_s=0.162186148 per_call_wall_s=0.000925280 per_call_cpu_s=0.006757756 checksum=-25.8509235
+shape_run shape=head width=1 trial=0 mode=stream reps=24 wall_s=0.023862986 cpu_s=0.191980249 per_call_wall_s=0.000994291 per_call_cpu_s=0.007999177 checksum=-25.8509235
+shape_run shape=head width=1 trial=0 mode=stream-g2 reps=24 wall_s=0.018893366 cpu_s=0.158012487 per_call_wall_s=0.000787224 per_call_cpu_s=0.006583854 checksum=-25.8509235
+shape_run shape=head width=1 trial=0 mode=corr-prepared reps=24 wall_s=0.023811773 cpu_s=0.191360151 per_call_wall_s=0.000992157 per_call_cpu_s=0.007973340 checksum=-25.8509235
+shape_run shape=head width=1 trial=1 mode=corr-prepared reps=24 wall_s=0.017590562 cpu_s=0.129828969 per_call_wall_s=0.000732940 per_call_cpu_s=0.005409540 checksum=-25.8509235
+shape_run shape=head width=1 trial=1 mode=stream-g2 reps=24 wall_s=0.019207413 cpu_s=0.159696259 per_call_wall_s=0.000800309 per_call_cpu_s=0.006654011 checksum=-25.8509235
+shape_run shape=head width=1 trial=1 mode=stream reps=24 wall_s=0.025515101 cpu_s=0.192874341 per_call_wall_s=0.001063129 per_call_cpu_s=0.008036431 checksum=-25.8509235
+shape_run shape=head width=1 trial=1 mode=legacy reps=24 wall_s=0.031990983 cpu_s=0.255642528 per_call_wall_s=0.001332958 per_call_cpu_s=0.010651772 checksum=-25.8509235
+shape_run shape=head width=1 trial=2 mode=legacy reps=24 wall_s=0.019630410 cpu_s=0.159488534 per_call_wall_s=0.000817934 per_call_cpu_s=0.006645356 checksum=-25.8509235
+shape_run shape=head width=1 trial=2 mode=stream reps=24 wall_s=0.016895024 cpu_s=0.156847683 per_call_wall_s=0.000703959 per_call_cpu_s=0.006535320 checksum=-25.8509235
+shape_run shape=head width=1 trial=2 mode=stream-g2 reps=24 wall_s=0.018389074 cpu_s=0.130266905 per_call_wall_s=0.000766211 per_call_cpu_s=0.005427788 checksum=-25.8509235
+shape_run shape=head width=1 trial=2 mode=corr-prepared reps=24 wall_s=0.020848240 cpu_s=0.158150138 per_call_wall_s=0.000868677 per_call_cpu_s=0.006589589 checksum=-25.8509235
+shape_run shape=head width=1 trial=3 mode=corr-prepared reps=24 wall_s=0.021418807 cpu_s=0.189562307 per_call_wall_s=0.000892450 per_call_cpu_s=0.007898429 checksum=-25.8509235
+shape_run shape=head width=1 trial=3 mode=stream-g2 reps=24 wall_s=0.020532787 cpu_s=0.159848181 per_call_wall_s=0.000855533 per_call_cpu_s=0.006660341 checksum=-25.8509235
+shape_run shape=head width=1 trial=3 mode=stream reps=24 wall_s=0.029854306 cpu_s=0.212612797 per_call_wall_s=0.001243929 per_call_cpu_s=0.008858867 checksum=-25.8509235
+shape_run shape=head width=1 trial=3 mode=legacy reps=24 wall_s=0.038941122 cpu_s=0.296396215 per_call_wall_s=0.001622547 per_call_cpu_s=0.012349842 checksum=-25.8509235
+shape_parity shape=head width=2 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=head width=2 mode=stream mismatches=0 max_abs=0
+shape_parity shape=head width=2 mode=stream-g2 mismatches=0 max_abs=0
+shape_parity shape=head width=2 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=head width=2 trial=0 mode=legacy reps=15 wall_s=0.016327835 cpu_s=0.128364889 per_call_wall_s=0.001088522 per_call_cpu_s=0.008557659 checksum=-13.3408794
+shape_run shape=head width=2 trial=0 mode=stream reps=15 wall_s=0.017546167 cpu_s=0.129559931 per_call_wall_s=0.001169744 per_call_cpu_s=0.008637329 checksum=-13.3408794
+shape_run shape=head width=2 trial=0 mode=stream-g2 reps=15 wall_s=0.030430580 cpu_s=0.211201872 per_call_wall_s=0.002028705 per_call_cpu_s=0.014080125 checksum=-13.3408794
+shape_run shape=head width=2 trial=0 mode=corr-prepared reps=15 wall_s=0.014353291 cpu_s=0.125335554 per_call_wall_s=0.000956886 per_call_cpu_s=0.008355704 checksum=-13.3408794
+shape_run shape=head width=2 trial=1 mode=corr-prepared reps=15 wall_s=0.012379653 cpu_s=0.096440420 per_call_wall_s=0.000825310 per_call_cpu_s=0.006429361 checksum=-13.3408794
+shape_run shape=head width=2 trial=1 mode=stream-g2 reps=15 wall_s=0.014802130 cpu_s=0.101871571 per_call_wall_s=0.000986809 per_call_cpu_s=0.006791438 checksum=-13.3408794
+shape_run shape=head width=2 trial=1 mode=stream reps=15 wall_s=0.010005646 cpu_s=0.090720405 per_call_wall_s=0.000667043 per_call_cpu_s=0.006048027 checksum=-13.3408794
+shape_run shape=head width=2 trial=1 mode=legacy reps=15 wall_s=0.017652130 cpu_s=0.129517177 per_call_wall_s=0.001176809 per_call_cpu_s=0.008634478 checksum=-13.3408794
+shape_run shape=head width=2 trial=2 mode=legacy reps=15 wall_s=0.017929391 cpu_s=0.157958158 per_call_wall_s=0.001195293 per_call_cpu_s=0.010530544 checksum=-13.3408794
+shape_run shape=head width=2 trial=2 mode=stream reps=15 wall_s=0.027056807 cpu_s=0.210608968 per_call_wall_s=0.001803787 per_call_cpu_s=0.014040598 checksum=-13.3408794
+shape_run shape=head width=2 trial=2 mode=stream-g2 reps=15 wall_s=0.014265269 cpu_s=0.100829753 per_call_wall_s=0.000951018 per_call_cpu_s=0.006721984 checksum=-13.3408794
+shape_run shape=head width=2 trial=2 mode=corr-prepared reps=15 wall_s=0.037254924 cpu_s=0.278246661 per_call_wall_s=0.002483662 per_call_cpu_s=0.018549777 checksum=-13.3408794
+shape_run shape=head width=2 trial=3 mode=corr-prepared reps=15 wall_s=0.016049051 cpu_s=0.126649335 per_call_wall_s=0.001069937 per_call_cpu_s=0.008443289 checksum=-13.3408794
+shape_run shape=head width=2 trial=3 mode=stream-g2 reps=15 wall_s=0.018007748 cpu_s=0.129808915 per_call_wall_s=0.001200517 per_call_cpu_s=0.008653928 checksum=-13.3408794
+shape_run shape=head width=2 trial=3 mode=stream reps=15 wall_s=0.017415609 cpu_s=0.130478866 per_call_wall_s=0.001161041 per_call_cpu_s=0.008698591 checksum=-13.3408794
+shape_run shape=head width=2 trial=3 mode=legacy reps=15 wall_s=0.022935967 cpu_s=0.189420801 per_call_wall_s=0.001529064 per_call_cpu_s=0.012628053 checksum=-13.3408794
+shape_parity shape=head width=3 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=head width=3 mode=stream mismatches=0 max_abs=0
+shape_parity shape=head width=3 mode=stream-g2 mismatches=0 max_abs=0
+shape_parity shape=head width=3 mode=legacy-split mismatches=0 max_abs=0
+shape_parity shape=head width=3 mode=stream-split mismatches=0 max_abs=0
+shape_parity shape=head width=3 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=head width=3 trial=0 mode=legacy reps=22 wall_s=0.027570570 cpu_s=0.221247229 per_call_wall_s=0.001253208 per_call_cpu_s=0.010056692 checksum=-14.8726482
+shape_run shape=head width=3 trial=0 mode=stream reps=22 wall_s=0.018768122 cpu_s=0.158696383 per_call_wall_s=0.000853096 per_call_cpu_s=0.007213472 checksum=-14.8726482
+shape_run shape=head width=3 trial=0 mode=stream-g2 reps=22 wall_s=0.045719688 cpu_s=0.329037008 per_call_wall_s=0.002078168 per_call_cpu_s=0.014956228 checksum=-14.8726482
+shape_run shape=head width=3 trial=0 mode=legacy-split reps=22 wall_s=0.036959562 cpu_s=0.289011749 per_call_wall_s=0.001679980 per_call_cpu_s=0.013136898 checksum=-14.8726482
+shape_run shape=head width=3 trial=0 mode=stream-split reps=22 wall_s=0.056231100 cpu_s=0.377314801 per_call_wall_s=0.002555959 per_call_cpu_s=0.017150673 checksum=-14.8726482
+shape_run shape=head width=3 trial=0 mode=corr-prepared reps=22 wall_s=0.096276432 cpu_s=0.637238322 per_call_wall_s=0.004376201 per_call_cpu_s=0.028965378 checksum=-14.8726482
+shape_run shape=head width=3 trial=1 mode=corr-prepared reps=22 wall_s=0.019086159 cpu_s=0.158897093 per_call_wall_s=0.000867553 per_call_cpu_s=0.007222595 checksum=-14.8726482
+shape_run shape=head width=3 trial=1 mode=stream-split reps=22 wall_s=0.029024654 cpu_s=0.225092784 per_call_wall_s=0.001319302 per_call_cpu_s=0.010231490 checksum=-14.8726482
+shape_run shape=head width=3 trial=1 mode=legacy-split reps=22 wall_s=0.047469079 cpu_s=0.381774349 per_call_wall_s=0.002157685 per_call_cpu_s=0.017353380 checksum=-14.8726482
+shape_run shape=head width=3 trial=1 mode=stream-g2 reps=22 wall_s=0.026486786 cpu_s=0.194324319 per_call_wall_s=0.001203945 per_call_cpu_s=0.008832924 checksum=-14.8726482
+shape_run shape=head width=3 trial=1 mode=stream reps=22 wall_s=0.016202115 cpu_s=0.156160919 per_call_wall_s=0.000736460 per_call_cpu_s=0.007098224 checksum=-14.8726482
+shape_run shape=head width=3 trial=1 mode=legacy reps=22 wall_s=0.041907277 cpu_s=0.292154229 per_call_wall_s=0.001904876 per_call_cpu_s=0.013279738 checksum=-14.8726482
+shape_run shape=head width=3 trial=2 mode=legacy reps=22 wall_s=0.038093567 cpu_s=0.316599320 per_call_wall_s=0.001731526 per_call_cpu_s=0.014390878 checksum=-14.8726482
+shape_run shape=head width=3 trial=2 mode=stream reps=22 wall_s=0.034236609 cpu_s=0.258323859 per_call_wall_s=0.001556210 per_call_cpu_s=0.011741994 checksum=-14.8726482
+shape_run shape=head width=3 trial=2 mode=stream-g2 reps=22 wall_s=0.037850160 cpu_s=0.264204173 per_call_wall_s=0.001720462 per_call_cpu_s=0.012009281 checksum=-14.8726482
+shape_run shape=head width=3 trial=2 mode=legacy-split reps=22 wall_s=0.046806928 cpu_s=0.354530404 per_call_wall_s=0.002127588 per_call_cpu_s=0.016115018 checksum=-14.8726482
+shape_run shape=head width=3 trial=2 mode=stream-split reps=22 wall_s=0.023768880 cpu_s=0.193536117 per_call_wall_s=0.001080404 per_call_cpu_s=0.008797096 checksum=-14.8726482
+shape_run shape=head width=3 trial=2 mode=corr-prepared reps=22 wall_s=0.019599227 cpu_s=0.156927189 per_call_wall_s=0.000890874 per_call_cpu_s=0.007133054 checksum=-14.8726482
+shape_run shape=head width=3 trial=3 mode=corr-prepared reps=22 wall_s=0.053504621 cpu_s=0.295330730 per_call_wall_s=0.002432028 per_call_cpu_s=0.013424124 checksum=-14.8726482
+shape_run shape=head width=3 trial=3 mode=stream-split reps=22 wall_s=0.023500056 cpu_s=0.163451924 per_call_wall_s=0.001068184 per_call_cpu_s=0.007429633 checksum=-14.8726482
+shape_run shape=head width=3 trial=3 mode=legacy-split reps=22 wall_s=0.038575173 cpu_s=0.318076568 per_call_wall_s=0.001753417 per_call_cpu_s=0.014458026 checksum=-14.8726482
+shape_run shape=head width=3 trial=3 mode=stream-g2 reps=22 wall_s=0.026694760 cpu_s=0.223551431 per_call_wall_s=0.001213398 per_call_cpu_s=0.010161429 checksum=-14.8726482
+shape_run shape=head width=3 trial=3 mode=stream reps=22 wall_s=0.017217025 cpu_s=0.127768205 per_call_wall_s=0.000782592 per_call_cpu_s=0.005807646 checksum=-14.8726482
+shape_run shape=head width=3 trial=3 mode=legacy reps=22 wall_s=0.031151285 cpu_s=0.254825847 per_call_wall_s=0.001415967 per_call_cpu_s=0.011582993 checksum=-14.8726482
+shape_parity shape=head width=5 mode=legacy mismatches=0 max_abs=0
+shape_parity shape=head width=5 mode=stream mismatches=0 max_abs=0
+shape_parity shape=head width=5 mode=legacy-split mismatches=0 max_abs=0
+shape_parity shape=head width=5 mode=stream-split mismatches=0 max_abs=0
+shape_parity shape=head width=5 mode=corr-prepared mismatches=0 max_abs=0
+shape_run shape=head width=5 trial=0 mode=legacy reps=12 wall_s=0.021756179 cpu_s=0.189614784 per_call_wall_s=0.001813015 per_call_cpu_s=0.015801232 checksum=-2.10822606
+shape_run shape=head width=5 trial=0 mode=stream reps=12 wall_s=0.017314783 cpu_s=0.129683082 per_call_wall_s=0.001442899 per_call_cpu_s=0.010806923 checksum=-2.10822606
+shape_run shape=head width=5 trial=0 mode=legacy-split reps=12 wall_s=0.025961754 cpu_s=0.221987262 per_call_wall_s=0.002163479 per_call_cpu_s=0.018498938 checksum=-2.10822606
+shape_run shape=head width=5 trial=0 mode=stream-split reps=12 wall_s=0.016903308 cpu_s=0.128399378 per_call_wall_s=0.001408609 per_call_cpu_s=0.010699948 checksum=-2.10822606
+shape_run shape=head width=5 trial=0 mode=corr-prepared reps=12 wall_s=0.015457461 cpu_s=0.127281939 per_call_wall_s=0.001288122 per_call_cpu_s=0.010606828 checksum=-2.10822606
+shape_run shape=head width=5 trial=1 mode=corr-prepared reps=12 wall_s=0.011976584 cpu_s=0.095639124 per_call_wall_s=0.000998049 per_call_cpu_s=0.007969927 checksum=-2.10822606
+shape_run shape=head width=5 trial=1 mode=stream-split reps=12 wall_s=0.019337552 cpu_s=0.158754909 per_call_wall_s=0.001611463 per_call_cpu_s=0.013229576 checksum=-2.10822606
+shape_run shape=head width=5 trial=1 mode=legacy-split reps=12 wall_s=0.026331420 cpu_s=0.194109401 per_call_wall_s=0.002194285 per_call_cpu_s=0.016175783 checksum=-2.10822606
+shape_run shape=head width=5 trial=1 mode=stream reps=12 wall_s=0.015776893 cpu_s=0.127622544 per_call_wall_s=0.001314741 per_call_cpu_s=0.010635212 checksum=-2.10822606
+shape_run shape=head width=5 trial=1 mode=legacy reps=12 wall_s=0.020510256 cpu_s=0.160345851 per_call_wall_s=0.001709188 per_call_cpu_s=0.013362154 checksum=-2.10822606
+shape_run shape=head width=5 trial=2 mode=legacy reps=12 wall_s=0.022480673 cpu_s=0.191849580 per_call_wall_s=0.001873389 per_call_cpu_s=0.015987465 checksum=-2.10822606
+shape_run shape=head width=5 trial=2 mode=stream reps=12 wall_s=0.019234639 cpu_s=0.157423754 per_call_wall_s=0.001602887 per_call_cpu_s=0.013118646 checksum=-2.10822606
+shape_run shape=head width=5 trial=2 mode=legacy-split reps=12 wall_s=0.028836527 cpu_s=0.224694615 per_call_wall_s=0.002403044 per_call_cpu_s=0.018724551 checksum=-2.10822606
+shape_run shape=head width=5 trial=2 mode=stream-split reps=12 wall_s=0.016363501 cpu_s=0.128094816 per_call_wall_s=0.001363625 per_call_cpu_s=0.010674568 checksum=-2.10822606
+shape_run shape=head width=5 trial=2 mode=corr-prepared reps=12 wall_s=0.014322323 cpu_s=0.126401472 per_call_wall_s=0.001193527 per_call_cpu_s=0.010533456 checksum=-2.10822606
+shape_run shape=head width=5 trial=3 mode=corr-prepared reps=12 wall_s=0.012399956 cpu_s=0.096417750 per_call_wall_s=0.001033330 per_call_cpu_s=0.008034813 checksum=-2.10822606
+shape_run shape=head width=5 trial=3 mode=stream-split reps=12 wall_s=0.015938956 cpu_s=0.127763904 per_call_wall_s=0.001328246 per_call_cpu_s=0.010646992 checksum=-2.10822606
+shape_run shape=head width=5 trial=3 mode=legacy-split reps=12 wall_s=0.032100148 cpu_s=0.253270091 per_call_wall_s=0.002675012 per_call_cpu_s=0.021105841 checksum=-2.10822606
+shape_run shape=head width=5 trial=3 mode=stream reps=12 wall_s=0.018721896 cpu_s=0.158465148 per_call_wall_s=0.001560158 per_call_cpu_s=0.013205429 checksum=-2.10822606
+shape_run shape=head width=5 trial=3 mode=legacy reps=12 wall_s=0.019260286 cpu_s=0.131032850 per_call_wall_s=0.001605024 per_call_cpu_s=0.010919404 checksum=-2.10822606

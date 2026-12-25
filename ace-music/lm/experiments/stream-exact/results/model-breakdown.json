@@ -1,0 +1,29 @@
+{
+  "note": "Per forced-token executed matrix visits; projection weights only. Raw/packed logical bytes (not physical DRAM counters), MAC equivalents not instruction counts. Tied head clipped to music rows.",
+  "by_type": {
+    "Q5_K": {
+      "visits": 183,
+      "raw_bytes": 1136132096,
+      "stream_packed_bytes": 1161953280,
+      "mac_equiv": 1652555776
+    },
+    "Q6_K": {
+      "visits": 19,
+      "raw_bytes": 203053200,
+      "stream_packed_bytes": 205012480,
+      "mac_equiv": 247531520
+    },
+    "BF16": {
+      "visits": 48,
+      "raw_bytes": 3145728,
+      "stream_packed_bytes": 3145728,
+      "mac_equiv": 1572864
+    }
+  },
+  "total": {
+    "visits": 250,
+    "raw_bytes": 1342331024,
+    "stream_packed_bytes": 1370111488,
+    "mac_equiv": 1901660160
+  }
+}

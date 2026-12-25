@@ -1,0 +1,10 @@
+stream_layout=interleaved unique_bytes=1040662016 physical_bytes_per_pass=1366965760 raw_bytes_per_pass=1339185296 pack_s=0.374981 matrices=202
+step trial=0 mode=kernel wall_s=0.047084456 cpu_s=0.380934510 raw_GB_s=28.442 physical_GB_s=29.032 checksum=-4.18125087
+step trial=1 mode=scan wall_s=0.033958213 cpu_s=0.257929033 physical_GB_s=40.254 checksum=552140420621663894
+step trial=2 mode=scan wall_s=0.032975804 cpu_s=0.285019928 physical_GB_s=41.454 checksum=552140420621663894
+step trial=3 mode=kernel wall_s=0.052898722 cpu_s=0.418044601 raw_GB_s=25.316 physical_GB_s=25.841 checksum=-4.18125087
+step trial=4 mode=kernel wall_s=0.085351519 cpu_s=0.659283725 raw_GB_s=15.690 physical_GB_s=16.016 checksum=-4.18125087
+step trial=5 mode=scan wall_s=0.055998973 cpu_s=0.447823899 physical_GB_s=24.411 checksum=552140420621663894
+step trial=6 mode=scan wall_s=0.032437864 cpu_s=0.256397509 physical_GB_s=42.141 checksum=552140420621663894
+step trial=7 mode=kernel wall_s=0.047614759 cpu_s=0.377496576 raw_GB_s=28.125 physical_GB_s=28.709 checksum=-4.18125087
+peak_rss_kib=2019112

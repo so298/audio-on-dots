@@ -1,0 +1,7 @@
+label=corr-signed-short
+steps=128
+width=1
+workers=8
+cpus=0-7
+control_flags=LM_STREAM_TILE8=1
+experiment_flags=LM_STREAM_TILE8=1 LM_STREAM_CORR5=1 LM_STREAM_PREP_SUMS=1 LM_STREAM_CORR6=1 LM_STREAM_SIGNED_LO=1

@@ -1,0 +1,79 @@
+tune_prefetch=0 unique_matrices=152 streamed_matrices=202 raw_bytes=1339185296 packed_bytes=1040662016 pack_s=0.216365
+tune_parity width=1 checked=3031205 byte_mismatches=0 max_abs=0
+tune_run width=1 trial=0 mode=default wall_s=0.043191983 cpu_s=0.350870958 useful_weight_GB_s=31.005 checksum=46.541456
+tune_run width=1 trial=0 mode=q5-g2 wall_s=0.143592207 cpu_s=1.099118348 useful_weight_GB_s=9.326 checksum=46.541456
+tune_run width=1 trial=0 mode=q5-g4 wall_s=0.047991500 cpu_s=0.383870447 useful_weight_GB_s=27.905 checksum=46.541456
+tune_run width=1 trial=0 mode=q6-g2 wall_s=0.051091993 cpu_s=0.387258552 useful_weight_GB_s=26.211 checksum=46.541456
+tune_run width=1 trial=0 mode=head-g2 wall_s=0.164471504 cpu_s=1.220744784 useful_weight_GB_s=8.142 checksum=46.541456
+tune_run width=1 trial=0 mode=q5g2-headg2 wall_s=0.083831383 cpu_s=0.524550284 useful_weight_GB_s=15.975 checksum=46.541456
+tune_run width=1 trial=1 mode=q5g2-headg2 wall_s=0.057759836 cpu_s=0.415807701 useful_weight_GB_s=23.185 checksum=46.541456
+tune_run width=1 trial=1 mode=head-g2 wall_s=0.045672876 cpu_s=0.353777834 useful_weight_GB_s=29.321 checksum=46.541456
+tune_run width=1 trial=1 mode=q6-g2 wall_s=0.056581563 cpu_s=0.466647364 useful_weight_GB_s=23.668 checksum=46.541456
+tune_run width=1 trial=1 mode=q5-g4 wall_s=0.050856193 cpu_s=0.386542966 useful_weight_GB_s=26.333 checksum=46.541456
+tune_run width=1 trial=1 mode=q5-g2 wall_s=0.055479769 cpu_s=0.439112835 useful_weight_GB_s=24.138 checksum=46.541456
+tune_run width=1 trial=1 mode=default wall_s=0.045753006 cpu_s=0.381586643 useful_weight_GB_s=29.270 checksum=46.541456
+tune_run width=1 trial=2 mode=default wall_s=0.037749487 cpu_s=0.289695640 useful_weight_GB_s=35.476 checksum=46.541456
+tune_run width=1 trial=2 mode=q5-g2 wall_s=0.052043766 cpu_s=0.410432261 useful_weight_GB_s=25.732 checksum=46.541456
+tune_run width=1 trial=2 mode=q5-g4 wall_s=0.048790749 cpu_s=0.384824180 useful_weight_GB_s=27.448 checksum=46.541456
+tune_run width=1 trial=2 mode=q6-g2 wall_s=0.048616544 cpu_s=0.381548496 useful_weight_GB_s=27.546 checksum=46.541456
+tune_run width=1 trial=2 mode=head-g2 wall_s=0.047248302 cpu_s=0.363270074 useful_weight_GB_s=28.344 checksum=46.541456
+tune_run width=1 trial=2 mode=q5g2-headg2 wall_s=0.039955947 cpu_s=0.322237856 useful_weight_GB_s=33.517 checksum=46.541456
+tune_run width=1 trial=3 mode=q5g2-headg2 wall_s=0.056026546 cpu_s=0.445145923 useful_weight_GB_s=23.903 checksum=46.541456
+tune_run width=1 trial=3 mode=head-g2 wall_s=0.044827495 cpu_s=0.380717731 useful_weight_GB_s=29.874 checksum=46.541456
+tune_run width=1 trial=3 mode=q6-g2 wall_s=0.049451619 cpu_s=0.385321897 useful_weight_GB_s=27.081 checksum=46.541456
+tune_run width=1 trial=3 mode=q5-g4 wall_s=0.041257139 cpu_s=0.321341828 useful_weight_GB_s=32.459 checksum=46.541456
+tune_run width=1 trial=3 mode=q5-g2 wall_s=0.050536485 cpu_s=0.413400134 useful_weight_GB_s=26.499 checksum=46.541456
+tune_run width=1 trial=3 mode=default wall_s=0.049022774 cpu_s=0.379476045 useful_weight_GB_s=27.318 checksum=46.541456
+tune_parity width=2 checked=3637446 byte_mismatches=0 max_abs=0
+tune_run width=2 trial=0 mode=default wall_s=0.065311907 cpu_s=0.485931662 useful_weight_GB_s=20.504 checksum=45.7491568
+tune_run width=2 trial=0 mode=q5-g2 wall_s=0.055953378 cpu_s=0.447843449 useful_weight_GB_s=23.934 checksum=45.7491568
+tune_run width=2 trial=0 mode=q6-g2 wall_s=0.049844182 cpu_s=0.412882688 useful_weight_GB_s=26.867 checksum=45.7491568
+tune_run width=2 trial=0 mode=head-g2 wall_s=0.043275145 cpu_s=0.351291240 useful_weight_GB_s=30.946 checksum=45.7491568
+tune_run width=2 trial=1 mode=head-g2 wall_s=0.060312605 cpu_s=0.474703203 useful_weight_GB_s=22.204 checksum=45.7491568
+tune_run width=2 trial=1 mode=q6-g2 wall_s=0.043785157 cpu_s=0.351742912 useful_weight_GB_s=30.585 checksum=45.7491568
+tune_run width=2 trial=1 mode=q5-g2 wall_s=0.065911069 cpu_s=0.505772885 useful_weight_GB_s=20.318 checksum=45.7491568
+tune_run width=2 trial=1 mode=default wall_s=0.053396560 cpu_s=0.417296001 useful_weight_GB_s=25.080 checksum=45.7491568
+tune_run width=2 trial=2 mode=default wall_s=0.051670041 cpu_s=0.418910303 useful_weight_GB_s=25.918 checksum=45.7491568
+tune_run width=2 trial=2 mode=q5-g2 wall_s=0.060940258 cpu_s=0.502619671 useful_weight_GB_s=21.975 checksum=45.7491568
+tune_run width=2 trial=2 mode=q6-g2 wall_s=0.062919872 cpu_s=0.468717318 useful_weight_GB_s=21.284 checksum=45.7491568
+tune_run width=2 trial=2 mode=head-g2 wall_s=0.117924489 cpu_s=0.885877948 useful_weight_GB_s=11.356 checksum=45.7491568
+tune_run width=2 trial=3 mode=head-g2 wall_s=0.057459847 cpu_s=0.379360951 useful_weight_GB_s=23.306 checksum=45.7491568
+tune_run width=2 trial=3 mode=q6-g2 wall_s=0.045881008 cpu_s=0.381307014 useful_weight_GB_s=29.188 checksum=45.7491568
+tune_run width=2 trial=3 mode=q5-g2 wall_s=0.063022062 cpu_s=0.507383238 useful_weight_GB_s=21.249 checksum=45.7491568
+tune_run width=2 trial=3 mode=default wall_s=0.062215012 cpu_s=0.479009165 useful_weight_GB_s=21.525 checksum=45.7491568
+tune_parity width=3 checked=5456169 byte_mismatches=0 max_abs=0
+tune_run width=3 trial=0 mode=default wall_s=0.061101264 cpu_s=0.502333546 useful_weight_GB_s=21.917 checksum=44.1004824
+tune_run width=3 trial=0 mode=q5-g2 wall_s=0.050849172 cpu_s=0.386927640 useful_weight_GB_s=26.336 checksum=44.1004824
+tune_run width=3 trial=0 mode=q6-g2 wall_s=0.074181880 cpu_s=0.589539956 useful_weight_GB_s=18.053 checksum=44.1004824
+tune_run width=3 trial=0 mode=split wall_s=0.060691101 cpu_s=0.475459894 useful_weight_GB_s=22.066 checksum=44.1004824
+tune_run width=3 trial=1 mode=split wall_s=0.064011945 cpu_s=0.511213531 useful_weight_GB_s=20.921 checksum=44.1004824
+tune_run width=3 trial=1 mode=q6-g2 wall_s=0.065942591 cpu_s=0.536233972 useful_weight_GB_s=20.308 checksum=44.1004824
+tune_run width=3 trial=1 mode=q5-g2 wall_s=0.060152361 cpu_s=0.476855889 useful_weight_GB_s=22.263 checksum=44.1004824
+tune_run width=3 trial=1 mode=default wall_s=0.054285859 cpu_s=0.418206439 useful_weight_GB_s=24.669 checksum=44.1004824
+tune_run width=3 trial=2 mode=default wall_s=0.055851358 cpu_s=0.441430956 useful_weight_GB_s=23.978 checksum=44.1004824
+tune_run width=3 trial=2 mode=q5-g2 wall_s=0.058151934 cpu_s=0.478100486 useful_weight_GB_s=23.029 checksum=44.1004824
+tune_run width=3 trial=2 mode=q6-g2 wall_s=0.057049897 cpu_s=0.449060948 useful_weight_GB_s=23.474 checksum=44.1004824
+tune_run width=3 trial=2 mode=split wall_s=0.064722587 cpu_s=0.511583784 useful_weight_GB_s=20.691 checksum=44.1004824
+tune_run width=3 trial=3 mode=split wall_s=0.062903776 cpu_s=0.510622907 useful_weight_GB_s=21.289 checksum=44.1004824
+tune_run width=3 trial=3 mode=q6-g2 wall_s=0.053818867 cpu_s=0.417495940 useful_weight_GB_s=24.883 checksum=44.1004824
+tune_run width=3 trial=3 mode=q5-g2 wall_s=0.066289391 cpu_s=0.541656358 useful_weight_GB_s=20.202 checksum=44.1004824
+tune_run width=3 trial=3 mode=default wall_s=0.063681757 cpu_s=0.509045448 useful_weight_GB_s=21.029 checksum=44.1004824
+tune_parity width=5 checked=3031205 byte_mismatches=0 max_abs=0
+tune_run width=5 trial=0 mode=default wall_s=0.069045861 cpu_s=0.542099811 useful_weight_GB_s=19.396 checksum=39.0992966
+tune_run width=5 trial=0 mode=split wall_s=0.073980497 cpu_s=0.577843154 useful_weight_GB_s=18.102 checksum=39.0992966
+tune_run width=5 trial=1 mode=split wall_s=0.092982585 cpu_s=0.754080996 useful_weight_GB_s=14.403 checksum=39.0992966
+tune_run width=5 trial=1 mode=default wall_s=0.086253006 cpu_s=0.637931013 useful_weight_GB_s=15.526 checksum=39.0992966
+tune_run width=5 trial=2 mode=default wall_s=0.070293418 cpu_s=0.556158966 useful_weight_GB_s=19.051 checksum=39.0992966
+tune_run width=5 trial=2 mode=split wall_s=0.096363970 cpu_s=0.762221616 useful_weight_GB_s=13.897 checksum=39.0992966
+tune_run width=5 trial=3 mode=split wall_s=0.088269623 cpu_s=0.700073379 useful_weight_GB_s=15.172 checksum=39.0992966
+tune_run width=5 trial=3 mode=default wall_s=0.071105996 cpu_s=0.571781484 useful_weight_GB_s=18.834 checksum=39.0992966
+tune_parity width=8 checked=4849928 byte_mismatches=0 max_abs=0
+tune_run width=8 trial=0 mode=default wall_s=0.092361741 cpu_s=0.699005096 useful_weight_GB_s=14.499 checksum=27.5278114
+tune_run width=8 trial=0 mode=split wall_s=0.098983857 cpu_s=0.720021149 useful_weight_GB_s=13.529 checksum=27.5278114
+tune_run width=8 trial=1 mode=split wall_s=0.084725126 cpu_s=0.653170494 useful_weight_GB_s=15.806 checksum=27.5278114
+tune_run width=8 trial=1 mode=default wall_s=0.078312848 cpu_s=0.599101649 useful_weight_GB_s=17.100 checksum=27.5278114
+tune_run width=8 trial=2 mode=default wall_s=0.073812300 cpu_s=0.605558928 useful_weight_GB_s=18.143 checksum=27.5278114
+tune_run width=8 trial=2 mode=split wall_s=0.094599239 cpu_s=0.735791792 useful_weight_GB_s=14.156 checksum=27.5278114
+tune_run width=8 trial=3 mode=split wall_s=0.093662161 cpu_s=0.753549169 useful_weight_GB_s=14.298 checksum=27.5278114
+tune_run width=8 trial=3 mode=default wall_s=0.078503707 cpu_s=0.638081526 useful_weight_GB_s=17.059 checksum=27.5278114
+peak_rss_kib=2021396

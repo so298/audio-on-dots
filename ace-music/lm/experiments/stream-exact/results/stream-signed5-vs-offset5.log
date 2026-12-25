@@ -1,0 +1,39 @@
+cmpcorr5=0 cmpcorr6=0 cmpprep5=0 cmpsigned=1
+unique_matrices=152 streamed_matrices=202 raw_model_bytes_per_step=1339185296 old_unique_packed_bytes=1040662016 new_unique_packed_bytes=1040662016 pack_old_s=1.455604 pack_new_s=0.708754
+parity width=1 checked=606241 byte_mismatches=0 max_abs=0
+stream width=1 trial=0 mode=offset-lo wall_s=0.066775802 cpu_s=0.495655437 useful_weight_GB_s=20.055 checksum=46.541456
+stream width=1 trial=1 mode=signed-lo wall_s=0.056664023 cpu_s=0.365453586 useful_weight_GB_s=23.634 checksum=46.541456
+stream width=1 trial=2 mode=signed-lo wall_s=0.048324279 cpu_s=0.384684882 useful_weight_GB_s=27.712 checksum=46.541456
+stream width=1 trial=3 mode=offset-lo wall_s=0.061445789 cpu_s=0.414692972 useful_weight_GB_s=21.795 checksum=46.541456
+stream width=1 trial=4 mode=offset-lo wall_s=0.055901387 cpu_s=0.447875474 useful_weight_GB_s=23.956 checksum=46.541456
+stream width=1 trial=5 mode=signed-lo wall_s=0.058911342 cpu_s=0.363029574 useful_weight_GB_s=22.732 checksum=46.541456
+stream width=1 trial=6 mode=signed-lo wall_s=0.049136168 cpu_s=0.412696111 useful_weight_GB_s=27.255 checksum=46.541456
+stream width=1 trial=7 mode=offset-lo wall_s=0.058757164 cpu_s=0.357912610 useful_weight_GB_s=22.792 checksum=46.541456
+parity width=2 checked=1212482 byte_mismatches=0 max_abs=0
+stream width=2 trial=0 mode=offset-lo wall_s=0.052576094 cpu_s=0.439560576 useful_weight_GB_s=25.471 checksum=45.7491568
+stream width=2 trial=1 mode=signed-lo wall_s=0.076290061 cpu_s=0.593346196 useful_weight_GB_s=17.554 checksum=45.7491568
+stream width=2 trial=2 mode=signed-lo wall_s=0.055223829 cpu_s=0.410679223 useful_weight_GB_s=24.250 checksum=45.7491568
+stream width=2 trial=3 mode=offset-lo wall_s=0.048422842 cpu_s=0.409662146 useful_weight_GB_s=27.656 checksum=45.7491568
+stream width=2 trial=4 mode=offset-lo wall_s=0.054507238 cpu_s=0.414875849 useful_weight_GB_s=24.569 checksum=45.7491568
+stream width=2 trial=5 mode=signed-lo wall_s=0.050949976 cpu_s=0.414971289 useful_weight_GB_s=26.284 checksum=45.7491568
+stream width=2 trial=6 mode=signed-lo wall_s=0.056936303 cpu_s=0.445830507 useful_weight_GB_s=23.521 checksum=45.7491568
+stream width=2 trial=7 mode=offset-lo wall_s=0.049928792 cpu_s=0.414587713 useful_weight_GB_s=26.822 checksum=45.7491568
+parity width=3 checked=1818723 byte_mismatches=0 max_abs=0
+stream width=3 trial=0 mode=offset-lo wall_s=0.069504978 cpu_s=0.541817946 useful_weight_GB_s=19.267 checksum=44.1004824
+stream width=3 trial=1 mode=signed-lo wall_s=0.050179145 cpu_s=0.413786732 useful_weight_GB_s=26.688 checksum=44.1004824
+stream width=3 trial=2 mode=signed-lo wall_s=0.496954039 cpu_s=3.728959282 useful_weight_GB_s=2.695 checksum=44.1004824
+stream width=3 trial=3 mode=offset-lo wall_s=0.367653473 cpu_s=2.574563630 useful_weight_GB_s=3.643 checksum=44.1004824
+stream width=3 trial=4 mode=offset-lo wall_s=0.358105810 cpu_s=2.463844493 useful_weight_GB_s=3.740 checksum=44.1004824
+stream width=3 trial=5 mode=signed-lo wall_s=0.282593622 cpu_s=2.125087091 useful_weight_GB_s=4.739 checksum=44.1004824
+stream width=3 trial=6 mode=signed-lo wall_s=0.125117471 cpu_s=1.003890946 useful_weight_GB_s=10.703 checksum=44.1004824
+stream width=3 trial=7 mode=offset-lo wall_s=0.391132187 cpu_s=3.007417428 useful_weight_GB_s=3.424 checksum=44.1004824
+parity width=5 checked=3031205 byte_mismatches=0 max_abs=0
+stream width=5 trial=0 mode=offset-lo wall_s=0.564136911 cpu_s=4.222397238 useful_weight_GB_s=2.374 checksum=39.0992966
+stream width=5 trial=1 mode=signed-lo wall_s=0.880086998 cpu_s=5.529070055 useful_weight_GB_s=1.522 checksum=39.0992966
+stream width=5 trial=2 mode=signed-lo wall_s=0.452788948 cpu_s=3.079748847 useful_weight_GB_s=2.958 checksum=39.0992966
+stream width=5 trial=3 mode=offset-lo wall_s=0.670176344 cpu_s=4.840776956 useful_weight_GB_s=1.998 checksum=39.0992966
+stream width=5 trial=4 mode=offset-lo wall_s=0.467229923 cpu_s=3.717173320 useful_weight_GB_s=2.866 checksum=39.0992966
+stream width=5 trial=5 mode=signed-lo wall_s=0.641815842 cpu_s=4.949008672 useful_weight_GB_s=2.087 checksum=39.0992966
+stream width=5 trial=6 mode=signed-lo wall_s=0.595289314 cpu_s=4.726961197 useful_weight_GB_s=2.250 checksum=39.0992966
+stream width=5 trial=7 mode=offset-lo wall_s=0.783553560 cpu_s=6.149065702 useful_weight_GB_s=1.709 checksum=39.0992966
+peak_rss_kib=3037644

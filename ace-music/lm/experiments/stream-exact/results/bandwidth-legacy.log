@@ -1,0 +1,10 @@
+stream_layout=legacy unique_bytes=1059945984 physical_bytes_per_pass=1392786944 raw_bytes_per_pass=1339185296 pack_s=0.465128 matrices=202
+step trial=0 mode=kernel wall_s=0.074454108 cpu_s=0.597024392 raw_GB_s=17.987 physical_GB_s=18.707 checksum=-4.18125087
+step trial=1 mode=scan wall_s=0.126667209 cpu_s=0.935715869 physical_GB_s=10.996 checksum=20619376586790198
+step trial=2 mode=scan wall_s=0.296854024 cpu_s=2.039795298 physical_GB_s=4.692 checksum=20619376586790198
+step trial=3 mode=kernel wall_s=0.339928393 cpu_s=2.041632152 raw_GB_s=3.940 physical_GB_s=4.097 checksum=-4.18125087
+step trial=4 mode=kernel wall_s=0.099780902 cpu_s=0.799594247 raw_GB_s=13.421 physical_GB_s=13.958 checksum=-4.18125087
+step trial=5 mode=scan wall_s=0.059435142 cpu_s=0.474146197 physical_GB_s=23.434 checksum=20619376586790198
+step trial=6 mode=scan wall_s=0.073452149 cpu_s=0.579306387 physical_GB_s=18.962 checksum=20619376586790198
+step trial=7 mode=kernel wall_s=0.121271366 cpu_s=0.979531273 raw_GB_s=11.043 physical_GB_s=11.485 checksum=-4.18125087
+peak_rss_kib=2037708

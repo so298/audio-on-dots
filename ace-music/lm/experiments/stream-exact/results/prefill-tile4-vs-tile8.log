@@ -1,0 +1,8 @@
+prefill trial=-2 mode=tile4 taps=1 wall_s=2.123975401 cpu_s=16.400496004 pack_s=0.225116936 matvec_s=1.802559252 checksum=-2.20503497
+prefill trial=-1 mode=tile8 taps=1 wall_s=1.827699431 cpu_s=14.205570881 pack_s=0.000000000 matvec_s=1.504584565 checksum=-2.20503497
+prefill_parity checked=2428961 byte_mismatches=0 max_abs=0
+prefill trial=0 mode=tile4 taps=0 wall_s=1.968443931 cpu_s=15.057969421 pack_s=0.000000000 matvec_s=1.602628499 checksum=-2.20503497
+prefill trial=1 mode=tile8 taps=0 wall_s=1.775303857 cpu_s=13.590473552 pack_s=0.000000000 matvec_s=1.457421514 checksum=-2.20503497
+prefill trial=2 mode=tile8 taps=0 wall_s=1.719574403 cpu_s=13.434966128 pack_s=0.000000000 matvec_s=1.424458301 checksum=-2.20503497
+prefill trial=3 mode=tile4 taps=0 wall_s=1.848723396 cpu_s=14.263363949 pack_s=0.000000000 matvec_s=1.543720368 checksum=-2.20503497
+peak_rss_kib=2112564

@@ -1,0 +1,39 @@
+cmpcorr5=0 cmpcorr6=0 cmpprep5=0 cmpsigned=0
+unique_matrices=152 streamed_matrices=202 raw_model_bytes_per_step=1339185296 old_unique_packed_bytes=1040662016 new_unique_packed_bytes=1040662016 pack_old_s=0.804706 pack_new_s=0.662694
+parity width=1 checked=606241 byte_mismatches=0 max_abs=0
+stream width=1 trial=0 mode=base-stream wall_s=0.043323153 cpu_s=0.351337719 useful_weight_GB_s=30.912 checksum=46.541456
+stream width=1 trial=1 mode=mask-interleaved wall_s=0.046885132 cpu_s=0.382377374 useful_weight_GB_s=28.563 checksum=46.541456
+stream width=1 trial=2 mode=mask-interleaved wall_s=0.046013823 cpu_s=0.354737418 useful_weight_GB_s=29.104 checksum=46.541456
+stream width=1 trial=3 mode=base-stream wall_s=0.050562231 cpu_s=0.409773213 useful_weight_GB_s=26.486 checksum=46.541456
+stream width=1 trial=4 mode=base-stream wall_s=0.046845218 cpu_s=0.380920885 useful_weight_GB_s=28.587 checksum=46.541456
+stream width=1 trial=5 mode=mask-interleaved wall_s=0.042856944 cpu_s=0.347772264 useful_weight_GB_s=31.248 checksum=46.541456
+stream width=1 trial=6 mode=mask-interleaved wall_s=0.052379297 cpu_s=0.416167787 useful_weight_GB_s=25.567 checksum=46.541456
+stream width=1 trial=7 mode=base-stream wall_s=0.044067808 cpu_s=0.346226946 useful_weight_GB_s=30.389 checksum=46.541456
+parity width=2 checked=1212482 byte_mismatches=0 max_abs=0
+stream width=2 trial=0 mode=base-stream wall_s=0.052239242 cpu_s=0.414197498 useful_weight_GB_s=25.636 checksum=45.7491568
+stream width=2 trial=1 mode=mask-interleaved wall_s=0.063851354 cpu_s=0.511502109 useful_weight_GB_s=20.973 checksum=45.7491568
+stream width=2 trial=2 mode=mask-interleaved wall_s=0.056025657 cpu_s=0.447455265 useful_weight_GB_s=23.903 checksum=45.7491568
+stream width=2 trial=3 mode=base-stream wall_s=0.053615944 cpu_s=0.419870067 useful_weight_GB_s=24.977 checksum=45.7491568
+stream width=2 trial=4 mode=base-stream wall_s=0.057978473 cpu_s=0.474220399 useful_weight_GB_s=23.098 checksum=45.7491568
+stream width=2 trial=5 mode=mask-interleaved wall_s=0.047792119 cpu_s=0.383506999 useful_weight_GB_s=28.021 checksum=45.7491568
+stream width=2 trial=6 mode=mask-interleaved wall_s=0.056727967 cpu_s=0.446020245 useful_weight_GB_s=23.607 checksum=45.7491568
+stream width=2 trial=7 mode=base-stream wall_s=0.050346105 cpu_s=0.377711024 useful_weight_GB_s=26.600 checksum=45.7491568
+parity width=3 checked=1818723 byte_mismatches=0 max_abs=0
+stream width=3 trial=0 mode=base-stream wall_s=0.055638154 cpu_s=0.447751954 useful_weight_GB_s=24.070 checksum=44.1004824
+stream width=3 trial=1 mode=mask-interleaved wall_s=0.053949540 cpu_s=0.412018012 useful_weight_GB_s=24.823 checksum=44.1004824
+stream width=3 trial=2 mode=mask-interleaved wall_s=0.059676711 cpu_s=0.479495048 useful_weight_GB_s=22.441 checksum=44.1004824
+stream width=3 trial=3 mode=base-stream wall_s=0.054886312 cpu_s=0.448086578 useful_weight_GB_s=24.399 checksum=44.1004824
+stream width=3 trial=4 mode=base-stream wall_s=0.051872248 cpu_s=0.413882036 useful_weight_GB_s=25.817 checksum=44.1004824
+stream width=3 trial=5 mode=mask-interleaved wall_s=0.051933356 cpu_s=0.415987135 useful_weight_GB_s=25.787 checksum=44.1004824
+stream width=3 trial=6 mode=mask-interleaved wall_s=0.063264377 cpu_s=0.508193748 useful_weight_GB_s=21.168 checksum=44.1004824
+stream width=3 trial=7 mode=base-stream wall_s=0.056137008 cpu_s=0.447835295 useful_weight_GB_s=23.856 checksum=44.1004824
+parity width=5 checked=3031205 byte_mismatches=0 max_abs=0
+stream width=5 trial=0 mode=base-stream wall_s=0.181959571 cpu_s=1.466789812 useful_weight_GB_s=7.360 checksum=39.0992966
+stream width=5 trial=1 mode=mask-interleaved wall_s=0.230021613 cpu_s=1.820966201 useful_weight_GB_s=5.822 checksum=39.0992966
+stream width=5 trial=2 mode=mask-interleaved wall_s=0.057904589 cpu_s=0.477574042 useful_weight_GB_s=23.127 checksum=39.0992966
+stream width=5 trial=3 mode=base-stream wall_s=0.126536744 cpu_s=0.979301175 useful_weight_GB_s=10.583 checksum=39.0992966
+stream width=5 trial=4 mode=base-stream wall_s=0.073381505 cpu_s=0.603402081 useful_weight_GB_s=18.250 checksum=39.0992966
+stream width=5 trial=5 mode=mask-interleaved wall_s=0.080205041 cpu_s=0.637506994 useful_weight_GB_s=16.697 checksum=39.0992966
+stream width=5 trial=6 mode=mask-interleaved wall_s=0.068790876 cpu_s=0.544472995 useful_weight_GB_s=19.467 checksum=39.0992966
+stream width=5 trial=7 mode=base-stream wall_s=0.068298519 cpu_s=0.543384896 useful_weight_GB_s=19.608 checksum=39.0992966
+peak_rss_kib=3037524
