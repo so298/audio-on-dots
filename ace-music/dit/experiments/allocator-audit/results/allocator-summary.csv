@@ -1,0 +1,7 @@
+mode,allocator,pairs,wall_median_s,cpu_median_s
+allocator-zero,std,7,0.022471786,0.02247036
+allocator-zero,guarded,7,0.075700033,0.075688527
+allocator-zero,startup,7,0.022824857,0.022822955
+allocator-nozero,std,7,0.022683213,0.022682046
+allocator-nozero,guarded,7,0.084209593,0.084186624
+allocator-nozero,startup,7,0.011645714,0.011643541

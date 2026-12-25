@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="340" viewBox="0 0 920 340">
+<rect width="920" height="340" fill="#101b29"/>
+<g font-family="system-ui,sans-serif" fill="#edf2f8">
+<text x="28" y="36" font-size="22" font-weight="700">Exact Q5 FFN producer fusion</text>
+<text x="28" y="59" font-size="13" fill="#a9bdce">Paired speed ratios • local actual weights and complete native velocity</text>
+<path d="M510 82 V274" stroke="#a9bdce" stroke-dasharray="3 4"/><text x="510" y="291" text-anchor="middle" font-size="12">1×</text>
+<text x="28" y="103" font-size="13">Layer 10 · T930 · Q5</text>
+<line x1="310" y1="99" x2="710" y2="99" stroke="#344357"/>
+<circle cx="571.6953720538822" cy="94" r="6" fill="#61caa6"/>
+<circle cx="640.4081569499192" cy="106" r="5" fill="#7295cf"/>
+<text x="865" y="103" text-anchor="end" font-size="13">1.123× CPU / 1.261× wall</text>
+<text x="28" y="143" font-size="13">Layer 0 · T930 · Q6</text>
+<line x1="310" y1="139" x2="710" y2="139" stroke="#344357"/>
+<circle cx="590.4836270324663" cy="134" r="6" fill="#61caa6"/>
+<circle cx="614.4926804925437" cy="146" r="5" fill="#7295cf"/>
+<text x="865" y="143" text-anchor="end" font-size="13">1.161× CPU / 1.209× wall</text>
+<text x="28" y="183" font-size="13">Layer 10 · T49 · Q5</text>
+<line x1="310" y1="179" x2="710" y2="179" stroke="#344357"/>
+<circle cx="630.3599757835364" cy="174" r="6" fill="#61caa6"/>
+<circle cx="536.1259078042588" cy="186" r="5" fill="#7295cf"/>
+<text x="865" y="183" text-anchor="end" font-size="13">1.241× CPU / 1.052× wall</text>
+<text x="28" y="223" font-size="13">Layer 0 · T49 · Q6</text>
+<line x1="310" y1="219" x2="710" y2="219" stroke="#344357"/>
+<circle cx="511.18287411760275" cy="214" r="6" fill="#61caa6"/>
+<circle cx="490.5860028597325" cy="226" r="5" fill="#7295cf"/>
+<text x="865" y="223" text-anchor="end" font-size="13">1.002× CPU / 0.961× wall</text>
+<text x="28" y="263" font-size="13">Whole T750/P166/L12</text>
+<line x1="310" y1="259" x2="710" y2="259" stroke="#344357"/>
+<circle cx="524.8110689221528" cy="254" r="6" fill="#61caa6"/>
+<circle cx="495.11439124717305" cy="266" r="5" fill="#7295cf"/>
+<text x="865" y="263" text-anchor="end" font-size="13">1.030× CPU / 0.970× wall</text>
+<text x="28" y="318" font-size="12" fill="#a9bdce">All outputs bit-exact. Green=CPU, blue=wall. Whole-stage wall result inconclusive.</text>
+</g></svg>

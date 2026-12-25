@@ -1,0 +1,5 @@
+q5ffn-bench.cpp: In function ‘int main(int, char**)’:
+q5ffn-bench.cpp:24:39: error: ‘cpu_s’ was not declared in this scope; did you mean ‘cpu’?
+   24 |        int v=(i+r)%2;double a=now(),c=cpu_s();V y=run(v);
+      |                                       ^~~~~
+      |                                       cpu

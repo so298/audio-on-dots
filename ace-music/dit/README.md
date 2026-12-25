@@ -75,3 +75,5 @@ Separate experimental hybrid: fused Q5 SwiGLU gate/up, token-lane Q6, cache bloc
 [Phase 3 exact SIMD pack and graph ablations](experiments/ultra3/README.md) — setup/cold gains, warm throughput effectively flat.
 
 [Phase 4 exact write-first allocator/pool and graph fusion](experiments/ultra4/README.md) — poison audit passed, no robust warm gain.
+
+[Phase 5 exploratory Q5-down FFN producer](experiments/ultra5-q5ffn/README.md) — exact local and whole-model A/B, CPU 1.03× but wall uncertain; not E2E default. [Allocator audit](experiments/allocator-audit/README.md) isolates default-construction guard overhead in a synthetic benchmark.

@@ -140,6 +140,10 @@ Packed KPanel/WB bytes exact. Same-steal fresh pair: cold velocity 8.286→7.312
 
 NaN-poison exactness passed. Fresh phase4 graph/allocator changes regressed warm time, same-model graph-only ablation neutral. Keep phase3 as fallback; [source and all negative data](../dit/experiments/ultra4/README.md).
 
+### DiT — phase 5 Q5 down-feed and allocator audit
+
+[Exact Q5 FFN producer experiments](../dit/experiments/ultra5-q5ffn/README.md); whole-model alternating CPU ratio 1.030×, wall 0.970×. [Allocator microbenchmark](../dit/experiments/allocator-audit/README.md) shows local-static environment flag overhead and startup-global fix; synthetic, not whole-velocity causality. The exploratory phase 4 allocator build is not promoted into production.
+
 ## VM CPU entitlement and scaling
 
 ![Guest-observed CPU scaling and steal time](figures/cpu-scaling.svg)
