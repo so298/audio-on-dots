@@ -144,6 +144,10 @@ NaN-poison exactness passed. Fresh phase4 graph/allocator changes regressed warm
 
 [Exact Q5 FFN producer experiments](../dit/experiments/ultra5-q5ffn/README.md); whole-model alternating CPU ratio 1.030×, wall 0.970×. [Allocator microbenchmark](../dit/experiments/allocator-audit/README.md) shows local-static environment flag overhead and startup-global fix; synthetic, not whole-velocity causality. The exploratory phase 4 allocator build is not promoted into production.
 
+### DiT — THP packed-weight experiment
+
+[Actual page-fault, CPU and wall measurements](../dit/experiments/ultra5-thp/README.md): all output arrays exact, minor faults −28.6% across both paired runs, system CPU median −23.1%, no demonstrated robust wall speedup. Optional hint only.
+
 ## VM CPU entitlement and scaling
 
 ![Guest-observed CPU scaling and steal time](figures/cpu-scaling.svg)
@@ -175,6 +179,12 @@ Same native-fast decoder, exact float PCM across workers. 8 s process medians 26
 ## VAE exact v2 — spatial striping, direct packing and THP arena
 
 [Complete source, timings, quality and page-fault comparisons, and figures](../benchmarks/vae-exact-v2/README.md). 30 s 62.72 s / 1.954 GiB, exactly the same 383/16 PCM; minor faults 0.216M, system CPU 3.10 s. Separate 8s/30s measurements; file-backed RSS reduction distinguished from activation arena.
+
+## VAE — optional F(4,3) Winograd
+
+![Winograd work and quality comparison](../benchmarks/vae-winograd-v2/f4-30s.svg)
+
+[Optional patch, transform counts and PCM quality](../benchmarks/vae-winograd-v2/README.md). 30 s F4 69.30 s / 3.04 GiB, exact V2 62.72 s / 1.95 GiB; VM steal differs, process CPU similar. F4 max 1 PCM16 LSB vs exact V2 at same partition, no bitwise match; no speed default.
 
 ## Reproduce
 

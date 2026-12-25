@@ -79,3 +79,5 @@ Separate experimental hybrid: fused Q5 SwiGLU gate/up, token-lane Q6, cache bloc
 [Phase 5 exploratory Q5-down FFN producer](experiments/ultra5-q5ffn/README.md) — exact local and whole-model A/B, CPU 1.03× but wall uncertain; not E2E default. [Allocator audit](experiments/allocator-audit/README.md) isolates default-construction guard overhead in a synthetic benchmark.
 
 [Strict5 minimal source and exact A/B](experiments/ultra5-strict/README.md) — original std::vector allocation with optional Q5 fusion; neutral, keep fusion off in strict E2E.
+
+[THP on packed weights](experiments/ultra5-thp/README.md) — exact ABBA, faults −28.6%, system CPU −23.1%, no robust wall speedup.

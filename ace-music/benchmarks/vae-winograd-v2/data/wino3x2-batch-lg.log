@@ -1,0 +1,13 @@
+wino matmul dims=12x1898x256x512 impl=brg_matmul:avx512_core scratch=5248
+wino profile cap=1898 batch=1 setup=0.003540 input=0.022655 products=0.184161 output=0.029390
+wino profile cap=1898 batch=1 setup=0.000000 input=0.010924 products=0.173074 output=0.064415
+wino profile cap=1898 batch=1 setup=0.000000 input=0.009749 products=0.180437 output=0.026203
+direct setup=0.010222 impl=brg_conv_fwd:avx512_core
+direct rep=0 sec=0.297164
+direct rep=1 sec=0.308566
+direct rep=2 sec=0.332806
+wino transform_weights=0.004910
+wino rep=0 sec=0.244582
+wino rep=1 sec=0.262909
+wino rep=2 sec=0.233714
+compare n=50429952 snr_db=121.130038 maxabs=3.57627869e-07

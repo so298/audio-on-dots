@@ -1,0 +1,120 @@
+threads=8 chunk=200 overlap=16 math=strict
+bottleneck_block.shortcut 200 x 1 -> 8192  0.005188s [brgconv_1x1:avx512_core]
+bottleneck_block.conv1 200 x 1 -> 8192  0.004618s [brgconv_1x1:avx512_core]
+bottleneck_block.conv2 200 x 1 -> 8192  0.070237s [brgconv_1x1:avx512_core]
+pre_split_block.projection 200 x 8 -> 2048  0.018523s [brgconv_1x1:avx512_core]
+pre_split_block.conv1 200 x 8 -> 2048  0.213238s [brg_conv_fwd:avx512_core]
+pre_split_block.transposed_conv 200 x 8 -> 2048  0.341715s [brg_conv_fwd:avx512_core]
+block pre_split_block      -> 200x8x2048  0.956s [inplace phase]
+decoder_stream.0.projection 200 x 8 -> 1024  0.006047s [brgconv_1x1:avx512_core]
+decoder_stream.0.conv1 200 x 8 -> 1024  0.067202s [brg_conv_fwd:avx512_core]
+decoder_stream.0.transposed_conv 200 x 8 -> 4096  0.100681s [brg_conv_fwd:avx512_core]
+block decoder_stream.0     -> 400x16x1024  0.492s
+decoder_stream.1.projection 400 x 16 -> 512  0.011655s [brgconv_1x1:avx512_core]
+decoder_stream.1.conv1 400 x 16 -> 512  0.131699s [brg_conv_fwd:avx512_core]
+decoder_stream.1.transposed_conv 400 x 16 -> 2048  0.118035s [brg_conv_fwd:avx512_core]
+block decoder_stream.1     -> 800x32x512  0.332s
+decoder_stream.2.projection 800 x 32 -> 512  0.038560s [brgconv_1x1:avx512_core]
+decoder_stream.2.conv1 800 x 32 -> 512  0.235991s [brg_conv_fwd:avx512_core]
+decoder_stream.2.transposed_conv 800 x 32 -> 1024  0.328545s [brg_conv_fwd:avx512_core]
+block decoder_stream.2     -> 800x64x512  0.663s [inplace phase]
+decoder_stream.3.projection 800 x 64 -> 512  0.054649s [brgconv_1x1:avx512_core]
+decoder_stream.3.conv1 800 x 64 -> 512  0.463996s [brg_conv_fwd:avx512_core]
+decoder_stream.3.transposed_conv 800 x 64 -> 1024  0.674868s [brg_conv_fwd:avx512_core]
+block decoder_stream.3     -> 800x128x512  1.293s [inplace phase]
+tail first=4 input_time=800 max_rows=512 halo=9 rows=409 stripes=2
+decoder_stream.4.projection 409 x 128 -> 256  0.029458s [brgconv_1x1:avx512_core]
+decoder_stream.4.conv1 409 x 128 -> 256  0.241020s [brg_conv_fwd:avx512_core]
+decoder_stream.4.transposed_conv 409 x 128 -> 1024  0.303589s [brg_conv_fwd:avx512_core]
+block decoder_stream.4     -> 409x512x256  0.654s [inplace phase]
+decoder_stream.5.projection 409 x 512 -> 256  0.120831s [brgconv_1x1:avx512_core]
+wino matmul dims=36x508x256x256 impl=brg_matmul:avx512_core scratch=5248
+f4 profile cap=508 setup=0.007998 transform=0.041207 matmul=0.198578 output=0.105144
+decoder_stream.5.conv1 409 x 512 -> 256  0.353033s [wino_f4]
+wino matmul dims=18x510x256x512 impl=brg_matmul:avx512_core scratch=5248
+f4 profile cap=510 setup=0.002392 transform=0.032575 matmul=0.296709 output=0.240653
+decoder_stream.5.transposed_conv 409 x 512 -> 512  0.572892s [wino_f4]
+block decoder_stream.5     -> 409x1024x256  1.224s [inplace phase]
+decoder_stream.6.projection 409 x 1024 -> 128  0.075709s [brgconv_1x1:avx512_core]
+wino matmul dims=36x508x256x128 impl=brg_matmul:avx512_core scratch=5248
+f4 profile cap=508 setup=0.005301 transform=0.055965 matmul=0.148559 output=0.077527
+decoder_stream.6.conv1 409 x 1024 -> 128  0.287672s [wino_f4]
+wino matmul dims=18x509x128x256 impl=brg_matmul:avx512_core scratch=5248
+f4 profile cap=509 setup=0.000941 transform=0.060828 matmul=0.172666 output=0.160880
+decoder_stream.6.transposed_conv 409 x 1024 -> 256  0.395414s [wino_f4]
+block decoder_stream.6     -> 409x2048x128  0.890s [inplace phase]
+output_conv 409 x 2048 -> 2  0.081379s [direct_avx512]
+tail span [0,409) -> committed [0,400)
+decoder_stream.4.projection 409 x 128 -> 256  0.039790s [brgconv_1x1:avx512_core]
+decoder_stream.4.conv1 409 x 128 -> 256  0.245770s [brg_conv_fwd:avx512_core]
+decoder_stream.4.transposed_conv 409 x 128 -> 1024  0.334979s [brg_conv_fwd:avx512_core]
+block decoder_stream.4     -> 409x512x256  0.669s [inplace phase]
+decoder_stream.5.projection 409 x 512 -> 256  0.081214s [brgconv_1x1:avx512_core]
+f4 profile cap=508 setup=0.000001 transform=0.056387 matmul=0.224903 output=0.065934
+decoder_stream.5.conv1 409 x 512 -> 256  0.347331s [wino_f4]
+f4 profile cap=510 setup=0.000001 transform=0.065699 matmul=0.276132 output=0.173887
+decoder_stream.5.transposed_conv 409 x 512 -> 512  0.515815s [wino_f4]
+block decoder_stream.5     -> 409x1024x256  1.084s [inplace phase]
+decoder_stream.6.projection 409 x 1024 -> 128  0.090206s [brgconv_1x1:avx512_core]
+f4 profile cap=508 setup=0.000000 transform=0.042807 matmul=0.148750 output=0.053091
+decoder_stream.6.conv1 409 x 1024 -> 128  0.244755s [wino_f4]
+f4 profile cap=509 setup=0.000000 transform=0.018391 matmul=0.158440 output=0.146178
+decoder_stream.6.transposed_conv 409 x 1024 -> 256  0.323122s [wino_f4]
+block decoder_stream.6     -> 409x2048x128  0.779s [inplace phase]
+output_conv 409 x 2048 -> 2  0.326143s [direct_avx512]
+tail span [391,800) -> committed [400,800)
+decoder_stream.0.projection 200 x 8 -> 1024  0.006589s [brgconv_1x1:avx512_core]
+decoder_stream.0.conv1 200 x 8 -> 1024  0.080371s [brg_conv_fwd:avx512_core]
+decoder_stream.0.transposed_conv 200 x 8 -> 4096  0.161474s [brg_conv_fwd:avx512_core]
+block decoder_stream.0     -> 400x16x1024  0.254s
+decoder_stream.1.projection 400 x 16 -> 512  0.015158s [brgconv_1x1:avx512_core]
+decoder_stream.1.conv1 400 x 16 -> 512  0.150109s [brg_conv_fwd:avx512_core]
+decoder_stream.1.transposed_conv 400 x 16 -> 2048  0.285503s [brg_conv_fwd:avx512_core]
+block decoder_stream.1     -> 800x32x512  0.476s
+decoder_stream.2.projection 800 x 32 -> 512  0.104999s [brgconv_1x1:avx512_core]
+decoder_stream.2.conv1 800 x 32 -> 512  0.442960s [brg_conv_fwd:avx512_core]
+decoder_stream.2.transposed_conv 800 x 32 -> 1024  0.355123s [brg_conv_fwd:avx512_core]
+block decoder_stream.2     -> 800x64x512  0.947s [inplace phase]
+decoder_stream.3.projection 800 x 64 -> 512  0.059325s [brgconv_1x1:avx512_core]
+decoder_stream.3.conv1 800 x 64 -> 512  0.580785s [brg_conv_fwd:avx512_core]
+decoder_stream.3.transposed_conv 800 x 64 -> 1024  0.653224s [brg_conv_fwd:avx512_core]
+block decoder_stream.3     -> 800x128x512  1.363s [inplace phase]
+tail first=4 input_time=800 max_rows=512 halo=9 rows=409 stripes=2
+decoder_stream.4.projection 409 x 128 -> 256  0.027445s [brgconv_1x1:avx512_core]
+decoder_stream.4.conv1 409 x 128 -> 256  0.248489s [brg_conv_fwd:avx512_core]
+decoder_stream.4.transposed_conv 409 x 128 -> 1024  0.336855s [brg_conv_fwd:avx512_core]
+block decoder_stream.4     -> 409x512x256  0.661s [inplace phase]
+decoder_stream.5.projection 409 x 512 -> 256  0.101034s [brgconv_1x1:avx512_core]
+f4 profile cap=508 setup=0.000001 transform=0.057084 matmul=0.166772 output=0.111960
+decoder_stream.5.conv1 409 x 512 -> 256  0.336077s [wino_f4]
+f4 profile cap=510 setup=0.000001 transform=0.075651 matmul=0.445112 output=0.353114
+decoder_stream.5.transposed_conv 409 x 512 -> 512  0.874171s [wino_f4]
+block decoder_stream.5     -> 409x1024x256  1.425s [inplace phase]
+decoder_stream.6.projection 409 x 1024 -> 128  0.088184s [brgconv_1x1:avx512_core]
+f4 profile cap=508 setup=0.000000 transform=0.049910 matmul=0.137383 output=0.067117
+decoder_stream.6.conv1 409 x 1024 -> 128  0.254506s [wino_f4]
+f4 profile cap=509 setup=0.000001 transform=0.073514 matmul=0.446438 output=0.484828
+decoder_stream.6.transposed_conv 409 x 1024 -> 256  1.020479s [wino_f4]
+block decoder_stream.6     -> 409x2048x128  1.658s [inplace phase]
+output_conv 409 x 2048 -> 2  0.256967s [direct_avx512]
+tail span [0,409) -> committed [0,400)
+decoder_stream.4.projection 409 x 128 -> 256  0.034866s [brgconv_1x1:avx512_core]
+decoder_stream.4.conv1 409 x 128 -> 256  0.357278s [brg_conv_fwd:avx512_core]
+decoder_stream.4.transposed_conv 409 x 128 -> 1024  0.504220s [brg_conv_fwd:avx512_core]
+block decoder_stream.4     -> 409x512x256  1.006s [inplace phase]
+decoder_stream.5.projection 409 x 512 -> 256  0.065283s [brgconv_1x1:avx512_core]
+f4 profile cap=508 setup=0.000000 transform=0.040248 matmul=0.145074 output=0.088869
+decoder_stream.5.conv1 409 x 512 -> 256  0.274356s [wino_f4]
+f4 profile cap=510 setup=0.000001 transform=0.026174 matmul=0.249305 output=0.174355
+decoder_stream.5.transposed_conv 409 x 512 -> 512  0.449930s [wino_f4]
+block decoder_stream.5     -> 409x1024x256  0.898s [inplace phase]
+decoder_stream.6.projection 409 x 1024 -> 128  0.068179s [brgconv_1x1:avx512_core]
+f4 profile cap=508 setup=0.000000 transform=0.048454 matmul=0.135210 output=0.043272
+decoder_stream.6.conv1 409 x 1024 -> 128  0.227042s [wino_f4]
+f4 profile cap=509 setup=0.000001 transform=0.024781 matmul=0.140003 output=0.070686
+decoder_stream.6.transposed_conv 409 x 1024 -> 256  0.235584s [wino_f4]
+block decoder_stream.6     -> 409x2048x128  0.659s [inplace phase]
+output_conv 409 x 2048 -> 2  0.085146s [direct_avx512]
+tail span [391,800) -> committed [400,800)
+pass=0 frames=200 wall=20.166169 prepare=1.457371 conv=16.637278 other=2.071520
+total=20.171027 maxrss_kib=2632464

@@ -1,0 +1,8 @@
+prompt 0.902003s
+lyrics 0.343212s
+window prep 0.0599315s
+native velocity 0 wall 7.12285s mat 4.92836s calls 191 cpu 34.5018s
+native velocity 1 wall 4.62627s mat 3.18484s calls 191 cpu 28.6602s
+native velocity 2 wall 4.04833s mat 2.79041s calls 191 cpu 27.6601s
+thp enabled=0 calls=0 attempted_bytes=0 advised_bytes=0 errors=0 smaps_ok=1 rss_kib=3641960 anon_huge_kib=0 shmem_pmd_kib=0 minor_faults=1168527 major_faults=51 sys_cpu_s=8.443379
+load 0.00131277 peak_rss_kib 3707860

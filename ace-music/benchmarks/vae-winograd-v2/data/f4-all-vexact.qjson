@@ -1,0 +1,18 @@
+{
+  "reference": "arena-huge8.f32",
+  "candidate": "f4-arena-all8.f32",
+  "channels": 2,
+  "hz": 48000,
+  "pcm16": {
+    "n": 768000,
+    "differing": 6279,
+    "max_lsb": 1,
+    "rmse_lsb": 0.0904200268192838,
+    "snr_db": 96.45662798734381,
+    "snr_status": "finite"
+  },
+  "pcm16_bitwise_equal": false,
+  "f32_bitwise_equal": false,
+  "f32_max_abs": 4.202127456665039e-06,
+  "seams": []
+}

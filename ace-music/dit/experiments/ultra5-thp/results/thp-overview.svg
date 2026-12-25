@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="380" viewBox="0 0 920 380">
+<rect width="920" height="380" fill="#101b29"/>
+<g font-family="system-ui,sans-serif" fill="#edf2f8">
+<text x="28" y="36" font-size="22" font-weight="700">THP packed weights: fewer faults, near-flat latency</text>
+<text x="28" y="60" font-size="13" fill="#a9bdce">Exact fixed diagnostic • two fresh ABBA pairs • normalized median (lower is better)</text>
+<text x="28" y="105" font-size="13">Minor page faults</text>
+<rect x="230" y="91" width="330" height="14" rx="3" fill="#7288b4"/>
+<rect x="230" y="108" width="235.76673271851345" height="14" rx="3" fill="#64c9a6"/>
+<text x="590" y="111" font-size="13">1,168,526 → 834,848</text>
+<text x="28" y="153" font-size="13">System CPU</text>
+<rect x="230" y="139" width="330" height="14" rx="3" fill="#7288b4"/>
+<rect x="230" y="156" width="253.88898857159705" height="14" rx="3" fill="#64c9a6"/>
+<text x="590" y="159" font-size="13">7.276s → 5.598s</text>
+<text x="28" y="201" font-size="13">Cold velocity wall</text>
+<rect x="230" y="187" width="330" height="14" rx="3" fill="#7288b4"/>
+<rect x="230" y="204" width="318.8528930322222" height="14" rx="3" fill="#64c9a6"/>
+<text x="590" y="207" font-size="13">7.065s → 6.827s</text>
+<text x="28" y="249" font-size="13">Warm velocity wall</text>
+<rect x="230" y="235" width="330" height="14" rx="3" fill="#7288b4"/>
+<rect x="230" y="252" width="323.4374006828375" height="14" rx="3" fill="#64c9a6"/>
+<text x="590" y="255" font-size="13">4.035s → 3.955s</text>
+<text x="28" y="297" font-size="13">Full process wall</text>
+<rect x="230" y="283" width="330" height="14" rx="3" fill="#7288b4"/>
+<rect x="230" y="300" width="328.8043482808451" height="14" rx="3" fill="#64c9a6"/>
+<text x="590" y="303" font-size="13">16.517s → 16.457s</text>
+<rect x="230" y="338" width="15" height="12" fill="#7288b4"/><text x="253" y="349" font-size="13">THP off</text>
+<rect x="355" y="338" width="15" height="12" fill="#64c9a6"/><text x="378" y="349" font-size="13">THP on</text>
+<text x="28" y="370" font-size="12" fill="#a9bdce">0 → 0.85–0.87 GiB actual anonymous huge pages; same ~3.536 GiB peak RSS, all exact.</text>
+</g></svg>

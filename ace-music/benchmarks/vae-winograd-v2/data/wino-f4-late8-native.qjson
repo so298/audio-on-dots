@@ -1,0 +1,18 @@
+{
+  "reference": "time8-a.f32",
+  "candidate": "wino-f4-late8.f32",
+  "channels": 2,
+  "hz": 48000,
+  "pcm16": {
+    "n": 768000,
+    "differing": 2920,
+    "max_lsb": 1,
+    "rmse_lsb": 0.06166103577895309,
+    "snr_db": 99.78170430344312,
+    "snr_status": "finite"
+  },
+  "pcm16_bitwise_equal": false,
+  "f32_bitwise_equal": false,
+  "f32_max_abs": 1.3113021850585938e-06,
+  "seams": []
+}

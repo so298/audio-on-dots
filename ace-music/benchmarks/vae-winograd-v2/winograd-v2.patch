@@ -1,0 +1,459 @@
+--- a/ace-music/native/native.cpp
++++ b/ace-music/native/native.cpp
+@@ -123,6 +123,8 @@
+ };
+ #ifdef NATIVE_FAST
+ #include "spectral_head.hpp"
++#include "wino_batch.hpp"
++#include "wino_f4.hpp"
+ #endif
+ struct PackedWeightCache {
+     map<string, vector<pair<MD, memory>>> entries;
+@@ -290,6 +292,10 @@
+     stream s{e};
+     PackedWeightCache weight_cache;
+     map<string, unique_ptr<Conv>> ops;
++#ifdef NATIVE_FAST
++    map<string, unique_ptr<Wino>> winos;
++    map<string, unique_ptr<WinoF4>> wino4;
++#endif
+     double prep = 0, convt = 0, other = 0;
+     bool detail = getenv("PROFILE_OPS");
+     bool eagerFree = getenv("EVICT_W") != nullptr;
+@@ -515,6 +521,43 @@
+             }
+             if (mode && string(mode) != "onednn")
+                 throw runtime_error("NATIVE_HEAD must be direct or onednn");
++        }
++#endif
++#ifdef NATIVE_FAST
++        const char *wmode = getenv("NATIVE_WINO_BATCH");
++        const char *pmode = getenv("NATIVE_WINO_PHASE");
++        const bool wuse = wmode && key.rfind("decoder_stream.", 0) == 0 && key.find(".conv1") != string::npos &&
++                          string(wmode).find(key[15]) != string::npos && bank[key + ".weight"].dim[1] == 3;
++        const bool puse = pmode && transp && key.rfind("decoder_stream.", 0) == 0 &&
++                          string(pmode).find(key[15]) != string::npos && bank[key + ".weight"].dim[2] == 3;
++        if (wuse || puse) {
++            const char *f = getenv(puse ? "NATIVE_WINO_PHASE_VARIANT" : "NATIVE_WINO_VARIANT");
++            bool f4 = f && string(f) == "f4";
++            double a = now();
++            Tensor y;
++            if (f4) {
++                auto &wl = wino4[key];
++                if (!wl)
++                    wl = make_unique<WinoF4>(bank[key + ".weight"], puse);
++                prep += now() - a;
++                a = now();
++                y = wl->run(x, puse ? nullptr : bank[bias].ptr);
++            } else {
++                auto &wl = winos[key];
++                if (!wl)
++                    wl = make_unique<Wino>(bank[key + ".weight"], puse);
++                prep += now() - a;
++                a = now();
++                y = wl->run(x, puse ? nullptr : bank[bias].ptr);
++            }
++            if (!puse && y.f == x.f)
++                y.set_freq(x.f_begin, x.f_total);
++            double t = now() - a;
++            convt += t;
++            if (detail)
++                fprintf(stderr, "%s %d x %d -> %d  %.6fs [wino_%s]\n", key.c_str(), x.t, x.f, y.c, t,
++                        f4 ? "f4" : "f2");
++            return y;
+         }
+ #endif
+         auto id = key + "@" + to_string(x.t) + ":" + to_string(x.f);
+--- a/ace-music/native/Makefile
++++ b/ace-music/native/Makefile
+@@ -5,5 +5,5 @@
+ native: native.cpp compact_phase.hpp pack_direct.hpp istft_parallel.hpp vendor/istft.h
+ 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=gnu++17 -fopenmp $< $(DNNL_LIB) -o $@
+ # Linux glibc x86-64, AVX-512F/FMA required. Do not use on hosts without AVX-512.
+-native-fast: native.cpp compact_phase.hpp pack_direct.hpp tensor_pool.hpp tensor_arena.hpp istft_parallel.hpp cpu_fast.h spectral_head.hpp vendor/istft.h
++native-fast: native.cpp wino_batch.hpp wino_f4.hpp compact_phase.hpp pack_direct.hpp tensor_pool.hpp tensor_arena.hpp istft_parallel.hpp cpu_fast.h spectral_head.hpp vendor/istft.h
+ 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=gnu++17 -fopenmp -mavx512f -mfma -DNATIVE_FAST $< $(DNNL_LIB) -lmvec -o $@
+--- /dev/null
++++ b/ace-music/native/wino_batch.hpp
+@@ -0,0 +1,203 @@
++#pragma once
++// F(2x2,3x3) Winograd correlation. Each 2x2 output tile is produced by 16
++// channel-matrix products instead of 36. Strict FP32 transformations and SGEMM
++// change addition order; confidence requires waveform validation vs baseline.
++struct Wino {
++    int ic, oc, domain_w, sf, nc;
++    V u;
++    engine e{engine::kind::cpu, 0};
++    stream stream_{e};
++    struct Packed {
++        matmul::primitive_desc pd;
++        matmul op;
++        memory w, scratch;
++        Packed(engine &e, stream &s, int p, int n, int ic, int oc, V &u, bool plain) {
++            MD a({p, n, ic}, DT::f32, Tag::abc), b({p, ic, oc}, DT::f32, plain ? Tag::abc : Tag::any),
++                c({p, n, oc}, DT::f32, Tag::abc);
++            primitive_attr attr;
++            attr.set_fpmath_mode(fpmath_mode::strict);
++            attr.set_scratchpad_mode(scratchpad_mode::user);
++            pd = matmul::primitive_desc(e, a, b, c, attr);
++            op = matmul(pd);
++            w = memory(pd.weights_desc(), e);
++            memory wb(MD({p, ic, oc}, DT::f32, Tag::abc), e, u.data());
++            reorder(wb, w).execute(s, wb, w);
++            s.wait();
++            if (pd.scratchpad_desc().get_size())
++                scratch = memory(pd.scratchpad_desc(), e);
++            fprintf(stderr, "wino matmul dims=%dx%dx%dx%d impl=%s scratch=%zu\n", p, n, ic, oc, pd.impl_info_str(),
++                    pd.scratchpad_desc().get_size());
++        }
++        void run(engine &e, stream &s, float *a, float *y) {
++            memory am(pd.src_desc(), e, a), ym(pd.dst_desc(), e, y);
++            unordered_map<int, memory> args{{DNNL_ARG_SRC, am}, {DNNL_ARG_WEIGHTS, w}, {DNNL_ARG_DST, ym}};
++            if (pd.scratchpad_desc().get_size())
++                args.emplace(DNNL_ARG_SCRATCHPAD, scratch);
++            op.execute(s, args);
++            s.wait();
++        }
++    };
++    map<int, unique_ptr<Packed>> cache;
++
++    explicit Wino(const W &src, bool phase = false)
++        : ic(src.dim[0]), oc(0), domain_w(phase ? 3 : 4), sf(phase ? src.dim[1] / 2 : 1), nc(src.dim.back()) {
++        const int kw = src.dim[1];
++        oc = nc * sf;
++        if (src.dim[2] != 3 || (phase ? (kw % 2 != 0 || kw < 2) : (kw != 3)))
++            throw runtime_error("Winograd shape");
++        u.resize(size_t(4 * domain_w) * ic * oc);
++#pragma omp parallel for
++        for (int i = 0; i < ic; i++)
++            for (int o = 0; o < oc; o++) {
++                float tmp[4][3] = {};
++                for (int j = 0; j < domain_w - 1; j++) {
++                    float g[3];
++                    for (int h = 0; h < 3; h++) {
++                        const int kT = phase ? 2 - h : h, kF = phase ? (o / nc + sf * (1 - j)) : j;
++                        g[h] = (float)(_Float16)src.ptr[(((o % nc) * 3 + kT) * kw + kF) * ic + i];
++                    }
++                    float a = g[0], b = g[1], c = g[2];
++                    tmp[0][j] = a;
++                    tmp[1][j] = .5f * (a + b + c);
++                    tmp[2][j] = .5f * (a - b + c);
++                    tmp[3][j] = c;
++                }
++                for (int h = 0; h < 4; h++) {
++                    float a = tmp[h][0], b = tmp[h][1], c = tmp[h][2];
++                    float z[4] = {a, .5f * (a + b + c), .5f * (a - b + c), c};
++                    if (phase) {
++                        z[1] = a + b;
++                        z[2] = b;
++                    }
++                    for (int j = 0; j < domain_w; j++)
++                        u[((h * domain_w + j) * ic + i) * oc + o] = z[j];
++                }
++            }
++    }
++    Tensor run(const Tensor &x, const float *bias) {
++        if ((ic % 16) || (oc % 16))
++            throw runtime_error("Winograd channels must be multiples of 16");
++        return domain_w == 3 ? run_impl<3>(x, bias) : run_impl<4>(x, bias);
++    }
++    template <int D> Tensor run_impl(const Tensor &x, const float *bias) {
++        const int out_f = x.f + (D == 3), tf = (out_f + 1) / 2, nt = tf * ((x.t + 1) / 2);
++        int tilegroup = 4096;
++        if (const char *s = getenv("NATIVE_WINO_TILES"))
++            tilegroup = max(1, min(32768, stoi(s)));
++        const char *bm = getenv("NATIVE_WINO_BMODE");
++        bool batch = !bm || string(bm) != "sgemm";
++        bool plain = bm && string(bm) == "plain";
++        int groups = (nt + tilegroup - 1) / tilegroup, cap = (nt + groups - 1) / groups;
++        Tensor a(4 * D, cap, ic), m(4 * D, cap, oc), y(x.t, out_f, oc);
++        double tx = 0, mm = 0, ty = 0, t0 = now();
++        Packed *pack = nullptr;
++        if (batch) {
++            auto &pp = cache[cap * 2 + plain];
++            if (!pp)
++                pp = make_unique<Packed>(e, stream_, 4 * D, cap, ic, oc, u, plain);
++            pack = pp.get();
++        }
++        double prepared = now() - t0;
++
++        V zeros(ic, 0.f);
++        for (int start = 0; start < nt; start += cap) {
++            int n = min(cap, nt - start);
++            double t0 = now();
++#pragma omp parallel for schedule(static)
++            for (int v = 0; v < n; v++) {
++                int iy = 2 * ((start + v) / tf) - 1, ix = 2 * ((start + v) % tf) - 1;
++                const float *p[4][4];
++                float *q[4][4];
++                for (int h = 0; h < 4; h++)
++                    for (int k = 0; k < D; k++) {
++                        int yy = iy + h, xx = ix + k;
++                        p[h][k] = (yy >= 0 && yy < x.t && xx >= 0 && xx < x.f) ? x.row(yy, xx) : zeros.data();
++                        q[h][k] = a.row(h * D + k, v);
++                    }
++                for (int i = 0; i < ic; i += 16) {
++                    __m512 z[4][D];
++                    for (int k = 0; k < D; k++) {
++                        __m512 p0 = _mm512_loadu_ps(p[0][k] + i), p1 = _mm512_loadu_ps(p[1][k] + i),
++                               p2 = _mm512_loadu_ps(p[2][k] + i), p3 = _mm512_loadu_ps(p[3][k] + i);
++                        z[0][k] = p0 - p2;
++                        z[1][k] = p1 + p2;
++                        z[2][k] = p2 - p1;
++                        z[3][k] = p1 - p3;
++                    }
++                    for (int h = 0; h < 4; h++) {
++                        if constexpr (D == 3) {
++                            _mm512_storeu_ps(q[h][0] + i, z[h][0] - z[h][1]);
++                            _mm512_storeu_ps(q[h][1] + i, z[h][1]);
++                            _mm512_storeu_ps(q[h][2] + i, z[h][2] - z[h][1]);
++                        } else {
++                            _mm512_storeu_ps(q[h][0] + i, z[h][0] - z[h][2]);
++                            _mm512_storeu_ps(q[h][1] + i, z[h][1] + z[h][2]);
++                            _mm512_storeu_ps(q[h][2] + i, z[h][2] - z[h][1]);
++                            _mm512_storeu_ps(q[h][3] + i, z[h][1] - z[h][3]);
++                        }
++                    }
++                }
++            }
++            if (batch && n < cap) {
++#pragma omp parallel for
++                for (int p = 0; p < 4 * D; p++)
++                    memset(a.row(p, n), 0, (size_t)(cap - n) * ic * 4);
++            }
++            tx += now() - t0;
++            t0 = now();
++            if (batch)
++                pack->run(e, stream_, a.x.data(), m.x.data());
++            else
++                for (int p = 0; p < 4 * D; p++) {
++                    if (dnnl_sgemm('N', 'N', n, oc, ic, 1.f, a.row(p, 0), ic, u.data() + size_t(p) * ic * oc, oc,
++                                   0.f, m.row(p, 0), oc) != dnnl_success)
++                        throw runtime_error("Winograd SGEMM");
++                }
++            mm += now() - t0;
++            t0 = now();
++#pragma omp parallel for schedule(static)
++            for (int v = 0; v < n; v++) {
++                int yy = 2 * ((start + v) / tf), xx = 2 * ((start + v) % tf);
++                const float *p[4][4];
++                for (int h = 0; h < 4; h++)
++                    for (int j = 0; j < D; j++)
++                        p[h][j] = m.row(h * D + j, v);
++                float *o00 = y.row(yy, xx);
++                float *o01 = (xx + 1 < out_f) ? y.row(yy, xx + 1) : nullptr;
++                float *o10 = (yy + 1 < x.t) ? y.row(yy + 1, xx) : nullptr;
++                float *o11 = (xx + 1 < out_f && yy + 1 < x.t) ? y.row(yy + 1, xx + 1) : nullptr;
++                for (int i = 0; i < oc; i += 16) {
++                    __m512 z[2][D];
++                    for (int j = 0; j < D; j++) {
++                        __m512 r1 = _mm512_loadu_ps(p[1][j] + i), r2 = _mm512_loadu_ps(p[2][j] + i);
++                        z[0][j] = _mm512_loadu_ps(p[0][j] + i) + r1 + r2;
++                        z[1][j] = r1 - r2 - _mm512_loadu_ps(p[3][j] + i);
++                    }
++                    if constexpr (D == 3) {
++                        _mm512_storeu_ps(o00 + i, z[0][0] + z[0][1]);
++                        if (o01)
++                            _mm512_storeu_ps(o01 + i, z[0][1] + z[0][2]);
++                        if (o10)
++                            _mm512_storeu_ps(o10 + i, z[1][0] + z[1][1]);
++                        if (o11)
++                            _mm512_storeu_ps(o11 + i, z[1][1] + z[1][2]);
++                    } else {
++                        __m512 biasv = _mm512_loadu_ps(bias + i);
++                        _mm512_storeu_ps(o00 + i, z[0][0] + z[0][1] + z[0][2] + biasv);
++                        if (o01)
++                            _mm512_storeu_ps(o01 + i, z[0][1] - z[0][2] - z[0][3] + biasv);
++                        if (o10)
++                            _mm512_storeu_ps(o10 + i, z[1][0] + z[1][1] + z[1][2] + biasv);
++                        if (o11)
++                            _mm512_storeu_ps(o11 + i, z[1][1] - z[1][2] - z[1][3] + biasv);
++                    }
++                }
++            }
++            ty += now() - t0;
++        }
++        if (getenv("PROFILE_WINO"))
++            fprintf(stderr, "wino profile cap=%d batch=%d setup=%.6f input=%.6f products=%.6f output=%.6f\n", cap,
++                    batch, prepared, tx, mm, ty);
++        return y;
++    }
++};
+--- /dev/null
++++ b/ace-music/native/wino_f4.hpp
+@@ -0,0 +1,175 @@
++#pragma once
++// F(4,3) time-domain transform, with F(4,3) for ordinary frequency correlation
++// or F(2,2) for phase-packed upsample frequency. Strict FP32, but transformed
++// arithmetic is NOT bit-identical to direct convolution. Experimental.
++struct WinoF4 {
++    const int ic, oc, domain_f, step_f;
++    V u;
++    engine e{engine::kind::cpu, 0};
++    stream s{e};
++    map<int, unique_ptr<Wino::Packed>> cache;
++    static void g6(float a, float b, float c, float *o) {
++        o[0] = a * .25f;
++        o[1] = -(a + b + c) * (1.f / 6);
++        o[2] = (-a + b - c) * (1.f / 6);
++        o[3] = (a + 2 * b + 4 * c) * (1.f / 24);
++        o[4] = (a - 2 * b + 4 * c) * (1.f / 24);
++        o[5] = c;
++    }
++    explicit WinoF4(const W &w, bool phase)
++        : ic(w.dim[0]), oc(w.dim.back() * (phase ? w.dim[1] / 2 : 1)), domain_f(phase ? 3 : 6),
++          step_f(phase ? 2 : 4), u((size_t)6 * domain_f * ic * oc) {
++        const int nc = w.dim.back(), sf = phase ? w.dim[1] / 2 : 1, kf = w.dim[1], kf0 = phase ? 2 : 3;
++        if (w.dim[2] != 3 || (phase ? kf % 2 != 0 : kf != 3))
++            throw runtime_error("F4 shape");
++#pragma omp parallel for schedule(static)
++        for (int i = 0; i < ic; i++)
++            for (int o = 0; o < oc; o++) {
++                float tmp[6][3] = {};
++                for (int j = 0; j < kf0; j++) {
++                    float a[3], v[6];
++                    for (int k = 0; k < 3; k++) {
++                        int kt = phase ? 2 - k : k, ff = phase ? (o / nc + sf * (1 - j)) : j;
++                        a[k] = (float)(_Float16)w.ptr[(((size_t)(o % nc) * 3 + kt) * kf + ff) * ic + i];
++                    }
++                    g6(a[0], a[1], a[2], v);
++                    for (int k = 0; k < 6; k++)
++                        tmp[k][j] = v[k];
++                }
++                for (int k = 0; k < 6; k++) {
++                    float v[6];
++                    if (phase) {
++                        v[0] = tmp[k][0];
++                        v[1] = tmp[k][0] + tmp[k][1];
++                        v[2] = tmp[k][1];
++                    } else
++                        g6(tmp[k][0], tmp[k][1], tmp[k][2], v);
++                    for (int j = 0; j < domain_f; j++)
++                        u[((size_t)(k * domain_f + j) * ic + i) * oc + o] = v[j];
++                }
++            }
++    }
++    static inline void b6(const __m512 *x, __m512 *z) {
++        const auto v4 = _mm512_set1_ps(4.f), v5 = _mm512_set1_ps(5.f), v2 = _mm512_set1_ps(2.f);
++        __m512 a = x[4] - v4 * x[2], b = x[3] - v4 * x[1], c = x[4] - x[2], d = v2 * (x[3] - x[1]);
++        z[0] = v4 * x[0] - v5 * x[2] + x[4];
++        z[1] = a + b;
++        z[2] = a - b;
++        z[3] = c + d;
++        z[4] = c - d;
++        z[5] = v4 * x[1] - v5 * x[3] + x[5];
++    }
++    static inline void a6(const __m512 *x, __m512 *z) {
++        __m512 a = x[1] + x[2], b = x[1] - x[2], c = x[3] + x[4], d = x[3] - x[4];
++        z[0] = x[0] + a + c;
++        z[1] = b + _mm512_set1_ps(2.f) * d;
++        z[2] = a + _mm512_set1_ps(4.f) * c;
++        z[3] = b + _mm512_set1_ps(8.f) * d + x[5];
++    }
++    Tensor run(const Tensor &x, const float *bias) {
++        if (ic % 16 || oc % 16)
++            throw runtime_error("F4 requires channels divisible by16");
++        return domain_f == 3 ? run_impl<3, 2>(x, bias) : run_impl<6, 4>(x, bias);
++    }
++    template <int D, int M> Tensor run_impl(const Tensor &x, const float *bias) {
++        constexpr int P = 6 * D;
++        const int outf = x.f + (D == 3), tf = (outf + M - 1) / M, nt = tf * ((x.t + 3) / 4);
++        int target = 1024;
++        if (const char *q = getenv("NATIVE_WINO_TILES"))
++            target = max(1, min(16384, stoi(q)));
++        const int groups = (nt + target - 1) / target, cap = (nt + groups - 1) / groups;
++        Tensor a(P, cap, ic), m(P, cap, oc), out(x.t, outf, oc);
++        V zero(ic, 0.f);
++        double t0 = now();
++        auto &cp = cache[cap];
++        if (!cp)
++            cp = make_unique<Wino::Packed>(e, s, P, cap, ic, oc, u, false);
++        double setup = now() - t0, tx = 0, gm = 0, ty = 0;
++        for (int start = 0; start < nt; start += cap) {
++            const int n = min(cap, nt - start);
++            t0 = now();
++#pragma omp parallel for schedule(static)
++            for (int v = 0; v < n; v++) {
++                int yy = 4 * ((start + v) / tf) - 1, xx = M * ((start + v) % tf) - 1;
++                const float *pix[6][D];
++                float *dst[6][D];
++                for (int h = 0; h < 6; h++)
++                    for (int k = 0; k < D; k++) {
++                        int t = yy + h, f = xx + k;
++                        pix[h][k] = t >= 0 && t < x.t && f >= 0 && f < x.f ? x.row(t, f) : zero.data();
++                        dst[h][k] = a.row(h * D + k, v);
++                    }
++                for (int c = 0; c < ic; c += 16) {
++                    __m512 tmp[6][D];
++                    for (int k = 0; k < D; k++) {
++                        __m512 z[6], v0[6];
++                        for (int h = 0; h < 6; h++)
++                            v0[h] = _mm512_loadu_ps(pix[h][k] + c);
++                        b6(v0, z);
++                        for (int h = 0; h < 6; h++)
++                            tmp[h][k] = z[h];
++                    }
++                    for (int h = 0; h < 6; h++) {
++                        if constexpr (D == 3) {
++                            _mm512_storeu_ps(dst[h][0] + c, tmp[h][0] - tmp[h][1]);
++                            _mm512_storeu_ps(dst[h][1] + c, tmp[h][1]);
++                            _mm512_storeu_ps(dst[h][2] + c, tmp[h][2] - tmp[h][1]);
++                        } else {
++                            __m512 z[6];
++                            b6(tmp[h], z);
++                            for (int k = 0; k < 6; k++)
++                                _mm512_storeu_ps(dst[h][k] + c, z[k]);
++                        }
++                    }
++                }
++            }
++            if (n < cap) {
++#pragma omp parallel for
++                for (int k = 0; k < P; k++)
++                    memset(a.row(k, n), 0, (size_t)(cap - n) * ic * 4);
++            }
++            tx += now() - t0;
++            t0 = now();
++            cp->run(e, s, a.data(), m.data());
++            gm += now() - t0;
++            t0 = now();
++#pragma omp parallel for schedule(static)
++            for (int v = 0; v < n; v++) {
++                int yy = 4 * ((start + v) / tf), xx = M * ((start + v) % tf);
++                const float *src[6][D];
++                for (int h = 0; h < 6; h++)
++                    for (int k = 0; k < D; k++)
++                        src[h][k] = m.row(h * D + k, v);
++                for (int c = 0; c < oc; c += 16) {
++                    __m512 tmp[4][D];
++                    for (int k = 0; k < D; k++) {
++                        __m512 z[4], v0[6];
++                        for (int h = 0; h < 6; h++)
++                            v0[h] = _mm512_loadu_ps(src[h][k] + c);
++                        a6(v0, z);
++                        for (int h = 0; h < 4; h++)
++                            tmp[h][k] = z[h];
++                    }
++                    for (int h = 0; h < 4 && yy + h < x.t; h++) {
++                        if constexpr (D == 3) {
++                            _mm512_storeu_ps(out.row(yy + h, xx) + c, tmp[h][0] + tmp[h][1]);
++                            if (xx + 1 < outf)
++                                _mm512_storeu_ps(out.row(yy + h, xx + 1) + c, tmp[h][1] + tmp[h][2]);
++                        } else {
++                            __m512 z[4];
++                            a6(tmp[h], z);
++                            const auto b = _mm512_loadu_ps(bias + c);
++                            for (int k = 0; k < 4 && xx + k < outf; k++)
++                                _mm512_storeu_ps(out.row(yy + h, xx + k) + c, z[k] + b);
++                        }
++                    }
++                }
++            }
++            ty += now() - t0;
++        }
++        if (getenv("PROFILE_WINO"))
++            fprintf(stderr, "f4 profile cap=%d setup=%.6f transform=%.6f matmul=%.6f output=%.6f\n", cap, setup,
++                    tx, gm, ty);
++        return out;
++    }
++};

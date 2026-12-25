@@ -128,6 +128,8 @@ The [native LM-only real sampler ABBA](pipeline/full-e2e/lm-only-results.md) als
 
 [VAE exact v2](benchmarks/vae-exact-v2/README.md): 30 s, same 383/16 latent partition, **62.72 s / 1.954 GiB**, all 11,520,000 FP32 PCM bytes identical to both earlier 383/16 references. 2D strips, direct weight packing/share, file-backed advice, final phase view and 1280 MiB THP arena. Prior same-partition samples 71.85/76.59 s at 5.01/5.20 GiB. Single 30 s candidate with 7.64% steal; no universal wall guarantee. Defaults remain opt-in, actual full pipeline repeat pending.
 
+Optional [Winograd F(4,3) 30 s experiment](benchmarks/vae-winograd-v2/README.md) reduces transform-domain products but did not improve measured total CPU work. Same-partition PCM16 max 1 LSB vs exact V2; default remains strict.
+
 ## Layout
 
 - [lm/](lm/README.md): independent Qwen3.5 LM graph and custom quantized AVX-512 VNNI kernels; teacher-forced test harness.

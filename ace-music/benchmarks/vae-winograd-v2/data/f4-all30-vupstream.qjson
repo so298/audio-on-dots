@@ -1,0 +1,103 @@
+{
+  "reference": "specialized-30s-15steps-128-16.wav",
+  "candidate": "f4-arena-all30.f32",
+  "channels": 2,
+  "hz": 48000,
+  "pcm16": {
+    "n": 2880000,
+    "differing": 25327,
+    "max_lsb": 7,
+    "rmse_lsb": 0.0980858467534095,
+    "snr_db": 94.58346845493699,
+    "snr_status": "finite"
+  },
+  "pcm16_bitwise_equal": false,
+  "f32_bitwise_equal": null,
+  "f32_max_abs": null,
+  "seams": [
+    {
+      "chunk": 128,
+      "overlap": 16,
+      "time_s": 4.8,
+      "band_ms": 20,
+      "n": 3840,
+      "differing": 513,
+      "max_lsb": 7,
+      "rmse_lsb": 0.7428478422036822,
+      "snr_db": 83.37304404814589,
+      "snr_status": "finite"
+    },
+    {
+      "chunk": 128,
+      "overlap": 16,
+      "time_s": 9.28,
+      "band_ms": 20,
+      "n": 3840,
+      "differing": 369,
+      "max_lsb": 3,
+      "rmse_lsb": 0.4104748266743447,
+      "snr_db": 79.66483490815277,
+      "snr_status": "finite"
+    },
+    {
+      "chunk": 128,
+      "overlap": 16,
+      "time_s": 13.76,
+      "band_ms": 20,
+      "n": 3840,
+      "differing": 434,
+      "max_lsb": 2,
+      "rmse_lsb": 0.3829028379802549,
+      "snr_db": 83.46867471202935,
+      "snr_status": "finite"
+    },
+    {
+      "chunk": 128,
+      "overlap": 16,
+      "time_s": 18.24,
+      "band_ms": 20,
+      "n": 3840,
+      "differing": 122,
+      "max_lsb": 1,
+      "rmse_lsb": 0.17824374696839532,
+      "snr_db": 87.5838000428915,
+      "snr_status": "finite"
+    },
+    {
+      "chunk": 128,
+      "overlap": 16,
+      "time_s": 22.72,
+      "band_ms": 20,
+      "n": 3840,
+      "differing": 44,
+      "max_lsb": 1,
+      "rmse_lsb": 0.1070436048222094,
+      "snr_db": 71.99192910678674,
+      "snr_status": "finite"
+    },
+    {
+      "chunk": 128,
+      "overlap": 16,
+      "time_s": 27.2,
+      "band_ms": 20,
+      "n": 3840,
+      "differing": 23,
+      "max_lsb": 1,
+      "rmse_lsb": 0.07739239842086129,
+      "snr_db": 96.05014032639374,
+      "snr_status": "finite"
+    },
+    {
+      "chunk": 383,
+      "overlap": 16,
+      "time_s": 15.0,
+      "band_ms": 20,
+      "n": 3840,
+      "differing": 478,
+      "max_lsb": 3,
+      "rmse_lsb": 0.46937458388796466,
+      "snr_db": 86.72754692598613,
+      "snr_status": "finite"
+    }
+  ]
+}
