@@ -66,6 +66,12 @@ Known-token verification is a throughput upper bound for a hypothetical perfect 
 
 K4 proposal mean 1.42×, K1 matched-steal repeat 1.15×; rejected-prefix restore 1.83–4.03×, all tested target states and proposal traces exact. Overall speculative speedup not established. [Raw results, scripts, and design](../lm/experiments/speculative-bf16/README.md).
 
+### LM — draft quantization and exact B=2 verifier
+
+![INT8/INT4 proposals, acceptance and equivalent throughput](../lm/experiments/speculative-quant/results/summary.svg)
+
+Aligned Q8 proposal 11.84 ms vs BF16 A 19.87 ms. Combined warm 16.45 equiv tok/s, immediate sequential 12.98–15.17 and earlier 15.92–16.39. [Raw timings, integer tests and exact branch checks](../lm/experiments/speculative-quant/README.md). Compare stage time, acceptance and VM steal rather than claiming an integrated speedup.
+
 ## DiT — bit-exact velocity and per-layer profile
 
 ![DiT velocity, memory, and layer breakdown](figures/dit-profile.svg)

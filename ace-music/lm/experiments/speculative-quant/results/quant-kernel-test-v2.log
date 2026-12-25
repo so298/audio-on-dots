@@ -1,0 +1,8 @@
+bits=8 group=32 rows=259 in=512 max_integer_formula_abs=0 relative_rms=0.00750258278 packed_bytes=156672
+bits=8 group=64 rows=259 in=512 max_integer_formula_abs=0 relative_rms=0.00841648119 packed_bytes=147968
+bits=8 group=128 rows=259 in=512 max_integer_formula_abs=0 relative_rms=0.00912181816 packed_bytes=143616
+bits=8 group=256 rows=259 in=512 max_integer_formula_abs=0 relative_rms=0.00959508298 packed_bytes=141440
+bits=4 group=32 rows=259 in=512 max_integer_formula_abs=0 relative_rms=0.0972190991 packed_bytes=87040
+bits=4 group=64 rows=259 in=512 max_integer_formula_abs=0 relative_rms=0.106725448 packed_bytes=78336
+bits=4 group=128 rows=259 in=512 max_integer_formula_abs=0 relative_rms=0.116388422 packed_bytes=73984
+bits=4 group=256 rows=259 in=512 max_integer_formula_abs=0 relative_rms=0.12559526 packed_bytes=71808

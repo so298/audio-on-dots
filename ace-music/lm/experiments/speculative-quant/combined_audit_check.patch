@@ -1,0 +1,31 @@
+--- a/draft_audit.cpp
++++ b/draft_audit.cpp
+@@ -80,7 +80,7 @@
+     double prefill=clock_s()-t;t=clock_s();draft.append(taps,P);double prefill_draft=clock_s()-t;
+     fprintf(stderr,"mode=%s target_prefill_s=%.6f draft_prefill_s=%.6f count=%d rounds=%d stride=%d threads=%d\n",mode.c_str(),prefill,prefill_draft,K,rounds,stride,omp_get_max_threads());
+     puts("offset,proposed,accepted,emitted,proposal_s,block_s,trunk_s,head_s,markov_and_draw_s,verification_s,sample_s,rollback_s,append_s,copy_s,fixture_update_s,proposal_cpu_s,verification_cpu_s,append_cpu_s,round_cpu_s,prob_overlap_first,greedy_first_match");
+-    int all_a=0;double all_s=0,all_copy=0,all_update=0,first_overlap=0;int first_match=0;
++    int all_a=0;double all_s=0,all_copy=0,all_update=0,first_overlap=0;int first_match=0;bool checked_rejection=false;
+     for(int r=0;r<rounds;r++){
+         int pos=P+r*stride;int anchor=ids[pos];
+         if(draft.context!=pos||base.pos!=pos)throw std::runtime_error("context mismatch");
+@@ -116,7 +116,9 @@
+                 for(int i=0;i<ROWS;i++)ov+=std::min(target_first[i],q[i]);sumoverlap[a]+=ov;
+             }
+         }
+-        if(r==0&&getenv("AUDIT_CHECK")){
++        bool do_check=getenv("AUDIT_CHECK")&&(r==0||(!checked_rejection&&accepted<K));
++        if(do_check&&accepted<K)checked_rejection=true;
++        if(do_check){
+             Cache seq=base;float le=0,te=0;
+             for(int j=0;j<=K;j++){
+                 Mat st;auto z=lm.forward(&verify[j],1,{&seq},ROW0,ROWS,true,&st);
+@@ -126,7 +128,7 @@
+             fprintf(stderr,"actual_branch_batch_max_logit_abs=%.9g max_tap_abs=%.9g\n",le,te);
+         }
+         cpu=process_cpu_s();t=clock_s();snap.keep(trial,accepted+1);double rollback=clock_s()-t,rollback_cpu=process_cpu_s()-cpu;
+-        if(r==0&&getenv("AUDIT_CHECK")){
++        if(do_check){
+             Cache seq=base,cut=trial;
+             for(int j=0;j<=accepted;j++)lm.forward(&verify[j],1,{&seq},ROW0,ROWS);
+             int32_t tok=next+ROW0;auto a=lm.forward(&tok,1,{&cut},ROW0,ROWS),b=lm.forward(&tok,1,{&seq},ROW0,ROWS);

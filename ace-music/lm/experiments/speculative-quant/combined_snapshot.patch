@@ -1,0 +1,72 @@
+--- a/target/native_lm.h
++++ b/target/native_lm.h
+@@ -102,23 +102,39 @@
+ // speculative verification is implemented here.
+ struct VisitSnapshot {
+     std::vector<float,WriteFirst<float>> delta,tail;
++    int rows=0;
+ };
+ struct VerifySnapshots {
+     std::vector<VisitSnapshot> visits;
+     int before=0,count=0;
+-    void reset(size_t n,int pos,int t){visits.resize(n);before=pos;count=t;}
++    bool skip_final=getenv("VERIFY_SKIP_FINAL");
++    bool parallel_keep=getenv("VERIFY_PARALLEL_KEEP");
++    void reset(size_t n,int pos,int t){visits.resize(n);before=pos;count=t;
++        // The live cache already contains the final state. keep(count) is
++        // a no-op; retaining a separate copy of that state is unnecessary.
++        for(auto&v:visits)v.rows=t-(skip_final?1:0);
++    }
+     void keep(Cache&cache,int tokens){
+         if(tokens<1||tokens>count||cache.pos!=before+count)throw std::runtime_error("invalid rollback boundary");
+         if(tokens==count)return;
+         constexpr int C=6144,G=16,D=128,NKV=2,HD=256;
+         for(size_t i=0;i<visits.size();i++){
++            const auto&s=cache.slots[i];const auto&w=visits[i];
++            if(!s.delta.empty()&&(tokens>w.rows||w.delta.size()!=(size_t)w.rows*G*D*D||w.tail.size()!=(size_t)w.rows*3*C))
++                throw std::runtime_error("missing recurrent snapshots");
++        }
++        auto restore=[&](size_t i){
+             auto&s=cache.slots[i];const auto&w=visits[i];
+             if(!s.delta.empty()){
+-                if(w.delta.size()!=(size_t)count*G*D*D||w.tail.size()!=(size_t)count*3*C)throw std::runtime_error("missing recurrent snapshots");
+                 memcpy(s.delta.data(),w.delta.data()+(size_t)(tokens-1)*G*D*D,G*D*D*4);
+                 memcpy(s.tail.data(),w.tail.data()+(size_t)(tokens-1)*3*C,3*C*4);
+             }else{s.key.resize((size_t)(before+tokens)*NKV*HD);s.value.resize(s.key.size());}
+-        }cache.pos=before+tokens;
++        };
++        if(parallel_keep){
++#pragma omp parallel for schedule(static)
++            for(size_t i=0;i<visits.size();i++)restore(i);
++        }else for(size_t i=0;i<visits.size();i++)restore(i);
++        cache.pos=before+tokens;
+     }
+ };
+ struct Layer {
+@@ -422,7 +438,7 @@
+         Mat qkv = std::move(pv[0]), z = std::move(pv[1]), aa = std::move(pv[2]), bb = std::move(pv[3]);
+         int N = seq.size();
+         Mat r(G * GD, x.t);
+-        if(snap){if(N!=1)throw std::runtime_error("snapshots require one sequence");snap->delta.resize((size_t)T*G*GD*GD);snap->tail.resize((size_t)T*3*C);}
++        if(snap){if(N!=1)throw std::runtime_error("snapshots require one sequence");snap->delta.resize((size_t)snap->rows*G*GD*GD);snap->tail.resize((size_t)snap->rows*3*C);}
+ 
+         double t0 = clock_s();
+         // Four-tap causal depthwise convolution: process each independent channel
+@@ -448,7 +464,7 @@
+                 t0 = t1;
+                 t1 = t2;
+                 t2 = a;
+-                if(snap){float*v=snap->tail.data()+((size_t)j*C+c)*3;v[0]=t0;v[1]=t1;v[2]=t2;}
++                if(snap&&j<snap->rows){float*v=snap->tail.data()+((size_t)j*C+c)*3;v[0]=t0;v[1]=t1;v[2]=t2;}
+ 
+             }
+             t[0] = t0;
+@@ -488,7 +504,7 @@
+                 rms(o, GD, l.gn.data());
+                 for (int i = 0; i < GD; i++)
+                     o[i] *= silu(z.at(col)[h * GD + i]);
+-                if(snap)memcpy(snap->delta.data()+((size_t)j*G+h)*GD*GD,state,GD*GD*4);
++                if(snap&&j<snap->rows)memcpy(snap->delta.data()+((size_t)j*G+h)*GD*GD,state,GD*GD*4);
+ 
+             }
+         }

@@ -84,6 +84,12 @@ The second sprint did not establish repeatable 1.5× improvements for LM/DiT at 
 
 ![BF16 draft and target profile](lm/experiments/speculative-bf16/results/summary.svg)
 
+### DSpark: INT8/INT4 draft and exact width-2 target
+
+[Draft quantization and combined verification](lm/experiments/speculative-quant/README.md): aligned W8A8 draft 19.87 → 11.84 ms warm proposal (1.68×), first p/q overlap .581 → .583, 23 → 22 accepted out of 32. INT4 and hybrid are faster per proposal but less accepted. Exact target B=2 packed matrix reuse improves known-token verification 23.23 → 26.17 tok/s (1.13×). Combined INT8 + width-2 + snapshot/restore reaches 16.45 equivalent tok/s warm vs nearby sequential controls 12.98–15.17 (1.17× vs mean), but earlier sequential reached 16.39 tok/s. Accepted and rejected branches match target logits/taps exactly; no robust free-running speedup or new E2E measurement. Sequential remains fallback.
+
+![Quantized drafter and actual round profile](lm/experiments/speculative-quant/results/summary.svg)
+
 ### DiT: real solver integration
 
 [Optional Ultra backend overlay](pipeline/dit-ultra/integration/README.md): the existing request-to-latent AB3 solver unchanged. For 30 s, 16 evaluations, same Q5_K_M/8 workers and compiler flags, solver **77.181 → 63.090 s (1.22×)**; process **82.843 → 65.273 s**; all 96,000 FP32 latent values identical. Single paired runs, different guest steal rates. A separate rebuild using original generic upstream solver flags with native SIMD kernel flags also matched the original historical 30 s latent exactly. Full application targets provided but not independently tested; no new E2E measurement.
