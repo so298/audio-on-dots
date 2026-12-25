@@ -1,0 +1,6 @@
+paired 750 vel exact raw bytes
+paired 750 prompt exact raw bytes
+paired 750 lyric exact raw bytes
+T200 time0.27 vel exact raw bytes
+T200 time0.27 prompt exact raw bytes
+T200 time0.27 lyric exact raw bytes

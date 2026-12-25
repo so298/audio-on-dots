@@ -1,0 +1,12 @@
+M 8 T 48 sec 0.0373949 diff 0
+M 8 T 96 sec 0.0307906 diff 0
+M 8 T 192 sec 0.0276105 diff 0
+M 12 T 48 sec 0.0641717 diff 0
+M 12 T 96 sec 0.0632051 diff 0
+M 12 T 192 sec 0.0670271 diff 0
+M 16 T 48 sec 0.0667635 diff 0
+M 16 T 96 sec 0.0645687 diff 0
+M 16 T 192 sec 0.0626123 diff 0
+M 24 T 48 sec 0.0620164 diff 0
+M 24 T 96 sec 0.0631352 diff 0
+M 24 T 192 sec 0.0606042 diff 0

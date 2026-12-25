@@ -61,6 +61,10 @@ Native LM peak RSS 2.035 GiB (GGML 2.721 GiB); native DiT 3.378 GiB (GGML 3.515 
 
 A separate ABBA experiment replayed the same 234-token prefix and all 749 teacher-forced steps from the previous 30-second fixture. GGML mean decode 44.52 s vs native 43.67 s (1.019×, overlapping variation); peak RSS 2.721 vs 2.103 GiB. Native prefill remained slower; cold total averaged 51.72 vs 46.29 s. This does not demonstrate the short 1.17× speedup at full length. [Details and per-token plot](lm/README.md#matched-30-second-music-token-replay-2026-12-25).
 
+### Ultra optimization sprint (additional 1.5× goal)
+
+The second sprint did not establish repeatable 1.5× improvements for LM/DiT at the same precision. LM's best screened persistent worker alternative was 16.000 tok/s vs 16.818 prior native in repeated ABBA; preserve the proven default. DiT's exact hybrid hit 3.536 s median initially but 4.993 s in the paired rerun (GGML 4.862 s). Isolated fused gate/up achieved 1.67×. All verified experimental source and negative benchmark data are retained separately: [LM](lm/experiments/ultra/README-ultra.md) · [DiT](dit/experiments/ultra/README.md). Neither experimental backend replaces the default or measures a new E2E generation.
+
 ## Layout
 
 - [lm/](lm/README.md): independent Qwen3.5 LM graph and custom quantized AVX-512 VNNI kernels; teacher-forced test harness.

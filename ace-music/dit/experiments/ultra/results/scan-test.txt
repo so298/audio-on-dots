@@ -1,0 +1,5 @@
+T 930 threads 8 ref 0.0123047 native 0.0171385 speedup 0.717954 diff 0 max 0
+T 930 threads 8 ref 0.00755927 native 0.0135683 speedup 0.557128 diff 0 max 0
+T 930 threads 8 ref 0.00701987 native 0.00982892 speedup 0.714206 diff 0 max 0
+T 930 threads 8 ref 0.00868197 native 0.0192528 speedup 0.450946 diff 0 max 0
+T 930 threads 8 ref 0.0102099 native 0.018608 speedup 0.548683 diff 0 max 0

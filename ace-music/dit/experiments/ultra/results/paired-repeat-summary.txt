@@ -1,0 +1,24 @@
+paired-ref.log:load 3.96679s
+paired-ref.log:[DiT] Encoded: 166 tokens, 1028 nodes, 521 ms
+paired-ref.log:[DiT] Encoded: 12 tokens, 1028 nodes, 88 ms
+paired-ref.log:reference velocity 0 wall 4.94014s
+paired-ref.log:reference velocity 1 wall 5.09997s
+paired-ref.log:reference velocity 2 wall 4.85053s
+paired-ref.log:reference velocity 3 wall 4.86213s
+paired-ref.log:peak_rss_kib 3682988
+paired-old.log:prompt 1.20779s
+paired-old.log:lyrics 0.688661s
+paired-old.log:window prep 0.0513303s
+paired-old.log:native velocity 0 wall 7.70228s mat 5.84905s calls 191
+paired-old.log:native velocity 1 wall 4.74603s mat 3.53515s calls 191
+paired-old.log:native velocity 2 wall 4.60677s mat 3.43381s calls 191
+paired-old.log:native velocity 3 wall 4.64234s mat 3.48148s calls 191
+paired-old.log:load 0.00180728 peak_rss_kib 3536016
+paired-new.log:prompt 1.7122s
+paired-new.log:lyrics 0.724977s
+paired-new.log:window prep 0.0428644s
+paired-new.log:native velocity 0 wall 6.03897s mat 4.35009s calls 191
+paired-new.log:native velocity 1 wall 4.29716s mat 2.88955s calls 191
+paired-new.log:native velocity 2 wall 5.27921s mat 3.65898s calls 191
+paired-new.log:native velocity 3 wall 4.99316s mat 3.41237s calls 191
+paired-new.log:load 0.00114059 peak_rss_kib 3709916

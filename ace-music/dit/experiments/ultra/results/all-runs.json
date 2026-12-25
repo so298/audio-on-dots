@@ -1,0 +1,127 @@
+{
+  "baseline": {
+    "cold_s": 4.75639,
+    "warm_s": [
+      4.7477,
+      4.83775
+    ],
+    "warm_median_s": 4.792725,
+    "peak_rss_kib": 3682944
+  },
+  "old": {
+    "cold_s": 7.2135,
+    "warm_s": [
+      5.12111,
+      5.43387
+    ],
+    "warm_median_s": 5.27749,
+    "peak_rss_kib": 3537484
+  },
+  "opt": {
+    "cold_s": 6.54431,
+    "warm_s": [
+      4.66664,
+      4.42338
+    ],
+    "warm_median_s": 4.5450099999999996,
+    "peak_rss_kib": 3696788
+  },
+  "opt2": {
+    "cold_s": 7.47604,
+    "warm_s": [
+      4.26164,
+      4.26325
+    ],
+    "warm_median_s": 4.262445,
+    "peak_rss_kib": 3699800
+  },
+  "turn-full": {
+    "cold_s": 8.92381,
+    "warm_s": [
+      4.86993,
+      4.6511
+    ],
+    "warm_median_s": 4.760515,
+    "peak_rss_kib": 4044632
+  },
+  "pair-full": {
+    "cold_s": 10.0388,
+    "warm_s": [
+      4.38785,
+      4.09183
+    ],
+    "warm_median_s": 4.23984,
+    "peak_rss_kib": 3662180
+  },
+  "pin8": {
+    "cold_s": 7.28818,
+    "warm_s": [
+      4.61489,
+      4.40172
+    ],
+    "warm_median_s": 4.508305,
+    "peak_rss_kib": 2992020
+  },
+  "pin9": {
+    "cold_s": 10.2195,
+    "warm_s": [
+      4.58719,
+      4.55128
+    ],
+    "warm_median_s": 4.569235,
+    "peak_rss_kib": 2992428
+  },
+  "ultra0": {
+    "cold_s": 7.15934,
+    "warm_s": [
+      3.90648,
+      3.67197,
+      5.0709
+    ],
+    "warm_median_s": 3.90648,
+    "peak_rss_kib": 3672632
+  },
+  "ultra2": {
+    "cold_s": 6.61346,
+    "warm_s": [
+      3.97405,
+      3.94328,
+      3.65265
+    ],
+    "warm_median_s": 3.94328,
+    "peak_rss_kib": 3710120
+  },
+  "final2": {
+    "cold_s": 11.6823,
+    "warm_s": [
+      3.92537,
+      3.53619,
+      3.5154
+    ],
+    "warm_median_s": 3.53619,
+    "peak_rss_kib": 3709788
+  },
+  "notes": {
+    "T": 750,
+    "P": 166,
+    "L": 12,
+    "S": 930,
+    "threads": 8,
+    "pin9_threads": 9,
+    "rejected_numeric_regression": [
+      "ultra0",
+      "ultra2"
+    ],
+    "exact_accepted": [
+      "opt",
+      "opt2",
+      "turn-full",
+      "pair-full",
+      "final2"
+    ],
+    "warm_reference": "baseline",
+    "warm_previous_native": "old"
+  },
+  "final_first_speedup_vs_old": 1.4924226356615453,
+  "final_first_speedup_vs_ggml": 1.3553358275432033
+}

@@ -1,0 +1,16 @@
+M 4 T 48 sec 0.0392529 diff 0
+M 4 T 96 sec 0.0272006 diff 0
+M 4 T 192 sec 0.0301585 diff 0
+M 4 T 384 sec 0.0305471 diff 0
+M 8 T 48 sec 0.0204764 diff 0
+M 8 T 96 sec 0.022269 diff 0
+M 8 T 192 sec 0.0304218 diff 0
+M 8 T 384 sec 0.0264335 diff 0
+M 12 T 48 sec 0.0203058 diff 0
+M 12 T 96 sec 0.0202087 diff 0
+M 12 T 192 sec 0.0220953 diff 0
+M 12 T 384 sec 0.0281372 diff 0
+M 16 T 48 sec 0.021407 diff 0
+M 16 T 96 sec 0.0216255 diff 0
+M 16 T 192 sec 0.025799 diff 0
+M 16 T 384 sec 0.0217751 diff 0

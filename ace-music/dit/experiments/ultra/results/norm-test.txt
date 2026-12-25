@@ -1,0 +1,4 @@
+N 128 cases 32768 mismatches 0 scalar_s 0.00337784 SIMD_s 0.00150427 speedup 2.24551
+N 256 cases 32768 mismatches 0 scalar_s 0.00711986 SIMD_s 0.00386123 speedup 1.84394
+N 1024 cases 32768 mismatches 0 scalar_s 0.0292139 SIMD_s 0.0190363 speedup 1.53464
+N 2048 cases 32768 mismatches 0 scalar_s 0.0644538 SIMD_s 0.0321944 speedup 2.00202

@@ -63,3 +63,9 @@ auto velocity = d.velocity(noisy_latent, w, flow_time);
 All arrays are row-major token/frame-major float32 except IDs/codes/masks (int32); source/noisy latent width 128; caption and lyric hidden width 1024. Use model-family-specific valid IDs and source rather than fixture tokens. The CLI/reference harness demonstrates condition creation; upstream sampler owns its own conditioning, padding/cropping and solver step policy. The code pins the actual Flash architecture/config: not a generic GGUF engine.
 
 Next steps: packed Q6/VNNI correction and memory layout, exact fused projections beyond current window caching, production solver/pipeline integration, and regression across additional time/length/mask settings. No end-to-end speedup claimed for DiT yet.
+
+## Ultra optimization sprint
+
+Separate experimental hybrid: fused Q5 SwiGLU gate/up, token-lane Q6, cache blocking, exact batched BF16/F32 and checked SIMD normalization. The first final warm median was 3.536 s (1.36× GGML, 1.49× earlier strict native), but a repeated sequential comparison measured 4.993 s (GGML 4.862 s, prior native 4.642 s). Both match reference bytes on T=750 and an additional T=200 fixture. The isolated gate/up fusion improved 52.91→31.62 ms (1.67×). Repeatable full-stage 1.5× **not achieved**; retain the previous default. [Standalone experimental backend, all raw profiles and reproduction](experiments/ultra/README.md).
+
+![DiT ultra results](../profiles/figures/dit-ultra.svg)

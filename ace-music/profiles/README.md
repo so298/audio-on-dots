@@ -62,6 +62,12 @@ The final native warm velocity is 4.668 s; the reference is still faster at 4.03
 
 See [DiT profiles](../dit/results).
 
+### DiT — 1.5× optimization sprint
+
+![First and repeated matched DiT measurements](figures/dit-ultra.svg)
+
+Fused gate/up isolated improvement is 1.67×. The first final hybrid warm median was 3.536 s, compared with GGML 4.793 s and prior native 5.277 s. Repeat paired medians were 4.993 / 4.862 / 4.642 s, respectively: no robust full-stage speedup, despite exact velocity and text tower output. The variant remains experimental. [Full source and raw numerical profiles](../dit/experiments/ultra/README.md). Replot with `python3 plot_dit_ultra.py`.
+
 ## Reproduce
 
 From this directory, in a Python environment containing NumPy and Matplotlib:

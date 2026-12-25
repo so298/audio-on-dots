@@ -1,0 +1,949 @@
+mat prompt_encoder.transformer.layers.0.linear_attn.in_proj_qkv.weight 166x1024->6144 0.076610
+mat prompt_encoder.transformer.layers.0.linear_attn.in_proj_a.weight 166x1024->16 0.001516
+mat prompt_encoder.transformer.layers.0.linear_attn.in_proj_b.weight 166x1024->16 0.001183
+mat prompt_encoder.transformer.layers.0.linear_attn.in_proj_z.weight 166x1024->2048 0.008619
+mat prompt_encoder.transformer.layers.0.linear_attn.out_proj.weight 166x2048->1024 0.005890
+mat prompt_encoder.transformer.layers.0.mlp.gate_up_pair 166x1024->3584 0.045049
+mat prompt_encoder.transformer.layers.0.mlp.down_proj.weight 166x3584->1024 0.011523
+layer prompt_encoder.transformer.layers.0. T=166 0.167909 mat 0.150391
+mat prompt_encoder.transformer.layers.1.linear_attn.in_proj_qkv.weight 166x1024->6144 0.014586
+mat prompt_encoder.transformer.layers.1.linear_attn.in_proj_a.weight 166x1024->16 0.000203
+mat prompt_encoder.transformer.layers.1.linear_attn.in_proj_b.weight 166x1024->16 0.000192
+mat prompt_encoder.transformer.layers.1.linear_attn.in_proj_z.weight 166x1024->2048 0.006422
+mat prompt_encoder.transformer.layers.1.linear_attn.out_proj.weight 166x2048->1024 0.003075
+mat prompt_encoder.transformer.layers.1.mlp.gate_up_pair 166x1024->3584 0.016258
+mat prompt_encoder.transformer.layers.1.mlp.down_proj.weight 166x3584->1024 0.008767
+layer prompt_encoder.transformer.layers.1. T=166 0.098370 mat 0.049504
+mat prompt_encoder.transformer.layers.2.linear_attn.in_proj_qkv.weight 166x1024->6144 0.036279
+mat prompt_encoder.transformer.layers.2.linear_attn.in_proj_a.weight 166x1024->16 0.000195
+mat prompt_encoder.transformer.layers.2.linear_attn.in_proj_b.weight 166x1024->16 0.000384
+mat prompt_encoder.transformer.layers.2.linear_attn.in_proj_z.weight 166x1024->2048 0.008213
+mat prompt_encoder.transformer.layers.2.linear_attn.out_proj.weight 166x2048->1024 0.004726
+mat prompt_encoder.transformer.layers.2.mlp.gate_up_pair 166x1024->3584 0.023871
+mat prompt_encoder.transformer.layers.2.mlp.down_proj.weight 166x3584->1024 0.007809
+layer prompt_encoder.transformer.layers.2. T=166 0.132392 mat 0.081476
+mat prompt_encoder.transformer.layers.3.self_attn.q_proj.weight 166x1024->4096 0.030042
+mat prompt_encoder.transformer.layers.3.self_attn.k_proj.weight 166x1024->512 0.000688
+mat prompt_encoder.transformer.layers.3.self_attn.v_proj.weight 166x1024->512 0.000973
+mat prompt_encoder.transformer.layers.3.self_attn.o_proj.weight 166x2048->1024 0.005527
+mat prompt_encoder.transformer.layers.3.mlp.gate_up_pair 166x1024->3584 0.016685
+mat prompt_encoder.transformer.layers.3.mlp.down_proj.weight 166x3584->1024 0.007350
+layer prompt_encoder.transformer.layers.3. T=166 0.094560 mat 0.061265
+mat prompt_encoder.transformer.layers.4.linear_attn.in_proj_qkv.weight 166x1024->6144 0.022573
+mat prompt_encoder.transformer.layers.4.linear_attn.in_proj_a.weight 166x1024->16 0.000251
+mat prompt_encoder.transformer.layers.4.linear_attn.in_proj_b.weight 166x1024->16 0.000232
+mat prompt_encoder.transformer.layers.4.linear_attn.in_proj_z.weight 166x1024->2048 0.009781
+mat prompt_encoder.transformer.layers.4.linear_attn.out_proj.weight 166x2048->1024 0.003530
+mat prompt_encoder.transformer.layers.4.mlp.gate_up_pair 166x1024->3584 0.017042
+mat prompt_encoder.transformer.layers.4.mlp.down_proj.weight 166x3584->1024 0.005940
+layer prompt_encoder.transformer.layers.4. T=166 0.076839 mat 0.059348
+mat prompt_encoder.transformer.layers.5.linear_attn.in_proj_qkv.weight 166x1024->6144 0.020968
+mat prompt_encoder.transformer.layers.5.linear_attn.in_proj_a.weight 166x1024->16 0.000341
+mat prompt_encoder.transformer.layers.5.linear_attn.in_proj_b.weight 166x1024->16 0.000248
+mat prompt_encoder.transformer.layers.5.linear_attn.in_proj_z.weight 166x1024->2048 0.003941
+mat prompt_encoder.transformer.layers.5.linear_attn.out_proj.weight 166x2048->1024 0.003513
+mat prompt_encoder.transformer.layers.5.mlp.gate_up_pair 166x1024->3584 0.011191
+mat prompt_encoder.transformer.layers.5.mlp.down_proj.weight 166x3584->1024 0.007734
+layer prompt_encoder.transformer.layers.5. T=166 0.059915 mat 0.047936
+mat prompt_encoder.transformer.layers.6.linear_attn.in_proj_qkv.weight 166x1024->6144 0.016631
+mat prompt_encoder.transformer.layers.6.linear_attn.in_proj_a.weight 166x1024->16 0.000330
+mat prompt_encoder.transformer.layers.6.linear_attn.in_proj_b.weight 166x1024->16 0.000168
+mat prompt_encoder.transformer.layers.6.linear_attn.in_proj_z.weight 166x1024->2048 0.004008
+mat prompt_encoder.transformer.layers.6.linear_attn.out_proj.weight 166x2048->1024 0.003980
+mat prompt_encoder.transformer.layers.6.mlp.gate_up_pair 166x1024->3584 0.011703
+mat prompt_encoder.transformer.layers.6.mlp.down_proj.weight 166x3584->1024 0.006711
+layer prompt_encoder.transformer.layers.6. T=166 0.057834 mat 0.043531
+mat prompt_encoder.transformer.layers.7.self_attn.q_proj.weight 166x1024->4096 0.007332
+mat prompt_encoder.transformer.layers.7.self_attn.k_proj.weight 166x1024->512 0.000895
+mat prompt_encoder.transformer.layers.7.self_attn.v_proj.weight 166x1024->512 0.000812
+mat prompt_encoder.transformer.layers.7.self_attn.o_proj.weight 166x2048->1024 0.003866
+mat prompt_encoder.transformer.layers.7.mlp.gate_up_pair 166x1024->3584 0.021019
+mat prompt_encoder.transformer.layers.7.mlp.down_proj.weight 166x3584->1024 0.006101
+layer prompt_encoder.transformer.layers.7. T=166 0.044969 mat 0.040026
+mat prompt_encoder.transformer.layers.8.linear_attn.in_proj_qkv.weight 166x1024->6144 0.013824
+mat prompt_encoder.transformer.layers.8.linear_attn.in_proj_a.weight 166x1024->16 0.000241
+mat prompt_encoder.transformer.layers.8.linear_attn.in_proj_b.weight 166x1024->16 0.000223
+mat prompt_encoder.transformer.layers.8.linear_attn.in_proj_z.weight 166x1024->2048 0.004367
+mat prompt_encoder.transformer.layers.8.linear_attn.out_proj.weight 166x2048->1024 0.003281
+mat prompt_encoder.transformer.layers.8.mlp.gate_up_pair 166x1024->3584 0.009808
+mat prompt_encoder.transformer.layers.8.mlp.down_proj.weight 166x3584->1024 0.005885
+layer prompt_encoder.transformer.layers.8. T=166 0.046949 mat 0.037628
+mat prompt_encoder.transformer.layers.9.linear_attn.in_proj_qkv.weight 166x1024->6144 0.016135
+mat prompt_encoder.transformer.layers.9.linear_attn.in_proj_a.weight 166x1024->16 0.000232
+mat prompt_encoder.transformer.layers.9.linear_attn.in_proj_b.weight 166x1024->16 0.000184
+mat prompt_encoder.transformer.layers.9.linear_attn.in_proj_z.weight 166x1024->2048 0.004367
+mat prompt_encoder.transformer.layers.9.linear_attn.out_proj.weight 166x2048->1024 0.003496
+mat prompt_encoder.transformer.layers.9.mlp.gate_up_pair 166x1024->3584 0.048526
+mat prompt_encoder.transformer.layers.9.mlp.down_proj.weight 166x3584->1024 0.022836
+layer prompt_encoder.transformer.layers.9. T=166 0.108695 mat 0.095775
+mat prompt_encoder.transformer.layers.10.linear_attn.in_proj_qkv.weight 166x1024->6144 0.019608
+mat prompt_encoder.transformer.layers.10.linear_attn.in_proj_a.weight 166x1024->16 0.001061
+mat prompt_encoder.transformer.layers.10.linear_attn.in_proj_b.weight 166x1024->16 0.000321
+mat prompt_encoder.transformer.layers.10.linear_attn.in_proj_z.weight 166x1024->2048 0.003974
+mat prompt_encoder.transformer.layers.10.linear_attn.out_proj.weight 166x2048->1024 0.004094
+mat prompt_encoder.transformer.layers.10.mlp.gate_up_pair 166x1024->3584 0.013996
+mat prompt_encoder.transformer.layers.10.mlp.down_proj.weight 166x3584->1024 0.006122
+layer prompt_encoder.transformer.layers.10. T=166 0.069463 mat 0.049177
+mat prompt_encoder.transformer.layers.11.self_attn.q_proj.weight 166x1024->4096 0.008063
+mat prompt_encoder.transformer.layers.11.self_attn.k_proj.weight 166x1024->512 0.000795
+mat prompt_encoder.transformer.layers.11.self_attn.v_proj.weight 166x1024->512 0.001136
+mat prompt_encoder.transformer.layers.11.self_attn.o_proj.weight 166x2048->1024 0.004792
+mat prompt_encoder.transformer.layers.11.mlp.gate_up_pair 166x1024->3584 0.014636
+mat prompt_encoder.transformer.layers.11.mlp.down_proj.weight 166x3584->1024 0.007490
+layer prompt_encoder.transformer.layers.11. T=166 0.042079 mat 0.036912
+mat prompt_encoder.transformer.layers.12.linear_attn.in_proj_qkv.weight 166x1024->6144 0.015442
+mat prompt_encoder.transformer.layers.12.linear_attn.in_proj_a.weight 166x1024->16 0.000284
+mat prompt_encoder.transformer.layers.12.linear_attn.in_proj_b.weight 166x1024->16 0.000167
+mat prompt_encoder.transformer.layers.12.linear_attn.in_proj_z.weight 166x1024->2048 0.003152
+mat prompt_encoder.transformer.layers.12.linear_attn.out_proj.weight 166x2048->1024 0.003029
+mat prompt_encoder.transformer.layers.12.mlp.gate_up_pair 166x1024->3584 0.010444
+mat prompt_encoder.transformer.layers.12.mlp.down_proj.weight 166x3584->1024 0.007512
+layer prompt_encoder.transformer.layers.12. T=166 0.050695 mat 0.040029
+mat prompt_encoder.transformer.layers.13.linear_attn.in_proj_qkv.weight 166x1024->6144 0.016470
+mat prompt_encoder.transformer.layers.13.linear_attn.in_proj_a.weight 166x1024->16 0.000377
+mat prompt_encoder.transformer.layers.13.linear_attn.in_proj_b.weight 166x1024->16 0.000258
+mat prompt_encoder.transformer.layers.13.linear_attn.in_proj_z.weight 166x1024->2048 0.003989
+mat prompt_encoder.transformer.layers.13.linear_attn.out_proj.weight 166x2048->1024 0.003049
+mat prompt_encoder.transformer.layers.13.mlp.gate_up_pair 166x1024->3584 0.013289
+mat prompt_encoder.transformer.layers.13.mlp.down_proj.weight 166x3584->1024 0.006744
+layer prompt_encoder.transformer.layers.13. T=166 0.056578 mat 0.044176
+mat prompt_encoder.transformer.layers.14.linear_attn.in_proj_qkv.weight 166x1024->6144 0.022746
+mat prompt_encoder.transformer.layers.14.linear_attn.in_proj_a.weight 166x1024->16 0.000331
+mat prompt_encoder.transformer.layers.14.linear_attn.in_proj_b.weight 166x1024->16 0.000168
+mat prompt_encoder.transformer.layers.14.linear_attn.in_proj_z.weight 166x1024->2048 0.004730
+mat prompt_encoder.transformer.layers.14.linear_attn.out_proj.weight 166x2048->1024 0.003711
+mat prompt_encoder.transformer.layers.14.mlp.gate_up_pair 166x1024->3584 0.010665
+mat prompt_encoder.transformer.layers.14.mlp.down_proj.weight 166x3584->1024 0.005658
+layer prompt_encoder.transformer.layers.14. T=166 0.058664 mat 0.048009
+mat prompt_encoder.transformer.layers.15.self_attn.q_proj.weight 166x1024->4096 0.010050
+mat prompt_encoder.transformer.layers.15.self_attn.k_proj.weight 166x1024->512 0.000893
+mat prompt_encoder.transformer.layers.15.self_attn.v_proj.weight 166x1024->512 0.000998
+mat prompt_encoder.transformer.layers.15.self_attn.o_proj.weight 166x2048->1024 0.003828
+mat prompt_encoder.transformer.layers.15.mlp.gate_up_pair 166x1024->3584 0.013076
+mat prompt_encoder.transformer.layers.15.mlp.down_proj.weight 166x3584->1024 0.006870
+layer prompt_encoder.transformer.layers.15. T=166 0.042292 mat 0.035715
+mat prompt_encoder.transformer.layers.16.linear_attn.in_proj_qkv.weight 166x1024->6144 0.017670
+mat prompt_encoder.transformer.layers.16.linear_attn.in_proj_a.weight 166x1024->16 0.000306
+mat prompt_encoder.transformer.layers.16.linear_attn.in_proj_b.weight 166x1024->16 0.000227
+mat prompt_encoder.transformer.layers.16.linear_attn.in_proj_z.weight 166x1024->2048 0.004612
+mat prompt_encoder.transformer.layers.16.linear_attn.out_proj.weight 166x2048->1024 0.002925
+mat prompt_encoder.transformer.layers.16.mlp.gate_up_pair 166x1024->3584 0.010011
+mat prompt_encoder.transformer.layers.16.mlp.down_proj.weight 166x3584->1024 0.006307
+layer prompt_encoder.transformer.layers.16. T=166 0.053348 mat 0.042059
+mat prompt_encoder.transformer.layers.17.linear_attn.in_proj_qkv.weight 166x1024->6144 0.017192
+mat prompt_encoder.transformer.layers.17.linear_attn.in_proj_a.weight 166x1024->16 0.000276
+mat prompt_encoder.transformer.layers.17.linear_attn.in_proj_b.weight 166x1024->16 0.000460
+mat prompt_encoder.transformer.layers.17.linear_attn.in_proj_z.weight 166x1024->2048 0.003382
+mat prompt_encoder.transformer.layers.17.linear_attn.out_proj.weight 166x2048->1024 0.016189
+mat prompt_encoder.transformer.layers.17.mlp.gate_up_pair 166x1024->3584 0.059632
+mat prompt_encoder.transformer.layers.17.mlp.down_proj.weight 166x3584->1024 0.008064
+layer prompt_encoder.transformer.layers.17. T=166 0.117423 mat 0.105195
+mat prompt_encoder.transformer.layers.18.linear_attn.in_proj_qkv.weight 166x1024->6144 0.018816
+mat prompt_encoder.transformer.layers.18.linear_attn.in_proj_a.weight 166x1024->16 0.000238
+mat prompt_encoder.transformer.layers.18.linear_attn.in_proj_b.weight 166x1024->16 0.000339
+mat prompt_encoder.transformer.layers.18.linear_attn.in_proj_z.weight 166x1024->2048 0.003955
+mat prompt_encoder.transformer.layers.18.linear_attn.out_proj.weight 166x2048->1024 0.002919
+mat prompt_encoder.transformer.layers.18.mlp.gate_up_pair 166x1024->3584 0.013537
+mat prompt_encoder.transformer.layers.18.mlp.down_proj.weight 166x3584->1024 0.007077
+layer prompt_encoder.transformer.layers.18. T=166 0.054593 mat 0.046881
+mat prompt_encoder.transformer.layers.19.self_attn.q_proj.weight 166x1024->4096 0.008791
+mat prompt_encoder.transformer.layers.19.self_attn.k_proj.weight 166x1024->512 0.002643
+mat prompt_encoder.transformer.layers.19.self_attn.v_proj.weight 166x1024->512 0.000925
+mat prompt_encoder.transformer.layers.19.self_attn.o_proj.weight 166x2048->1024 0.004205
+mat prompt_encoder.transformer.layers.19.mlp.gate_up_pair 166x1024->3584 0.019466
+mat prompt_encoder.transformer.layers.19.mlp.down_proj.weight 166x3584->1024 0.009671
+layer prompt_encoder.transformer.layers.19. T=166 0.051298 mat 0.045701
+mat prompt_encoder.transformer.layers.20.linear_attn.in_proj_qkv.weight 166x1024->6144 0.021941
+mat prompt_encoder.transformer.layers.20.linear_attn.in_proj_a.weight 166x1024->16 0.000297
+mat prompt_encoder.transformer.layers.20.linear_attn.in_proj_b.weight 166x1024->16 0.000177
+mat prompt_encoder.transformer.layers.20.linear_attn.in_proj_z.weight 166x1024->2048 0.004057
+mat prompt_encoder.transformer.layers.20.linear_attn.out_proj.weight 166x2048->1024 0.003255
+mat prompt_encoder.transformer.layers.20.mlp.gate_up_pair 166x1024->3584 0.011961
+mat prompt_encoder.transformer.layers.20.mlp.down_proj.weight 166x3584->1024 0.006658
+layer prompt_encoder.transformer.layers.20. T=166 0.059027 mat 0.048345
+mat prompt_encoder.transformer.layers.21.linear_attn.in_proj_qkv.weight 166x1024->6144 0.020131
+mat prompt_encoder.transformer.layers.21.linear_attn.in_proj_a.weight 166x1024->16 0.000304
+mat prompt_encoder.transformer.layers.21.linear_attn.in_proj_b.weight 166x1024->16 0.000177
+mat prompt_encoder.transformer.layers.21.linear_attn.in_proj_z.weight 166x1024->2048 0.003958
+mat prompt_encoder.transformer.layers.21.linear_attn.out_proj.weight 166x2048->1024 0.002597
+mat prompt_encoder.transformer.layers.21.mlp.gate_up_pair 166x1024->3584 0.014416
+mat prompt_encoder.transformer.layers.21.mlp.down_proj.weight 166x3584->1024 0.008051
+layer prompt_encoder.transformer.layers.21. T=166 0.059199 mat 0.049634
+mat prompt_encoder.transformer.layers.22.linear_attn.in_proj_qkv.weight 166x1024->6144 0.015978
+mat prompt_encoder.transformer.layers.22.linear_attn.in_proj_a.weight 166x1024->16 0.000300
+mat prompt_encoder.transformer.layers.22.linear_attn.in_proj_b.weight 166x1024->16 0.000278
+mat prompt_encoder.transformer.layers.22.linear_attn.in_proj_z.weight 166x1024->2048 0.005055
+mat prompt_encoder.transformer.layers.22.linear_attn.out_proj.weight 166x2048->1024 0.002995
+mat prompt_encoder.transformer.layers.22.mlp.gate_up_pair 166x1024->3584 0.014557
+mat prompt_encoder.transformer.layers.22.mlp.down_proj.weight 166x3584->1024 0.006439
+layer prompt_encoder.transformer.layers.22. T=166 0.054681 mat 0.045602
+mat prompt_encoder.transformer.layers.23.self_attn.q_proj.weight 166x1024->4096 0.006642
+mat prompt_encoder.transformer.layers.23.self_attn.k_proj.weight 166x1024->512 0.000740
+mat prompt_encoder.transformer.layers.23.self_attn.v_proj.weight 166x1024->512 0.000753
+mat prompt_encoder.transformer.layers.23.self_attn.o_proj.weight 166x2048->1024 0.004476
+mat prompt_encoder.transformer.layers.23.mlp.gate_up_pair 166x1024->3584 0.013349
+mat prompt_encoder.transformer.layers.23.mlp.down_proj.weight 166x3584->1024 0.009711
+layer prompt_encoder.transformer.layers.23. T=166 0.040127 mat 0.035670
+mat lyrics_encoder.transformer.layers.0.linear_attn.in_proj_qkv.weight 12x1024->6144 0.007551
+mat lyrics_encoder.transformer.layers.0.linear_attn.in_proj_a.weight 12x1024->16 0.000252
+mat lyrics_encoder.transformer.layers.0.linear_attn.in_proj_b.weight 12x1024->16 0.000082
+mat lyrics_encoder.transformer.layers.0.linear_attn.in_proj_z.weight 12x1024->2048 0.003906
+mat lyrics_encoder.transformer.layers.0.linear_attn.out_proj.weight 12x2048->1024 0.003090
+mat lyrics_encoder.transformer.layers.0.mlp.gate_up_pair 12x1024->3584 0.010749
+mat lyrics_encoder.transformer.layers.0.mlp.down_proj.weight 12x3584->1024 0.005145
+layer lyrics_encoder.transformer.layers.0. T=12 0.031969 mat 0.030774
+mat lyrics_encoder.transformer.layers.1.linear_attn.in_proj_qkv.weight 12x1024->6144 0.008395
+mat lyrics_encoder.transformer.layers.1.linear_attn.in_proj_a.weight 12x1024->16 0.000282
+mat lyrics_encoder.transformer.layers.1.linear_attn.in_proj_b.weight 12x1024->16 0.000081
+mat lyrics_encoder.transformer.layers.1.linear_attn.in_proj_z.weight 12x1024->2048 0.002437
+mat lyrics_encoder.transformer.layers.1.linear_attn.out_proj.weight 12x2048->1024 0.002287
+mat lyrics_encoder.transformer.layers.1.mlp.gate_up_pair 12x1024->3584 0.008242
+mat lyrics_encoder.transformer.layers.1.mlp.down_proj.weight 12x3584->1024 0.005017
+layer lyrics_encoder.transformer.layers.1. T=12 0.027479 mat 0.026741
+mat lyrics_encoder.transformer.layers.2.linear_attn.in_proj_qkv.weight 12x1024->6144 0.007183
+mat lyrics_encoder.transformer.layers.2.linear_attn.in_proj_a.weight 12x1024->16 0.000226
+mat lyrics_encoder.transformer.layers.2.linear_attn.in_proj_b.weight 12x1024->16 0.000081
+mat lyrics_encoder.transformer.layers.2.linear_attn.in_proj_z.weight 12x1024->2048 0.003404
+mat lyrics_encoder.transformer.layers.2.linear_attn.out_proj.weight 12x2048->1024 0.003544
+mat lyrics_encoder.transformer.layers.2.mlp.gate_up_pair 12x1024->3584 0.007946
+mat lyrics_encoder.transformer.layers.2.mlp.down_proj.weight 12x3584->1024 0.004002
+layer lyrics_encoder.transformer.layers.2. T=12 0.027472 mat 0.026387
+mat lyrics_encoder.transformer.layers.3.self_attn.q_proj.weight 12x1024->4096 0.006168
+mat lyrics_encoder.transformer.layers.3.self_attn.k_proj.weight 12x1024->512 0.000638
+mat lyrics_encoder.transformer.layers.3.self_attn.v_proj.weight 12x1024->512 0.000728
+mat lyrics_encoder.transformer.layers.3.self_attn.o_proj.weight 12x2048->1024 0.002628
+mat lyrics_encoder.transformer.layers.3.mlp.gate_up_pair 12x1024->3584 0.008519
+mat lyrics_encoder.transformer.layers.3.mlp.down_proj.weight 12x3584->1024 0.005852
+layer lyrics_encoder.transformer.layers.3. T=12 0.025943 mat 0.024533
+mat lyrics_encoder.transformer.layers.4.linear_attn.in_proj_qkv.weight 12x1024->6144 0.008746
+mat lyrics_encoder.transformer.layers.4.linear_attn.in_proj_a.weight 12x1024->16 0.000786
+mat lyrics_encoder.transformer.layers.4.linear_attn.in_proj_b.weight 12x1024->16 0.000104
+mat lyrics_encoder.transformer.layers.4.linear_attn.in_proj_z.weight 12x1024->2048 0.002690
+mat lyrics_encoder.transformer.layers.4.linear_attn.out_proj.weight 12x2048->1024 0.002564
+mat lyrics_encoder.transformer.layers.4.mlp.gate_up_pair 12x1024->3584 0.008973
+mat lyrics_encoder.transformer.layers.4.mlp.down_proj.weight 12x3584->1024 0.019196
+layer lyrics_encoder.transformer.layers.4. T=12 0.046627 mat 0.043059
+mat lyrics_encoder.transformer.layers.5.linear_attn.in_proj_qkv.weight 12x1024->6144 0.009028
+mat lyrics_encoder.transformer.layers.5.linear_attn.in_proj_a.weight 12x1024->16 0.000022
+mat lyrics_encoder.transformer.layers.5.linear_attn.in_proj_b.weight 12x1024->16 0.000156
+mat lyrics_encoder.transformer.layers.5.linear_attn.in_proj_z.weight 12x1024->2048 0.004772
+mat lyrics_encoder.transformer.layers.5.linear_attn.out_proj.weight 12x2048->1024 0.004308
+mat lyrics_encoder.transformer.layers.5.mlp.gate_up_pair 12x1024->3584 0.009090
+mat lyrics_encoder.transformer.layers.5.mlp.down_proj.weight 12x3584->1024 0.005030
+layer lyrics_encoder.transformer.layers.5. T=12 0.038675 mat 0.032405
+mat lyrics_encoder.transformer.layers.6.linear_attn.in_proj_qkv.weight 12x1024->6144 0.008403
+mat lyrics_encoder.transformer.layers.6.linear_attn.in_proj_a.weight 12x1024->16 0.000107
+mat lyrics_encoder.transformer.layers.6.linear_attn.in_proj_b.weight 12x1024->16 0.000082
+mat lyrics_encoder.transformer.layers.6.linear_attn.in_proj_z.weight 12x1024->2048 0.002655
+mat lyrics_encoder.transformer.layers.6.linear_attn.out_proj.weight 12x2048->1024 0.003183
+mat lyrics_encoder.transformer.layers.6.mlp.gate_up_pair 12x1024->3584 0.027360
+mat lyrics_encoder.transformer.layers.6.mlp.down_proj.weight 12x3584->1024 0.011379
+layer lyrics_encoder.transformer.layers.6. T=12 0.053932 mat 0.053169
+mat lyrics_encoder.transformer.layers.7.self_attn.q_proj.weight 12x1024->4096 0.004891
+mat lyrics_encoder.transformer.layers.7.self_attn.k_proj.weight 12x1024->512 0.000745
+mat lyrics_encoder.transformer.layers.7.self_attn.v_proj.weight 12x1024->512 0.000635
+mat lyrics_encoder.transformer.layers.7.self_attn.o_proj.weight 12x2048->1024 0.003310
+mat lyrics_encoder.transformer.layers.7.mlp.gate_up_pair 12x1024->3584 0.009207
+mat lyrics_encoder.transformer.layers.7.mlp.down_proj.weight 12x3584->1024 0.005104
+layer lyrics_encoder.transformer.layers.7. T=12 0.024244 mat 0.023891
+mat lyrics_encoder.transformer.layers.8.linear_attn.in_proj_qkv.weight 12x1024->6144 0.008083
+mat lyrics_encoder.transformer.layers.8.linear_attn.in_proj_a.weight 12x1024->16 0.000104
+mat lyrics_encoder.transformer.layers.8.linear_attn.in_proj_b.weight 12x1024->16 0.000081
+mat lyrics_encoder.transformer.layers.8.linear_attn.in_proj_z.weight 12x1024->2048 0.002379
+mat lyrics_encoder.transformer.layers.8.linear_attn.out_proj.weight 12x2048->1024 0.002361
+mat lyrics_encoder.transformer.layers.8.mlp.gate_up_pair 12x1024->3584 0.008915
+mat lyrics_encoder.transformer.layers.8.mlp.down_proj.weight 12x3584->1024 0.004295
+layer lyrics_encoder.transformer.layers.8. T=12 0.027475 mat 0.026219
+mat lyrics_encoder.transformer.layers.9.linear_attn.in_proj_qkv.weight 12x1024->6144 0.008745
+mat lyrics_encoder.transformer.layers.9.linear_attn.in_proj_a.weight 12x1024->16 0.000151
+mat lyrics_encoder.transformer.layers.9.linear_attn.in_proj_b.weight 12x1024->16 0.000168
+mat lyrics_encoder.transformer.layers.9.linear_attn.in_proj_z.weight 12x1024->2048 0.002698
+mat lyrics_encoder.transformer.layers.9.linear_attn.out_proj.weight 12x2048->1024 0.003179
+mat lyrics_encoder.transformer.layers.9.mlp.gate_up_pair 12x1024->3584 0.010488
+mat lyrics_encoder.transformer.layers.9.mlp.down_proj.weight 12x3584->1024 0.005330
+layer lyrics_encoder.transformer.layers.9. T=12 0.031470 mat 0.030760
+mat lyrics_encoder.transformer.layers.10.linear_attn.in_proj_qkv.weight 12x1024->6144 0.007284
+mat lyrics_encoder.transformer.layers.10.linear_attn.in_proj_a.weight 12x1024->16 0.000103
+mat lyrics_encoder.transformer.layers.10.linear_attn.in_proj_b.weight 12x1024->16 0.000104
+mat lyrics_encoder.transformer.layers.10.linear_attn.in_proj_z.weight 12x1024->2048 0.002449
+mat lyrics_encoder.transformer.layers.10.linear_attn.out_proj.weight 12x2048->1024 0.001976
+mat lyrics_encoder.transformer.layers.10.mlp.gate_up_pair 12x1024->3584 0.008845
+mat lyrics_encoder.transformer.layers.10.mlp.down_proj.weight 12x3584->1024 0.003920
+layer lyrics_encoder.transformer.layers.10. T=12 0.025646 mat 0.024682
+mat lyrics_encoder.transformer.layers.11.self_attn.q_proj.weight 12x1024->4096 0.009875
+mat lyrics_encoder.transformer.layers.11.self_attn.k_proj.weight 12x1024->512 0.000622
+mat lyrics_encoder.transformer.layers.11.self_attn.v_proj.weight 12x1024->512 0.000955
+mat lyrics_encoder.transformer.layers.11.self_attn.o_proj.weight 12x2048->1024 0.002389
+mat lyrics_encoder.transformer.layers.11.mlp.gate_up_pair 12x1024->3584 0.013844
+mat lyrics_encoder.transformer.layers.11.mlp.down_proj.weight 12x3584->1024 0.004805
+layer lyrics_encoder.transformer.layers.11. T=12 0.033071 mat 0.032490
+mat lyrics_encoder.transformer.layers.12.linear_attn.in_proj_qkv.weight 12x1024->6144 0.009490
+mat lyrics_encoder.transformer.layers.12.linear_attn.in_proj_a.weight 12x1024->16 0.000198
+mat lyrics_encoder.transformer.layers.12.linear_attn.in_proj_b.weight 12x1024->16 0.000194
+mat lyrics_encoder.transformer.layers.12.linear_attn.in_proj_z.weight 12x1024->2048 0.002462
+mat lyrics_encoder.transformer.layers.12.linear_attn.out_proj.weight 12x2048->1024 0.002948
+mat lyrics_encoder.transformer.layers.12.mlp.gate_up_pair 12x1024->3584 0.009585
+mat lyrics_encoder.transformer.layers.12.mlp.down_proj.weight 12x3584->1024 0.006161
+layer lyrics_encoder.transformer.layers.12. T=12 0.032454 mat 0.031038
+mat lyrics_encoder.transformer.layers.13.linear_attn.in_proj_qkv.weight 12x1024->6144 0.008655
+mat lyrics_encoder.transformer.layers.13.linear_attn.in_proj_a.weight 12x1024->16 0.000101
+mat lyrics_encoder.transformer.layers.13.linear_attn.in_proj_b.weight 12x1024->16 0.000075
+mat lyrics_encoder.transformer.layers.13.linear_attn.in_proj_z.weight 12x1024->2048 0.004710
+mat lyrics_encoder.transformer.layers.13.linear_attn.out_proj.weight 12x2048->1024 0.003376
+mat lyrics_encoder.transformer.layers.13.mlp.gate_up_pair 12x1024->3584 0.010004
+mat lyrics_encoder.transformer.layers.13.mlp.down_proj.weight 12x3584->1024 0.004535
+layer lyrics_encoder.transformer.layers.13. T=12 0.032429 mat 0.031457
+mat lyrics_encoder.transformer.layers.14.linear_attn.in_proj_qkv.weight 12x1024->6144 0.008827
+mat lyrics_encoder.transformer.layers.14.linear_attn.in_proj_a.weight 12x1024->16 0.000107
+mat lyrics_encoder.transformer.layers.14.linear_attn.in_proj_b.weight 12x1024->16 0.000273
+mat lyrics_encoder.transformer.layers.14.linear_attn.in_proj_z.weight 12x1024->2048 0.002580
+mat lyrics_encoder.transformer.layers.14.linear_attn.out_proj.weight 12x2048->1024 0.002243
+mat lyrics_encoder.transformer.layers.14.mlp.gate_up_pair 12x1024->3584 0.031245
+mat lyrics_encoder.transformer.layers.14.mlp.down_proj.weight 12x3584->1024 0.009058
+layer lyrics_encoder.transformer.layers.14. T=12 0.056206 mat 0.054333
+mat lyrics_encoder.transformer.layers.15.self_attn.q_proj.weight 12x1024->4096 0.005025
+mat lyrics_encoder.transformer.layers.15.self_attn.k_proj.weight 12x1024->512 0.000700
+mat lyrics_encoder.transformer.layers.15.self_attn.v_proj.weight 12x1024->512 0.000781
+mat lyrics_encoder.transformer.layers.15.self_attn.o_proj.weight 12x2048->1024 0.002873
+mat lyrics_encoder.transformer.layers.15.mlp.gate_up_pair 12x1024->3584 0.009971
+mat lyrics_encoder.transformer.layers.15.mlp.down_proj.weight 12x3584->1024 0.006564
+layer lyrics_encoder.transformer.layers.15. T=12 0.026378 mat 0.025915
+mat lyrics_encoder.transformer.layers.16.linear_attn.in_proj_qkv.weight 12x1024->6144 0.008553
+mat lyrics_encoder.transformer.layers.16.linear_attn.in_proj_a.weight 12x1024->16 0.000365
+mat lyrics_encoder.transformer.layers.16.linear_attn.in_proj_b.weight 12x1024->16 0.000081
+mat lyrics_encoder.transformer.layers.16.linear_attn.in_proj_z.weight 12x1024->2048 0.002662
+mat lyrics_encoder.transformer.layers.16.linear_attn.out_proj.weight 12x2048->1024 0.002926
+mat lyrics_encoder.transformer.layers.16.mlp.gate_up_pair 12x1024->3584 0.010777
+mat lyrics_encoder.transformer.layers.16.mlp.down_proj.weight 12x3584->1024 0.005231
+layer lyrics_encoder.transformer.layers.16. T=12 0.031564 mat 0.030596
+mat lyrics_encoder.transformer.layers.17.linear_attn.in_proj_qkv.weight 12x1024->6144 0.007799
+mat lyrics_encoder.transformer.layers.17.linear_attn.in_proj_a.weight 12x1024->16 0.000113
+mat lyrics_encoder.transformer.layers.17.linear_attn.in_proj_b.weight 12x1024->16 0.000082
+mat lyrics_encoder.transformer.layers.17.linear_attn.in_proj_z.weight 12x1024->2048 0.002292
+mat lyrics_encoder.transformer.layers.17.linear_attn.out_proj.weight 12x2048->1024 0.003341
+mat lyrics_encoder.transformer.layers.17.mlp.gate_up_pair 12x1024->3584 0.009067
+mat lyrics_encoder.transformer.layers.17.mlp.down_proj.weight 12x3584->1024 0.009748
+layer lyrics_encoder.transformer.layers.17. T=12 0.033392 mat 0.032443
+mat lyrics_encoder.transformer.layers.18.linear_attn.in_proj_qkv.weight 12x1024->6144 0.008110
+mat lyrics_encoder.transformer.layers.18.linear_attn.in_proj_a.weight 12x1024->16 0.000229
+mat lyrics_encoder.transformer.layers.18.linear_attn.in_proj_b.weight 12x1024->16 0.000079
+mat lyrics_encoder.transformer.layers.18.linear_attn.in_proj_z.weight 12x1024->2048 0.002141
+mat lyrics_encoder.transformer.layers.18.linear_attn.out_proj.weight 12x2048->1024 0.003075
+mat lyrics_encoder.transformer.layers.18.mlp.gate_up_pair 12x1024->3584 0.008105
+mat lyrics_encoder.transformer.layers.18.mlp.down_proj.weight 12x3584->1024 0.005320
+layer lyrics_encoder.transformer.layers.18. T=12 0.028036 mat 0.027060
+mat lyrics_encoder.transformer.layers.19.self_attn.q_proj.weight 12x1024->4096 0.005802
+mat lyrics_encoder.transformer.layers.19.self_attn.k_proj.weight 12x1024->512 0.002445
+mat lyrics_encoder.transformer.layers.19.self_attn.v_proj.weight 12x1024->512 0.000692
+mat lyrics_encoder.transformer.layers.19.self_attn.o_proj.weight 12x2048->1024 0.002886
+mat lyrics_encoder.transformer.layers.19.mlp.gate_up_pair 12x1024->3584 0.009347
+mat lyrics_encoder.transformer.layers.19.mlp.down_proj.weight 12x3584->1024 0.003464
+layer lyrics_encoder.transformer.layers.19. T=12 0.025130 mat 0.024636
+mat lyrics_encoder.transformer.layers.20.linear_attn.in_proj_qkv.weight 12x1024->6144 0.007412
+mat lyrics_encoder.transformer.layers.20.linear_attn.in_proj_a.weight 12x1024->16 0.000123
+mat lyrics_encoder.transformer.layers.20.linear_attn.in_proj_b.weight 12x1024->16 0.000078
+mat lyrics_encoder.transformer.layers.20.linear_attn.in_proj_z.weight 12x1024->2048 0.003233
+mat lyrics_encoder.transformer.layers.20.linear_attn.out_proj.weight 12x2048->1024 0.003456
+mat lyrics_encoder.transformer.layers.20.mlp.gate_up_pair 12x1024->3584 0.010441
+mat lyrics_encoder.transformer.layers.20.mlp.down_proj.weight 12x3584->1024 0.006971
+layer lyrics_encoder.transformer.layers.20. T=12 0.032734 mat 0.031714
+mat lyrics_encoder.transformer.layers.21.linear_attn.in_proj_qkv.weight 12x1024->6144 0.010490
+mat lyrics_encoder.transformer.layers.21.linear_attn.in_proj_a.weight 12x1024->16 0.000104
+mat lyrics_encoder.transformer.layers.21.linear_attn.in_proj_b.weight 12x1024->16 0.000080
+mat lyrics_encoder.transformer.layers.21.linear_attn.in_proj_z.weight 12x1024->2048 0.002999
+mat lyrics_encoder.transformer.layers.21.linear_attn.out_proj.weight 12x2048->1024 0.002464
+mat lyrics_encoder.transformer.layers.21.mlp.gate_up_pair 12x1024->3584 0.011235
+mat lyrics_encoder.transformer.layers.21.mlp.down_proj.weight 12x3584->1024 0.005470
+layer lyrics_encoder.transformer.layers.21. T=12 0.034574 mat 0.032842
+mat lyrics_encoder.transformer.layers.22.linear_attn.in_proj_qkv.weight 12x1024->6144 0.010643
+mat lyrics_encoder.transformer.layers.22.linear_attn.in_proj_a.weight 12x1024->16 0.000108
+mat lyrics_encoder.transformer.layers.22.linear_attn.in_proj_b.weight 12x1024->16 0.000463
+mat lyrics_encoder.transformer.layers.22.linear_attn.in_proj_z.weight 12x1024->2048 0.003640
+mat lyrics_encoder.transformer.layers.22.linear_attn.out_proj.weight 12x2048->1024 0.004056
+mat lyrics_encoder.transformer.layers.22.mlp.gate_up_pair 12x1024->3584 0.010013
+mat lyrics_encoder.transformer.layers.22.mlp.down_proj.weight 12x3584->1024 0.006236
+layer lyrics_encoder.transformer.layers.22. T=12 0.036294 mat 0.035159
+mat lyrics_encoder.transformer.layers.23.self_attn.q_proj.weight 12x1024->4096 0.006282
+mat lyrics_encoder.transformer.layers.23.self_attn.k_proj.weight 12x1024->512 0.002794
+mat lyrics_encoder.transformer.layers.23.self_attn.v_proj.weight 12x1024->512 0.001031
+mat lyrics_encoder.transformer.layers.23.self_attn.o_proj.weight 12x2048->1024 0.004164
+mat lyrics_encoder.transformer.layers.23.mlp.gate_up_pair 12x1024->3584 0.010801
+mat lyrics_encoder.transformer.layers.23.mlp.down_proj.weight 12x3584->1024 0.011936
+layer lyrics_encoder.transformer.layers.23. T=12 0.037565 mat 0.037008
+mat model.src_proj.weight 750x128->2048 0.009063
+mat model.embeddings.ace_music_token_proj.weight 750x512->2048 0.018446
+mat model.prompt_proj.weight 166x1024->2048 0.002451
+mat model.lyric_proj.weight 12x1024->2048 0.002204
+mat model.target_proj.weight 750x128->2048 0.003842
+mat model.proj_in.weight 750x8192->2048 0.161004
+mat model.t_embed.mlp.0.weight 1x256->2048 0.000180
+mat model.t_embed.mlp.2.weight 1x2048->2048 0.001649
+mat model.transformer.layers.0.linear_attn.in_proj_qkv.weight 930x2048->6144 0.045309
+mat model.transformer.layers.0.linear_attn.in_proj_a.weight 930x2048->16 0.039021
+mat model.transformer.layers.0.linear_attn.in_proj_b.weight 930x2048->16 0.002186
+mat model.transformer.layers.0.linear_attn.in_proj_z.weight 930x2048->2048 0.019051
+mat model.transformer.layers.0.linear_attn.out_proj.weight 930x2048->2048 0.010026
+mat model.transformer.layers.0.mlp.gate_up_pair 930x2048->6144 0.074234
+mat model.transformer.layers.0.mlp.down_proj.weight 930x6144->2048 0.044718
+layer model.transformer.layers.0. T=930 0.346854 mat 0.234547
+mat model.transformer.layers.1.linear_attn.in_proj_qkv.weight 930x2048->6144 0.031189
+mat model.transformer.layers.1.linear_attn.in_proj_a.weight 930x2048->16 0.001448
+mat model.transformer.layers.1.linear_attn.in_proj_b.weight 930x2048->16 0.001401
+mat model.transformer.layers.1.linear_attn.in_proj_z.weight 930x2048->2048 0.012512
+mat model.transformer.layers.1.linear_attn.out_proj.weight 930x2048->2048 0.011471
+mat model.transformer.layers.1.mlp.gate_up_pair 930x2048->6144 0.066478
+mat model.transformer.layers.1.mlp.down_proj.weight 930x6144->2048 0.054309
+layer model.transformer.layers.1. T=930 0.215162 mat 0.178809
+mat model.transformer.layers.2.linear_attn.in_proj_qkv.weight 930x2048->6144 0.029274
+mat model.transformer.layers.2.linear_attn.in_proj_a.weight 930x2048->16 0.001376
+mat model.transformer.layers.2.linear_attn.in_proj_b.weight 930x2048->16 0.001214
+mat model.transformer.layers.2.linear_attn.in_proj_z.weight 930x2048->2048 0.010828
+mat model.transformer.layers.2.linear_attn.out_proj.weight 930x2048->2048 0.009044
+mat model.transformer.layers.2.mlp.gate_up_pair 930x2048->6144 0.072192
+mat model.transformer.layers.2.mlp.down_proj.weight 930x6144->2048 0.034171
+layer model.transformer.layers.2. T=930 0.186255 mat 0.158099
+mat model.transformer.layers.3.self_attn.q_proj.weight 930x2048->4096 0.023027
+mat model.transformer.layers.3.self_attn.k_proj.weight 930x2048->512 0.003380
+mat model.transformer.layers.3.self_attn.v_proj.weight 930x2048->512 0.004411
+mat model.transformer.layers.3.self_attn.o_proj.weight 930x2048->2048 0.015585
+mat model.transformer.layers.3.mlp.gate_up_pair 930x2048->6144 0.068136
+mat model.transformer.layers.3.mlp.down_proj.weight 930x6144->2048 0.043048
+layer model.transformer.layers.3. T=930 0.274740 mat 0.157587
+mat model.transformer.layers.4.linear_attn.in_proj_qkv.weight 930x2048->6144 0.043321
+mat model.transformer.layers.4.linear_attn.in_proj_a.weight 930x2048->16 0.001348
+mat model.transformer.layers.4.linear_attn.in_proj_b.weight 930x2048->16 0.001011
+mat model.transformer.layers.4.linear_attn.in_proj_z.weight 930x2048->2048 0.013190
+mat model.transformer.layers.4.linear_attn.out_proj.weight 930x2048->2048 0.010814
+mat model.transformer.layers.4.mlp.gate_up_pair 930x2048->6144 0.063318
+mat model.transformer.layers.4.mlp.down_proj.weight 930x6144->2048 0.030808
+layer model.transformer.layers.4. T=930 0.210263 mat 0.163810
+mat model.transformer.layers.5.linear_attn.in_proj_qkv.weight 930x2048->6144 0.028619
+mat model.transformer.layers.5.linear_attn.in_proj_a.weight 930x2048->16 0.001338
+mat model.transformer.layers.5.linear_attn.in_proj_b.weight 930x2048->16 0.000994
+mat model.transformer.layers.5.linear_attn.in_proj_z.weight 930x2048->2048 0.013219
+mat model.transformer.layers.5.linear_attn.out_proj.weight 930x2048->2048 0.016044
+mat model.transformer.layers.5.mlp.gate_up_pair 930x2048->6144 0.082809
+mat model.transformer.layers.5.mlp.down_proj.weight 930x6144->2048 0.041497
+layer model.transformer.layers.5. T=930 0.227974 mat 0.184520
+mat model.transformer.layers.6.linear_attn.in_proj_qkv.weight 930x2048->6144 0.043829
+mat model.transformer.layers.6.linear_attn.in_proj_a.weight 930x2048->16 0.001520
+mat model.transformer.layers.6.linear_attn.in_proj_b.weight 930x2048->16 0.001027
+mat model.transformer.layers.6.linear_attn.in_proj_z.weight 930x2048->2048 0.010402
+mat model.transformer.layers.6.linear_attn.out_proj.weight 930x2048->2048 0.032769
+mat model.transformer.layers.6.mlp.gate_up_pair 930x2048->6144 0.122635
+mat model.transformer.layers.6.mlp.down_proj.weight 930x6144->2048 0.071268
+layer model.transformer.layers.6. T=930 0.453644 mat 0.283450
+mat model.transformer.layers.7.self_attn.q_proj.weight 930x2048->4096 0.022852
+mat model.transformer.layers.7.self_attn.k_proj.weight 930x2048->512 0.007571
+mat model.transformer.layers.7.self_attn.v_proj.weight 930x2048->512 0.005597
+mat model.transformer.layers.7.self_attn.o_proj.weight 930x2048->2048 0.015672
+mat model.transformer.layers.7.mlp.gate_up_pair 930x2048->6144 0.119779
+mat model.transformer.layers.7.mlp.down_proj.weight 930x6144->2048 0.069253
+layer model.transformer.layers.7. T=930 0.366969 mat 0.240724
+mat model.transformer.layers.8.linear_attn.in_proj_qkv.weight 930x2048->6144 0.037757
+mat model.transformer.layers.8.linear_attn.in_proj_a.weight 930x2048->16 0.008950
+mat model.transformer.layers.8.linear_attn.in_proj_b.weight 930x2048->16 0.001266
+mat model.transformer.layers.8.linear_attn.in_proj_z.weight 930x2048->2048 0.012490
+mat model.transformer.layers.8.linear_attn.out_proj.weight 930x2048->2048 0.016874
+mat model.transformer.layers.8.mlp.gate_up_pair 930x2048->6144 0.083189
+mat model.transformer.layers.8.mlp.down_proj.weight 930x6144->2048 0.033601
+layer model.transformer.layers.8. T=930 0.244468 mat 0.194126
+mat model.transformer.layers.9.linear_attn.in_proj_qkv.weight 930x2048->6144 0.045891
+mat model.transformer.layers.9.linear_attn.in_proj_a.weight 930x2048->16 0.001567
+mat model.transformer.layers.9.linear_attn.in_proj_b.weight 930x2048->16 0.000952
+mat model.transformer.layers.9.linear_attn.in_proj_z.weight 930x2048->2048 0.021402
+mat model.transformer.layers.9.linear_attn.out_proj.weight 930x2048->2048 0.012293
+mat model.transformer.layers.9.mlp.gate_up_pair 930x2048->6144 0.166906
+mat model.transformer.layers.9.mlp.down_proj.weight 930x6144->2048 0.052475
+layer model.transformer.layers.9. T=930 0.403450 mat 0.301485
+mat model.transformer.layers.10.linear_attn.in_proj_qkv.weight 930x2048->6144 0.179406
+mat model.transformer.layers.10.linear_attn.in_proj_a.weight 930x2048->16 0.001507
+mat model.transformer.layers.10.linear_attn.in_proj_b.weight 930x2048->16 0.001042
+mat model.transformer.layers.10.linear_attn.in_proj_z.weight 930x2048->2048 0.011420
+mat model.transformer.layers.10.linear_attn.out_proj.weight 930x2048->2048 0.010511
+mat model.transformer.layers.10.mlp.gate_up_pair 930x2048->6144 0.112501
+mat model.transformer.layers.10.mlp.down_proj.weight 930x6144->2048 0.046146
+layer model.transformer.layers.10. T=930 0.463851 mat 0.362534
+mat model.transformer.layers.11.self_attn.q_proj.weight 930x2048->4096 0.034564
+mat model.transformer.layers.11.self_attn.k_proj.weight 930x2048->512 0.003028
+mat model.transformer.layers.11.self_attn.v_proj.weight 930x2048->512 0.004183
+mat model.transformer.layers.11.self_attn.o_proj.weight 930x2048->2048 0.010808
+mat model.transformer.layers.11.mlp.gate_up_pair 930x2048->6144 0.177752
+mat model.transformer.layers.11.mlp.down_proj.weight 930x6144->2048 0.039858
+layer model.transformer.layers.11. T=930 0.382869 mat 0.270193
+mat model.transformer.layers.12.linear_attn.in_proj_qkv.weight 930x2048->6144 0.038738
+mat model.transformer.layers.12.linear_attn.in_proj_a.weight 930x2048->16 0.002441
+mat model.transformer.layers.12.linear_attn.in_proj_b.weight 930x2048->16 0.001386
+mat model.transformer.layers.12.linear_attn.in_proj_z.weight 930x2048->2048 0.011142
+mat model.transformer.layers.12.linear_attn.out_proj.weight 930x2048->2048 0.014738
+mat model.transformer.layers.12.mlp.gate_up_pair 930x2048->6144 0.151301
+mat model.transformer.layers.12.mlp.down_proj.weight 930x6144->2048 0.047482
+layer model.transformer.layers.12. T=930 0.362721 mat 0.267227
+mat model.transformer.layers.13.linear_attn.in_proj_qkv.weight 930x2048->6144 0.041019
+mat model.transformer.layers.13.linear_attn.in_proj_a.weight 930x2048->16 0.001779
+mat model.transformer.layers.13.linear_attn.in_proj_b.weight 930x2048->16 0.001283
+mat model.transformer.layers.13.linear_attn.in_proj_z.weight 930x2048->2048 0.012401
+mat model.transformer.layers.13.linear_attn.out_proj.weight 930x2048->2048 0.024072
+mat model.transformer.layers.13.mlp.gate_up_pair 930x2048->6144 0.138982
+mat model.transformer.layers.13.mlp.down_proj.weight 930x6144->2048 0.052734
+layer model.transformer.layers.13. T=930 0.378382 mat 0.272271
+mat model.transformer.layers.14.linear_attn.in_proj_qkv.weight 930x2048->6144 0.065873
+mat model.transformer.layers.14.linear_attn.in_proj_a.weight 930x2048->16 0.001532
+mat model.transformer.layers.14.linear_attn.in_proj_b.weight 930x2048->16 0.000962
+mat model.transformer.layers.14.linear_attn.in_proj_z.weight 930x2048->2048 0.019696
+mat model.transformer.layers.14.linear_attn.out_proj.weight 930x2048->2048 0.010244
+mat model.transformer.layers.14.mlp.gate_up_pair 930x2048->6144 0.174611
+mat model.transformer.layers.14.mlp.down_proj.weight 930x6144->2048 0.108995
+layer model.transformer.layers.14. T=930 0.519507 mat 0.381913
+mat model.transformer.layers.15.self_attn.q_proj.weight 930x2048->4096 0.044080
+mat model.transformer.layers.15.self_attn.k_proj.weight 930x2048->512 0.004557
+mat model.transformer.layers.15.self_attn.v_proj.weight 930x2048->512 0.003155
+mat model.transformer.layers.15.self_attn.o_proj.weight 930x2048->2048 0.024152
+mat model.transformer.layers.15.mlp.gate_up_pair 930x2048->6144 0.225598
+mat model.transformer.layers.15.mlp.down_proj.weight 930x6144->2048 0.081556
+layer model.transformer.layers.15. T=930 0.526520 mat 0.383099
+mat model.transformer.layers.16.linear_attn.in_proj_qkv.weight 930x2048->6144 0.070141
+mat model.transformer.layers.16.linear_attn.in_proj_a.weight 930x2048->16 0.001677
+mat model.transformer.layers.16.linear_attn.in_proj_b.weight 930x2048->16 0.001089
+mat model.transformer.layers.16.linear_attn.in_proj_z.weight 930x2048->2048 0.010127
+mat model.transformer.layers.16.linear_attn.out_proj.weight 930x2048->2048 0.019674
+mat model.transformer.layers.16.mlp.gate_up_pair 930x2048->6144 0.123136
+mat model.transformer.layers.16.mlp.down_proj.weight 930x6144->2048 0.118425
+layer model.transformer.layers.16. T=930 0.487442 mat 0.344269
+mat model.transformer.layers.17.linear_attn.in_proj_qkv.weight 930x2048->6144 0.060360
+mat model.transformer.layers.17.linear_attn.in_proj_a.weight 930x2048->16 0.001501
+mat model.transformer.layers.17.linear_attn.in_proj_b.weight 930x2048->16 0.001111
+mat model.transformer.layers.17.linear_attn.in_proj_z.weight 930x2048->2048 0.031572
+mat model.transformer.layers.17.linear_attn.out_proj.weight 930x2048->2048 0.014128
+mat model.transformer.layers.17.mlp.gate_up_pair 930x2048->6144 0.234187
+mat model.transformer.layers.17.mlp.down_proj.weight 930x6144->2048 0.060535
+layer model.transformer.layers.17. T=930 0.533283 mat 0.403394
+mat model.transformer.layers.18.linear_attn.in_proj_qkv.weight 930x2048->6144 0.061380
+mat model.transformer.layers.18.linear_attn.in_proj_a.weight 930x2048->16 0.001604
+mat model.transformer.layers.18.linear_attn.in_proj_b.weight 930x2048->16 0.001000
+mat model.transformer.layers.18.linear_attn.in_proj_z.weight 930x2048->2048 0.045891
+mat model.transformer.layers.18.linear_attn.out_proj.weight 930x2048->2048 0.018012
+mat model.transformer.layers.18.mlp.gate_up_pair 930x2048->6144 0.126943
+mat model.transformer.layers.18.mlp.down_proj.weight 930x6144->2048 0.071337
+layer model.transformer.layers.18. T=930 0.479577 mat 0.326167
+mat model.transformer.layers.19.self_attn.q_proj.weight 930x2048->4096 0.049001
+mat model.transformer.layers.19.self_attn.k_proj.weight 930x2048->512 0.003453
+mat model.transformer.layers.19.self_attn.v_proj.weight 930x2048->512 0.005282
+mat model.transformer.layers.19.self_attn.o_proj.weight 930x2048->2048 0.009982
+mat model.transformer.layers.19.mlp.gate_up_pair 930x2048->6144 0.241042
+mat model.transformer.layers.19.mlp.down_proj.weight 930x6144->2048 0.072852
+layer model.transformer.layers.19. T=930 0.487045 mat 0.381611
+mat model.transformer.layers.20.linear_attn.in_proj_qkv.weight 930x2048->6144 0.056474
+mat model.transformer.layers.20.linear_attn.in_proj_a.weight 930x2048->16 0.001983
+mat model.transformer.layers.20.linear_attn.in_proj_b.weight 930x2048->16 0.001303
+mat model.transformer.layers.20.linear_attn.in_proj_z.weight 930x2048->2048 0.010603
+mat model.transformer.layers.20.linear_attn.out_proj.weight 930x2048->2048 0.022227
+mat model.transformer.layers.20.mlp.gate_up_pair 930x2048->6144 0.147298
+mat model.transformer.layers.20.mlp.down_proj.weight 930x6144->2048 0.096118
+layer model.transformer.layers.20. T=930 0.495980 mat 0.336004
+mat model.transformer.layers.21.linear_attn.in_proj_qkv.weight 930x2048->6144 0.084942
+mat model.transformer.layers.21.linear_attn.in_proj_a.weight 930x2048->16 0.001571
+mat model.transformer.layers.21.linear_attn.in_proj_b.weight 930x2048->16 0.001016
+mat model.transformer.layers.21.linear_attn.in_proj_z.weight 930x2048->2048 0.012484
+mat model.transformer.layers.21.linear_attn.out_proj.weight 930x2048->2048 0.012516
+mat model.transformer.layers.21.mlp.gate_up_pair 930x2048->6144 0.190822
+mat model.transformer.layers.21.mlp.down_proj.weight 930x6144->2048 0.078128
+layer model.transformer.layers.21. T=930 0.559765 mat 0.381479
+mat model.transformer.layers.22.linear_attn.in_proj_qkv.weight 930x2048->6144 0.098805
+mat model.transformer.layers.22.linear_attn.in_proj_a.weight 930x2048->16 0.001791
+mat model.transformer.layers.22.linear_attn.in_proj_b.weight 930x2048->16 0.001207
+mat model.transformer.layers.22.linear_attn.in_proj_z.weight 930x2048->2048 0.010100
+mat model.transformer.layers.22.linear_attn.out_proj.weight 930x2048->2048 0.014898
+mat model.transformer.layers.22.mlp.gate_up_pair 930x2048->6144 0.166825
+mat model.transformer.layers.22.mlp.down_proj.weight 930x6144->2048 0.098230
+layer model.transformer.layers.22. T=930 0.557998 mat 0.391856
+mat model.transformer.layers.23.self_attn.q_proj.weight 930x2048->4096 0.069314
+mat model.transformer.layers.23.self_attn.k_proj.weight 930x2048->512 0.003993
+mat model.transformer.layers.23.self_attn.v_proj.weight 930x2048->512 0.005887
+mat model.transformer.layers.23.self_attn.o_proj.weight 930x2048->2048 0.046780
+mat model.transformer.layers.23.mlp.gate_up_pair 930x2048->6144 0.223340
+mat model.transformer.layers.23.mlp.down_proj.weight 930x6144->2048 0.112017
+layer model.transformer.layers.23. T=930 0.577135 mat 0.461331
+mat model.flow_head.weight 750x2048->128 0.004787
+mat model.target_proj.weight 750x128->2048 0.006739
+mat model.proj_in.weight 750x8192->2048 0.116226
+mat model.t_embed.mlp.0.weight 1x256->2048 0.000480
+mat model.t_embed.mlp.2.weight 1x2048->2048 0.003332
+mat model.transformer.layers.0.linear_attn.in_proj_qkv.weight 930x2048->6144 0.022034
+mat model.transformer.layers.0.linear_attn.in_proj_a.weight 930x2048->16 0.001394
+mat model.transformer.layers.0.linear_attn.in_proj_b.weight 930x2048->16 0.001084
+mat model.transformer.layers.0.linear_attn.in_proj_z.weight 930x2048->2048 0.011467
+mat model.transformer.layers.0.linear_attn.out_proj.weight 930x2048->2048 0.008437
+mat model.transformer.layers.0.mlp.gate_up_pair 930x2048->6144 0.037784
+mat model.transformer.layers.0.mlp.down_proj.weight 930x6144->2048 0.032103
+layer model.transformer.layers.0. T=930 0.251164 mat 0.114303
+mat model.transformer.layers.1.linear_attn.in_proj_qkv.weight 930x2048->6144 0.019787
+mat model.transformer.layers.1.linear_attn.in_proj_a.weight 930x2048->16 0.001552
+mat model.transformer.layers.1.linear_attn.in_proj_b.weight 930x2048->16 0.003701
+mat model.transformer.layers.1.linear_attn.in_proj_z.weight 930x2048->2048 0.006670
+mat model.transformer.layers.1.linear_attn.out_proj.weight 930x2048->2048 0.025658
+mat model.transformer.layers.1.mlp.gate_up_pair 930x2048->6144 0.037907
+mat model.transformer.layers.1.mlp.down_proj.weight 930x6144->2048 0.025259
+layer model.transformer.layers.1. T=930 0.170327 mat 0.120534
+mat model.transformer.layers.2.linear_attn.in_proj_qkv.weight 930x2048->6144 0.018134
+mat model.transformer.layers.2.linear_attn.in_proj_a.weight 930x2048->16 0.001376
+mat model.transformer.layers.2.linear_attn.in_proj_b.weight 930x2048->16 0.001077
+mat model.transformer.layers.2.linear_attn.in_proj_z.weight 930x2048->2048 0.007524
+mat model.transformer.layers.2.linear_attn.out_proj.weight 930x2048->2048 0.010427
+mat model.transformer.layers.2.mlp.gate_up_pair 930x2048->6144 0.055519
+mat model.transformer.layers.2.mlp.down_proj.weight 930x6144->2048 0.020881
+layer model.transformer.layers.2. T=930 0.149048 mat 0.114938
+mat model.transformer.layers.3.self_attn.q_proj.weight 930x2048->4096 0.014256
+mat model.transformer.layers.3.self_attn.k_proj.weight 930x2048->512 0.001697
+mat model.transformer.layers.3.self_attn.v_proj.weight 930x2048->512 0.002670
+mat model.transformer.layers.3.self_attn.o_proj.weight 930x2048->2048 0.007936
+mat model.transformer.layers.3.mlp.gate_up_pair 930x2048->6144 0.038112
+mat model.transformer.layers.3.mlp.down_proj.weight 930x6144->2048 0.026717
+layer model.transformer.layers.3. T=930 0.188108 mat 0.091388
+mat model.transformer.layers.4.linear_attn.in_proj_qkv.weight 930x2048->6144 0.021994
+mat model.transformer.layers.4.linear_attn.in_proj_a.weight 930x2048->16 0.001770
+mat model.transformer.layers.4.linear_attn.in_proj_b.weight 930x2048->16 0.001318
+mat model.transformer.layers.4.linear_attn.in_proj_z.weight 930x2048->2048 0.007635
+mat model.transformer.layers.4.linear_attn.out_proj.weight 930x2048->2048 0.045916
+mat model.transformer.layers.4.mlp.gate_up_pair 930x2048->6144 0.040659
+mat model.transformer.layers.4.mlp.down_proj.weight 930x6144->2048 0.023777
+layer model.transformer.layers.4. T=930 0.180771 mat 0.143070
+mat model.transformer.layers.5.linear_attn.in_proj_qkv.weight 930x2048->6144 0.018766
+mat model.transformer.layers.5.linear_attn.in_proj_a.weight 930x2048->16 0.001842
+mat model.transformer.layers.5.linear_attn.in_proj_b.weight 930x2048->16 0.003122
+mat model.transformer.layers.5.linear_attn.in_proj_z.weight 930x2048->2048 0.008796
+mat model.transformer.layers.5.linear_attn.out_proj.weight 930x2048->2048 0.007723
+mat model.transformer.layers.5.mlp.gate_up_pair 930x2048->6144 0.036352
+mat model.transformer.layers.5.mlp.down_proj.weight 930x6144->2048 0.022544
+layer model.transformer.layers.5. T=930 0.135027 mat 0.099146
+mat model.transformer.layers.6.linear_attn.in_proj_qkv.weight 930x2048->6144 0.020534
+mat model.transformer.layers.6.linear_attn.in_proj_a.weight 930x2048->16 0.001390
+mat model.transformer.layers.6.linear_attn.in_proj_b.weight 930x2048->16 0.001494
+mat model.transformer.layers.6.linear_attn.in_proj_z.weight 930x2048->2048 0.006615
+mat model.transformer.layers.6.linear_attn.out_proj.weight 930x2048->2048 0.008007
+mat model.transformer.layers.6.mlp.gate_up_pair 930x2048->6144 0.039838
+mat model.transformer.layers.6.mlp.down_proj.weight 930x6144->2048 0.024456
+layer model.transformer.layers.6. T=930 0.123490 mat 0.102333
+mat model.transformer.layers.7.self_attn.q_proj.weight 930x2048->4096 0.014041
+mat model.transformer.layers.7.self_attn.k_proj.weight 930x2048->512 0.004264
+mat model.transformer.layers.7.self_attn.v_proj.weight 930x2048->512 0.002631
+mat model.transformer.layers.7.self_attn.o_proj.weight 930x2048->2048 0.009186
+mat model.transformer.layers.7.mlp.gate_up_pair 930x2048->6144 0.040985
+mat model.transformer.layers.7.mlp.down_proj.weight 930x6144->2048 0.029363
+layer model.transformer.layers.7. T=930 0.223536 mat 0.100470
+mat model.transformer.layers.8.linear_attn.in_proj_qkv.weight 930x2048->6144 0.025166
+mat model.transformer.layers.8.linear_attn.in_proj_a.weight 930x2048->16 0.001546
+mat model.transformer.layers.8.linear_attn.in_proj_b.weight 930x2048->16 0.001173
+mat model.transformer.layers.8.linear_attn.in_proj_z.weight 930x2048->2048 0.007809
+mat model.transformer.layers.8.linear_attn.out_proj.weight 930x2048->2048 0.008418
+mat model.transformer.layers.8.mlp.gate_up_pair 930x2048->6144 0.047223
+mat model.transformer.layers.8.mlp.down_proj.weight 930x6144->2048 0.023625
+layer model.transformer.layers.8. T=930 0.143397 mat 0.114961
+mat model.transformer.layers.9.linear_attn.in_proj_qkv.weight 930x2048->6144 0.021898
+mat model.transformer.layers.9.linear_attn.in_proj_a.weight 930x2048->16 0.001438
+mat model.transformer.layers.9.linear_attn.in_proj_b.weight 930x2048->16 0.001086
+mat model.transformer.layers.9.linear_attn.in_proj_z.weight 930x2048->2048 0.009771
+mat model.transformer.layers.9.linear_attn.out_proj.weight 930x2048->2048 0.009994
+mat model.transformer.layers.9.mlp.gate_up_pair 930x2048->6144 0.050718
+mat model.transformer.layers.9.mlp.down_proj.weight 930x6144->2048 0.028983
+layer model.transformer.layers.9. T=930 0.151705 mat 0.123887
+mat model.transformer.layers.10.linear_attn.in_proj_qkv.weight 930x2048->6144 0.027909
+mat model.transformer.layers.10.linear_attn.in_proj_a.weight 930x2048->16 0.001572
+mat model.transformer.layers.10.linear_attn.in_proj_b.weight 930x2048->16 0.001165
+mat model.transformer.layers.10.linear_attn.in_proj_z.weight 930x2048->2048 0.007152
+mat model.transformer.layers.10.linear_attn.out_proj.weight 930x2048->2048 0.008743
+mat model.transformer.layers.10.mlp.gate_up_pair 930x2048->6144 0.046912
+mat model.transformer.layers.10.mlp.down_proj.weight 930x6144->2048 0.020917
+layer model.transformer.layers.10. T=930 0.138436 mat 0.114369
+mat model.transformer.layers.11.self_attn.q_proj.weight 930x2048->4096 0.012937
+mat model.transformer.layers.11.self_attn.k_proj.weight 930x2048->512 0.002358
+mat model.transformer.layers.11.self_attn.v_proj.weight 930x2048->512 0.002147
+mat model.transformer.layers.11.self_attn.o_proj.weight 930x2048->2048 0.009602
+mat model.transformer.layers.11.mlp.gate_up_pair 930x2048->6144 0.047786
+mat model.transformer.layers.11.mlp.down_proj.weight 930x6144->2048 0.027945
+layer model.transformer.layers.11. T=930 0.215481 mat 0.102776
+mat model.transformer.layers.12.linear_attn.in_proj_qkv.weight 930x2048->6144 0.021450
+mat model.transformer.layers.12.linear_attn.in_proj_a.weight 930x2048->16 0.001769
+mat model.transformer.layers.12.linear_attn.in_proj_b.weight 930x2048->16 0.001265
+mat model.transformer.layers.12.linear_attn.in_proj_z.weight 930x2048->2048 0.010810
+mat model.transformer.layers.12.linear_attn.out_proj.weight 930x2048->2048 0.008527
+mat model.transformer.layers.12.mlp.gate_up_pair 930x2048->6144 0.037604
+mat model.transformer.layers.12.mlp.down_proj.weight 930x6144->2048 0.030527
+layer model.transformer.layers.12. T=930 0.137215 mat 0.111953
+mat model.transformer.layers.13.linear_attn.in_proj_qkv.weight 930x2048->6144 0.042104
+mat model.transformer.layers.13.linear_attn.in_proj_a.weight 930x2048->16 0.001960
+mat model.transformer.layers.13.linear_attn.in_proj_b.weight 930x2048->16 0.001175
+mat model.transformer.layers.13.linear_attn.in_proj_z.weight 930x2048->2048 0.009957
+mat model.transformer.layers.13.linear_attn.out_proj.weight 930x2048->2048 0.007289
+mat model.transformer.layers.13.mlp.gate_up_pair 930x2048->6144 0.043579
+mat model.transformer.layers.13.mlp.down_proj.weight 930x6144->2048 0.022220
+layer model.transformer.layers.13. T=930 0.156634 mat 0.128283
+mat model.transformer.layers.14.linear_attn.in_proj_qkv.weight 930x2048->6144 0.018310
+mat model.transformer.layers.14.linear_attn.in_proj_a.weight 930x2048->16 0.001700
+mat model.transformer.layers.14.linear_attn.in_proj_b.weight 930x2048->16 0.001019
+mat model.transformer.layers.14.linear_attn.in_proj_z.weight 930x2048->2048 0.010607
+mat model.transformer.layers.14.linear_attn.out_proj.weight 930x2048->2048 0.007852
+mat model.transformer.layers.14.mlp.gate_up_pair 930x2048->6144 0.061523
+mat model.transformer.layers.14.mlp.down_proj.weight 930x6144->2048 0.023183
+layer model.transformer.layers.14. T=930 0.145086 mat 0.124195
+mat model.transformer.layers.15.self_attn.q_proj.weight 930x2048->4096 0.015893
+mat model.transformer.layers.15.self_attn.k_proj.weight 930x2048->512 0.001616
+mat model.transformer.layers.15.self_attn.v_proj.weight 930x2048->512 0.002172
+mat model.transformer.layers.15.self_attn.o_proj.weight 930x2048->2048 0.011282
+mat model.transformer.layers.15.mlp.gate_up_pair 930x2048->6144 0.043790
+mat model.transformer.layers.15.mlp.down_proj.weight 930x6144->2048 0.023943
+layer model.transformer.layers.15. T=930 0.209722 mat 0.098696
+mat model.transformer.layers.16.linear_attn.in_proj_qkv.weight 930x2048->6144 0.026482
+mat model.transformer.layers.16.linear_attn.in_proj_a.weight 930x2048->16 0.001578
+mat model.transformer.layers.16.linear_attn.in_proj_b.weight 930x2048->16 0.001261
+mat model.transformer.layers.16.linear_attn.in_proj_z.weight 930x2048->2048 0.007489
+mat model.transformer.layers.16.linear_attn.out_proj.weight 930x2048->2048 0.008081
+mat model.transformer.layers.16.mlp.gate_up_pair 930x2048->6144 0.035618
+mat model.transformer.layers.16.mlp.down_proj.weight 930x6144->2048 0.021985
+layer model.transformer.layers.16. T=930 0.129051 mat 0.102494
+mat model.transformer.layers.17.linear_attn.in_proj_qkv.weight 930x2048->6144 0.024887
+mat model.transformer.layers.17.linear_attn.in_proj_a.weight 930x2048->16 0.001508
+mat model.transformer.layers.17.linear_attn.in_proj_b.weight 930x2048->16 0.001461
+mat model.transformer.layers.17.linear_attn.in_proj_z.weight 930x2048->2048 0.006149
+mat model.transformer.layers.17.linear_attn.out_proj.weight 930x2048->2048 0.007047
+mat model.transformer.layers.17.mlp.gate_up_pair 930x2048->6144 0.034430
+mat model.transformer.layers.17.mlp.down_proj.weight 930x6144->2048 0.028281
+layer model.transformer.layers.17. T=930 0.128920 mat 0.103764
+mat model.transformer.layers.18.linear_attn.in_proj_qkv.weight 930x2048->6144 0.020745
+mat model.transformer.layers.18.linear_attn.in_proj_a.weight 930x2048->16 0.001618
+mat model.transformer.layers.18.linear_attn.in_proj_b.weight 930x2048->16 0.001195
+mat model.transformer.layers.18.linear_attn.in_proj_z.weight 930x2048->2048 0.006758
+mat model.transformer.layers.18.linear_attn.out_proj.weight 930x2048->2048 0.008558
+mat model.transformer.layers.18.mlp.gate_up_pair 930x2048->6144 0.045796
+mat model.transformer.layers.18.mlp.down_proj.weight 930x6144->2048 0.023955
+layer model.transformer.layers.18. T=930 0.135628 mat 0.108626
+mat model.transformer.layers.19.self_attn.q_proj.weight 930x2048->4096 0.014480
+mat model.transformer.layers.19.self_attn.k_proj.weight 930x2048->512 0.001722
+mat model.transformer.layers.19.self_attn.v_proj.weight 930x2048->512 0.001664
+mat model.transformer.layers.19.self_attn.o_proj.weight 930x2048->2048 0.011244
+mat model.transformer.layers.19.mlp.gate_up_pair 930x2048->6144 0.043648
+mat model.transformer.layers.19.mlp.down_proj.weight 930x6144->2048 0.020401
+layer model.transformer.layers.19. T=930 0.216935 mat 0.093159
+mat model.transformer.layers.20.linear_attn.in_proj_qkv.weight 930x2048->6144 0.022305
+mat model.transformer.layers.20.linear_attn.in_proj_a.weight 930x2048->16 0.005690
+mat model.transformer.layers.20.linear_attn.in_proj_b.weight 930x2048->16 0.001131
+mat model.transformer.layers.20.linear_attn.in_proj_z.weight 930x2048->2048 0.010275
+mat model.transformer.layers.20.linear_attn.out_proj.weight 930x2048->2048 0.007399
+mat model.transformer.layers.20.mlp.gate_up_pair 930x2048->6144 0.036257
+mat model.transformer.layers.20.mlp.down_proj.weight 930x6144->2048 0.030527
+layer model.transformer.layers.20. T=930 0.158497 mat 0.113584
+mat model.transformer.layers.21.linear_attn.in_proj_qkv.weight 930x2048->6144 0.020819
+mat model.transformer.layers.21.linear_attn.in_proj_a.weight 930x2048->16 0.001578
+mat model.transformer.layers.21.linear_attn.in_proj_b.weight 930x2048->16 0.000925
+mat model.transformer.layers.21.linear_attn.in_proj_z.weight 930x2048->2048 0.006928
+mat model.transformer.layers.21.linear_attn.out_proj.weight 930x2048->2048 0.007261
+mat model.transformer.layers.21.mlp.gate_up_pair 930x2048->6144 0.040442
+mat model.transformer.layers.21.mlp.down_proj.weight 930x6144->2048 0.041736
+layer model.transformer.layers.21. T=930 0.152936 mat 0.119689
+mat model.transformer.layers.22.linear_attn.in_proj_qkv.weight 930x2048->6144 0.025633
+mat model.transformer.layers.22.linear_attn.in_proj_a.weight 930x2048->16 0.001650
+mat model.transformer.layers.22.linear_attn.in_proj_b.weight 930x2048->16 0.001397
+mat model.transformer.layers.22.linear_attn.in_proj_z.weight 930x2048->2048 0.015958
+mat model.transformer.layers.22.linear_attn.out_proj.weight 930x2048->2048 0.008321
+mat model.transformer.layers.22.mlp.gate_up_pair 930x2048->6144 0.038778
+mat model.transformer.layers.22.mlp.down_proj.weight 930x6144->2048 0.027998
+layer model.transformer.layers.22. T=930 0.157480 mat 0.119735
+mat model.transformer.layers.23.self_attn.q_proj.weight 930x2048->4096 0.013887
+mat model.transformer.layers.23.self_attn.k_proj.weight 930x2048->512 0.003185
+mat model.transformer.layers.23.self_attn.v_proj.weight 930x2048->512 0.002283
+mat model.transformer.layers.23.self_attn.o_proj.weight 930x2048->2048 0.007927
+mat model.transformer.layers.23.mlp.gate_up_pair 930x2048->6144 0.048056
+mat model.transformer.layers.23.mlp.down_proj.weight 930x6144->2048 0.043376
+layer model.transformer.layers.23. T=930 0.242931 mat 0.118714
+mat model.flow_head.weight 750x2048->128 0.003884
+mat model.target_proj.weight 750x128->2048 0.005681
+mat model.proj_in.weight 750x8192->2048 0.138401
+mat model.t_embed.mlp.0.weight 1x256->2048 0.000448
+mat model.t_embed.mlp.2.weight 1x2048->2048 0.001058
+mat model.transformer.layers.0.linear_attn.in_proj_qkv.weight 930x2048->6144 0.023942
+mat model.transformer.layers.0.linear_attn.in_proj_a.weight 930x2048->16 0.002238
+mat model.transformer.layers.0.linear_attn.in_proj_b.weight 930x2048->16 0.001518
+mat model.transformer.layers.0.linear_attn.in_proj_z.weight 930x2048->2048 0.007869
+mat model.transformer.layers.0.linear_attn.out_proj.weight 930x2048->2048 0.010233
+mat model.transformer.layers.0.mlp.gate_up_pair 930x2048->6144 0.039376
+mat model.transformer.layers.0.mlp.down_proj.weight 930x6144->2048 0.026121
+layer model.transformer.layers.0. T=930 0.140317 mat 0.111298
+mat model.transformer.layers.1.linear_attn.in_proj_qkv.weight 930x2048->6144 0.022644
+mat model.transformer.layers.1.linear_attn.in_proj_a.weight 930x2048->16 0.001525
+mat model.transformer.layers.1.linear_attn.in_proj_b.weight 930x2048->16 0.001020
+mat model.transformer.layers.1.linear_attn.in_proj_z.weight 930x2048->2048 0.006996
+mat model.transformer.layers.1.linear_attn.out_proj.weight 930x2048->2048 0.010660
+mat model.transformer.layers.1.mlp.gate_up_pair 930x2048->6144 0.041600
+mat model.transformer.layers.1.mlp.down_proj.weight 930x6144->2048 0.030466
+layer model.transformer.layers.1. T=930 0.146807 mat 0.114912
+mat model.transformer.layers.2.linear_attn.in_proj_qkv.weight 930x2048->6144 0.027313
+mat model.transformer.layers.2.linear_attn.in_proj_a.weight 930x2048->16 0.001538
+mat model.transformer.layers.2.linear_attn.in_proj_b.weight 930x2048->16 0.001008
+mat model.transformer.layers.2.linear_attn.in_proj_z.weight 930x2048->2048 0.008518
+mat model.transformer.layers.2.linear_attn.out_proj.weight 930x2048->2048 0.009084
+mat model.transformer.layers.2.mlp.gate_up_pair 930x2048->6144 0.037352
+mat model.transformer.layers.2.mlp.down_proj.weight 930x6144->2048 0.023720
+layer model.transformer.layers.2. T=930 0.135891 mat 0.108533
+mat model.transformer.layers.3.self_attn.q_proj.weight 930x2048->4096 0.013260
+mat model.transformer.layers.3.self_attn.k_proj.weight 930x2048->512 0.002034
+mat model.transformer.layers.3.self_attn.v_proj.weight 930x2048->512 0.002494
+mat model.transformer.layers.3.self_attn.o_proj.weight 930x2048->2048 0.022464
+mat model.transformer.layers.3.mlp.gate_up_pair 930x2048->6144 0.043799
+mat model.transformer.layers.3.mlp.down_proj.weight 930x6144->2048 0.025956
+layer model.transformer.layers.3. T=930 0.227417 mat 0.110008
+mat model.transformer.layers.4.linear_attn.in_proj_qkv.weight 930x2048->6144 0.038179
+mat model.transformer.layers.4.linear_attn.in_proj_a.weight 930x2048->16 0.001981
+mat model.transformer.layers.4.linear_attn.in_proj_b.weight 930x2048->16 0.001146
+mat model.transformer.layers.4.linear_attn.in_proj_z.weight 930x2048->2048 0.006708
+mat model.transformer.layers.4.linear_attn.out_proj.weight 930x2048->2048 0.007997
+mat model.transformer.layers.4.mlp.gate_up_pair 930x2048->6144 0.041970
+mat model.transformer.layers.4.mlp.down_proj.weight 930x6144->2048 0.020726
+layer model.transformer.layers.4. T=930 0.144334 mat 0.118706
+mat model.transformer.layers.5.linear_attn.in_proj_qkv.weight 930x2048->6144 0.020811
+mat model.transformer.layers.5.linear_attn.in_proj_a.weight 930x2048->16 0.001385
+mat model.transformer.layers.5.linear_attn.in_proj_b.weight 930x2048->16 0.001002
+mat model.transformer.layers.5.linear_attn.in_proj_z.weight 930x2048->2048 0.007479
+mat model.transformer.layers.5.linear_attn.out_proj.weight 930x2048->2048 0.008404
+mat model.transformer.layers.5.mlp.gate_up_pair 930x2048->6144 0.045051
+mat model.transformer.layers.5.mlp.down_proj.weight 930x6144->2048 0.022171
+layer model.transformer.layers.5. T=930 0.132002 mat 0.106302
+mat model.transformer.layers.6.linear_attn.in_proj_qkv.weight 930x2048->6144 0.018001
+mat model.transformer.layers.6.linear_attn.in_proj_a.weight 930x2048->16 0.002184
+mat model.transformer.layers.6.linear_attn.in_proj_b.weight 930x2048->16 0.002367
+mat model.transformer.layers.6.linear_attn.in_proj_z.weight 930x2048->2048 0.008467
+mat model.transformer.layers.6.linear_attn.out_proj.weight 930x2048->2048 0.010034
+mat model.transformer.layers.6.mlp.gate_up_pair 930x2048->6144 0.042431
+mat model.transformer.layers.6.mlp.down_proj.weight 930x6144->2048 0.027174
+layer model.transformer.layers.6. T=930 0.136940 mat 0.110658
+mat model.transformer.layers.7.self_attn.q_proj.weight 930x2048->4096 0.016018
+mat model.transformer.layers.7.self_attn.k_proj.weight 930x2048->512 0.003274
+mat model.transformer.layers.7.self_attn.v_proj.weight 930x2048->512 0.001710
+mat model.transformer.layers.7.self_attn.o_proj.weight 930x2048->2048 0.011546
+mat model.transformer.layers.7.mlp.gate_up_pair 930x2048->6144 0.041286
+mat model.transformer.layers.7.mlp.down_proj.weight 930x6144->2048 0.020752
+layer model.transformer.layers.7. T=930 0.213979 mat 0.094586
+mat model.transformer.layers.8.linear_attn.in_proj_qkv.weight 930x2048->6144 0.027610
+mat model.transformer.layers.8.linear_attn.in_proj_a.weight 930x2048->16 0.001421
+mat model.transformer.layers.8.linear_attn.in_proj_b.weight 930x2048->16 0.001117
+mat model.transformer.layers.8.linear_attn.in_proj_z.weight 930x2048->2048 0.007132
+mat model.transformer.layers.8.linear_attn.out_proj.weight 930x2048->2048 0.007005
+mat model.transformer.layers.8.mlp.gate_up_pair 930x2048->6144 0.036079
+mat model.transformer.layers.8.mlp.down_proj.weight 930x6144->2048 0.024446
+layer model.transformer.layers.8. T=930 0.124818 mat 0.104810
+mat model.transformer.layers.9.linear_attn.in_proj_qkv.weight 930x2048->6144 0.026958
+mat model.transformer.layers.9.linear_attn.in_proj_a.weight 930x2048->16 0.001579
+mat model.transformer.layers.9.linear_attn.in_proj_b.weight 930x2048->16 0.001105
+mat model.transformer.layers.9.linear_attn.in_proj_z.weight 930x2048->2048 0.009738
+mat model.transformer.layers.9.linear_attn.out_proj.weight 930x2048->2048 0.007601
+mat model.transformer.layers.9.mlp.gate_up_pair 930x2048->6144 0.041616
+mat model.transformer.layers.9.mlp.down_proj.weight 930x6144->2048 0.026323
+layer model.transformer.layers.9. T=930 0.141334 mat 0.114920
+mat model.transformer.layers.10.linear_attn.in_proj_qkv.weight 930x2048->6144 0.018777
+mat model.transformer.layers.10.linear_attn.in_proj_a.weight 930x2048->16 0.001466
+mat model.transformer.layers.10.linear_attn.in_proj_b.weight 930x2048->16 0.001081
+mat model.transformer.layers.10.linear_attn.in_proj_z.weight 930x2048->2048 0.008423
+mat model.transformer.layers.10.linear_attn.out_proj.weight 930x2048->2048 0.009664
+mat model.transformer.layers.10.mlp.gate_up_pair 930x2048->6144 0.045607
+mat model.transformer.layers.10.mlp.down_proj.weight 930x6144->2048 0.020722
+layer model.transformer.layers.10. T=930 0.129188 mat 0.105740
+mat model.transformer.layers.11.self_attn.q_proj.weight 930x2048->4096 0.012694
+mat model.transformer.layers.11.self_attn.k_proj.weight 930x2048->512 0.001746
+mat model.transformer.layers.11.self_attn.v_proj.weight 930x2048->512 0.001897
+mat model.transformer.layers.11.self_attn.o_proj.weight 930x2048->2048 0.013856
+mat model.transformer.layers.11.mlp.gate_up_pair 930x2048->6144 0.041668
+mat model.transformer.layers.11.mlp.down_proj.weight 930x6144->2048 0.022548
+layer model.transformer.layers.11. T=930 0.214090 mat 0.094410
+mat model.transformer.layers.12.linear_attn.in_proj_qkv.weight 930x2048->6144 0.027062
+mat model.transformer.layers.12.linear_attn.in_proj_a.weight 930x2048->16 0.001825
+mat model.transformer.layers.12.linear_attn.in_proj_b.weight 930x2048->16 0.001088
+mat model.transformer.layers.12.linear_attn.in_proj_z.weight 930x2048->2048 0.006726
+mat model.transformer.layers.12.linear_attn.out_proj.weight 930x2048->2048 0.007886
+mat model.transformer.layers.12.mlp.gate_up_pair 930x2048->6144 0.038666
+mat model.transformer.layers.12.mlp.down_proj.weight 930x6144->2048 0.031907
+layer model.transformer.layers.12. T=930 0.137867 mat 0.115159
+mat model.transformer.layers.13.linear_attn.in_proj_qkv.weight 930x2048->6144 0.021615
+mat model.transformer.layers.13.linear_attn.in_proj_a.weight 930x2048->16 0.001425
+mat model.transformer.layers.13.linear_attn.in_proj_b.weight 930x2048->16 0.001104
+mat model.transformer.layers.13.linear_attn.in_proj_z.weight 930x2048->2048 0.026534
+mat model.transformer.layers.13.linear_attn.out_proj.weight 930x2048->2048 0.009632
+mat model.transformer.layers.13.mlp.gate_up_pair 930x2048->6144 0.042548
+mat model.transformer.layers.13.mlp.down_proj.weight 930x6144->2048 0.027862
+layer model.transformer.layers.13. T=930 0.180711 mat 0.130719
+mat model.transformer.layers.14.linear_attn.in_proj_qkv.weight 930x2048->6144 0.027824
+mat model.transformer.layers.14.linear_attn.in_proj_a.weight 930x2048->16 0.001592
+mat model.transformer.layers.14.linear_attn.in_proj_b.weight 930x2048->16 0.001077
+mat model.transformer.layers.14.linear_attn.in_proj_z.weight 930x2048->2048 0.006542
+mat model.transformer.layers.14.linear_attn.out_proj.weight 930x2048->2048 0.007554
+mat model.transformer.layers.14.mlp.gate_up_pair 930x2048->6144 0.034893
+mat model.transformer.layers.14.mlp.down_proj.weight 930x6144->2048 0.025001
+layer model.transformer.layers.14. T=930 0.130789 mat 0.104485
+mat model.transformer.layers.15.self_attn.q_proj.weight 930x2048->4096 0.012494
+mat model.transformer.layers.15.self_attn.k_proj.weight 930x2048->512 0.003137
+mat model.transformer.layers.15.self_attn.v_proj.weight 930x2048->512 0.002308
+mat model.transformer.layers.15.self_attn.o_proj.weight 930x2048->2048 0.009774
+mat model.transformer.layers.15.mlp.gate_up_pair 930x2048->6144 0.044319
+mat model.transformer.layers.15.mlp.down_proj.weight 930x6144->2048 0.032916
+layer model.transformer.layers.15. T=930 0.222275 mat 0.104947
+mat model.transformer.layers.16.linear_attn.in_proj_qkv.weight 930x2048->6144 0.020862
+mat model.transformer.layers.16.linear_attn.in_proj_a.weight 930x2048->16 0.001596
+mat model.transformer.layers.16.linear_attn.in_proj_b.weight 930x2048->16 0.001285
+mat model.transformer.layers.16.linear_attn.in_proj_z.weight 930x2048->2048 0.006550
+mat model.transformer.layers.16.linear_attn.out_proj.weight 930x2048->2048 0.007833
+mat model.transformer.layers.16.mlp.gate_up_pair 930x2048->6144 0.044648
+mat model.transformer.layers.16.mlp.down_proj.weight 930x6144->2048 0.020161
+layer model.transformer.layers.16. T=930 0.125292 mat 0.102936
+mat model.transformer.layers.17.linear_attn.in_proj_qkv.weight 930x2048->6144 0.019863
+mat model.transformer.layers.17.linear_attn.in_proj_a.weight 930x2048->16 0.003377
+mat model.transformer.layers.17.linear_attn.in_proj_b.weight 930x2048->16 0.001329
+mat model.transformer.layers.17.linear_attn.in_proj_z.weight 930x2048->2048 0.007920
+mat model.transformer.layers.17.linear_attn.out_proj.weight 930x2048->2048 0.011440
+mat model.transformer.layers.17.mlp.gate_up_pair 930x2048->6144 0.039924
+mat model.transformer.layers.17.mlp.down_proj.weight 930x6144->2048 0.020868
+layer model.transformer.layers.17. T=930 0.133450 mat 0.104721
+mat model.transformer.layers.18.linear_attn.in_proj_qkv.weight 930x2048->6144 0.019440
+mat model.transformer.layers.18.linear_attn.in_proj_a.weight 930x2048->16 0.001373
+mat model.transformer.layers.18.linear_attn.in_proj_b.weight 930x2048->16 0.001017
+mat model.transformer.layers.18.linear_attn.in_proj_z.weight 930x2048->2048 0.006863
+mat model.transformer.layers.18.linear_attn.out_proj.weight 930x2048->2048 0.008757
+mat model.transformer.layers.18.mlp.gate_up_pair 930x2048->6144 0.041027
+mat model.transformer.layers.18.mlp.down_proj.weight 930x6144->2048 0.036408
+layer model.transformer.layers.18. T=930 0.148637 mat 0.114886
+mat model.transformer.layers.19.self_attn.q_proj.weight 930x2048->4096 0.017233
+mat model.transformer.layers.19.self_attn.k_proj.weight 930x2048->512 0.002032
+mat model.transformer.layers.19.self_attn.v_proj.weight 930x2048->512 0.001939
+mat model.transformer.layers.19.self_attn.o_proj.weight 930x2048->2048 0.007579
+mat model.transformer.layers.19.mlp.gate_up_pair 930x2048->6144 0.037996
+mat model.transformer.layers.19.mlp.down_proj.weight 930x6144->2048 0.031122
+layer model.transformer.layers.19. T=930 0.227940 mat 0.097901
+mat model.transformer.layers.20.linear_attn.in_proj_qkv.weight 930x2048->6144 0.024285
+mat model.transformer.layers.20.linear_attn.in_proj_a.weight 930x2048->16 0.001510
+mat model.transformer.layers.20.linear_attn.in_proj_b.weight 930x2048->16 0.001019
+mat model.transformer.layers.20.linear_attn.in_proj_z.weight 930x2048->2048 0.010187
+mat model.transformer.layers.20.linear_attn.out_proj.weight 930x2048->2048 0.009109
+mat model.transformer.layers.20.mlp.gate_up_pair 930x2048->6144 0.038476
+mat model.transformer.layers.20.mlp.down_proj.weight 930x6144->2048 0.019915
+layer model.transformer.layers.20. T=930 0.149705 mat 0.104499
+mat model.transformer.layers.21.linear_attn.in_proj_qkv.weight 930x2048->6144 0.024141
+mat model.transformer.layers.21.linear_attn.in_proj_a.weight 930x2048->16 0.001747
+mat model.transformer.layers.21.linear_attn.in_proj_b.weight 930x2048->16 0.001415
+mat model.transformer.layers.21.linear_attn.in_proj_z.weight 930x2048->2048 0.007085
+mat model.transformer.layers.21.linear_attn.out_proj.weight 930x2048->2048 0.007528
+mat model.transformer.layers.21.mlp.gate_up_pair 930x2048->6144 0.037050
+mat model.transformer.layers.21.mlp.down_proj.weight 930x6144->2048 0.036572
+layer model.transformer.layers.21. T=930 0.149340 mat 0.115537
+mat model.transformer.layers.22.linear_attn.in_proj_qkv.weight 930x2048->6144 0.020754
+mat model.transformer.layers.22.linear_attn.in_proj_a.weight 930x2048->16 0.001466
+mat model.transformer.layers.22.linear_attn.in_proj_b.weight 930x2048->16 0.001350
+mat model.transformer.layers.22.linear_attn.in_proj_z.weight 930x2048->2048 0.007202
+mat model.transformer.layers.22.linear_attn.out_proj.weight 930x2048->2048 0.007744
+mat model.transformer.layers.22.mlp.gate_up_pair 930x2048->6144 0.040614
+mat model.transformer.layers.22.mlp.down_proj.weight 930x6144->2048 0.037172
+layer model.transformer.layers.22. T=930 0.143998 mat 0.116302
+mat model.transformer.layers.23.self_attn.q_proj.weight 930x2048->4096 0.013287
+mat model.transformer.layers.23.self_attn.k_proj.weight 930x2048->512 0.001541
+mat model.transformer.layers.23.self_attn.v_proj.weight 930x2048->512 0.002053
+mat model.transformer.layers.23.self_attn.o_proj.weight 930x2048->2048 0.008139
+mat model.transformer.layers.23.mlp.gate_up_pair 930x2048->6144 0.041342
+mat model.transformer.layers.23.mlp.down_proj.weight 930x6144->2048 0.025887
+layer model.transformer.layers.23. T=930 0.213043 mat 0.092249
+mat model.flow_head.weight 750x2048->128 0.003570

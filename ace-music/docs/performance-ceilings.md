@@ -101,3 +101,11 @@ Conv bucketはkernel本体だけでなく割当・dispatchも含む。計算量�
   ```
 - [実測CSV](../profiles/results/cpu-ceiling.csv)、[モデル集計JSON](../profiles/results/model-cost.json)、[モデルコスト計算](../profiles/model_cost.py)。既存の [LM index生成](../lm/inspect.py) と [DiT index生成](../dit/inspect.py) を使い、`python3 model_cost.py lm.idx dit.idx` で再計算可能。
 - [30秒の実測ログ](../benchmarks/e2e-30s-native-vae.log)、[過去の30秒実測](../benchmarks/specialized-30s-15steps.log)、[性能可視化の再生成](../profiles/README.md#reproduce)。合成実測は個別の5回値を残した。モデル測定との同時計測ではない。
+
+## 6. 追加のUltra実験結果
+
+**LM:** 実際の各投影を順に走査した場合、量子化GEMVはrelease-format論理bytesで26.7–27.4 GB/s、同じpacked割当を単純scanする最良2パスは44.6–48.0 GB/s。1.5×目標25.8 tok/sには非GEMVコストを無視しても約34.6 GB/sが必要。Huge Pages・常駐pool・別形式でのlossless packingなどは安定した高速化をもたらさなかった。全749-stepの公平なABBAで16.818→16.000 tok/s。[詳細](../lm/experiments/ultra/README-ultra.md)。
+
+**DiT:** 実モデルQ5 gate/upの融合では52.91→31.62ms（1.67×）。全体の最終hybridは初回3.536秒だったが、再計測4.993秒に対してGGML 4.862秒、旧native 4.642秒と改善が再現しなかった。コンパイラの強制vector widthによる精度劣化も検出・棄却し、通常flagsによる最終版はT750/T200双方bit一致。[詳細](../dit/experiments/ultra/README.md)。
+
+これらは個別kernelの能力と全stageの速度を分けて評価する必要性を示している。いずれも従来版をデフォルトとして維持する。

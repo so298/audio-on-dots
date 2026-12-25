@@ -1,0 +1,267 @@
+#pragma once
+#include "quant.h"
+#include "compatible.hpp"
+#include <array>
+#include <memory>
+#include <unordered_map>
+#include <omp.h>
+using ace_native::W;using ace_native::Bank;using ace_native::dense;using ace_native::dequant_row;using ace_native::Q8Block;
+using V=std::vector<float>;
+namespace native_dit {
+// Stored Q5/Q6 blocks unpack to a cache-resident 16-output-column micro-panel.
+// Keep byte-sized subgroup coefficients to minimize resident weights;
+// extend to 32 bits when loading in the VNNI microkernel.
+struct alignas(64) KPanel {
+    uint8_t v[64][64];
+    alignas(64) int8_t sc[16][16],mn[16][16]; // sc signed Q6; mn unsigned 0..63 Q5
+    alignas(64) int16_t co[8][32]; // pairwise min coefficients (Q5) or scales (Q6)
+    alignas(64) float ds[16],dm[16];
+};
+struct Mat {
+    W w;int n,m;std::unique_ptr<KPanel[]> q;std::unique_ptr<uint32_t[]> b;V f;
+    bool quant=false,bfloat=false;
+    Mat(const W &ww,int m0=0,int n0=0):w(ww),n(n0?n0:ww.n),m(m0?m0:int(ww.rows)) {
+        if((size_t)n*m!=size_t(w.n)*w.rows)throw std::runtime_error("reshape");
+        quant=w.typ==13||w.typ==14; bfloat=w.typ==30;
+    }
+    void prepare() {
+        if(quant){
+            if(q)return;
+            int nb=n/256,oc=(m+15)/16;
+            q.reset(new KPanel[(size_t)nb*oc]);
+#pragma omp parallel for schedule(static)
+            for(int g=0;g<oc;g++)for(int block=0;block<nb;block++){
+                auto& a=q[(size_t)g*nb+block];memset(&a,0,sizeof(a));
+                for(int j=0;j<16 && g*16+j<m;j++){
+                    const auto* p=w.ptr+(size_t)(g*16+j)*w.rowbytes+block*(w.typ==13?176:210);
+                    a.ds[j]=ace_native::f16(p+(w.typ==13?0:208));a.dm[j]=w.typ==13?ace_native::f16(p+2):0;
+                    for(int sub=0;sub<16;sub++){
+                        int sc,mn=0;
+                        if(w.typ==13)ace_native::scale_min(sub/2,p+4,sc,mn);else sc=(int8_t)p[192+sub];
+                        a.sc[sub][j]=(int8_t)sc;a.mn[sub][j]=(int8_t)mn;
+                        if(w.typ==14)a.co[sub/2][2*j+sub%2]=int16_t(sc);
+                        else if(sub%2==0)a.co[sub/4][2*j+(sub/2)%2]=int16_t(mn);
+                        for(int k=0;k<16;k++){
+                            int z=sub*16+k,u=z/32,i=z%32,code;
+                            if(w.typ==13)code=((p[48+(u/2)*32+i]>>(4*(u%2)))&15)|(((p[16+i]>>u)&1)<<4);
+                            else {
+                                int g2=u/4,r=u%4;
+                                code=((p[g2*64+(r%2)*32+i]>>(4*(r/2)))&15)|(((p[128+g2*32+i]>>(2*r))&3)<<4);
+                            }
+                            a.v[z/4][4*j+(z%4)]=uint8_t(code);
+                        }
+                    }
+                }
+            }
+        } else if(bfloat){
+            if(b)return;
+            int nb=(n+1)/2,oc=(m+15)/16;b.reset(new uint32_t[(size_t)oc*nb*16]);
+            auto* src=(const uint16_t*)w.ptr;
+#pragma omp parallel for schedule(static)
+            for(int g=0;g<oc;g++)for(int k=0;k<nb;k++)for(int j=0;j<16;j++){
+                int c=g*16+j;uint32_t p=0;if(c<m){p=src[(size_t)c*n+2*k];if(2*k+1<n)p|=uint32_t(src[(size_t)c*n+2*k+1])<<16;}
+                b[((size_t)g*nb+k)*16+j]=p;
+            }
+        } else if(f.empty())f=dense(w);
+    }
+};
+static inline __m512i ext(const int8_t* p){return _mm512_cvtepi8_epi32(_mm_load_si128((const __m128i*)p));}
+static inline uint32_t word(const int8_t*p){uint32_t a;memcpy(&a,p,4);return a;}
+template<int M,bool Q6>
+static inline void kernel_q(const KPanel* p,const Q8Block* a,int K,float* dst,int ldc,int count,int oc){
+    __m512 out[M];for(int t=0;t<M;t++)out[t]=_mm512_setzero_ps();
+    for(int b=0;b<K;b++,p++){
+        __m512i qs[M],ms[M];
+        for(int t=0;t<M;t++)qs[t]=ms[t]=_mm512_setzero_si512();
+        // Q5 scale shared across two 16-value subgroups; combine all eight
+        // VNNI dwords of each such group before multiplying.
+        constexpr int SG=Q6?16:32;
+        for(int g=0;g<256/SG;g++){
+            __m512i d[M];for(int t=0;t<M;t++)d[t]=_mm512_setzero_si512();
+            for(int k=0;k<SG/4;k++){
+                const __m512i w=_mm512_load_si512(p->v[g*(SG/4)+k]);
+#pragma GCC unroll 4
+                for(int t=0;t<M;t++)d[t]=_mm512_dpbusd_epi32(d[t],w,_mm512_set1_epi32(word(a[(size_t)t*K+b].q+g*SG+k*4)));
+            }
+            __m512i s=ext(p->sc[g*(SG/16)]),mn=ext(p->mn[g*(SG/16)]);
+#pragma GCC unroll 4
+            for(int t=0;t<M;t++){
+                const auto& x=a[(size_t)t*K+b];
+                int sum=x.sums[g*(SG/16)];if constexpr(!Q6)sum+=x.sums[2*g+1];
+                if constexpr(Q6)d[t]=_mm512_sub_epi32(d[t],_mm512_set1_epi32(32*sum));
+                qs[t]=_mm512_add_epi32(qs[t],_mm512_mullo_epi32(d[t],s));
+                if constexpr(!Q6)ms[t]=_mm512_add_epi32(ms[t],_mm512_mullo_epi32(_mm512_set1_epi32(sum),mn));
+            }
+        }
+        __m512 d=_mm512_load_ps(p->ds),dm=_mm512_load_ps(p->dm);
+#pragma GCC unroll 4
+        for(int t=0;t<M;t++){
+            auto x=_mm512_set1_ps(a[(size_t)t*K+b].d);
+            __m512 pp=_mm512_mul_ps(_mm512_cvtepi32_ps(qs[t]),d);
+            if constexpr(!Q6)pp=_mm512_fnmadd_ps(_mm512_cvtepi32_ps(ms[t]),dm,pp);
+            out[t]=_mm512_fmadd_ps(pp,x,out[t]);
+        }
+    }
+    __mmask16 mask=(1u<<oc)-1u;
+    for(int t=0;t<count;t++)_mm512_mask_storeu_ps(dst+(size_t)t*ldc,mask,out[t]);
+}
+// New exact K-blocked microkernel. Min/zero-point corrections are separate
+// VNNI16 dot products, independent of the high-volume VNNI8 multiply loop.
+// This cuts register pressure and removes a multiply/add from each Q subgroup.
+template<int M,bool Q6>
+__attribute__((noinline)) static void kernel_panel(const KPanel* p,const Q8Block* a,int blocks,int at,
+                                                   float* dst,bool add,bool complete=true){
+    // Loading/storing the FP32 accumulator at each K panel rather than
+    // preserving M accumulators through the integer loop frees M ZMMs.
+    for(int b=0;b<blocks;b++,p++,a+=at){
+        __m512i qs[M];
+#pragma GCC unroll 8
+        for(int t=0;t<M;t++)qs[t]=_mm512_setzero_si512();
+        constexpr int SG=Q6?16:32,NG=256/SG;
+        for(int g=0;g<NG;g++){
+            __m512i d[M];
+#pragma GCC unroll 8
+            for(int t=0;t<M;t++)d[t]=_mm512_setzero_si512();
+#pragma GCC unroll 8
+            for(int k=0;k<SG/4;k++){
+                const __m512i w=_mm512_load_si512(p->v[g*(SG/4)+k]);
+#pragma GCC unroll 8
+                for(int t=0;t<M;t++)d[t]=_mm512_dpbusd_epi32(d[t],w,_mm512_set1_epi32(word(a[t].q+g*SG+k*4)));
+            }
+            const __m512i s=ext(p->sc[g*(SG/16)]);
+#pragma GCC unroll 8
+            for(int t=0;t<M;t++)qs[t]=_mm512_add_epi32(qs[t],_mm512_mullo_epi32(d[t],s));
+        }
+        const __m512 d=_mm512_load_ps(p->ds),dm=_mm512_load_ps(p->dm);
+#pragma GCC unroll 8
+        for(int t=0;t<M;t++){
+            const int16_t* sums=Q6?a[t].sums:a[t].sum32;
+            __m512i corr=_mm512_setzero_si512();
+#pragma GCC unroll 8
+            for(int k=0;k<NG/2;k++){
+                uint32_t u;memcpy(&u,sums+2*k,4);
+                corr=_mm512_dpwssd_epi32(corr,_mm512_load_si512(p->co[k]),_mm512_set1_epi32(u));
+            }
+            if constexpr(Q6)qs[t]=_mm512_sub_epi32(qs[t],_mm512_slli_epi32(corr,5));
+            __m512 pp=_mm512_mul_ps(_mm512_cvtepi32_ps(qs[t]),d);
+            if constexpr(!Q6)pp=_mm512_fnmadd_ps(_mm512_cvtepi32_ps(corr),dm,pp);
+            __m512 old=(add||b)?_mm512_load_ps(dst+t*16):_mm512_setzero_ps();
+            _mm512_store_ps(dst+t*16,_mm512_fmadd_ps(pp,_mm512_set1_ps(a[t].d),old));
+        }
+    }
+}
+static int tuned_env(const char*name,int def,int lo,int hi){const char*s=getenv(name);return s?std::clamp(atoi(s),lo,hi):def;}
+template<int M,bool Q6>
+static void run_panel(const Mat& mat,const std::vector<Q8Block>&a,int T,V& y){
+    const int K=mat.n/256,O=mat.m,G=(O+15)/16,AT=(T+47)/48*48;
+    // Tile over temporal rows, keeping intermediate FP32 results tightly
+    // packed instead of updating the large, strided destination repeatedly.
+    int TB=tuned_env("DIT_TBLOCK",96,M,960)/M*M,KB=tuned_env("DIT_KBLOCK",1,1,K);
+    int chunks=(T+TB-1)/TB;
+#pragma omp parallel
+    {
+        std::vector<float> temp((TB+16)*16+16);
+        float* tmp=(float*)(((uintptr_t)temp.data()+63)&~uintptr_t(63));
+#pragma omp for schedule(static)
+        for(int job=0;job<G*chunks;job++){
+            int g=job/chunks,start=(job%chunks)*TB,end=std::min(T,start+TB),valid=std::min(16,O-g*16);
+            const KPanel* wp=mat.q.get()+(size_t)g*K;
+            for(int kb=0;kb<K;kb+=KB){
+                int len=std::min(K-kb,KB);
+                for(int t=start;t<end;t+=M)
+                    kernel_panel<M,Q6>(wp+kb,a.data()+(size_t)kb*AT+t,len,AT,tmp+(t-start)*16,kb>0);
+            }
+            __mmask16 mask=(1u<<valid)-1u;
+            for(int t=start;t<end;t++)_mm512_mask_storeu_ps(y.data()+(size_t)t*O+16*g,mask,_mm512_load_ps(tmp+(t-start)*16));
+        }
+    }
+}
+template<int M>
+static inline void kernel_b(const uint32_t* w,const uint32_t* x,int k,float* y,int ldc,int count,int oc){
+    __m512 acc[M];for(int t=0;t<M;t++)acc[t]=_mm512_setzero_ps();
+    for(int z=0;z<k;z++,w+=16){
+        __m512bh ww=(__m512bh)_mm512_loadu_si512(w);
+#pragma GCC unroll 4
+        for(int t=0;t<M;t++)acc[t]=_mm512_dpbf16_ps(acc[t],ww,(__m512bh)_mm512_set1_epi32(x[(size_t)t*k+z]));
+    }
+    __mmask16 mask=(1u<<oc)-1u;
+    for(int t=0;t<count;t++)_mm512_mask_storeu_ps(y+(size_t)t*ldc,mask,acc[t]);
+}
+inline uint16_t rn_bf(float v){uint32_t u;memcpy(&u,&v,4);return (u+0x7fffu+((u>>16)&1u))>>16;}
+static std::vector<Q8Block> quant_rows(const V&x,int K,int T){
+    int nb=K/256;
+    int AT=(T+47)/48*48;
+    std::vector<Q8Block>a((size_t)AT*nb);
+#pragma omp parallel for schedule(static)
+    for(int i=0;i<T*nb;i++){int b=i/T,t=i%T;ace_native::quant8(x.data()+((size_t)t*nb+b)*256,a.data()+(size_t)b*AT+t,256);}
+    return a;
+}
+static V project(Mat& mat,const V& x,int T,const std::vector<Q8Block>* shared=nullptr){
+    int K=mat.n,O=mat.m;
+    if((size_t)T*K!=x.size())throw std::runtime_error("project shape");
+    V y((size_t)T*O);
+    if(T<4 && mat.quant&&!mat.q) {
+        int nb=K/256;std::vector<Q8Block> a((size_t)T*nb);
+#pragma omp parallel for
+        for(int t=0;t<T;t++)ace_native::quant8(x.data()+(size_t)t*K,a.data()+(size_t)t*nb,K);
+#pragma omp parallel for
+        for(int c=0;c<O;c++)for(int t=0;t<T;t++)y[(size_t)t*O+c]=ace_native::dot_raw(mat.w.ptr+(size_t)c*mat.w.rowbytes,x.data()+(size_t)t*K,a.data()+(size_t)t*nb,K,mat.w.typ);
+        return y;
+    }
+    if(mat.bfloat){
+        constexpr int MB=8;
+        int TP=(T+MB-1)/MB*MB;
+        std::vector<uint16_t> a((size_t)TP*K);
+#pragma omp parallel for schedule(static)
+        for(int t=0;t<T;t++){
+            const float* in=x.data()+(size_t)t*K;uint16_t*out=a.data()+(size_t)t*K;
+            int k=0;for(;k+15<K;k+=16){
+                __m512i u=_mm512_castps_si512(_mm512_loadu_ps(in+k));
+                __m512i r=_mm512_add_epi32(_mm512_set1_epi32(0x7fff),_mm512_and_si512(_mm512_srli_epi32(u,16),_mm512_set1_epi32(1)));
+                _mm256_storeu_si256((__m256i*)(out+k),_mm512_cvtepi32_epi16(_mm512_srli_epi32(_mm512_add_epi32(u,r),16)));
+            }
+            for(;k<K;k++)out[k]=rn_bf(in[k]);
+        }
+#pragma omp parallel for schedule(static)
+        for(int group=0;group<(O+7)/8;group++){
+            int first=group*8,last=std::min(O,first+8);
+            if(K%64==0)for(int t=0;t<T;t+=MB)for(int c=first;c<last;c++)
+                dot_bf_batch<MB>((const uint16_t*)mat.w.ptr+(size_t)c*K,a.data()+(size_t)t*K,K,std::min(MB,T-t),y.data()+(size_t)t*O+c,O);
+            else for(int t=0;t<T;t++)for(int c=first;c<last;c++)
+                y[(size_t)t*O+c]=dot_bf_compatible((const uint16_t*)mat.w.ptr+(size_t)c*K,a.data()+(size_t)t*K,K);
+        }
+        return y;
+    }
+    mat.prepare();
+    constexpr int M=4;int groups=(O+15)/16;
+    if(mat.quant){
+        int nb=K/256;
+        std::vector<Q8Block> own; if(!shared)own=quant_rows(x,K,T);
+        const auto& a=shared?*shared:own;
+        int m=tuned_env("DIT_MTILE",12,4,16);
+        if(mat.w.typ==14){
+            if(m==16)run_panel<16,true>(mat,a,T,y);else if(m==12)run_panel<12,true>(mat,a,T,y);else if(m==8)run_panel<8,true>(mat,a,T,y);else if(m==6)run_panel<6,true>(mat,a,T,y);else run_panel<4,true>(mat,a,T,y);
+        }else{
+            if(m==16)run_panel<16,false>(mat,a,T,y);else if(m==12)run_panel<12,false>(mat,a,T,y);else if(m==8)run_panel<8,false>(mat,a,T,y);else if(m==6)run_panel<6,false>(mat,a,T,y);else run_panel<4,false>(mat,a,T,y);
+        }
+    } else if(mat.bfloat){
+        int k=(K+1)/2;std::vector<uint32_t>a((size_t)((T+M-1)/M*M)*k);
+#pragma omp parallel for
+        for(int t=0;t<T;t++)for(int z=0;z<k;z++){
+            auto* p=x.data()+(size_t)t*K;uint32_t v=rn_bf(p[z*2]);if(z*2+1<K)v|=uint32_t(rn_bf(p[z*2+1]))<<16;a[(size_t)t*k+z]=v;}
+        int parts=groups<8?std::min(8,(T+M-1)/M):1;
+#pragma omp parallel for schedule(static)
+        for(int job=0;job<groups*parts;job++){
+            int g=job/parts,part=job%parts,step=(T+M-1)/M,o=g*16;
+            for(int bi=part*step/parts;bi<(part+1)*step/parts;bi++){
+                int t=bi*M;
+                kernel_b<M>(mat.b.get()+(size_t)g*k*16,a.data()+(size_t)t*k,k,y.data()+(size_t)t*O+o,O,std::min(M,T-t),std::min(16,O-o));
+            }
+        }
+    }else {
+#pragma omp parallel for collapse(2)
+        for(int t=0;t<T;t++)for(int c=0;c<O;c++)y[(size_t)t*O+c]=dot_compatible(mat.f.data()+(size_t)c*K,x.data()+(size_t)t*K,K);
+    }
+    return y;
+}
+}

@@ -1,0 +1,3 @@
+vel exact raw bytes
+prompt exact raw bytes
+lyric exact raw bytes

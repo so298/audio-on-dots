@@ -1,0 +1,16 @@
+old
+matrix model.transformer.layers.0.mlp.gate_proj.weight T 930 type 13 packed_KPanel_bytes 4736 times 0.024311,0.027393,0.034836,0.035855,0.035876, median 0.034836 gflops 671.840639
+opt
+matrix model.transformer.layers.0.mlp.gate_proj.weight T 930 type 13 packed_KPanel_bytes 5248 times 0.019353,0.021449,0.027490,0.029135,0.031141, median 0.027490 gflops 851.383461
+old
+matrix model.transformer.layers.0.mlp.down_proj.weight T 930 type 14 packed_KPanel_bytes 4736 times 0.024043,0.028087,0.028223,0.029062,0.033945, median 0.028223 gflops 829.264104
+opt
+matrix model.transformer.layers.0.mlp.down_proj.weight T 930 type 14 packed_KPanel_bytes 5248 times 0.021292,0.022636,0.023180,0.025624,0.027187, median 0.023180 gflops 1009.659899
+old
+matrix model.transformer.layers.0.linear_attn.in_proj_qkv.weight T 930 type 13 packed_KPanel_bytes 4736 times 0.025309,0.035642,0.040134,0.040547,0.043945, median 0.040134 gflops 583.145456
+opt
+matrix model.transformer.layers.0.linear_attn.in_proj_qkv.weight T 930 type 13 packed_KPanel_bytes 5248 times 0.018413,0.019081,0.027020,0.028187,0.031254, median 0.027020 gflops 866.191405
+old
+matrix model.transformer.layers.0.linear_attn.out_proj.weight T 930 type 13 packed_KPanel_bytes 4736 times 0.008600,0.008758,0.010591,0.010805,0.012252, median 0.010591 gflops 736.615829
+opt
+matrix model.transformer.layers.0.linear_attn.out_proj.weight T 930 type 13 packed_KPanel_bytes 5248 times 0.006113,0.006389,0.008827,0.010339,0.012813, median 0.008827 gflops 883.783515

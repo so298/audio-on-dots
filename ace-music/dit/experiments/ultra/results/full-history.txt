@@ -1,0 +1,60 @@
+baseline.log:load 6.94014s
+baseline.log:[DiT] Encoded: 166 tokens, 1028 nodes, 479 ms
+baseline.log:[DiT] Encoded: 12 tokens, 1028 nodes, 71 ms
+baseline.log:reference velocity 0 wall 4.75639s
+baseline.log:reference velocity 1 wall 4.7477s
+baseline.log:reference velocity 2 wall 4.83775s
+baseline.log:peak_rss_kib 3682944
+old.log:prompt 0.967s
+old.log:lyrics 0.662771s
+old.log:window prep 0.0450866s
+old.log:native velocity 0 wall 7.2135s mat 5.66786s calls 191
+old.log:native velocity 1 wall 5.12111s mat 3.82202s calls 191
+old.log:native velocity 2 wall 5.43387s mat 4.10349s calls 191
+old.log:load 0.0012839 peak_rss_kib 3537484
+opt.log:prompt 1.28865s
+opt.log:lyrics 0.548515s
+opt.log:window prep 0.144221s
+opt.log:native velocity 0 wall 6.54431s mat 4.72173s calls 191
+opt.log:native velocity 1 wall 4.66664s mat 3.43052s calls 191
+opt.log:native velocity 2 wall 4.42338s mat 3.21413s calls 191
+opt.log:load 0.00108067 peak_rss_kib 3696788
+opt2.log:prompt 1.64442s
+opt2.log:lyrics 0.813342s
+opt2.log:window prep 0.0710255s
+opt2.log:native velocity 0 wall 7.47604s mat 5.76156s calls 191
+opt2.log:native velocity 1 wall 4.26164s mat 3.1242s calls 191
+opt2.log:native velocity 2 wall 4.26325s mat 3.17874s calls 191
+opt2.log:load 0.00121631 peak_rss_kib 3699800
+turn-full.log:prompt 2.72103s
+turn-full.log:lyrics 0.970173s
+turn-full.log:window prep 0.0249375s
+turn-full.log:native velocity 0 wall 8.92381s mat 7.44407s calls 191
+turn-full.log:native velocity 1 wall 4.86993s mat 3.57218s calls 191
+turn-full.log:native velocity 2 wall 4.6511s mat 3.38156s calls 191
+turn-full.log:load 0.000924687 peak_rss_kib 4044632
+pair-full.log:prompt 1.73687s
+pair-full.log:lyrics 0.828247s
+pair-full.log:window prep 0.0595271s
+pair-full.log:native velocity 0 wall 10.0388s mat 7.23197s calls 191
+pair-full.log:native velocity 1 wall 4.38785s mat 2.81573s calls 191
+pair-full.log:native velocity 2 wall 4.09183s mat 2.74838s calls 191
+pair-full.log:load 0.00125794 peak_rss_kib 3662180
+pin8.log:window prep 0.076524s
+pin8.log:native velocity 0 wall 7.28818s mat 5.53295s calls 191
+pin8.log:native velocity 1 wall 4.61489s mat 3.29145s calls 191
+pin8.log:native velocity 2 wall 4.40172s mat 3.1854s calls 191
+pin8.log:load 0.00219667 peak_rss_kib 2992020
+pin9.log:window prep 0.103247s
+pin9.log:native velocity 0 wall 10.2195s mat 7.66203s calls 191
+pin9.log:native velocity 1 wall 4.58719s mat 3.35578s calls 191
+pin9.log:native velocity 2 wall 4.55128s mat 3.39369s calls 191
+pin9.log:load 0.00269243 peak_rss_kib 2992428
+ultra0.log:prompt 1.05029s
+ultra0.log:lyrics 0.691137s
+ultra0.log:window prep 0.0340287s
+ultra0.log:native velocity 0 wall 7.15934s mat 5.38729s calls 191
+ultra0.log:native velocity 1 wall 3.90648s mat 2.55479s calls 191
+ultra0.log:native velocity 2 wall 3.67197s mat 2.56365s calls 191
+ultra0.log:native velocity 3 wall 5.0709s mat 3.63486s calls 191
+ultra0.log:load 0.00171477 peak_rss_kib 3672632

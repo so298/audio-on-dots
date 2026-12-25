@@ -346,6 +346,12 @@ CPU-only、8 worker threads、同じリクエスト・LM/DiT seed=42、LM loop d
 
 **[演算量・帯域の導出、合成ベンチマーク、rooflineの見通し](performance-ceilings.md)** に詳細を記載した。FP32の実FLOP/sと量子化の公称GOP/sを混同しないこと、論理weight bytesをDRAMカウンタ値として扱わないことが重要。
 
+### 5.6. 追加の1.5倍目標・Ultra最適化試験
+
+LM・DiTをそれぞれ独立に最適化し、8 workers、同じQ5_K_Mと既存fixtureの数値精度を維持する条件で実験した。LMはbitstream再pack、VNNI dot、実際のHuge Pages、常駐worker等を試行したが、長尺ABBAで旧16.818→候補16.000 tok/s。DiTはQ5 gate/up融合、Q6 token-lane、cache blocking、厳密正規化等を追加し、初回warm中央値3.536秒（GGML比1.36×、先行native比1.49×）を記録したが、同一条件再計測では4.993秒（GGML 4.862秒、旧native 4.642秒）で再現しなかった。どちらも安定した1.5倍には達していないため、従来のデフォルトは維持。
+
+[LM実験と全結果](../lm/experiments/ultra/README-ultra.md) · [DiT実験と全結果](../dit/experiments/ultra/README.md)
+
 ## 6. リポジトリの対応箇所
 
 | 内容 | パス |
