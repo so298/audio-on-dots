@@ -74,6 +74,12 @@ Fused gate/up isolated improvement is 1.67×. The first final hybrid warm median
 
 Short 2-second pinned work samples recorded 6.7–19.8% aggregate guest steal time with eight workers, and nine worker threads got ~8.0 accounted CPU equivalents. Short fixed-work FMA throughput varied from 449–654 GFLOP/s with eight workers; four workers achieved 325–631 GFLOP/s. This does not establish physical dedicated core count or identify who/what caused host contention. [Full method and interpretation](../docs/performance-ceilings.md#7-vcpuの割当変動を実測); reproduce with `python3 plot_cpu_scaling.py`.
 
+### VAE — 4/6/8-worker sweep
+
+![VAE scaling on the shared VM](figures/vae-vm-scaling.svg)
+
+Same native-fast decoder, exact float PCM across workers. 8 s process medians 26.30 / 23.34 / 20.13 s at 4/6/8; 30 s 107.94 vs 88.58 s at 6/8. The VM monitor logs CPU time and guest steal per run. [Reproducible procedure and raw samples](vm-scaling/vae/README.md).
+
 ## Reproduce
 
 From this directory, in a Python environment containing NumPy and Matplotlib:

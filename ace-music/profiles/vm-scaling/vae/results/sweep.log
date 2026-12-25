@@ -1,0 +1,7 @@
+vae-8s-4-a wall=29.138s cpu_equiv=3.32 steal=3.45%
+vae-8s-8-a wall=19.061s cpu_equiv=6.40 steal=7.61%
+vae-8s-6-a wall=23.373s cpu_equiv=5.32 steal=5.00%
+vae-8s-6-b wall=23.308s cpu_equiv=4.54 steal=4.39%
+vae-8s-8-b wall=21.193s cpu_equiv=6.24 steal=11.25%
+vae-8s-4-b wall=23.467s cpu_equiv=3.53 steal=3.67%
+VAE 8s six-run sweep complete.

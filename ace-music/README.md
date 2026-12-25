@@ -65,6 +65,10 @@ A separate ABBA experiment replayed the same 234-token prefix and all 749 teache
 
 The second sprint did not establish repeatable 1.5× improvements for LM/DiT at the same precision. LM's best screened persistent worker alternative was 16.000 tok/s vs 16.818 prior native in repeated ABBA; preserve the proven default. DiT's exact hybrid hit 3.536 s median initially but 4.993 s in the paired rerun (GGML 4.862 s). Isolated fused gate/up achieved 1.67×. All verified experimental source and negative benchmark data are retained separately: [LM](lm/experiments/ultra/README-ultra.md) · [DiT](dit/experiments/ultra/README.md). Neither experimental backend replaces the default or measures a new E2E generation.
 
+### VM-aware worker sweep
+
+[Native-fast VAE thread count](profiles/vm-scaling/vae/README.md): all output arrays bit-identical; 8 s wall medians 26.30/23.34/20.13 s (4/6/8 workers), 30 s wall 107.94/88.58 s (6/8). Under the measured shared-VM conditions 8 workers favor latency, with a higher CPU-time cost. [Guest CPU monitor](profiles/vm-scaling/monitor.py).
+
 ## Layout
 
 - [lm/](lm/README.md): independent Qwen3.5 LM graph and custom quantized AVX-512 VNNI kernels; teacher-forced test harness.

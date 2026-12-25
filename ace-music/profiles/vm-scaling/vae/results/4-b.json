@@ -1,0 +1,180 @@
+{
+  "label": "vae-8s-4-b",
+  "started_utc": "2026-12-25T01:23:00.733094+00:00",
+  "wall_s": 23.467019511997933,
+  "child_user_cpu_s": 70.421315,
+  "child_system_cpu_s": 12.433765,
+  "accounted_cpu_equivalents": 3.53070316226732,
+  "peak_child_rss_kib": 3579180,
+  "exit_code": 0,
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "guest_cpu": {
+    "cpu": {
+      "ticks": [
+        6507,
+        0,
+        1192,
+        12650,
+        2,
+        0,
+        1,
+        776
+      ],
+      "total_ticks": 21128,
+      "steal_pct": 3.6728511927300267,
+      "busy_excl_steal_pct": 36.444528587656194
+    },
+    "cpu0": {
+      "ticks": [
+        28,
+        0,
+        11,
+        2293,
+        1,
+        0,
+        0,
+        24
+      ],
+      "total_ticks": 2357,
+      "steal_pct": 1.0182435299109036,
+      "busy_excl_steal_pct": 1.6546457361052185
+    },
+    "cpu1": {
+      "ticks": [
+        1404,
+        0,
+        244,
+        576,
+        0,
+        0,
+        0,
+        120
+      ],
+      "total_ticks": 2344,
+      "steal_pct": 5.1194539249146755,
+      "busy_excl_steal_pct": 70.30716723549489
+    },
+    "cpu2": {
+      "ticks": [
+        17,
+        0,
+        11,
+        2308,
+        0,
+        0,
+        0,
+        9
+      ],
+      "total_ticks": 2345,
+      "steal_pct": 0.3837953091684435,
+      "busy_excl_steal_pct": 1.1940298507462686
+    },
+    "cpu3": {
+      "ticks": [
+        1635,
+        0,
+        294,
+        258,
+        1,
+        0,
+        1,
+        157
+      ],
+      "total_ticks": 2346,
+      "steal_pct": 6.692242114236999,
+      "busy_excl_steal_pct": 82.26768968456948
+    },
+    "cpu4": {
+      "ticks": [
+        431,
+        0,
+        72,
+        1795,
+        0,
+        0,
+        1,
+        48
+      ],
+      "total_ticks": 2347,
+      "steal_pct": 2.0451640391989776,
+      "busy_excl_steal_pct": 21.474222411589263
+    },
+    "cpu5": {
+      "ticks": [
+        953,
+        0,
+        162,
+        1088,
+        0,
+        0,
+        0,
+        142
+      ],
+      "total_ticks": 2345,
+      "steal_pct": 6.0554371002132195,
+      "busy_excl_steal_pct": 47.54797441364605
+    },
+    "cpu6": {
+      "ticks": [
+        894,
+        0,
+        154,
+        1197,
+        0,
+        0,
+        0,
+        101
+      ],
+      "total_ticks": 2346,
+      "steal_pct": 4.305200341005968,
+      "busy_excl_steal_pct": 44.671781756180735
+    },
+    "cpu7": {
+      "ticks": [
+        1137,
+        0,
+        236,
+        803,
+        0,
+        0,
+        0,
+        171
+      ],
+      "total_ticks": 2347,
+      "steal_pct": 7.285896889646357,
+      "busy_excl_steal_pct": 58.50021303792075
+    },
+    "cpu8": {
+      "ticks": [
+        8,
+        0,
+        8,
+        2330,
+        0,
+        0,
+        0,
+        4
+      ],
+      "total_ticks": 2350,
+      "steal_pct": 0.1702127659574468,
+      "busy_excl_steal_pct": 0.6808510638297872
+    }
+  },
+  "thread_env": {
+    "OMP_NUM_THREADS": "4",
+    "AM_CPU_THREADS": "4",
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_PROC_BIND": "FALSE",
+    "OPENBLAS_NUM_THREADS": "1"
+  }
+}

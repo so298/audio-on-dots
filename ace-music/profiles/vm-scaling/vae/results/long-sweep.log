@@ -1,0 +1,3 @@
+vae-30s-8-long wall=88.583s cpu_equiv=6.38 steal=7.98%
+vae-30s-6-long wall=107.944s cpu_equiv=4.72 steal=5.10%
+VAE 30s 8/6-worker sweep complete.

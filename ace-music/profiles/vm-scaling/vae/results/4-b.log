@@ -1,0 +1,18 @@
+threads=4 chunk=200 overlap=16 math=strict
+block pre_split_block      -> 200x8x2048  1.283s
+block decoder_stream.0     -> 400x16x1024  0.474s
+block decoder_stream.1     -> 800x32x512  0.536s
+block decoder_stream.2     -> 800x64x512  1.105s
+block decoder_stream.3     -> 800x128x512  2.234s
+block decoder_stream.4     -> 800x512x256  2.068s
+block decoder_stream.5     -> 800x1024x256  2.565s
+block decoder_stream.6     -> 800x2048x128  2.001s
+block decoder_stream.0     -> 400x16x1024  0.229s
+block decoder_stream.1     -> 800x32x512  0.293s
+block decoder_stream.2     -> 800x64x512  0.883s
+block decoder_stream.3     -> 800x128x512  1.364s
+block decoder_stream.4     -> 800x512x256  1.402s
+block decoder_stream.5     -> 800x1024x256  2.836s
+block decoder_stream.6     -> 800x2048x128  2.224s
+pass=0 frames=200 wall=23.411732 prepare=0.716559 conv=20.705248 other=1.989925
+total=23.418507 maxrss_kib=3579180
