@@ -109,3 +109,24 @@ Conv bucketはkernel本体だけでなく割当・dispatchも含む。計算量�
 **DiT:** 実モデルQ5 gate/upの融合では52.91→31.62ms（1.67×）。全体の最終hybridは初回3.536秒だったが、再計測4.993秒に対してGGML 4.862秒、旧native 4.642秒と改善が再現しなかった。コンパイラの強制vector widthによる精度劣化も検出・棄却し、通常flagsによる最終版はT750/T200双方bit一致。[詳細](../dit/experiments/ultra/README.md)。
 
 これらは個別kernelの能力と全stageの速度を分けて評価する必要性を示している。いずれも従来版をデフォルトとして維持する。
+
+### 6.1. 速度変動の内訳と次の打ち手
+
+同じ最終DiT hybridの各windowにおけるwall中央値に対応するwarm callを選び、`mat` と残差を比較した（相互独立なmedianの合算ではない）。
+
+| | 初回 warm #2 | 再計測 warm #3 | 変化 |
+|---|---:|---:|---:|
+| velocity wall | 3.53619 s | 4.99316 s | +1.457 s |
+| matrix bucket | 2.36130 s | 3.41237 s | +1.051 s |
+| その他（wall − mat） | 1.17489 s | 1.58079 s | +0.406 s |
+| 24層 gate/up pair | 0.854 s | 1.210 s | +0.356 s |
+| 24層 down projection | 0.549 s | 0.787 s | +0.238 s |
+| 18層 GDN qkv projection | 0.350 s | 0.520 s | +0.170 s |
+
+約72%のwall増加はmatrix bucketだった一方、非matrix部分も約35%遅くなった。再計測の旧native中央値に対応するwarm #3ではmatrix 3.48148 s、その他1.16086 s。hybridのmatrixはわずかに短い（3.41237 s）ものの、その他が0.420 s増え、全体では0.351 s遅い。bucketが純粋なkernel時間ではないことにも注意する。CPUのスケジューリング、周波数、cacheや競合の影響が疑われるが、実周波数・CPU割当・メモリカウンタを取得していないので因果関係は未確定。単体kernelの成功を本番全体の高速化とは同一視しない。
+
+次の公平なDiT比較では順序を交互に入れ替え（例えばABC/CBA）、同じ条件・同数のwarm evaluationsで複数回試行し、各回のwall、可能ならthread CPU time、CPU quota/affinity、host contentionの指標も記録する。短いisolated GEMMと全graphの差を分離し、matrix外の活性量子化、allocation、normalization、attention/scanもタイマーを追加する。VMの制約下で物理カウンタが使えない場合はその限界を明記する。
+
+LMの目標25.8 tok/sは単純に1 token約38.76ms。非GEMVコストを仮に5msと置いた場合、約1.393 GBのpacked重みを残り33.76msで処理する必要があり、packed形式で41.3 GB/sが必要になる。これはscanのみの最良44.6–48.0 GB/sに近い。従って同精度・単一系列の逐次decodeで1.5倍を達成することはかなり難しい。精度を落とさない投機的デコード等による重み再利用は次の別軸であり、実行・速度検証は未実施。teacher-forcedの既知トークンを単にbatch化して速度を報告することとは区別する。
+
+出典: [最初のhybrid集計](../dit/experiments/ultra/results/final-first-summary.txt)、[再比較集計](../dit/experiments/ultra/results/paired-repeat-summary.txt)、[初回のレイヤ詳細](../dit/experiments/ultra/results/final-first-profile.txt)、[再計測のレイヤ詳細](../dit/experiments/ultra/results/paired-repeat-profile.txt)、[LM packed scan](../lm/experiments/ultra/ultra-results/stream-regular.txt)。
