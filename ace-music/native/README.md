@@ -85,3 +85,33 @@ own allocation, fusing skip addition with row copies. The `1` mode performs a
 parallel add followed by ascending serial compaction; `off` (default) leaves
 the disjoint-buffer graph unchanged. These are independent, strict-FP32 options.
 See [memory measurements, quality checks, plots and replay commands](../benchmarks/vae-memory/README.md).
+
+## Exact CPU memory/first-touch options
+
+The default graph is unchanged. An optional two-axis exact strip path adds
+global-frequency offsets to the activation tiles and preserves the learned
+frequency-indexed Snake coefficients. Use NATIVE_FREQ_STRIP=80 with
+NATIVE_TAIL_FROM=4 and the existing NATIVE_TAIL_STRIP time-row cap. The exact
+owned spectrum is reconstructed before a single inverse STFT.
+
+NATIVE_PACK_DIRECT=1 fills understood oneDNN blocked weight layouts directly,
+with matching F16-roundtrip staging; unsupported layouts fall back to reorder.
+NATIVE_SHARE_PACKED=1 shares exactly equal packed descriptors across shapes.
+NATIVE_DROP_PACKED_WEIGHTS=1 advises fully contained read-only mmap weight
+pages after persistent packing. It does not alter the file.
+
+For activation first-touch reuse use a capped NATIVE_POOL_MIB / NATIVE_POOL_TOTAL_MIB
+size pool, or NATIVE_ARENA_MIB (optional NATIVE_ARENA_HUGE=1 advises transparent
+huge pages on the private anonymous mapping). The arena coalesces free ranges
+across differing tensor sizes and falls back to ordinary allocation when full.
+Both allocation optimizations are disabled by default. Virtual allocator
+budgets are not hard RSS limits.
+
+NATIVE_FINAL_FUSE=2 lets the direct spectral head read the final residual
+activation in its original packed phase layout without compaction; mode 1
+fuses the residual addition into each tap load. NATIVE_HEAD=direct is required.
+Mode 0 is the default. NATIVE_ISTFT_PAR=1 is an optional numerical experiment
+(not recommended for speed on the measured workload).
+
+Measured parity, timing, memory, page-fault and guest scheduling comparisons:
+[vae-exact-v2](../benchmarks/vae-exact-v2/README.md).

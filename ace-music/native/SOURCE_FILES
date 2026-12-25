@@ -6,6 +6,14 @@ SOURCE_FILES
 native.cpp
 cpu_fast.h
 compact_phase.hpp
+pack_direct.hpp
+tensor_pool.hpp
+tensor_arena.hpp
+istft_parallel.hpp
+test_arena.cpp
+test_pack.cpp
+test_fuse.cpp
+test_istft.cpp
 test_compact.cpp
 spectral_head.hpp
 test_spectral_head.cpp

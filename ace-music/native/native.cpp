@@ -13,6 +13,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdint>
+#include <cstdint>
 #include <cstring>
 #include <fstream>
 #include <map>
@@ -22,6 +23,8 @@
 #include <string>
 #include <vector>
 #include "vendor/istft.h"
+#include "istft_parallel.hpp"
+#include "pack_direct.hpp"
 #include "compact_phase.hpp"
 #ifdef NATIVE_FAST
 #include "cpu_fast.h"
@@ -92,6 +95,13 @@ struct Bank {
 };
 struct Tensor {
     int t, f, c;
+    int f_begin, f_total; // Track full-model frequency coordinates across halo strips.
+    void set_freq(int begin, int total) {
+        if (begin < 0 || total < begin + f)
+            throw runtime_error("frequency origin");
+        f_begin = begin;
+        f_total = total;
+    }
     size_t offset = 0;
     float *data() { return x.data() + offset; }
     const float *data() const { return x.data() + offset; }
@@ -106,7 +116,7 @@ struct Tensor {
 #else
     V x;
 #endif
-    Tensor(int t = 0, int f = 0, int c = 0) : t(t), f(f), c(c), x((size_t)t * f * c) {}
+    Tensor(int t = 0, int f = 0, int c = 0) : t(t), f(f), c(c), f_begin(0), f_total(f), x((size_t)t * f * c) {}
     float *row(int t0, int f0) { return data() + ((size_t)t0 * f + f0) * c; }
     const float *row(int t0, int f0) const { return data() + ((size_t)t0 * f + f0) * c; }
     void release() { decltype(x){}.swap(x); }
@@ -114,6 +124,32 @@ struct Tensor {
 #ifdef NATIVE_FAST
 #include "spectral_head.hpp"
 #endif
+struct PackedWeightCache {
+    map<string, vector<pair<MD, memory>>> entries;
+    size_t hits = 0, saved = 0;
+    bool enabled() {
+        const char *q = getenv("NATIVE_SHARE_PACKED");
+        return q && string(q) == "1" && !getenv("EVICT_W");
+    }
+    optional<memory> find(const string &key, const MD &md) {
+        if (!enabled())
+            return nullopt;
+        auto it = entries.find(key);
+        if (it == entries.end())
+            return nullopt;
+        for (auto &v : it->second)
+            if (v.first == md) {
+                ++hits;
+                saved += md.get_size();
+                return v.second;
+            }
+        return nullopt;
+    }
+    void put(const string &key, const MD &md, const memory &w) {
+        if (enabled())
+            entries[key].push_back({md, w});
+    }
+};
 struct Conv {
     engine &e;
     stream &s;
@@ -124,7 +160,8 @@ struct Conv {
     bool hb;
     string name;
     // Stored file order = o,tap_t,tap_f,i. For a transposed op pack phases in slot_t,slot_f,o.
-    Conv(engine &e, stream &s, const W &src, const float *b, const float *b2, int t, int f, bool trans, string n)
+    Conv(engine &e, stream &s, const W &src, const float *b, const float *b2, int t, int f, bool trans, string n,
+         bool mapped = false, PackedWeightCache *cache = nullptr)
         : e(e), s(s), t(t), f(f), hb(b), name(n) {
         ic = src.dim.at(0);
         int Kt = src.dim.size() == 4 ? src.dim[2] : 1, Kf = src.dim.size() == 4 ? src.dim[1] : 1;
@@ -156,25 +193,77 @@ struct Conv {
                 convolution_forward::primitive_desc(e, prop_kind::forward_inference, algorithm::convolution_direct,
                                                     in, want, out, {1, 1}, pad, pad, attrs);
         prim = convolution_forward(pd);
-        weight = memory(pd.weights_desc(), e);
-        V ck((size_t)oc * ic * ht * wf);
+        optional<memory> hit = cache ? cache->find(name, pd.weights_desc()) : nullopt;
+        if (hit) {
+            weight = *hit;
+            if (getenv("PROFILE_PACK"))
+                fprintf(stderr, "packed share %s bytes=%zu\n", name.c_str(), pd.weights_desc().get_size());
+        } else {
+            weight = memory(pd.weights_desc(), e);
+            const size_t packed_count = (size_t)oc * ic * ht * wf;
+            const char *pref = getenv("NATIVE_PACK_DIRECT");
+            auto ofs = (pref && string(pref) == "1") ? pack_offsets(pd.weights_desc()) : nullopt;
+            if (ofs) {
+                // oneDNN's opaque weight descriptors may contain padded channels.
+                // F32 blocked descriptors are understood; initialize any padding.
+                float *dst = (float *)weight.get_data_handle();
+                if (pd.weights_desc().get_size() != packed_count * 4)
+                    memset(dst, 0, pd.weights_desc().get_size());
+                const auto &oo = (*ofs)[0];
+                const auto &oi = (*ofs)[1];
+                const auto &ot = (*ofs)[2];
+                const auto &of = (*ofs)[3];
 #pragma omp parallel for schedule(static)
-        for (int iout = 0; iout < oc; iout++) {
-            int o = iout % nc, phase = iout / nc;
-            int qt = phase / sf, qf = phase % sf;
-            for (int a = 0; a < ht; a++)
-                for (int j = 0; j < wf; j++) {
-                    int at = trans ? qt + st * (ht - 1 - a) : a, jf = trans ? qf + sf * (wf - 1 - j) : j;
-                    const float *inp = src.ptr + (((size_t)o * Kt + at) * Kf + jf) * ic;
-                    float *dst = ck.data() + (((size_t)iout * ht + a) * wf + j) * ic;
+                for (int iout = 0; iout < oc; iout++) {
+                    const int o = iout % nc, phase = iout / nc, qt = phase / sf, qf = phase % sf;
+                    for (int a = 0; a < ht; a++)
+                        for (int j = 0; j < wf; j++) {
+                            const int at = trans ? qt + st * (ht - 1 - a) : a,
+                                      jf = trans ? qf + sf * (wf - 1 - j) : j;
+                            const float *inp = src.ptr + (((size_t)o * Kt + at) * Kf + jf) * ic;
+                            float *block = dst + oo[iout] + ot[a] + of[j];
 #pragma omp simd
-                    for (int i = 0; i < ic; i++)
-                        dst[i] = (float)(_Float16)inp[i]; // match upstream F16 weight staging
+                            for (int i = 0; i < ic; i++)
+                                block[oi[i]] = (float)(_Float16)inp[i];
+                        }
                 }
+            } else {
+                V ck(packed_count);
+#pragma omp parallel for schedule(static)
+                for (int iout = 0; iout < oc; iout++) {
+                    int o = iout % nc, phase = iout / nc, qt = phase / sf, qf = phase % sf;
+                    for (int a = 0; a < ht; a++)
+                        for (int j = 0; j < wf; j++) {
+                            int at = trans ? qt + st * (ht - 1 - a) : a, jf = trans ? qf + sf * (wf - 1 - j) : j;
+                            const float *inp = src.ptr + (((size_t)o * Kt + at) * Kf + jf) * ic;
+                            float *dst = ck.data() + (((size_t)iout * ht + a) * wf + j) * ic;
+#pragma omp simd
+                            for (int i = 0; i < ic; i++)
+                                dst[i] = (float)(_Float16)inp[i];
+                        }
+                }
+                memory raw(MD(wd, DT::f32, Tag::ohwi), e, ck.data());
+                reorder(raw, weight).execute(s, raw, weight);
+                s.wait();
+            }
+            if (getenv("PROFILE_PACK"))
+                fprintf(stderr, "packed %s direct=%d bytes=%zu\n", name.c_str(), bool(ofs),
+                        pd.weights_desc().get_size());
+            // Drop full read-only mmap pages AFTER persistent weight packing. This
+            // does not alter the backing file; future new-shape packs can fault it
+            // in again. Anonymous activation memory is a separate quantity.
+            if (const char *q = getenv("NATIVE_DROP_PACKED_WEIGHTS");
+                mapped && q && string(q) == "1" && !getenv("EVICT_W")) {
+                const size_t n = (size_t)ic * nc * Kt * Kf * 4;
+                const long page_size = sysconf(_SC_PAGESIZE);
+                const size_t page = page_size > 0 ? (size_t)page_size : 4096;
+                uintptr_t a0 = (uintptr_t)src.ptr, lo = (a0 + page - 1) / page * page, hi = (a0 + n) / page * page;
+                if (hi > lo && madvise((void *)lo, hi - lo, MADV_DONTNEED) != 0)
+                    fprintf(stderr, "weight mmap advice failed: %s\n", name.c_str());
+            }
+            if (cache)
+                cache->put(name, pd.weights_desc(), weight);
         }
-        memory raw(MD(wd, DT::f32, Tag::ohwi), e, ck.data());
-        reorder(raw, weight).execute(s, raw, weight);
-        s.wait();
         if (hb) {
             bias = memory(pd.bias_desc(), e);
             float *dst = (float *)bias.get_data_handle();
@@ -199,6 +288,7 @@ struct Decoder {
     Bank &bank;
     engine e{engine::kind::cpu, 0};
     stream s{e};
+    PackedWeightCache weight_cache;
     map<string, unique_ptr<Conv>> ops;
     double prep = 0, convt = 0, other = 0;
     bool detail = getenv("PROFILE_OPS");
@@ -227,54 +317,183 @@ struct Decoder {
                 throw runtime_error("tail-strip requires time-stride-one Flash 3-tap residual blocks");
         }
     }
-    // Given the exact full-prefix tensor, run the late blocks on balanced fixed-size
-    // time strips. Internal zero-padding contaminates at most 'radius' on each side.
-    // Copy only the uncontaminated core into planar spectrum buffers. There is still
-    // ONE inverse STFT over each original latent window; no waveform overlap-add splice.
-    V tail(Tensor y, int first, int limit, int bins) {
-        const int T = y.t, R = 2 * (7 - first) + 3;
-        if (limit <= 2 * R || T <= 0)
-            throw runtime_error("tail-strip rows must exceed twice its halo");
-        check_tail(first);
-        const int count = max(1, (max(1, T - 2 * R) + limit - 2 * R - 1) / (limit - 2 * R));
-        const int rows = min(T, (max(1, T - 2 * R) + count - 1) / count + 2 * R), core = rows - 2 * R;
-        V spec((size_t)2 * T * bins);
-        fprintf(stderr, "tail first=%d input_time=%d max_rows=%d halo=%d rows=%d stripes=%d\n", first, T, limit, R,
-                rows, count);
-        int owned = 0, last = T - rows;
-        for (int start = 0; owned < T; start += max(1, core)) {
+    struct Span {
+        int start, len, l, r;
+    };
+    static vector<Span> spans(int n, int limit, int R) {
+        if (n < 1 || limit < 0 || R < 0)
+            throw runtime_error("invalid strip geometry");
+        if (!limit || n <= limit)
+            return {{0, n, 0, n}};
+        if (limit <= 2 * R)
+            throw runtime_error("strip cap must exceed twice its halo");
+        const int count = (n - 2 * R + limit - 2 * R - 1) / (limit - 2 * R);
+        int rows = (n - 2 * R + count - 1) / count + 2 * R;
+        int align = 1;
+        if (const char *q = getenv("NATIVE_STRIP_ALIGN"))
+            align = stoi(q);
+        if (align < 1 || align > 128)
+            throw runtime_error("strip alignment must be 1..128");
+        int rounded = (rows + align - 1) / align * align;
+        if (rounded <= limit)
+            rows = rounded;
+        const int core = rows - 2 * R, last = n - rows;
+        vector<Span> out;
+        for (int start = 0, owned = 0; owned < n; start += core) {
             start = min(start, last);
-            int end = start == last ? T : start + rows - R;
+            const int end = start == last ? n : start + rows - R;
             if (end <= owned || (start && owned - start < R))
-                throw runtime_error("tail ownership");
-            Tensor slab;
-            if (rows == T) {
-                slab = std::move(y);
-            } else {
-                slab = Tensor(rows, y.f, y.c);
-                const size_t n = (size_t)y.f * y.c;
-// Copy because the first block applies its Snake activation in-place.
-#pragma omp parallel for schedule(static)
-                for (int t = 0; t < rows; t++)
-                    memcpy(slab.row(t, 0), y.row(start + t, 0), n * 4);
-            }
-            for (int i = first; i < 7; i++)
-                slab = block(std::move(slab), "decoder_stream." + to_string(i));
-            auto out = conv("output_conv", slab, "output_conv.bias");
-            slab.release();
-            if (out.t != rows || out.f != bins || out.c != 2)
-                throw runtime_error("tail spectrum shape");
-#pragma omp parallel for schedule(static)
-            for (int t = owned; t < end; t++)
-                for (int f = 0; f < bins; f++) {
-                    auto *pixel = out.row(t - start, f);
-                    const size_t pos = (size_t)t * bins + f;
-                    spec[pos] = pixel[0];
-                    spec[(size_t)T * bins + pos] = pixel[1];
-                }
-            fprintf(stderr, "tail span [%d,%d) -> committed [%d,%d)\n", start, start + rows, owned, end);
+                throw runtime_error("strip ownership");
+            out.push_back({start, rows, owned, end});
             owned = end;
         }
+        return out;
+    }
+    static int freq_limit() {
+        const char *mode = getenv("NATIVE_FREQ_STRIP");
+        return mode ? stoi(mode) : 0;
+    }
+    // Exact backward support of one input-frequency cell's final output span.
+    // Every cell's output span starts at a multiple of the full frequency scale,
+    // so this integer range translates identically for every potential strip.
+    static int floor_div(int a, int b) { return a >= 0 ? a / b : -((-a + b - 1) / b); }
+    pair<int, int> frequency_halo(int first) {
+        vector<pair<int, int>> phase;
+        int factor = 1;
+        for (int i = first; i < 7; i++) {
+            const string p = "decoder_stream." + to_string(i);
+            auto &k = bank[p + ".conv1.weight"].dim;
+            auto &d = bank[p + ".transposed_conv.weight"].dim;
+            if (k[1] != 3 || d[1] < 1 || bank["output_conv.weight"].dim[1] != 7)
+                throw runtime_error("frequency stripe unsupported kernel");
+            const int sf = (d[1] % 2) ? 1 : d[1] / 2, wf = d[1] / sf;
+            phase.push_back({sf, wf});
+            factor *= sf;
+        }
+        // Output head has three taps of halo per side. For the phase-packed
+        // convolution each output sample uses floor((f+sf/2)/sf) as its group.
+        // Reverse that mapping, expand phase filter support and conv1 radius.
+        int lo = -3, hi = factor + 3;
+        for (auto it = phase.rbegin(); it != phase.rend(); ++it) {
+            const auto [sf, wf] = *it;
+            int pad = wf / 2;
+            lo = floor_div(lo + sf / 2, sf) - pad - 1;
+            hi = floor_div(hi - 1 + sf / 2, sf) - pad + wf + 1;
+        }
+        return {max(-lo, hi - 1), factor};
+    }
+    static int final_mode() {
+        const char *q = getenv("NATIVE_FINAL_FUSE");
+        if (!q || string(q) == "0")
+            return 0;
+        if (string(q) != "1" && string(q) != "2")
+            throw runtime_error("NATIVE_FINAL_FUSE must be 0, 1, or 2");
+#ifdef NATIVE_FAST
+        const char *head = getenv("NATIVE_HEAD");
+        if (!head || string(head) != "direct")
+            throw runtime_error("final fuse requires direct spectrum head");
+        return stoi(q);
+#else
+        throw runtime_error("final fuse requires native-fast AVX512");
+#endif
+    }
+    static bool final_fuse() { return final_mode() != 0; }
+    // The final residual upsample does not need to be written to another
+    // activation: add its two source terms as each spectral tap is loaded.
+    Tensor last_spectrum(Tensor x) {
+#ifdef NATIVE_FAST
+        const string p = "decoder_stream.6";
+        double start = now();
+        auto skip = conv(p + ".projection", x, p + ".projection.bias", p + ".transposed_conv.bias");
+        snake(x, p + ".act");
+        auto mid = conv(p + ".conv1", x, p + ".conv1.bias");
+        x.release();
+        snake(mid, p + ".act");
+        auto main = conv(p + ".transposed_conv", mid, "", "", true);
+        mid.release();
+        const auto &d = bank[p + ".transposed_conv.weight"].dim;
+        if (d[1] != 4 || d[2] != 3)
+            throw runtime_error("final fuse shape");
+        const int mode = final_mode();
+        const int t = skip.t, f = skip.f * 2, fo = skip.f_begin * 2, ft = skip.f_total * 2;
+        if (mode == 2) {
+// Residual addition in phase order, no row compaction. Only the
+// custom head consumes this view, so oneDNN sees no exotic layout.
+#pragma omp parallel for schedule(static)
+            for (int t0 = 0; t0 < t; t0++)
+                for (int f0 = 0; f0 < f; f0++) {
+                    float *y = main.row(t0, 0) + (size_t)(f0 + 1) * 128;
+                    const float *k = skip.row(t0, f0 / 2);
+#pragma omp simd
+                    for (int i = 0; i < 128; i++)
+                        y[i] += k[i];
+                }
+            skip.release();
+        }
+        fprintf(stderr, "block %-20s -> %dx%dx128  %.3fs [phase-head mode=%d]\n", p.c_str(), t, f, now() - start,
+                mode);
+        start = now();
+        Tensor y = mode == 1
+                       ? spectral(PhaseHeadInput(main, skip), bank["output_conv.weight"], bank["output_conv.bias"])
+                       : spectral(PhaseHeadView(main), bank["output_conv.weight"], bank["output_conv.bias"]);
+        double dt = now() - start;
+        convt += dt;
+        if (detail)
+            fprintf(stderr, "output_conv %d x %d -> %d %.6fs [phase_head_%d]\n", y.t, y.f, y.c, dt, mode);
+        y.set_freq(fo, ft);
+        return y;
+#else
+        throw runtime_error("unavailable final fuse");
+#endif
+    }
+    // Same exact tail, now optionally split in frequency as well as in time. The
+    // pointwise learned Snake parameters use global frequency coordinates.
+    V tail(Tensor y, int first, int limit, int bins) {
+        const int T = y.t, F = y.f, Rt = 2 * (7 - first) + 3, fl = freq_limit();
+        check_tail(first);
+        if (y.f_begin || y.f_total != F)
+            throw runtime_error("tail requires full-frequency prefix");
+        const auto [Rf, sc] = frequency_halo(first);
+        if (F * sc != bins)
+            throw runtime_error("frequency tail scaling");
+        auto ts = spans(T, limit, Rt), fs = spans(F, fl, Rf);
+        V spec((size_t)2 * T * bins);
+        fprintf(stderr,
+                "tail first=%d input_time=%d max_rows=%d halo=%d rows=%d stripes=%zu freq=%d max_cols=%d fh=%d "
+                "cols=%d fstripes=%zu\n",
+                first, T, limit, Rt, ts[0].len, ts.size(), F, fl, Rf, fs[0].len, fs.size());
+        for (const auto &tv : ts)
+            for (const auto &fv : fs) {
+                Tensor slab;
+                if (ts.size() == 1 && fs.size() == 1)
+                    slab = std::move(y);
+                else {
+                    slab = Tensor(tv.len, fv.len, y.c);
+                    slab.set_freq(fv.start, y.f_total);
+                    const size_t n = (size_t)fv.len * y.c;
+#pragma omp parallel for schedule(static)
+                    for (int t = 0; t < tv.len; t++)
+                        memcpy(slab.row(t, 0), y.row(tv.start + t, fv.start), n * 4);
+                }
+                for (int i = first; i < (final_fuse() ? 6 : 7); i++)
+                    slab = block(std::move(slab), "decoder_stream." + to_string(i));
+                auto out =
+                    final_fuse() ? last_spectrum(std::move(slab)) : conv("output_conv", slab, "output_conv.bias");
+                slab.release();
+                if (out.t != tv.len || out.f != fv.len * sc || out.c != 2 || out.f_begin != fv.start * sc ||
+                    out.f_total != bins)
+                    throw runtime_error("tail spectrum shape");
+#pragma omp parallel for schedule(static)
+                for (int t = tv.l; t < tv.r; t++)
+                    for (int f = fv.l * sc; f < fv.r * sc; f++) {
+                        auto *pix = out.row(t - tv.start, f - fv.start * sc);
+                        const size_t pos = (size_t)t * bins + f;
+                        spec[pos] = pix[0];
+                        spec[(size_t)T * bins + pos] = pix[1];
+                    }
+                fprintf(stderr, "tail span [%d,%d)x[%d,%d) -> committed [%d,%d)x[%d,%d)\n", tv.start,
+                        tv.start + tv.len, fv.start, fv.start + fv.len, tv.l, tv.r, fv.l * sc, fv.r * sc);
+            }
         return spec;
     }
     explicit Decoder(Bank &b) : bank(b) {}
@@ -287,6 +506,7 @@ struct Decoder {
             if (mode && string(mode) == "direct") {
                 double start = now();
                 Tensor y = spectral(x, bank[key + ".weight"], bank[bias]);
+                y.set_freq(x.f_begin, x.f_total);
                 double tm = now() - start;
                 convt += tm;
                 if (detail)
@@ -302,11 +522,14 @@ struct Decoder {
         double q = now();
         if (!op) {
             op = make_unique<Conv>(e, s, bank[key + ".weight"], bias.empty() ? nullptr : bank[bias].ptr,
-                                   extra.empty() ? nullptr : bank[extra].ptr, x.t, x.f, transp, key);
+                                   extra.empty() ? nullptr : bank[extra].ptr, x.t, x.f, transp, key, true,
+                                   &weight_cache);
             prep += now() - q;
         }
         double start = now();
         Tensor y = op->run(x);
+        if (!transp && y.f == x.f)
+            y.set_freq(x.f_begin, x.f_total);
         double tm = now() - start;
         convt += tm;
         if (detail)
@@ -318,12 +541,12 @@ struct Decoder {
     }
     void snake(Tensor &x, const string &p, bool byChan = false) {
         W a = bank[p + ".alpha"], b = bank[p + ".inverse_beta"];
-        if (a.dim[0] != (byChan ? x.c : x.f))
+        if (a.dim[0] != (byChan ? x.c : x.f_total))
             throw runtime_error("snake dims " + p);
 #pragma omp parallel for schedule(static)
         for (int row = 0; row < x.t * x.f; row++) {
             float *vals = x.data() + (size_t)row * x.c;
-            int f = row % x.f;
+            int f = row % x.f + x.f_begin;
 #ifdef NATIVE_FAST
             snake16(vals, x.c, a.ptr + (byChan ? 0 : f), b.ptr + (byChan ? 0 : f), byChan);
 #else
@@ -346,8 +569,20 @@ struct Decoder {
 #endif
         }
     }
+    void residency(const char *label) {
+        if (!getenv("PROFILE_RESIDENCY"))
+            return;
+        ifstream f("/proc/self/status");
+        string row;
+        fprintf(stderr, "residency %s ", label);
+        while (getline(f, row))
+            if (row.rfind("VmRSS:", 0) == 0 || row.rfind("RssAnon:", 0) == 0 || row.rfind("RssFile:", 0) == 0)
+                fprintf(stderr, "%s ", row.c_str());
+        fprintf(stderr, "\n");
+    }
     Tensor block(Tensor x, string p) {
         double stime = now();
+        const int f_origin = x.f_begin, f_total = x.f_total;
         auto skip = conv(p + ".projection", x, p + ".projection.bias", p + ".transposed_conv.bias");
         snake(x, p + ".act");
         auto mid = conv(p + ".conv1", x, p + ".conv1.bias");
@@ -373,12 +608,15 @@ struct Decoder {
             skip.release();
             main.f = of;
             main.c = c;
+            main.set_freq(f_origin * sf, f_total * sf);
             main.x.resize((size_t)main.t * newstride);
             fprintf(stderr, "block %-20s -> %dx%dx%d  %.3fs [inplace phase]\n", p.c_str(), main.t, main.f, main.c,
                     now() - stime);
+            residency(p.c_str());
             return main;
         }
         Tensor out(skip.t * st, skip.f * sf, c);
+        out.set_freq(f_origin * sf, f_total * sf);
 #pragma omp parallel for schedule(static)
         for (int t = 0; t < out.t; t++)
             for (int f = 0; f < out.f; f++) {
@@ -392,6 +630,7 @@ struct Decoder {
                     y[i] = m[i] + k[i];
             }
         fprintf(stderr, "block %-20s -> %dx%dx%d  %.3fs\n", p.c_str(), out.t, out.f, c, now() - stime);
+        residency(p.c_str());
         return out;
     }
     V decode(Tensor x, int owned_l = 0, int owned_r = -1) {
@@ -446,11 +685,12 @@ struct Decoder {
             for (int pos = 0; pos < both.t * both.f; pos++)
                 memcpy(y.x.data() + (size_t)pos * nc, both.x.data() + (size_t)pos * both.c + side * nc, nc * 4);
             int grid_start = 0;
-            const int strip = strip_limit(), first = strip_from();
-            if (strip < 0)
-                throw runtime_error("NATIVE_TAIL_STRIP must be >=0");
-            const int split = strip ? first : 7;
-            if (strip) {
+            const int strip = strip_limit(), first = strip_from(), fstrip = freq_limit();
+            if (strip < 0 || fstrip < 0)
+                throw runtime_error("strip dimensions must be >=0");
+            const bool split_tail = strip || fstrip;
+            const int split = split_tail ? first : (final_fuse() ? 6 : 7);
+            if (split_tail) {
                 if (fft != 4096 || hop != 480 || spl != 1920)
                     throw runtime_error("tail-strip supported only on Flash");
                 check_tail(first);
@@ -469,13 +709,13 @@ struct Decoder {
             V spec;
             const int bins = fft / 2;
             int spec_frames;
-            if (strip) {
+            if (split_tail) {
                 if (y.t + grid_start > 4 * T || (!trim && y.t != 4 * T))
                     throw runtime_error("tail time lattice");
                 spec_frames = y.t;
                 spec = tail(std::move(y), first, strip, bins);
             } else {
-                auto out = conv("output_conv", y, "output_conv.bias");
+                auto out = final_fuse() ? last_spectrum(std::move(y)) : conv("output_conv", y, "output_conv.bias");
                 y.release();
                 spec_frames = out.t;
                 if (out.f * 2 != fft || out.c != 2 || (!trim && out.t * hop != T * spl))
@@ -487,11 +727,16 @@ struct Decoder {
                     spec[n + pos] = out.x[2 * pos + 1];
                 }
             }
-            istft_set_frames(&inv, spec_frames);
+            if (inv.frames != spec_frames)
+                istft_set_frames(&inv, spec_frames);
             int begin = owned_l * spl - grid_start * hop, end = owned_r * spl - grid_start * hop;
             if (begin < 0 || end > spec_frames * hop)
                 throw runtime_error("cropped ISTFT ownership bounds");
-            istft_run(inv, spec.data(), begin, end, pcm.data() + (size_t)side * (owned_r - owned_l) * spl);
+            float *dest = pcm.data() + (size_t)side * (owned_r - owned_l) * spl;
+            if (const char *mode = getenv("NATIVE_ISTFT_PAR"); mode && string(mode) == "1")
+                istft_parallel(inv, spec.data(), begin, end, dest);
+            else
+                istft_run(inv, spec.data(), begin, end, dest);
         }
         return pcm;
     }
@@ -575,6 +820,10 @@ int main(int argc, char **argv) {
         f.write((char *)pcm.data(), pcm.size() * 4);
         if (!f)
             throw runtime_error("output write");
+#ifdef NATIVE_FAST
+        TensorPool::get().stats();
+        TensorArena::get().stats();
+#endif
         struct rusage ru;
         getrusage(RUSAGE_SELF, &ru);
         fprintf(stderr, "total=%.6f maxrss_kib=%ld\n", now() - begin, ru.ru_maxrss);

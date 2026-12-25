@@ -1,0 +1,5 @@
+shape=1x2 base=0.000540 fused=0.000026 exact=1
+shape=4x10 base=0.000022 fused=0.000026 exact=1
+shape=9x34 base=0.000066 fused=0.000072 exact=1
+shape=27x128 base=0.000958 fused=0.000533 exact=1
+shape=64x512 base=0.010312 fused=0.005374 exact=1

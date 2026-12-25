@@ -1,0 +1,3 @@
+tensor_arena capacity_mib=64.00 highwater_mib=12.00 peak_live_mib=12.00 total_assigned_mib=30.00 reused_mib=18.00 allocations=5 overflow=0 lost_bytes=0
+arena process AnonHugePages:         0 kB
+PASS coalescing, best-fit, live isolation

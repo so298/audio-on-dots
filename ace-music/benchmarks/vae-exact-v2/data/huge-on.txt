@@ -1,0 +1,7 @@
+madvise=0 errno=0
+hint=1 MiB=256 touch_s=0.034872 minor_faults=166 major_faults=0
+Size:             262144 kB
+Rss:              262144 kB
+AnonHugePages:    262144 kB
+THPeligible:           1
+VmFlags: rd wr mr mw me ac hg

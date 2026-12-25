@@ -1,0 +1,6 @@
+frames=1 samples=480 mismatches=0 maxerr=0 serial=0.000026s parallel=0.014445s
+frames=12 samples=5620 mismatches=0 maxerr=0 serial=0.000225s parallel=0.000250s
+frames=37 samples=17620 mismatches=0 maxerr=0 serial=0.000790s parallel=0.001072s
+frames=200 samples=95860 mismatches=0 maxerr=0 serial=0.003667s parallel=0.002820s
+frames=400 samples=191860 mismatches=0 maxerr=0 serial=0.006637s parallel=0.005113s
+frames=1532 samples=735220 mismatches=0 maxerr=0 serial=0.027677s parallel=0.053901s

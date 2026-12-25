@@ -1,0 +1,108 @@
+--- a/ace-music/native/native.cpp
++++ b/ace-music/native/native.cpp
+@@ -823,6 +823,7 @@
+ #ifdef NATIVE_FAST
+         TensorPool::get().stats();
+         TensorArena::get().stats();
++        HugeAlloc::get().stats();
+ #endif
+         struct rusage ru;
+         getrusage(RUSAGE_SELF, &ru);
+--- a/ace-music/native/cpu_fast.h
++++ b/ace-music/native/cpu_fast.h
+@@ -24,6 +24,7 @@
+ }
+ #include "tensor_pool.hpp"
+ #include "tensor_arena.hpp"
++#include "huge_alloc.hpp"
+ // Every Tensor element is assigned before read. Omit redundant serial zero-fills of
+ // large activation buffers; oneDNN or an OpenMP loop first-touches the destination.
+ template <typename T> struct WriteFirst : std::allocator<T> {
+@@ -33,11 +34,14 @@
+         if (n > std::numeric_limits<size_t>::max() / sizeof(T))
+             throw std::bad_alloc();
+         return static_cast<T *>(TensorArena::get().enabled() ? TensorArena::get().allocate(n * sizeof(T))
++                                : HugeAlloc::get().enabled() ? HugeAlloc::get().allocate(n * sizeof(T))
+                                                              : TensorPool::get().allocate(n * sizeof(T)));
+     }
+     void deallocate(T *p, size_t n) noexcept {
+         if (TensorArena::get().enabled())
+             TensorArena::get().release(p, n * sizeof(T));
++        else if (HugeAlloc::get().enabled())
++            HugeAlloc::get().release(p, n * sizeof(T));
+         else
+             TensorPool::get().release(p, n * sizeof(T));
+     }
+--- a/ace-music/native/Makefile
++++ b/ace-music/native/Makefile
+@@ -5,5 +5,5 @@
+ native: native.cpp compact_phase.hpp pack_direct.hpp istft_parallel.hpp vendor/istft.h
+ 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=gnu++17 -fopenmp $< $(DNNL_LIB) -o $@
+ # Linux glibc x86-64, AVX-512F/FMA required. Do not use on hosts without AVX-512.
+-native-fast: native.cpp compact_phase.hpp pack_direct.hpp tensor_pool.hpp tensor_arena.hpp istft_parallel.hpp cpu_fast.h spectral_head.hpp vendor/istft.h
++native-fast: native.cpp compact_phase.hpp pack_direct.hpp tensor_pool.hpp tensor_arena.hpp huge_alloc.hpp istft_parallel.hpp cpu_fast.h spectral_head.hpp vendor/istft.h
+ 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=gnu++17 -fopenmp -mavx512f -mfma -DNATIVE_FAST $< $(DNNL_LIB) -lmvec -o $@
+--- /dev/null
++++ b/ace-music/native/huge_alloc.hpp
+@@ -0,0 +1,61 @@
++#pragma once
++#include <sys/mman.h>
++#include <cstdint>
++#include <cstdlib>
++#include <cstdio>
++#include <new>
++#include <limits>
++#include <atomic>
++// Per-allocation private hugepage hint, independent of retention/pooling. Only
++// large tensors use this path; each mapping is returned immediately on release.
++// Kernel advice can fail or be ignored: no assumption about hugepage policy.
++class HugeAlloc {
++    static constexpr size_t page = 2u << 20;
++    bool on = false;
++    std::atomic<size_t> num{0}, bytes{0}, advice_fail{0};
++    static size_t rounded(size_t n) { return (n + page - 1) / page * page; }
++
++  public:
++    HugeAlloc() {
++        const char *q = std::getenv("NATIVE_HUGE_ALLOC");
++        on = q && std::atoi(q) == 1;
++    }
++    static HugeAlloc &get() {
++        static HugeAlloc a;
++        return a;
++    }
++    bool enabled() const { return on; }
++    void *allocate(size_t n) {
++        if (!on || n < page)
++            return ::operator new(n);
++        if (n > std::numeric_limits<size_t>::max() - 2 * page)
++            throw std::bad_alloc();
++        const size_t cap = rounded(n);
++        void *p = mmap(nullptr, cap + page, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
++        if (p == MAP_FAILED)
++            throw std::bad_alloc();
++        uintptr_t a = (uintptr_t)p, b = (a + page - 1) / page * page;
++        if (b > a)
++            munmap((void *)a, b - a);
++        if (a + cap + page > b + cap)
++            munmap((void *)(b + cap), a + cap + page - (b + cap));
++        if (madvise((void *)b, cap, MADV_HUGEPAGE))
++            ++advice_fail;
++        ++num;
++        bytes += cap;
++        return (void *)b;
++    }
++    void release(void *p, size_t n) noexcept {
++        if (!on || n < page) {
++            ::operator delete(p);
++            return;
++        }
++        if (munmap(p, rounded(n)) != 0)
++            std::terminate();
++    }
++    void stats() const {
++        if (on)
++            std::fprintf(stderr, "huge_alloc allocations=%zu assigned_mib=%.2f advice_fail=%zu\n", num.load(),
++                         double(bytes.load()) / (1u << 20), advice_fail.load());
++    }
++};

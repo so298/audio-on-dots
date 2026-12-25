@@ -122,6 +122,10 @@ The second sprint did not establish repeatable 1.5× improvements for LM/DiT at 
 
 ![VAE memory and speed tradeoff](benchmarks/vae-memory/memory-speed.svg)
 
+### VAE: exact v2 arena and spatial striping
+
+[VAE exact v2](benchmarks/vae-exact-v2/README.md): 30 s, same 383/16 latent partition, **62.72 s / 1.954 GiB**, all 11,520,000 FP32 PCM bytes identical to both earlier 383/16 references. 2D strips, direct weight packing/share, file-backed advice, final phase view and 1280 MiB THP arena. Prior same-partition samples 71.85/76.59 s at 5.01/5.20 GiB. Single 30 s candidate with 7.64% steal; no universal wall guarantee. Defaults remain opt-in, actual full pipeline repeat pending.
+
 ## Layout
 
 - [lm/](lm/README.md): independent Qwen3.5 LM graph and custom quantized AVX-512 VNNI kernels; teacher-forced test harness.

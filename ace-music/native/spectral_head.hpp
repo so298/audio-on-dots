@@ -4,8 +4,38 @@
 
 // A span of adjacent output frequencies shares each pair of 16-channel weight
 // vectors. Accumulate channels in SIMD lanes and reduce once per output.
-template <int N, bool edge>
-static inline void spectral_span(const Tensor &x, Tensor &y, int t, int f, const float *w, const float *bias) {
+static inline __m512 spectral_load(const Tensor &x, int t, int f, int c) {
+    return _mm512_loadu_ps(x.row(t, f) + c);
+}
+// The final block's frequency stride is two. The output lane at f comes
+// from packed phase pixel f+1, and its nearest skip pixel is floor(f/2).
+struct PhaseHeadInput {
+    const Tensor &main, &skip;
+    const int t, f, c;
+    PhaseHeadInput(const Tensor &m, const Tensor &k) : main(m), skip(k), t(k.t), f(k.f * 2), c(k.c) {
+        if (c != 128 || main.c != 2 * c || main.t != t || main.f != skip.f + 1)
+            throw runtime_error("unexpected fused head layout");
+    }
+};
+static inline __m512 spectral_load(const PhaseHeadInput &x, int t, int f, int c) {
+    const float *a = x.main.row(t, 0) + (size_t)(f + 1) * 128 + c;
+    const float *b = x.skip.row(t, f / 2) + c;
+    // Round the residual addition to F32 before the corresponding head FMA.
+    return _mm512_add_ps(_mm512_loadu_ps(a), _mm512_loadu_ps(b));
+}
+struct PhaseHeadView {
+    const Tensor &main;
+    const int t, f, c;
+    PhaseHeadView(const Tensor &m) : main(m), t(m.t), f((m.f - 1) * 2), c(m.c / 2) {
+        if (c != 128 || f < 1)
+            throw runtime_error("phase head view");
+    }
+};
+static inline __m512 spectral_load(const PhaseHeadView &x, int t, int f, int c) {
+    return _mm512_loadu_ps(x.main.row(t, 0) + (size_t)(f + 1) * 128 + c);
+}
+template <int N, bool edge, class Input>
+static inline void spectral_span(const Input &x, Tensor &y, int t, int f, const float *w, const float *bias) {
     __m512 a[N], b[N];
     for (int i = 0; i < N; i++) {
         a[i] = _mm512_setzero_ps();
@@ -24,7 +54,7 @@ static inline void spectral_span(const Tensor &x, Tensor &y, int t, int f, const
                     int f0 = f + i + kf - 3;
                     if (edge && (f0 < 0 || f0 >= x.f))
                         continue;
-                    __m512 v = _mm512_loadu_ps(x.row(it, f0) + c);
+                    __m512 v = spectral_load(x, it, f0, c);
                     a[i] = _mm512_fmadd_ps(v, w0, a[i]);
                     b[i] = _mm512_fmadd_ps(v, w1, b[i]);
                 }
@@ -38,7 +68,7 @@ static inline void spectral_span(const Tensor &x, Tensor &y, int t, int f, const
             o[1] = _mm512_reduce_add_ps(b[i]) + bias[1];
         }
 }
-static Tensor spectral(const Tensor &x, const W &weights, const W &bias) {
+template <class Input> static Tensor spectral(const Input &x, const W &weights, const W &bias) {
     if (weights.dim != vector<int>({128, 7, 7, 2}) || x.c != 128 || bias.dim != vector<int>({2}))
         throw runtime_error("unexpected spectrum-head shape");
     const int K = 128 * 49;

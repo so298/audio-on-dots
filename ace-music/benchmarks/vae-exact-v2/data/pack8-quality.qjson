@@ -1,0 +1,18 @@
+{
+  "reference": "time8-a.f32",
+  "candidate": "pack8-a.f32",
+  "channels": 2,
+  "hz": 48000,
+  "pcm16": {
+    "n": 768000,
+    "differing": 0,
+    "max_lsb": 0,
+    "rmse_lsb": 0.0,
+    "snr_db": null,
+    "snr_status": "identical"
+  },
+  "pcm16_bitwise_equal": true,
+  "f32_bitwise_equal": true,
+  "f32_max_abs": 0.0,
+  "seams": []
+}

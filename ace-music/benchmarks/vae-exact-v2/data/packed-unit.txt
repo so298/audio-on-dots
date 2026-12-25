@@ -1,0 +1,25 @@
+packed unit-ref direct=0 bytes=19584
+packed unit-candidate direct=1 bytes=19584
+packed unit-ref direct=0 bytes=1179648
+packed unit-candidate direct=1 bytes=1179648
+packed unit-ref direct=0 bytes=524288
+packed unit-candidate direct=1 bytes=524288
+packed unit-ref direct=0 bytes=3145728
+packed unit-candidate direct=1 bytes=3145728
+packed unit-ref direct=0 bytes=12582912
+packed unit-candidate direct=1 bytes=12582912
+packed unit-ref direct=0 bytes=1048576
+packed unit-candidate direct=1 bytes=1048576
+packed unit-ref direct=0 bytes=589824
+packed unit-candidate direct=1 bytes=589824
+packed same direct=1 bytes=294912
+packed share same bytes=294912
+PASS shape=17x19x3x3 transpose=0 packed=19584 bytes
+PASS shape=128x256x3x3 transpose=0 packed=1179648 bytes
+PASS shape=512x256x1x1 transpose=0 packed=524288 bytes
+PASS shape=256x256x3x4 transpose=1 packed=3145728 bytes
+PASS shape=512x256x3x8 transpose=1 packed=12582912 bytes
+PASS shape=128x128x4x4 transpose=1 packed=1048576 bytes
+PASS shape=64x256x3x3 transpose=0 packed=589824 bytes
+share same_descriptor=1 hits=1 saved=294912
+passed=7 unsupported_fallback=0

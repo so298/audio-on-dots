@@ -162,6 +162,10 @@ Same native-fast decoder, exact float PCM across workers. 8 s process medians 26
 
 383/16 four-band serial variant 71.28/89.70 s / 2.617/2.612 GiB. Same partition reference output bit-identical. Three-band parallel 68.65 s / 2.883 GiB in one run. [Source and measurement protocol](../benchmarks/vae-memory/README.md).
 
+## VAE exact v2 — spatial striping, direct packing and THP arena
+
+[Complete source, timings, quality and page-fault comparisons, and figures](../benchmarks/vae-exact-v2/README.md). 30 s 62.72 s / 1.954 GiB, exactly the same 383/16 PCM; minor faults 0.216M, system CPU 3.10 s. Separate 8s/30s measurements; file-backed RSS reduction distinguished from activation arena.
+
 ## Reproduce
 
 From this directory, in a Python environment containing NumPy and Matplotlib:

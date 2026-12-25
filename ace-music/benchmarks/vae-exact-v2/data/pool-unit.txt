@@ -1,0 +1,2 @@
+tensor_pool hits=2 misses=3 reused_mib=5.34 allocated_mib=15.00 peak_live_mib=15.00 peak_idle_mib=15.00 peak_total_mib=15.00 idle_cap_mib=32.00 soft_total_mib=64.00
+PASS reusable aligned slots and distinct live ranges

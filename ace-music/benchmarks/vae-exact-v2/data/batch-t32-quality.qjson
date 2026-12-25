@@ -1,0 +1,18 @@
+{
+  "reference": "t32-base.f32",
+  "candidate": "batch2-t32.f32",
+  "channels": 2,
+  "hz": 48000,
+  "pcm16": {
+    "n": 122880,
+    "differing": 0,
+    "max_lsb": 0,
+    "rmse_lsb": 0.0,
+    "snr_db": null,
+    "snr_status": "identical"
+  },
+  "pcm16_bitwise_equal": true,
+  "f32_bitwise_equal": true,
+  "f32_max_abs": 0.0,
+  "seams": []
+}

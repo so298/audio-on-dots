@@ -22,11 +22,25 @@ inline void snake16(float *dst, int len, const float *alpha, const float *beta, 
         dst[c] += s * s * beta[i];
     }
 }
+#include "tensor_pool.hpp"
+#include "tensor_arena.hpp"
 // Every Tensor element is assigned before read. Omit redundant serial zero-fills of
 // large activation buffers; oneDNN or an OpenMP loop first-touches the destination.
 template <typename T> struct WriteFirst : std::allocator<T> {
     using value_type = T;
     WriteFirst() = default;
+    T *allocate(size_t n) {
+        if (n > std::numeric_limits<size_t>::max() / sizeof(T))
+            throw std::bad_alloc();
+        return static_cast<T *>(TensorArena::get().enabled() ? TensorArena::get().allocate(n * sizeof(T))
+                                                             : TensorPool::get().allocate(n * sizeof(T)));
+    }
+    void deallocate(T *p, size_t n) noexcept {
+        if (TensorArena::get().enabled())
+            TensorArena::get().release(p, n * sizeof(T));
+        else
+            TensorPool::get().release(p, n * sizeof(T));
+    }
     template <typename U> WriteFirst(const WriteFirst<U> &) {}
     template <class U> struct rebind {
         using other = WriteFirst<U>;
