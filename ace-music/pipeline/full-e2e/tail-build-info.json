@@ -1,0 +1,9 @@
+{
+  "original_native_cpp_sha256": "cf9a9052cf13685332fddf3ebff8c9840dfde3a9e6a67efb1e3a33d5eacf6dc6",
+  "candidate_native_cpp_sha256": "547a541b75dc52774cdc89e1bd3b194cc1200af1ec4328584889a0e4f7b87a27",
+  "candidate_binary_sha256": "d65bbc5e7e97e361abcbc1e1a025c374172a90ab4a1571f1d49a82bea6cd3eea",
+  "compiler": "14.2.0",
+  "guard_rows": 48,
+  "alignment": "mod 4 relative to final baseline slab start",
+  "default": "off"
+}

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="872" viewBox="0 0 1140 872">
+<rect width="1140" height="872" fill="#fff"/>
+<style>text{font:15px system-ui,sans-serif;fill:#18354c}.title{font-size:25px;font-weight:700}.head{font-size:17px;font-weight:700}.small{font-size:12px}.lab{font-size:13px}</style>
+<text x="35" y="39" class="title">Long-context ACE Music | Real generation &amp; same-latent replay</text>
+<text x="35" y="67" class="small">90s request → 89.24s actual | 2231 codes | 4 DiT windows | 7 decoder partitions | 8 CPU threads</text>
+<text x="35" y="107" class="head">End-to-end wall split (seconds)</text>
+<rect x="35.00" y="124.00" width="34.18" height="40.00" fill="#6ca0dc" rx="2"/>
+<rect x="69.18" y="124.00" width="309.42" height="40.00" fill="#386cb0" rx="2"/>
+<text x="75.1780132916169" y="149" class="lab">159.1s</text>
+<rect x="378.59" y="124.00" width="455.91" height="40.00" fill="#8a67ae" rx="2"/>
+<text x="384.5940469867454" y="149" class="lab">234.4s</text>
+<rect x="834.51" y="124.00" width="29.94" height="40.00" fill="#b8c6d9" rx="2"/>
+<rect x="864.45" y="124.00" width="230.55" height="40.00" fill="#038e91" rx="2"/>
+<text x="870.4530644305661" y="149" class="lab">118.5s</text>
+<rect x="35.00" y="180.00" width="11.00" height="11.00" fill="#6ca0dc" rx="2"/>
+<text x="51" y="190" class="small">Plan 17.57s</text>
+<rect x="155.00" y="180.00" width="11.00" height="11.00" fill="#386cb0" rx="2"/>
+<text x="171" y="190" class="small">Music 159.09s</text>
+<rect x="280.00" y="180.00" width="11.00" height="11.00" fill="#8a67ae" rx="2"/>
+<text x="296" y="190" class="small">DiT 234.41s</text>
+<rect x="400.00" y="180.00" width="11.00" height="11.00" fill="#b8c6d9" rx="2"/>
+<text x="416" y="190" class="small">Process / load / other 15.40s</text>
+<rect x="644.00" y="180.00" width="11.00" height="11.00" fill="#038e91" rx="2"/>
+<text x="660" y="190" class="small">VAE (process + format) 118.53s</text>
+<text x="35" y="233" class="head">DiT windows: frame ranges &amp; wall time</text>
+<text x="35" y="271" class="lab">#1</text>
+<rect x="70.00" y="255.00" width="172.12" height="21.00" fill="#a69acb" rx="2"/>
+<rect x="70.00" y="255.00" width="0.00" height="21.00" fill="#e1d8f0" rx="2"/>
+<text x="595" y="271" class="lab">768 frames | 73.3s wall / 474.8s CPU</text>
+<text x="35" y="303" class="lab">#2</text>
+<rect x="184.75" y="287.00" width="172.12" height="21.00" fill="#a69acb" rx="2"/>
+<rect x="184.75" y="287.00" width="57.37" height="21.00" fill="#e1d8f0" rx="2"/>
+<text x="595" y="303" class="lab">768 frames | 55.0s wall / 417.8s CPU</text>
+<text x="35" y="335" class="lab">#3</text>
+<rect x="299.49" y="319.00" width="172.12" height="21.00" fill="#a69acb" rx="2"/>
+<rect x="299.49" y="319.00" width="57.37" height="21.00" fill="#e1d8f0" rx="2"/>
+<text x="595" y="335" class="lab">768 frames | 56.1s wall / 421.5s CPU</text>
+<text x="35" y="367" class="lab">#4</text>
+<rect x="414.24" y="351.00" width="155.76" height="21.00" fill="#a69acb" rx="2"/>
+<rect x="414.24" y="351.00" width="57.37" height="21.00" fill="#e1d8f0" rx="2"/>
+<text x="595" y="367" class="lab">695 frames | 50.0s wall / 375.8s CPU</text>
+<text x="35" y="391" class="small">2,999 model audio frames for 2,231 output frames (74.4% useful-frame efficiency)</text>
+<text x="35" y="436" class="head">VAE per-partition compare | F4 2048 vs exact V2</text>
+<rect x="35.00" y="451.00" width="13.00" height="13.00" fill="#038e91" rx="2"/>
+<text x="54" y="462" class="small">F4 approx</text>
+<rect x="170.00" y="451.00" width="13.00" height="13.00" fill="#94a3b8" rx="2"/>
+<text x="189" y="462" class="small">Exact</text>
+<text x="35" y="502" class="lab">#1 0–383</text>
+<rect x="180.00" y="485.00" width="346.23" height="15.00" fill="#038e91" rx="2"/>
+<rect x="180.00" y="504.00" width="594.48" height="15.00" fill="#94a3b8" rx="2"/>
+<text x="531.234749603545" y="497" class="small">17.24s</text>
+<text x="779.4794654626618" y="516" class="small">29.61s</text>
+<text x="870" y="503" class="small">owned 375f</text>
+<text x="35" y="547" class="lab">#2 367–750</text>
+<rect x="180.00" y="530.00" width="340.71" height="15.00" fill="#038e91" rx="2"/>
+<rect x="180.00" y="549.00" width="580.70" height="15.00" fill="#94a3b8" rx="2"/>
+<text x="525.7052402155441" y="542" class="small">16.97s</text>
+<text x="765.7033605232358" y="561" class="small">28.92s</text>
+<text x="870" y="548" class="small">owned 367f</text>
+<text x="35" y="592" class="lab">#3 734–1117</text>
+<rect x="180.00" y="575.00" width="333.27" height="15.00" fill="#038e91" rx="2"/>
+<rect x="180.00" y="594.00" width="587.55" height="15.00" fill="#94a3b8" rx="2"/>
+<text x="518.2686281750332" y="587" class="small">16.60s</text>
+<text x="772.5474892732203" y="606" class="small">29.26s</text>
+<text x="870" y="593" class="small">owned 367f</text>
+<text x="35" y="637" class="lab">#4 1101–1484</text>
+<rect x="180.00" y="620.00" width="330.07" height="15.00" fill="#038e91" rx="2"/>
+<rect x="180.00" y="639.00" width="579.32" height="15.00" fill="#94a3b8" rx="2"/>
+<text x="515.0669052576134" y="632" class="small">16.44s</text>
+<text x="764.3225192514627" y="651" class="small">28.85s</text>
+<text x="870" y="638" class="small">owned 367f</text>
+<text x="35" y="682" class="lab">#5 1468–1851</text>
+<rect x="180.00" y="665.00" width="340.05" height="15.00" fill="#038e91" rx="2"/>
+<rect x="180.00" y="684.00" width="552.88" height="15.00" fill="#94a3b8" rx="2"/>
+<text x="525.0526993955514" y="677" class="small">16.94s</text>
+<text x="737.8766248861546" y="696" class="small">27.53s</text>
+<text x="870" y="683" class="small">owned 367f</text>
+<text x="35" y="727" class="lab">#6 1835–2218</text>
+<rect x="180.00" y="710.00" width="340.27" height="15.00" fill="#038e91" rx="2"/>
+<rect x="180.00" y="729.00" width="566.03" height="15.00" fill="#94a3b8" rx="2"/>
+<text x="525.2661837329924" y="722" class="small">16.95s</text>
+<text x="751.026412721229" y="741" class="small">28.19s</text>
+<text x="870" y="728" class="small">owned 367f</text>
+<text x="35" y="772" class="lab">#7 1848–2231</text>
+<rect x="180.00" y="755.00" width="337.81" height="15.00" fill="#038e91" rx="2"/>
+<rect x="180.00" y="774.00" width="620.00" height="15.00" fill="#94a3b8" rx="2"/>
+<text x="522.8139852087259" y="767" class="small">16.82s</text>
+<text x="805.0" y="786" class="small">30.88s</text>
+<text x="870" y="773" class="small">owned 21f</text>
+<text x="35" y="825" class="lab">One run each: 118.53s F4 vs 203.96s exact; max 1 LSB on the identical latent.</text>
+<text x="35" y="851" class="small">Guest load varies; timings are process measurements, not physical hardware counters. No waveform data shown.</text>
+</svg>

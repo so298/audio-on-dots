@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1070" height="625" viewBox="0 0 1070 625">
+<rect width="1070" height="625" fill="#fff"/>
+<style>text{font:16px system-ui,sans-serif;fill:#17344b}.title{font-size:24px;font-weight:bold}.small{font-size:12px}.head{font-size:18px;font-weight:bold}</style>
+<text x="35" y="39" class="title">VAE | Crop dependency cone of final window</text>
+<text x="35" y="67" class="small">89.24s actual latent | Original final window 383f; owns only 21f (0.84s)</text>
+<text x="35" y="113" class="head">Late graph rows (post stream1; same original input tile)</text>
+<rect x="35.00" y="130.00" width="940.00" height="34.00" fill="#dce5eb" rx="3"/>
+<rect x="894.01" y="130.00" width="29.45" height="34.00" fill="#efbd6a" rx="3"/>
+<rect x="923.46" y="130.00" width="51.54" height="34.00" fill="#038e91" rx="3"/>
+<text x="35" y="183" class="small">Full original 1532 rows; late cropped graph keeps 132 (8.6%)</text>
+<rect x="35.00" y="199.00" width="12.00" height="12.00" fill="#dce5eb" rx="3"/>
+<text x="53" y="210" class="small">Skipped late prefix</text>
+<rect x="215.00" y="199.00" width="12.00" height="12.00" fill="#efbd6a" rx="3"/>
+<text x="233" y="210" class="small">Guard for F4 + ISTFT</text>
+<rect x="423.00" y="199.00" width="12.00" height="12.00" fill="#038e91" rx="3"/>
+<text x="441" y="210" class="small">New owned rows</text>
+<text x="35" y="254" class="head">Full decoder replay wall (seconds)</text>
+<text x="35" y="294" class="">Prior F4</text>
+<rect x="150.00" y="274.00" width="750.00" height="30.00" fill="#94a3b8" rx="3"/>
+<text x="910.0" y="294" class="">118.53s</text>
+<text x="35" y="335" class="">Tail crop</text>
+<rect x="150.00" y="315.00" width="687.94" height="30.00" fill="#038e91" rx="3"/>
+<text x="847.9375822732994" y="335" class="">108.73s</text>
+<text x="35" y="408" class="head">Final partition alone wall (seconds)</text>
+<text x="35" y="448" class="">Prior F4</text>
+<rect x="150.00" y="428.00" width="750.00" height="30.00" fill="#94a3b8" rx="3"/>
+<text x="910.0" y="448" class="">16.82s</text>
+<text x="35" y="489" class="">Tail crop</text>
+<rect x="150.00" y="469.00" width="177.82" height="30.00" fill="#038e91" rx="3"/>
+<text x="337.823941612573" y="489" class="">3.99s</text>
+<text x="35" y="580" class="small">Original prefix F32 bitwise = True; whole max PCM16 delta vs original F4 = 0 LSB</text>
+<text x="35" y="602" class="small">Standalone same-latent decoder replay, not a re-measured E2E speedup. One run per route.</text>
+</svg>

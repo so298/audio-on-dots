@@ -1,0 +1,219 @@
+{
+  "type": "same generated long latent replay only; final suffix crop, NOT a new E2E run",
+  "condition": {
+    "f4_flags": {
+      "NATIVE_INPLACE_PHASE": "1",
+      "NATIVE_PACK_DIRECT": "1",
+      "NATIVE_SHARE_PACKED": "1",
+      "NATIVE_DROP_PACKED_WEIGHTS": "1",
+      "NATIVE_ARENA_HUGE": "1",
+      "NATIVE_FINAL_FUSE": "2",
+      "NATIVE_POOL_MIB": "0",
+      "NATIVE_TAIL_FROM": "2",
+      "NATIVE_TAIL_STRIP": "768",
+      "NATIVE_FREQ_STRIP": "0",
+      "NATIVE_ARENA_MIB": "2560",
+      "NATIVE_WINO_BATCH": "23456",
+      "NATIVE_WINO_PHASE": "23456",
+      "NATIVE_WINO_VARIANT": "f4",
+      "NATIVE_WINO_PHASE_VARIANT": "f4",
+      "NATIVE_WINO_TILES": "2048"
+    },
+    "NATIVE_TAIL_ONLY_TRIM": "1",
+    "workers": 8,
+    "duration_s": 89.24,
+    "same_latent_receipt_ok": true,
+    "binary_sha256": "d65bbc5e7e97e361abcbc1e1a025c374172a90ab4a1571f1d49a82bea6cd3eea"
+  },
+  "candidate_process": {
+    "wall_s": 108.72620008600643,
+    "cpu_s": 772.935931,
+    "user_cpu_s": 765.639341,
+    "system_cpu_s": 7.29659,
+    "minor_faults": 372313,
+    "major_faults": 129,
+    "peak_child_rss_kib": 3047104,
+    "guest_steal_pct": 6.633350331463539
+  },
+  "prior_f4_process": {
+    "wall_s": 118.53495457398822,
+    "cpu_s": 867.8861220000003,
+    "user_cpu_s": 863.5690600000003,
+    "system_cpu_s": 4.317062,
+    "minor_faults": 327772,
+    "major_faults": 136,
+    "peak_child_rss_kib": 2869028,
+    "guest_steal_pct": 6.15901665434052
+  },
+  "exact_v2_process": {
+    "wall_s": 203.9551113799971,
+    "cpu_s": 1425.564906,
+    "user_cpu_s": 1419.942624,
+    "system_cpu_s": 5.622282,
+    "minor_faults": 236975,
+    "major_faults": 153,
+    "peak_child_rss_kib": 2073240,
+    "guest_steal_pct": 5.470003644493279
+  },
+  "partitions": [
+    {
+      "start": 0,
+      "end": 383,
+      "owned_start": 0,
+      "owned_end": 375,
+      "wall_s": 18.530619,
+      "cpu_s": 127.493071,
+      "cumulative_peak_rss_kib": 2868512,
+      "guest_steal_pct": 5.497664390945023
+    },
+    {
+      "start": 367,
+      "end": 750,
+      "owned_start": 375,
+      "owned_end": 742,
+      "wall_s": 17.322636,
+      "cpu_s": 121.11684,
+      "cumulative_peak_rss_kib": 2868512,
+      "guest_steal_pct": 7.34983688351564
+    },
+    {
+      "start": 734,
+      "end": 1117,
+      "owned_start": 742,
+      "owned_end": 1109,
+      "wall_s": 16.774386,
+      "cpu_s": 119.775903,
+      "cumulative_peak_rss_kib": 2868512,
+      "guest_steal_pct": 6.290930740226235
+    },
+    {
+      "start": 1101,
+      "end": 1484,
+      "owned_start": 1109,
+      "owned_end": 1476,
+      "wall_s": 16.611385,
+      "cpu_s": 118.709564,
+      "cumulative_peak_rss_kib": 2868512,
+      "guest_steal_pct": 6.206159396085243
+    },
+    {
+      "start": 1468,
+      "end": 1851,
+      "owned_start": 1476,
+      "owned_end": 1843,
+      "wall_s": 16.326071,
+      "cpu_s": 124.635025,
+      "cumulative_peak_rss_kib": 2868512,
+      "guest_steal_pct": 6.347159052338606
+    },
+    {
+      "start": 1835,
+      "end": 2218,
+      "owned_start": 1843,
+      "owned_end": 2210,
+      "wall_s": 18.695896,
+      "cpu_s": 130.164712,
+      "cumulative_peak_rss_kib": 2868512,
+      "guest_steal_pct": 8.455795212135577
+    },
+    {
+      "start": 1848,
+      "end": 2231,
+      "owned_start": 2210,
+      "owned_end": 2231,
+      "wall_s": 3.988922,
+      "cpu_s": 30.563931,
+      "cumulative_peak_rss_kib": 3047104,
+      "guest_steal_pct": 5.005561735261401
+    }
+  ],
+  "crop": {
+    "original_post_stride_rows": 1532,
+    "crop_origin": 1400,
+    "crop_end": 1532,
+    "kept_rows": 132,
+    "owned_rows": 84,
+    "left_guard_rows": 48,
+    "owned_latent_frames": 21,
+    "original_latent_window": 383,
+    "math_guard_rows": 18,
+    "conservative_F4_arithmetic_guard_rows": 48,
+    "pre_crop_graph_prefix_unchanged": true,
+    "stereo_branches": 2,
+    "rule": "only final baseline slab; original owner bounds, identity of complete preceding partitions and mod4 relative slab phase preserved"
+  },
+  "quality": {
+    "whole": {
+      "vs_same_F4": {
+        "compared_samples": 8567040,
+        "different_samples": 0,
+        "max_abs_lsb": 0,
+        "pcm16_snr_db": null,
+        "float32_bitwise_identical": true,
+        "float32_max_abs": 0.0
+      },
+      "vs_exact_V2": {
+        "compared_samples": 8567040,
+        "different_samples": 42598,
+        "max_abs_lsb": 1,
+        "pcm16_snr_db": 94.16862140741608,
+        "float32_bitwise_identical": false,
+        "float32_max_abs": 4.51505184173584e-06
+      }
+    },
+    "unchanged_prefix": {
+      "vs_same_F4": {
+        "compared_samples": 8486400,
+        "different_samples": 0,
+        "max_abs_lsb": 0,
+        "pcm16_snr_db": null,
+        "float32_bitwise_identical": true,
+        "float32_max_abs": 0.0
+      },
+      "vs_exact_V2": {
+        "compared_samples": 8486400,
+        "different_samples": 42444,
+        "max_abs_lsb": 1,
+        "pcm16_snr_db": 94.17471462257564,
+        "float32_bitwise_identical": false,
+        "float32_max_abs": 4.51505184173584e-06
+      }
+    },
+    "last_owned": {
+      "vs_same_F4": {
+        "compared_samples": 80640,
+        "different_samples": 0,
+        "max_abs_lsb": 0,
+        "pcm16_snr_db": null,
+        "float32_bitwise_identical": true,
+        "float32_max_abs": 0.0
+      },
+      "vs_exact_V2": {
+        "compared_samples": 80640,
+        "different_samples": 154,
+        "max_abs_lsb": 1,
+        "pcm16_snr_db": 92.04353219566661,
+        "float32_bitwise_identical": false,
+        "float32_max_abs": 8.791685104370117e-07
+      }
+    },
+    "seam_pm20ms": {
+      "vs_same_F4": {
+        "compared_samples": 3840,
+        "different_samples": 0,
+        "max_abs_lsb": 0,
+        "pcm16_snr_db": null,
+        "float32_bitwise_identical": true,
+        "float32_max_abs": 0.0
+      },
+      "vs_exact_V2": {
+        "compared_samples": 3840,
+        "different_samples": 25,
+        "max_abs_lsb": 1,
+        "pcm16_snr_db": 92.08128722145865,
+        "float32_bitwise_identical": false,
+        "float32_max_abs": 8.791685104370117e-07
+      }
+    }
+  }
+}

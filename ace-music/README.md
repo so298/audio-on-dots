@@ -30,6 +30,12 @@ Decoder inference on the Dot VM: Xeon Platinum 8573C, 8 workers, 9.7 GiB RAM, CP
 
 All figures above use real model execution on the CPU VM. Do not compare the different native LM output as if it were the same 30 s song. No universal speedup or listening-equivalence guarantee. [Full quick start and configuration details](pipeline/full-e2e/README.md).
 
+## Windowed long generation (90 s request)
+
+89.24 s actual output, natural EOS at 2,231 codes; 4 DiT windows (768/768/768/695 frames, 64 evaluations), VAE 7 partitions. **545.02 s total** = LM 176.66, DiT 234.41, F4 decoder+format 118.53, other 15.40. Peak synthesis 3.689 GiB. This uses a separate windowed-latent path followed by tiled VAE, not the official waveform streaming crossfade. Same latent exact V2 replay 203.96 s vs F4 118.53 s (1.72×, PCM16 max 1 LSB vs same partition, SNR 94.169 dB).
+
+A further **last-suffix crop** replays that latent in 108.73 s, final partition 16.82→3.99 s, all 34,268,160 F32 PCM bytes equal to prior F4. Extra peak RSS 2.736→2.906 GiB; this is a decoder replay, not a newly measured full E2E. [Long actual result](pipeline/full-e2e/long90-results.md) · [Safe opt-in crop](pipeline/full-e2e/long90-tail-results.md).
+
 ## 30 s end-to-end (measured)
 
 ![Full 30-second inference timing](profiles/figures/e2e-30s.svg)

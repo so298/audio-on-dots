@@ -1,0 +1,288 @@
+{
+  "type": "actual original text request, explicit windowed latent generation + independent approximate F4 tiled decoder",
+  "condition": {
+    "original_request_sha256": "90878fbd28eb405f2228916947bed0c2259013b119b7d94cab930616e319c28d",
+    "requested_s": 90,
+    "plan_seed": 42,
+    "seed": 42,
+    "steps": 15,
+    "lm": "GGML Q5_K_M",
+    "dit": "native ultra2 all-on Q5_K_M",
+    "dit_mode": "windowed latent, max768, shared256, stride512; no streaming PCM crossfade",
+    "kernel_env": {
+      "NATIVE_INPLACE_PHASE": "1",
+      "NATIVE_PACK_DIRECT": "1",
+      "NATIVE_SHARE_PACKED": "1",
+      "NATIVE_DROP_PACKED_WEIGHTS": "1",
+      "NATIVE_ARENA_HUGE": "1",
+      "NATIVE_FINAL_FUSE": "2",
+      "NATIVE_POOL_MIB": "0",
+      "NATIVE_TAIL_FROM": "2",
+      "NATIVE_TAIL_STRIP": "768",
+      "NATIVE_FREQ_STRIP": "0",
+      "NATIVE_ARENA_MIB": "2560",
+      "NATIVE_WINO_BATCH": "23456",
+      "NATIVE_WINO_PHASE": "23456",
+      "NATIVE_WINO_VARIANT": "f4",
+      "NATIVE_WINO_PHASE_VARIANT": "f4",
+      "NATIVE_WINO_TILES": "2048"
+    },
+    "dit_kernel_env": {
+      "DIT_QUANT_FAST": "1",
+      "DIT_NOZERO": "1",
+      "DIT_DIRECT_QPACK": "1",
+      "DIT_FFN_FUSE": "1",
+      "DIT_ATTN_BATCH": "4",
+      "DIT_SCAN_PAIR": "1",
+      "DIT_CACHE_BF_WINDOW": "1",
+      "DIT_ROPE_CACHE": "1",
+      "DIT_GDN_CONST": "1",
+      "DIT_PANEL_ACC": "1",
+      "DIT_PAIR_ACC": "1",
+      "DIT_PAIR_KBLOCK": "2",
+      "DIT_TURN_ACC": "1",
+      "DIT_TURN_M": "8",
+      "DIT_TURN_KBLOCK": "2",
+      "DIT_TURN": "2",
+      "DIT_PAIR": "1",
+      "DIT_SCAN_VALUES": "0",
+      "DIT_NORM_VECTOR": "1"
+    },
+    "vae_path": "f4",
+    "vae_chunk": 383,
+    "vae_overlap": 16,
+    "workers": 8,
+    "app_binary_sha256": "8ea2e12529fb43ec084d93715dae79e396758336375ef5adec4340aae0cef04b",
+    "vae_binary_sha256": "658208a658b962d233b2ebae7c66dc30681f3fd6323be5aabd1d1f8f71a14fcc"
+  },
+  "output_duration": {
+    "requested_s": 90,
+    "actual_s": 89.24,
+    "generated_codes": 2231,
+    "returned_full_duration": false,
+    "acoustic_stop_logged": true
+  },
+  "synthesis_process": {
+    "wall_s": 426.4605863040051,
+    "cpu_s": 3106.269671,
+    "user_cpu_s": 3076.685763,
+    "system_cpu_s": 29.583908,
+    "minor_faults": 5035182,
+    "major_faults": 768,
+    "peak_child_rss_kib": 3868632,
+    "guest_steal_pct": 8.29128288319204
+  },
+  "decoder_process": {
+    "wall_s": 118.53495457398822,
+    "cpu_s": 867.8861220000003,
+    "user_cpu_s": 863.5690600000003,
+    "system_cpu_s": 4.317062,
+    "minor_faults": 327772,
+    "major_faults": 136,
+    "peak_child_rss_kib": 2869028,
+    "guest_steal_pct": 6.15901665434052
+  },
+  "timing": {
+    "wall_s": 545.0201776250033,
+    "cpu_s": 3974.1557930000004,
+    "peak_child_rss_kib": 3868632,
+    "guest_steal_pct": 7.827734101600013
+  },
+  "dit_windows": [
+    {
+      "start": 0,
+      "end": 768,
+      "overlap": 0,
+      "redo": 0,
+      "wall_s": 73.269855,
+      "cpu_s": 474.796184,
+      "cumulative_peak_rss_kib": 3864012,
+      "guest_steal_pct": 8.476063668825274,
+      "frames": 768,
+      "novel_frames": 768,
+      "evals": 16,
+      "prompt_tokens": 166,
+      "lyric_tokens": 12,
+      "padded_frames": 768,
+      "solver_wall_s": 73.269
+    },
+    {
+      "start": 512,
+      "end": 1280,
+      "overlap": 256,
+      "redo": 16,
+      "wall_s": 55.039246,
+      "cpu_s": 417.825688,
+      "cumulative_peak_rss_kib": 3868632,
+      "guest_steal_pct": 7.0765824695582165,
+      "frames": 768,
+      "novel_frames": 512,
+      "evals": 16,
+      "prompt_tokens": 166,
+      "lyric_tokens": 12,
+      "padded_frames": 768,
+      "solver_wall_s": 55.038
+    },
+    {
+      "start": 1024,
+      "end": 1792,
+      "overlap": 256,
+      "redo": 16,
+      "wall_s": 56.057214,
+      "cpu_s": 421.536844,
+      "cumulative_peak_rss_kib": 3868632,
+      "guest_steal_pct": 6.836034110919847,
+      "frames": 768,
+      "novel_frames": 512,
+      "evals": 16,
+      "prompt_tokens": 166,
+      "lyric_tokens": 12,
+      "padded_frames": 768,
+      "solver_wall_s": 56.055
+    },
+    {
+      "start": 1536,
+      "end": 2231,
+      "overlap": 256,
+      "redo": 16,
+      "wall_s": 50.045126,
+      "cpu_s": 375.784514,
+      "cumulative_peak_rss_kib": 3868632,
+      "guest_steal_pct": 6.7477998714282545,
+      "frames": 695,
+      "novel_frames": 439,
+      "evals": 16,
+      "prompt_tokens": 166,
+      "lyric_tokens": 12,
+      "padded_frames": 695,
+      "solver_wall_s": 50.045
+    }
+  ],
+  "vae_partitions": [
+    {
+      "start": 0,
+      "end": 383,
+      "owned_start": 0,
+      "owned_end": 375,
+      "wall_s": 17.243269,
+      "cpu_s": 122.428031,
+      "cumulative_peak_rss_kib": 2869028,
+      "guest_steal_pct": 5.875152998776009,
+      "frames": 383,
+      "novel_frames": 375
+    },
+    {
+      "start": 367,
+      "end": 750,
+      "owned_start": 375,
+      "owned_end": 742,
+      "wall_s": 16.967887,
+      "cpu_s": 125.187226,
+      "cumulative_peak_rss_kib": 2869028,
+      "guest_steal_pct": 6.257355825814045,
+      "frames": 383,
+      "novel_frames": 367
+    },
+    {
+      "start": 734,
+      "end": 1117,
+      "owned_start": 742,
+      "owned_end": 1109,
+      "wall_s": 16.597527,
+      "cpu_s": 123.692907,
+      "cumulative_peak_rss_kib": 2869028,
+      "guest_steal_pct": 5.953811240154852,
+      "frames": 383,
+      "novel_frames": 367
+    },
+    {
+      "start": 1101,
+      "end": 1484,
+      "owned_start": 1109,
+      "owned_end": 1476,
+      "wall_s": 16.438074,
+      "cpu_s": 125.089281,
+      "cumulative_peak_rss_kib": 2869028,
+      "guest_steal_pct": 5.820855254283017,
+      "frames": 383,
+      "novel_frames": 367
+    },
+    {
+      "start": 1468,
+      "end": 1851,
+      "owned_start": 1476,
+      "owned_end": 1843,
+      "wall_s": 16.935389,
+      "cpu_s": 126.086892,
+      "cumulative_peak_rss_kib": 2869028,
+      "guest_steal_pct": 6.472980062959077,
+      "frames": 383,
+      "novel_frames": 367
+    },
+    {
+      "start": 1835,
+      "end": 2218,
+      "owned_start": 1843,
+      "owned_end": 2210,
+      "wall_s": 16.946021,
+      "cpu_s": 124.46442,
+      "cumulative_peak_rss_kib": 2869028,
+      "guest_steal_pct": 6.104670203707343,
+      "frames": 383,
+      "novel_frames": 367
+    },
+    {
+      "start": 1848,
+      "end": 2231,
+      "owned_start": 2210,
+      "owned_end": 2231,
+      "wall_s": 16.823896,
+      "cpu_s": 120.359708,
+      "cumulative_peak_rss_kib": 2869028,
+      "guest_steal_pct": 6.809633784229627,
+      "frames": 383,
+      "novel_frames": 21
+    }
+  ],
+  "decoder_pass": {
+    "frames": 2231,
+    "wall_s": 117.974841,
+    "prepare_s": 1.396802,
+    "conv_s": 106.039603,
+    "other_s": 10.538436
+  },
+  "scope": "Per-window/partition RSS is cumulative process high-water mark, not isolated window peak; guest steal is whole-VM counters, not process attribution.",
+  "technical_pcm_checks": {
+    "channels": 2,
+    "sample_rate": 48000,
+    "frames": 4283520,
+    "finite_float32": true,
+    "pcm16_nonzero_samples": 8545137,
+    "pcm16_clipped_fraction": 0.0
+  },
+  "stage": {
+    "Plan": {
+      "wall_s": 17.572513999999998,
+      "cpu_s": 137.080514,
+      "calls": 3
+    },
+    "Music": {
+      "wall_s": 159.085244,
+      "cpu_s": 1252.044452,
+      "calls": 1
+    },
+    "DiT": {
+      "wall_s": 234.407146,
+      "cpu_s": 1689.882429,
+      "calls": 4
+    },
+    "Process / load / other": {
+      "wall_s": 15.395682304005106,
+      "cpu_s": 27.26227599999993
+    },
+    "VAE (process + format)": {
+      "wall_s": 118.53495457398822,
+      "cpu_s": 867.8861220000003
+    }
+  }
+}

@@ -8,6 +8,9 @@
 
 [同日C／旧版／Dの厳密比較](final-results.md) ・ [LM重みレイアウトの実サンプリング](lm-only-results.md) ・ [動的スケジュールの実サンプリング](schedule-actual-results.md) ・ [初期の厳密E2E](RESULTS.md)。共有VMのwallにはばらつきがあるため単発の最速値ではなく、CPU秒・steal・同じ出力かを併せて読む。
 
+- **長尺実生成:** [90秒要求・89.24秒実出力](long90-results.md) は 4 DiT窓、7 VAEパーティションで **545.02秒**。同じlatentのexact V2 decode 203.96秒に対しF4 decode 118.53秒、PCM16最大1 LSB。30秒計測とは異なる窓付きlatent生成。
+- **長尺末尾のみのcrop（実験）:** [最後の21 frameだけを所有する窓](long90-tail-results.md) の同latent decoder replayで、末尾16.82→3.99秒、全decoder118.53→108.73秒、元F4 float PCM全サンプルbitwise一致。peak RSS2.736→2.906GiB、既定off。
+
 ![Full application time, decoder memory and precision](f4-actual.svg)
 
 これは **リプレイではない**。同じチェックイン済みの短いテキスト要求から上流の実サンプラーを起動し、本線ではplan、750コード、DiTのlatent、30秒の48 kHzステレオPCM16 WAVまでを逐次生成する。native LMの実験版は終了トークンの位置が異なる場合があり、要求した長さと実際の長さを分けて記録する。CPUのみ、8スレッド、LM/flowのseed=42、15 steps / AB3 16 evaluations、非ストリーミング。元の成果物を読み戻すのは、計測終了後に参照値と照合する時だけ。

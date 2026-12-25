@@ -381,6 +381,27 @@ F4平均178.56秒（同日厳密比1.113×、初期503.064秒比2.82×の歴史�
 
 [厳密hybrid](../pipeline/full-e2e/hybrid-results.md) · [F4二回の実測・精度](../pipeline/full-e2e/f4-application-results.md) · [native別結果](../pipeline/full-e2e/native-f4-results.md) · [動的スケジュールの実サンプリング](../pipeline/full-e2e/schedule-actual-results.md)。
 
+#### 90秒要求の長尺推論（実出力89.24秒）
+
+自然EOSで2,231コード。768/256 overlap/512 hopのupstream窓付きlatent solverを明示的に利用（非streaming 30秒とは別経路。実際のstreaming音声crossfadeは未実装）。
+
+| ステージ | wall 秒 | CPU 秒 |
+|---|---:|---:|
+| Plan | 17.57 | 137.08 |
+| Music | 159.09 | 1252.04 |
+| DiT 4窓 | 234.41 | 1689.88 |
+| VAE F4・形式 | 118.53 | 867.89 |
+| その他 | 15.40 | 27.26 |
+| **合計** | **545.02** | **3974.16** |
+
+DiT 768/768/768/695 frames（4×16 velocity calls）、入力フレーム総数2,999、新規2,231＝74.39%（frame基準、実計算量の厳密比ではない）。VAEは383/16の7窓、末尾383 framesが21 framesの新規出力（0.84秒）を担当。F4 exact-reference同latentの比較で203.96→118.53秒、最大1 LSB・SNR94.169 dB。末尾cropでは48行の保守的haloとmod4の位相保護を使い、後段1532→132行、末尾16.82→3.99秒、全decoder108.73秒。全34,268,160 byte F32 PCMは元F4と一致。最後の最適化はdecoder replayでありE2E再実測ではない。
+
+![Measured long generation windows](../pipeline/full-e2e/long90.svg)
+
+![Tail-only crop comparison](../pipeline/full-e2e/long90-tail.svg)
+
+[実測・窓ごとのCPU/RSS](../pipeline/full-e2e/long90-results.md) · [cropの受容野・位相・数値品質](../pipeline/full-e2e/long90-tail-results.md)
+
 ### 5.5. FLOPs・メモリ帯域から見た性能
 
 同じVM上で8 workersの合成性能を追加測定した。AVX-512 FP32 FMAは640.5 GFLOP/s、VNNI INT8 dotは2.785 TOP/s、512 MiB配列のreadは54.01 GB/s、triadは51.67 GB/s（5回の中央値）。これらはゲスト上の参照性能であり、モデルの実DRAM帯域・実行ユニット利用率ではない。
