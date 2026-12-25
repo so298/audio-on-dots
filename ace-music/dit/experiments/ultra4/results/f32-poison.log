@@ -1,0 +1,7 @@
+prompt 1.2944s
+lyrics 0.826118s
+window prep 0.0642792s
+native velocity 0 wall 7.89065s mat 5.45198s calls 191 cpu 40.529s
+native velocity 1 wall 3.80987s mat 2.63337s calls 191 cpu 26.241s
+load 0.0013597 peak_rss_kib 3752488
+float_pool hits=344 misses=287 cached_bytes=66080768 peak_cached_bytes=66080768

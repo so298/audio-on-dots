@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="360" viewBox="0 0 920 360">
+<rect width="920" height="360" fill="#101b29"/>
+<g font-family="system-ui,sans-serif" fill="#edf2f8">
+<text x="28" y="36" font-size="22" font-weight="700">Phase4 exact F32 and graph screen</text>
+<text x="28" y="60" font-size="13" fill="#a9bdce">Fixed T750/P166/L12 • 8 workers • actual Q5_K_M model • every result bit-exact</text>
+<text x="28" y="88" font-size="14">Warm velocity median (seconds, lower is better)</text>
+<text x="28" y="123" font-size="13">Phase3 tuned+pack</text>
+<rect x="240" y="107" width="272.584" height="23" rx="4" fill="#68c9a8"/>
+<text x="520.5840000000001" y="123" font-size="13">3.407s</text>
+<text x="850" y="123" text-anchor="end" font-size="13" fill="#a9bdce">8.1% steal</text>
+<text x="28" y="166" font-size="13">Phase4 graph</text>
+<rect x="240" y="150" width="363.1136" height="23" rx="4" fill="#7287b2"/>
+<text x="611.1136" y="166" font-size="13">4.539s</text>
+<text x="850" y="166" text-anchor="end" font-size="13" fill="#a9bdce">11.5% steal</text>
+<text x="28" y="209" font-size="13">Graph + write-first</text>
+<rect x="240" y="193" width="335.3384" height="23" rx="4" fill="#7287b2"/>
+<text x="583.3384" y="209" font-size="13">4.192s</text>
+<text x="850" y="209" text-anchor="end" font-size="13" fill="#a9bdce">8.6% steal</text>
+<text x="28" y="252" font-size="13">Graph + write-first + pool</text>
+<rect x="240" y="236" width="349.1968" height="23" rx="4" fill="#7287b2"/>
+<text x="597.1967999999999" y="252" font-size="13">4.365s</text>
+<text x="850" y="252" text-anchor="end" font-size="13" fill="#a9bdce">10.0% steal</text>
+<path d="M28 294 H892" stroke="#344357"/>
+<text x="28" y="319" font-size="14">Same-model phase4 graph A/B: paired CPU 1.005× (neutral); all exact.</text>
+<text x="28" y="340" font-size="12" fill="#a9bdce">Fresh process variance confounds small changes. Pool is not a verified speed default.</text>
+</g></svg>

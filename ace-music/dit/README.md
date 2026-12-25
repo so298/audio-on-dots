@@ -73,3 +73,5 @@ Separate experimental hybrid: fused Q5 SwiGLU gate/up, token-lane Q6, cache bloc
 [Exact quantized kernel lab](kernel-lab/README.md) — direct assembly, grouped projections, compact Q5 layouts and controlled negative results.
 
 [Phase 3 exact SIMD pack and graph ablations](experiments/ultra3/README.md) — setup/cold gains, warm throughput effectively flat.
+
+[Phase 4 exact write-first allocator/pool and graph fusion](experiments/ultra4/README.md) — poison audit passed, no robust warm gain.

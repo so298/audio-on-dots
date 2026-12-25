@@ -128,6 +128,12 @@ Hand-allocated AVX512 VNNI assembly and grouped/broadcast-reuse kernels are bit-
 
 Packed KPanel/WB bytes exact. Same-steal fresh pair: cold velocity 8.286→7.312 s, prompt/lyrics 2.206→1.221 s, warm median 3.743→3.723 s, process 21.924→19.983 s. Warm graph ablations do not establish robust improvement. [Source, direct byte comparisons and numeric logs](../dit/experiments/ultra3/README.md).
 
+### DiT — phase 4 write-first allocator and graph fusion
+
+![Phase 4 experimental comparisons](../dit/experiments/ultra4/results/phase4-screen.svg)
+
+NaN-poison exactness passed. Fresh phase4 graph/allocator changes regressed warm time, same-model graph-only ablation neutral. Keep phase3 as fallback; [source and all negative data](../dit/experiments/ultra4/README.md).
+
 ## VM CPU entitlement and scaling
 
 ![Guest-observed CPU scaling and steal time](figures/cpu-scaling.svg)
