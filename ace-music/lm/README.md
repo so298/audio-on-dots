@@ -224,3 +224,5 @@ Tested lossless VBMI bitstream, mask bitplanes, expanded U8, wide-row VNNI, dire
 [Exact BF16 drafter kernels and target rollback improvements](experiments/speculative-bf16/README.md).
 
 [INT8/INT4 draft and exact width-2 target verification](experiments/speculative-quant/README.md).
+
+[Exact load-interleaved Q5_K/Q6_K target kernels](experiments/stream-exact/README.md).

@@ -90,6 +90,12 @@ The second sprint did not establish repeatable 1.5× improvements for LM/DiT at 
 
 ![Quantized drafter and actual round profile](lm/experiments/speculative-quant/results/summary.svg)
 
+### LM: exact load-interleaved Q5_K / Q6_K
+
+[New stream-layout kernel](lm/experiments/stream-exact/README.md) — reuse high/low weight vectors across integer groups and batch columns. 128-step ABBA 12.966→15.405 tok/s (1.188×); 749-step 11.6665→16.9295 tok/s (1.451×), mean CPU/token 642.66→457.08 ms, all logits bit-identical to prior native. Steal varied, prior stable native ~17.2 tok/s; not a universal 1.45× claim. Further experiments and actual E2E ongoing.
+
+![Exact native LM stream layout](lm/experiments/stream-exact/results/benchmark.svg)
+
 ### DiT: exact phase 2 kernels (initial screen)
 
 [Second Ultra kernel optimization](dit/experiments/ultra2/README.md) — direct activation panels, FFN packing fusion, query batching, register accumulation and invariant BF16 window cache. Fixed 750-frame velocity fixture: warm median 4.186→3.652 s (1.15×), exact prompt/lyric/velocity arrays. Single matched screen, additional repeats and real solver evaluation pending. All options off by default.

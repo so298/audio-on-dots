@@ -72,6 +72,12 @@ K4 proposal mean 1.42×, K1 matched-steal repeat 1.15×; rejected-prefix restore
 
 Aligned Q8 proposal 11.84 ms vs BF16 A 19.87 ms. Combined warm 16.45 equiv tok/s, immediate sequential 12.98–15.17 and earlier 15.92–16.39. [Raw timings, integer tests and exact branch checks](../lm/experiments/speculative-quant/README.md). Compare stage time, acceptance and VM steal rather than claiming an integrated speedup.
 
+### LM — interleaved exact target weights
+
+![Actual paired stream and sequential LM timings](../lm/experiments/stream-exact/results/benchmark.svg)
+
+128-step ABBA 1.188× wall; 749-step 1.451× wall, 1.406× process CPU ratio. Target logits bit-identical; VM steal differs between trials. [Source and results](../lm/experiments/stream-exact/README.md).
+
 ## DiT — bit-exact velocity and per-layer profile
 
 ![DiT velocity, memory, and layer breakdown](figures/dit-profile.svg)
