@@ -1,0 +1,24 @@
+{
+  "upstream": "53bc029db12cd8568658e71c077afa3a62274df2",
+  "compiler": "14.2.0",
+  "app": "-O3 -DNDEBUG -std=gnu++17 (no -march=native)",
+  "bridge": "-O3 -march=native -std=gnu++17 -fopenmp",
+  "lm_sources": null,
+  "graph_sources": {
+    "attn-batch.hpp": "6193b4989fefcc6dc6e7c936bc7cc9e94bb5b83a22ef3465584c781df67ad907",
+    "bank.h": "e991e72674114445eab3484a6a320d10637ed4b5dce4b9e18432b85352be3c51",
+    "compatible.hpp": "9bd7bed4ff9224bbd7522ea3590ea4b64779e6bb26bf8a4565e4ad7dac77bbf8",
+    "exact-norm.hpp": "9ea849914d452cc83144f007f5c39d1e5fc88cae43ffec50cd7fd617f593df9d",
+    "ffn-fuse.hpp": "dd9ded100c7aa09e6a26aaaa2fde2b706b2b2692d62eb288495ed3b3937abee5",
+    "gdn-fusions.hpp": "fb3d2ac9c72710e3fb612d88e0b6f82013592b3b63cdf7b9d8672ea32cb4422c",
+    "mat.hpp": "e81eac6c790d7a329a6d2dc209ab1bef69950f4d5a40133e1e5a8d8a3652214d",
+    "native.cpp": "86a1f9bd6bbebec662343def079f344d06d0e586ac0fe9c31c61d18c55a1b249",
+    "pair.hpp": "4e14c2c9f8f04fa31513c1553622534125d4669a829f09ebd8e124900f8f183b",
+    "quant.h": "fed1c9aa12ab17036d820f228554cb0e6c72bd5921993649d086f06268090bdb",
+    "scan2.hpp": "e21896c2208a7a7070b1a93a556ed5a5a1731d403ae1a2c9039a784a288ae7da",
+    "turn-kernel.hpp": "8e600bda4682fa605288542e0f6f466458ee8271a65ef61967f5e4c1bb0aa4ac",
+    "turn-struct.hpp": "2f12cb7bbcf4cb5a0a8173d47d13ff2534cb885d54da9ccf364824b54d1daa70",
+    "weight-pack.hpp": "c359b769836bf5a2c2b73a395afbe5bf2375107daf04094032774c5b34b07d27",
+    "write_first.h": "09f1b3f5c52c30841e06d35434dbffab8f66f8e7c74696dadd1580f62ba2879a"
+  }
+}

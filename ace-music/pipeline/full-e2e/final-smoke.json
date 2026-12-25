@@ -1,0 +1,27 @@
+{
+  "scope": "Short real am-synth solver replay, 8s original saved codes; not full text-to-WAV",
+  "native_dit_confirmed": true,
+  "exact_latent_vs_upstream": true,
+  "latent_count_f32": 25600,
+  "wall_s": 16.44827761099441,
+  "cpu_s": 98.633482,
+  "peak_rss_kib": 3699016,
+  "steal_pct": 12.12162811448967,
+  "flags": [
+    "DIT_TURN=2",
+    "DIT_PAIR=1",
+    "DIT_SCAN_VALUES=0",
+    "DIT_NORM_VECTOR=1",
+    "DIT_QUANT_FAST=1",
+    "DIT_NOZERO=1",
+    "DIT_FFN_FUSE=1",
+    "DIT_ATTN_BATCH=4",
+    "DIT_CACHE_BF_WINDOW=1",
+    "DIT_ROPE_CACHE=1",
+    "DIT_GDN_CONST=1",
+    "DIT_PANEL_ACC=1",
+    "DIT_PAIR_ACC=1",
+    "DIT_PAIR_KBLOCK=2",
+    "DIT_WEIGHT_PACK=1"
+  ]
+}

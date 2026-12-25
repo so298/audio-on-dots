@@ -43,6 +43,10 @@ Decoder inference on the Dot VM: Xeon Platinum 8573C, 8 workers, 9.7 GiB RAM, CP
 
 ![New E2E measured breakdown](pipeline/full-e2e/e2e-chart.svg)
 
+**Later 30 s E2E (same original GGML plan/codes/latent):** final C/D 203.023 and 234.129 s (mean 218.576 s), vs interleaved previous configuration 219.471 s and earlier fresh baseline 257.684 s. The final VAE (383/16, shared packed weights, reusable THP-advised arena) averaged 66.76 s vs 74.69 s, peak VAE RSS 2.617 → 1.954 GiB, minor faults 10.07M → 0.228M. All same-partition PCM bytes match; vs the old 128/16 partition, max 7 PCM16 LSB. Whole-pipeline improvement over the interleaved anchor is not established; the 203 s best is not the typical result. DiT timing also varies substantially. [Full measurements and reproduction](pipeline/full-e2e/final-results.md).
+
+![Final six-run E2E comparison](pipeline/full-e2e/final-e2e.svg)
+
 ## Compute / bandwidth context
 
 [**FLOPs・帯域とrooflineの見通し（日本語）**](docs/performance-ceilings.md)

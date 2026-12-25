@@ -1,0 +1,210 @@
+{
+  "type": "actual non-streaming text-to-PCM16 E2E; not replay",
+  "condition": {
+    "request_sha256": "90878fbd28eb405f2228916947bed0c2259013b119b7d94cab930616e319c28d",
+    "lm": "GGML Q5_K_M",
+    "dit": "native ultra Q5_K_M",
+    "duration_s": 30,
+    "plan_seed": 42,
+    "seed": 42,
+    "steps": 15,
+    "dit_evaluations": 16,
+    "vae_chunk": 383,
+    "vae_overlap": 16,
+    "vae_head": "direct",
+    "vae_trim": "off",
+    "workers": 8,
+    "kernel_env": {
+      "DIT_TURN": "2",
+      "DIT_PAIR": "1",
+      "DIT_SCAN_VALUES": "0",
+      "DIT_NORM_VECTOR": "1",
+      "DIT_QUANT_FAST": "1",
+      "DIT_NOZERO": "1",
+      "DIT_FFN_FUSE": "1",
+      "DIT_ATTN_BATCH": "4",
+      "DIT_CACHE_BF_WINDOW": "1",
+      "DIT_ROPE_CACHE": "1",
+      "DIT_GDN_CONST": "1",
+      "DIT_PANEL_ACC": "1",
+      "DIT_PAIR_ACC": "1",
+      "DIT_PAIR_KBLOCK": "2",
+      "DIT_WEIGHT_PACK": "1",
+      "NATIVE_TAIL_STRIP": "512",
+      "NATIVE_TAIL_FROM": "4",
+      "NATIVE_INPLACE_PHASE": "1",
+      "NATIVE_FREQ_STRIP": "80",
+      "NATIVE_PACK_DIRECT": "1",
+      "NATIVE_SHARE_PACKED": "1",
+      "NATIVE_DROP_PACKED_WEIGHTS": "1",
+      "NATIVE_ARENA_MIB": "1280",
+      "NATIVE_ARENA_HUGE": "1",
+      "NATIVE_FINAL_FUSE": "2",
+      "NATIVE_POOL_MIB": "0"
+    },
+    "synth_binary_sha256": "e695b3969f17fe3beae931e189a4706657b9d7497d012675c5e7867a657b5734",
+    "vae_binary_sha256": "8fbcec2ea9b50e5329f4752c3228e1c971ee99b00e175eb7c4c4b82f5584af6c"
+  },
+  "e2e": {
+    "wall_s": 203.02297563799948,
+    "cpu_s": 1424.5550569999998,
+    "peak_child_rss_kib": 3852256,
+    "guest_steal_pct": 8.57199288959115,
+    "cpu_equivalents": 7.016718440478655
+  },
+  "stage": {
+    "Plan": {
+      "wall_s": 18.979267999999998,
+      "cpu_s": 147.256243,
+      "calls": 3,
+      "logged_tokens_per_call": [
+        161,
+        160,
+        161
+      ],
+      "sample_steps_per_call": [
+        160,
+        17,
+        7
+      ],
+      "guest_steal_pct": 11.310739077174357
+    },
+    "Music": {
+      "wall_s": 52.548681,
+      "cpu_s": 414.078311,
+      "calls": 1,
+      "logged_tokens_per_call": [
+        750
+      ],
+      "sample_steps_per_call": [
+        749
+      ],
+      "guest_steal_pct": 9.835477747310694
+    },
+    "DiT": {
+      "wall_s": 58.973537,
+      "cpu_s": 413.822369,
+      "calls": 1,
+      "guest_steal_pct": 7.386643433463389
+    },
+    "Process / load / other": {
+      "wall_s": 6.241710131006698,
+      "cpu_s": 13.922145999999998,
+      "guest_steal_pct": 2.4715504978662874
+    },
+    "VAE (process + format)": {
+      "wall_s": 66.27195720699092,
+      "cpu_s": 435.47598799999986,
+      "guest_steal_pct": 8.404594444163335
+    }
+  },
+  "lm_detail_s": {
+    "Plan": {
+      "prefill_wall": 3.5047010000000003,
+      "prefill_cpu": 27.169669999999996,
+      "eval_wall": 14.887074000000002,
+      "eval_cpu": 115.65785199999999,
+      "draw_wall": 0.582185,
+      "draw_cpu": 4.425406
+    },
+    "Music": {
+      "prefill_wall": 1.45376,
+      "prefill_cpu": 11.301411,
+      "eval_wall": 50.704727,
+      "eval_cpu": 399.741938,
+      "draw_wall": 0.378345,
+      "draw_cpu": 3.030364
+    }
+  },
+  "synthesis_process": {
+    "wall_s": 136.7431961310067,
+    "peak_process_tree_rss_kib": 3852256,
+    "fs_input_blocks": 233192,
+    "fs_output_blocks": 784,
+    "cpu_s": 989.079069,
+    "user_cpu_s": 980.359659,
+    "system_cpu_s": 8.71941,
+    "minor_faults": 1245597,
+    "major_faults": 76,
+    "voluntary_ctx_switches": 6795,
+    "involuntary_ctx_switches": 11076,
+    "guest_steal_pct": 8.652978247611303,
+    "guest_steal_ticks": 10641,
+    "guest_total_ticks": 122975
+  },
+  "vae_process": {
+    "wall_s": 66.27195720699092,
+    "peak_process_tree_rss_kib": 2049120,
+    "fs_input_blocks": 482264,
+    "fs_output_blocks": 33792,
+    "cpu_s": 435.47598799999986,
+    "user_cpu_s": 432.17459699999995,
+    "system_cpu_s": 3.3013910000000006,
+    "minor_faults": 227857,
+    "major_faults": 151,
+    "voluntary_ctx_switches": 2834,
+    "involuntary_ctx_switches": 3245,
+    "guest_steal_pct": 8.404594444163335,
+    "guest_steal_ticks": 4983,
+    "guest_total_ticks": 59289
+  },
+  "quality_vs_original_ggml": {
+    "plan_identical": true,
+    "tokens_original": 750,
+    "tokens_generated": 750,
+    "tokens_equal_same_pos": 750,
+    "first_divergent_acoustic_code_index": null,
+    "latent_bit_exact": true,
+    "latent_max_abs": 0.0,
+    "pcm16_exact_fraction": 0.993003125,
+    "pcm16_snr_db": 95.48248665410952,
+    "pcm16_max_abs_lsb": 7,
+    "pcm16_total_samples": 2880000
+  },
+  "output_duration": {
+    "requested_s": 30,
+    "actual_s": 30.0,
+    "returned_full_requested_duration": true,
+    "generated_codes": 750,
+    "acoustic_stop_logged": false
+  },
+  "same_tile_float_pcm": {
+    "schedule": "383/16",
+    "bytes": 11520000,
+    "same_input_as_reference": true,
+    "bitwise_identical": true
+  },
+  "started_utc": "2026-12-25T04:12:38.104171+00:00",
+  "conditions_shape": {
+    "audio_frames": 750,
+    "prompt_tokens": 166,
+    "lyric_tokens": 12,
+    "audio_padded_frames": 750,
+    "combined": 930,
+    "evaluations": 16
+  },
+  "derived_from_shape_not_hardware_counters": {
+    "lm_acoustic_serial_forward_calls": 749,
+    "lm_acoustic_forward_only_tok_s": 14.771798298016673,
+    "lm_acoustic_forward_only_logical_weight_GB_s": 19.823753315938376,
+    "lm_acoustic_including_draw_excluding_prefill_tok_s": 14.658991252770505,
+    "lm_acoustic_including_draw_excluding_prefill_logical_weight_GB_s": 19.67236626121802,
+    "dit_backbone_matrix_nominal_GOP_s": 692.861274371249
+  },
+  "guest_steal_scope": "guest-wide tick differences; total, synthesis and VAE process available; per-substage only when present",
+  "technical_pcm_checks": {
+    "channels": 2,
+    "frames": 1440000,
+    "rate_hz": 48000,
+    "stereo_rms_dbfs": [
+      -16.01240998169914,
+      -15.777570407940434
+    ],
+    "stereo_abs_peak_lsb": [
+      32767,
+      32767
+    ],
+    "at_or_above_32767_fraction": 6.944444444444445e-07,
+    "scope": "format/non-silence/clipping indicators only, not a subjective music-quality evaluation"
+  }
+}

@@ -1,5 +1,7 @@
 # 30秒・実テキスト生成の統合ベンチマーク
 
+**[最終の30秒 C／旧版再測定／D比較（全出力一致）](final-results.md)**
+
 **30秒の新規生成:** 旧方式の再測定257.684秒、本線は238.062秒と243.204秒（中央値1.071×）。plan・750コード・96,000個のlatentは元と同一。新383/16のfloat PCMは同タイルの既存参照に全バイト一致し、元128/16のGGML PCM16とは最大7 LSB差。過去の288.919秒との比較だけで改善を大きく見積もらない。
 
 **[30.00秒を再現した本線](RESULTS.md) · [実験的native LM同士の29.08秒比較](native-results.md) · [本線の比較図](e2e-chart.svg)**
@@ -87,3 +89,23 @@ python3 "$HERE/lm-only-report.py" "$W" "$W"
 ```
 
 既存の749トークンteacher-forced計測はCPU 0–7固定、今回の実生成は統合アプリと同じVM既定affinity（8ワーカー）で、実行経路・入力・計測範囲も異なる。両者の絶対差からstream単体の効果を逆算しない。
+
+### 最終の厳密30秒再現（C/D）
+
+- LMは**元GGMLのまま**。以前のnative LMは別実験で、元GGMLと同じ出力を要求する比較には使わない。
+- DiTは [strict5のソース](../../dit/experiments/ultra5-strict/) で、新Q5 FFN融合・追加GDN融合・カスタムアロケータはOFF。既検証の設定に**cold weight packだけ**を採用。タイミングの近い候補を速いと決め打ちしない。
+- VAEは [arena版nativeソース](https://github.com/so298/audio-on-dots/tree/f4f7b673/ace-music/native) と[その独立30秒検証](https://github.com/so298/audio-on-dots/tree/f4f7b673/ace-music/benchmarks/vae-exact-v2)。383/16、time strip 512、freq strip 80、1,280 MiB arena＋THP助言、direct/shared pack、final fuse 2。THP使用はOSへの助言で、全割当での物理large page成立を保証しない。
+- 以下は**別の作業ディレクトリ**に構築する。元の計測で使った重みやPCMは公開していない。比較には同じ元のチェックポイント、ユーザーが正規に利用できる同一タイル参照のローカルファイルが必要。
+
+```bash
+python3 "$HERE/build.py" "$UP" "$REPO" "$W/strict-app" \
+  --dit-kernel-dir "$REPO/ace-music/dit/experiments/ultra5-strict"
+make -C "$REPO/ace-music/native" native-fast
+python3 "$REPO/ace-music/profiles/vm-scaling/monitor.py" strict30 "$W/strict-mon" -- \
+  python3 "$HERE/run.py" "$W/strict-app/am-synth" "$REPO" "$UP" "$REPO/ace-music/native/native-fast" "$IDX" \
+  "$W/private-30" "$W/strict-result.json" --chunk 383 --head direct --trim off \
+  --final-stable-dit --verified-arena1280 --same-tile-planar-reference "$LOCAL_STRICT_383_FLOAT_REFERENCE"
+python3 "$HERE/add-context.py" "$W/strict-result.json" "$W/private-30" "$W/strict-mon.json"
+```
+
+戻す場合は前の統合版に `--verified-dit-v1 --verified-strip512` と旧VAEバイナリを指定。元のGGML DiTの比較には `--ggml-dit` を使う。特にnativeカーネル実験の多くは環境変数について「有無」を見るため、OFFにしたい場合は値を0にするのではなく**指定しない**。ラッパーは親プロセスの `DIT_*`/`LM_*`/`NATIVE_*` を破棄して、この実験で明示したものだけを渡す。

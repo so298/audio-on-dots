@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 496" role="img" aria-label="Six equal-work 30-second end-to-end runs, stacked by stage">
+<rect width="1080" height="496" fill="#f5f7fb"/>
+<g font-family="system-ui,sans-serif" fill="#142a47"><text x="26" y="37" font-size="24" font-weight="700">30.00 s: same plan, acoustic codes and latent</text><text x="26" y="65" font-size="15">Measured text-to-WAV wall time. Each bar is one full run; all matched 383/16 decoders emitted the same float PCM.</text>
+<text x="26" y="116" font-size="15">GGML DiT · 128/16</text>
+<rect x="172.00" y="98" width="55.59" height="23" fill="#7b62b0"/>
+<rect x="227.59" y="98" width="172.66" height="23" fill="#365f95"/>
+<rect x="400.25" y="98" width="212.86" height="23" fill="#1596a2"/>
+<rect x="613.11" y="98" width="256.24" height="23" fill="#d2933d"/>
+<rect x="869.36" y="98" width="32.63" height="23" fill="#b3bdc8"/>
+<text x="911.0" y="116" font-size="14">257.7 s</text>
+<text x="26" y="162" font-size="15">Native v1 · A</text>
+<rect x="172.00" y="144" width="48.59" height="23" fill="#7b62b0"/>
+<rect x="220.59" y="144" width="158.77" height="23" fill="#365f95"/>
+<rect x="379.35" y="144" width="186.67" height="23" fill="#1596a2"/>
+<rect x="566.03" y="144" width="245.38" height="23" fill="#d2933d"/>
+<rect x="811.41" y="144" width="34.97" height="23" fill="#b3bdc8"/>
+<text x="855.4" y="162" font-size="14">238.1 s</text>
+<text x="26" y="208" font-size="15">Native v1 · B</text>
+<rect x="172.00" y="190" width="56.76" height="23" fill="#7b62b0"/>
+<rect x="228.76" y="190" width="160.49" height="23" fill="#365f95"/>
+<rect x="389.25" y="190" width="180.04" height="23" fill="#1596a2"/>
+<rect x="569.29" y="190" width="255.63" height="23" fill="#d2933d"/>
+<rect x="824.92" y="190" width="36.03" height="23" fill="#b3bdc8"/>
+<text x="869.9" y="208" font-size="14">243.2 s</text>
+<text x="26" y="254" font-size="15">Final · C</text>
+<rect x="172.00" y="236" width="53.77" height="23" fill="#7b62b0"/>
+<rect x="225.77" y="236" width="148.87" height="23" fill="#365f95"/>
+<rect x="374.63" y="236" width="167.07" height="23" fill="#1596a2"/>
+<rect x="541.70" y="236" width="187.74" height="23" fill="#d2933d"/>
+<rect x="729.45" y="236" width="17.68" height="23" fill="#b3bdc8"/>
+<text x="756.1" y="254" font-size="14">203.0 s</text>
+<text x="26" y="300" font-size="15">Native v1 · fresh</text>
+<rect x="172.00" y="282" width="56.02" height="23" fill="#7b62b0"/>
+<rect x="228.02" y="282" width="145.81" height="23" fill="#365f95"/>
+<rect x="373.83" y="282" width="174.92" height="23" fill="#1596a2"/>
+<rect x="548.75" y="282" width="211.60" height="23" fill="#d2933d"/>
+<rect x="760.35" y="282" width="33.38" height="23" fill="#b3bdc8"/>
+<text x="802.7" y="300" font-size="14">219.5 s</text>
+<text x="26" y="346" font-size="15">Final · D</text>
+<rect x="172.00" y="328" width="56.03" height="23" fill="#7b62b0"/>
+<rect x="228.03" y="328" width="154.88" height="23" fill="#365f95"/>
+<rect x="382.92" y="328" width="224.61" height="23" fill="#1596a2"/>
+<rect x="607.52" y="328" width="190.51" height="23" fill="#d2933d"/>
+<rect x="798.03" y="328" width="37.23" height="23" fill="#b3bdc8"/>
+<text x="844.3" y="346" font-size="14">234.1 s</text>
+<rect x="28" y="391" width="14" height="14" fill="#7b62b0"/><text x="50" y="403" font-size="14">Plan</text>
+<rect x="126" y="391" width="14" height="14" fill="#365f95"/><text x="148" y="403" font-size="14">Acoustic LM</text>
+<rect x="283" y="391" width="14" height="14" fill="#1596a2"/><text x="305" y="403" font-size="14">DiT</text>
+<rect x="374" y="391" width="14" height="14" fill="#d2933d"/><text x="396" y="403" font-size="14">VAE + output</text>
+<rect x="539" y="391" width="14" height="14" fill="#b3bdc8"/><text x="561" y="403" font-size="14">Load / misc</text>
+<text x="27" y="444" font-size="14">Single-request CPU inference · 8 workers · 15 steps, AB3 16 evaluations · identical seeds and original text.</text>
+<text x="27" y="468" font-size="14">Host scheduling varies. See the table for CPU seconds, guest steal and per-process memory. LM unchanged.</text></g></svg>

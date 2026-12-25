@@ -16,6 +16,7 @@ p.add_argument('--kernel-env', action='append',default=[],metavar='KEY=VALUE',he
 p.add_argument('--experimental-lm-index',type=Path,help='native LM is NOT bit-equivalent to GGML. A separate experiment, never the strict baseline.')
 p.add_argument('--same-tile-planar-reference',type=Path,help='existing trusted reference with this exact latent and chunk/overlap schedule; stays private')
 p.add_argument('--verified-dit-v1',action='store_true',help='expand the 19 exact-verified flags; requires matching ultra2 source')
+p.add_argument('--final-stable-dit',action='store_true',help='tuned phase2 + verified SIMD cold weight pack, strict5 source; explicitly excludes the neutral Q5-fuse branch')
 p.add_argument('--verified-strip512',action='store_true',help='use verified four-band in-place decoder at 383/16; requires current native VAE')
 p.add_argument('--verified-arena1280',action='store_true',help='exact verified 383/16 + time512/freq80 arena/THP/native-final-fuse2; requires the corresponding VAE binary')
 p.add_argument('--verified-lm-stream',action='store_true',help='experimental native LM v1 interleaved Q5/Q6; requires matched sidecar and known header snapshot')
@@ -23,6 +24,9 @@ a=p.parse_args()
 if a.verified_dit_v1:
  if a.ggml_dit: raise SystemExit('verified native flags cannot select GGML')
  a.kernel_env+='DIT_QUANT_FAST=1 DIT_NOZERO=1 DIT_DIRECT_QPACK=1 DIT_FFN_FUSE=1 DIT_ATTN_BATCH=4 DIT_SCAN_PAIR=1 DIT_CACHE_BF_WINDOW=1 DIT_ROPE_CACHE=1 DIT_GDN_CONST=1 DIT_PANEL_ACC=1 DIT_PAIR_ACC=1 DIT_PAIR_KBLOCK=2 DIT_TURN_ACC=1 DIT_TURN_M=8 DIT_TURN_KBLOCK=2 DIT_TURN=2 DIT_PAIR=1 DIT_SCAN_VALUES=0 DIT_NORM_VECTOR=1'.split()
+if a.final_stable_dit:
+ if a.ggml_dit or a.verified_dit_v1:raise SystemExit('choose exactly one native DiT configuration')
+ a.kernel_env+='DIT_TURN=2 DIT_PAIR=1 DIT_SCAN_VALUES=0 DIT_NORM_VECTOR=1 DIT_QUANT_FAST=1 DIT_NOZERO=1 DIT_FFN_FUSE=1 DIT_ATTN_BATCH=4 DIT_CACHE_BF_WINDOW=1 DIT_ROPE_CACHE=1 DIT_GDN_CONST=1 DIT_PANEL_ACC=1 DIT_PAIR_ACC=1 DIT_PAIR_KBLOCK=2 DIT_WEIGHT_PACK=1'.split()
 if a.verified_strip512:
  if (a.chunk,a.head,a.trim)!=(383,'direct','off'):raise SystemExit('four-band profile requires --chunk 383 --head direct --trim off')
  a.kernel_env+='NATIVE_TAIL_STRIP=512 NATIVE_TAIL_FROM=4 NATIVE_INPLACE_PHASE=1'.split()
@@ -57,7 +61,7 @@ env.update(OMP_NUM_THREADS='8',AM_CPU_THREADS='8',OMP_DYNAMIC='FALSE',OPENBLAS_N
 if not a.ggml_dit:env['AM_DIT_NATIVE_INDEX']=str(a.index)
 if a.head=='direct':env['NATIVE_HEAD']='direct'
 env['NATIVE_TRIM']=a.trim
-allowed={'NATIVE_FREQ_STRIP','NATIVE_PACK_DIRECT','NATIVE_SHARE_PACKED','NATIVE_DROP_PACKED_WEIGHTS','NATIVE_FINAL_FUSE','NATIVE_ARENA_MIB','NATIVE_ARENA_HUGE','NATIVE_HUGE_ALLOC','NATIVE_POOL_MIB','DIT_WEIGHT_PACK','DIT_ATTN_HEADGROUP','DIT_GDN_FUSE','DIT_GDN_REVERSE','NATIVE_TAIL_STRIP','NATIVE_TAIL_FROM','NATIVE_TAIL_COMPACT','NATIVE_TAIL_INPLACE','NATIVE_INPLACE_PHASE','DIT_QUANT_FAST','DIT_NOZERO','DIT_DIRECT_QPACK','DIT_FFN_FUSE','DIT_ATTN_BATCH','DIT_SCAN_PAIR','DIT_CACHE_BF_WINDOW','DIT_ROPE_CACHE','DIT_GDN_CONST','DIT_PANEL_ACC','DIT_PAIR_ACC','DIT_PAIR_KBLOCK','DIT_TURN_ACC','DIT_TURN_M','DIT_TURN_KBLOCK','DIT_TURN','DIT_PAIR','DIT_SCAN_VALUES','DIT_NORM_VECTOR','LM_TILE','LM_TILE2','LM_NOZERO','LM_GROUPED','LM_PACKED','LM_STREAM','LM_STREAM_TILE8'}
+allowed={'DIT_FFN_Q5_FUSE','NATIVE_FREQ_STRIP','NATIVE_PACK_DIRECT','NATIVE_SHARE_PACKED','NATIVE_DROP_PACKED_WEIGHTS','NATIVE_FINAL_FUSE','NATIVE_ARENA_MIB','NATIVE_ARENA_HUGE','NATIVE_HUGE_ALLOC','NATIVE_POOL_MIB','DIT_WEIGHT_PACK','DIT_ATTN_HEADGROUP','DIT_GDN_FUSE','DIT_GDN_REVERSE','NATIVE_TAIL_STRIP','NATIVE_TAIL_FROM','NATIVE_TAIL_COMPACT','NATIVE_TAIL_INPLACE','NATIVE_INPLACE_PHASE','DIT_QUANT_FAST','DIT_NOZERO','DIT_DIRECT_QPACK','DIT_FFN_FUSE','DIT_ATTN_BATCH','DIT_SCAN_PAIR','DIT_CACHE_BF_WINDOW','DIT_ROPE_CACHE','DIT_GDN_CONST','DIT_PANEL_ACC','DIT_PAIR_ACC','DIT_PAIR_KBLOCK','DIT_TURN_ACC','DIT_TURN_M','DIT_TURN_KBLOCK','DIT_TURN','DIT_PAIR','DIT_SCAN_VALUES','DIT_NORM_VECTOR','LM_TILE','LM_TILE2','LM_NOZERO','LM_GROUPED','LM_PACKED','LM_STREAM','LM_STREAM_TILE8'}
 kernel_env={}
 for spec in a.kernel_env:
  k,sep,v=spec.partition('=')
@@ -74,10 +78,18 @@ def psnap():
 def usage(): return resource.getrusage(resource.RUSAGE_CHILDREN)
 def proc(cmd,log):
  s=psnap();r=usage();t=time.monotonic()
- with (f/log).open('w') as o: rc=subprocess.run(cmd,stdout=o,stderr=subprocess.STDOUT,env=env).returncode
+ # A cumulative RUSAGE_CHILDREN maximum after the second process is NOT its own peak.
+ # wait4 supplies this Linux child's peak, including separately waited descendants (not an RSS sum).
+ with (f/log).open('w') as o, subprocess.Popen(cmd,stdout=o,stderr=subprocess.STDOUT,env=env) as child:
+  try:
+   pid,status,stage_usage=os.wait4(child.pid,0)
+   assert pid==child.pid
+   rc=child.returncode=os.waitstatus_to_exitcode(status)
+  except BaseException:
+   child.kill();child.wait();raise
  elapsed=time.monotonic()-t;u=usage();b=psnap()
  if rc: raise RuntimeError(f'failed private stage {log}, status={rc}')
- return dict(wall_s=elapsed,cpu_s=u.ru_utime+u.ru_stime-r.ru_utime-r.ru_stime,user_cpu_s=u.ru_utime-r.ru_utime,system_cpu_s=u.ru_stime-r.ru_stime,minor_faults=u.ru_minflt-r.ru_minflt,major_faults=u.ru_majflt-r.ru_majflt,voluntary_ctx_switches=u.ru_nvcsw-r.ru_nvcsw,involuntary_ctx_switches=u.ru_nivcsw-r.ru_nivcsw,guest_steal_pct=100*(b[0]-s[0])/(b[1]-s[1]),guest_steal_ticks=b[0]-s[0],guest_total_ticks=b[1]-s[1])
+ return dict(wall_s=elapsed,peak_process_tree_rss_kib=stage_usage.ru_maxrss,fs_input_blocks=stage_usage.ru_inblock,fs_output_blocks=stage_usage.ru_oublock,cpu_s=u.ru_utime+u.ru_stime-r.ru_utime-r.ru_stime,user_cpu_s=u.ru_utime-r.ru_utime,system_cpu_s=u.ru_stime-r.ru_stime,minor_faults=u.ru_minflt-r.ru_minflt,major_faults=u.ru_majflt-r.ru_majflt,voluntary_ctx_switches=u.ru_nvcsw-r.ru_nvcsw,involuntary_ctx_switches=u.ru_nivcsw-r.ru_nivcsw,guest_steal_pct=100*(b[0]-s[0])/(b[1]-s[1]),guest_steal_ticks=b[0]-s[0],guest_total_ticks=b[1]-s[1])
 s0=psnap();r0=usage();start=time.monotonic()
 synth=proc([a.app,'--lm',lm,'--dit',dit,'--decoder',vae,'--device','CPU','--request',src,'--duration','30','--steps','15','--lm-seed','42','--seed','42','--low-vram','--vae-chunk','128','--vae-overlap','16','--latent-only','--latent',f/'song.latent','--out',f/'unused.wav'],'synth.log')
 wrapper=a.repo/'ace-music/pipeline/decode-latent.sh'
