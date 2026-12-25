@@ -130,3 +130,31 @@ Conv bucketはkernel本体だけでなく割当・dispatchも含む。計算量�
 LMの目標25.8 tok/sは単純に1 token約38.76ms。非GEMVコストを仮に5msと置いた場合、約1.393 GBのpacked重みを残り33.76msで処理する必要があり、packed形式で41.3 GB/sが必要になる。これはscanのみの最良44.6–48.0 GB/sに近い。従って同精度・単一系列の逐次decodeで1.5倍を達成することはかなり難しい。精度を落とさない投機的デコード等による重み再利用は次の別軸であり、実行・速度検証は未実施。teacher-forcedの既知トークンを単にbatch化して速度を報告することとは区別する。
 
 出典: [最初のhybrid集計](../dit/experiments/ultra/results/final-first-summary.txt)、[再比較集計](../dit/experiments/ultra/results/paired-repeat-summary.txt)、[初回のレイヤ詳細](../dit/experiments/ultra/results/final-first-profile.txt)、[再計測のレイヤ詳細](../dit/experiments/ultra/results/paired-repeat-profile.txt)、[LM packed scan](../lm/experiments/ultra/ultra-results/stream-regular.txt)。
+
+## 7. vCPUの割当変動を実測
+
+10:13〜10:15 JST、同じVMで追加のCPU-only診断。予約された物理コア数を確認できる環境ではない。ユーザーの仮説「vCPUは9個見えているが実際に使える計算能力は共有されている」を調べた。
+
+- `nproc=9`、affinity 0–8、ゲストのcore idは0–8。物理的なホストcore配置とは限らない。
+- ゲストの`/proc/stat`はstealカウンタを提供。cgroupの`cpu.max`、`cpu.stat`、`cpuset.cpus.effective`、PSI `/proc/pressure/cpu` は環境内に公開されておらず、設定されたquotaは未確認。
+- 2秒のbusy loopを各自CPU affinityで実行したところ、8 workerの4回はゲスト集計steal **6.696–19.802%**。thread CPU time合計 / wallは7.873–7.960。9 workerは8.034。これはゲスト集計とプロセスのCPU時計の観測値であり、実行された物理コア数の確定ではない。stealとCPU timeのカウンタには計数上の違いがあり、単純に足し引きしない。
+- stealはゲストが実行できなかった時間のカウンタ。共有先が別ユーザーか、ホスト処理/リソース制限かの識別はできない。
+
+固定FMA workを各workerに配った、独立8鎖のAVX-512 FP32 synthetic testの結果：
+
+| Worker数 | GFLOP/s観測範囲 | サンプル数 |
+|---|---:|---:|
+| 1 | 158.4–165.9 | 2 |
+| 2 | 166.3–314.0 | 2 |
+| 4 | 324.6–630.6 | 2 |
+| 6 | 470.2–482.3 | 2 |
+| 8 | 449.3–653.6 | 3 |
+| 9 | 455.7 | 1 |
+
+![CPU fixed-work scaling and guest steal](../profiles/figures/cpu-scaling.svg)
+
+8 workerで1 workerの中央値に対し2.8–4.0×程度。4 workerの速い回は8 workerに匹敵した。6/8/9 workerの差は単発タイミングの変動と混じるので、これだけで最適worker数を決定できない。CPU共有・時間割当の変動、実周波数、実コア/SMT構造の影響が候補。特に0.15–0.51秒のfixed-work試験は短く、長時間の保証性能を意味しない。
+
+今後は固定worker数（4/6/8）ごとに短いFMA・帯域probeを複数回、モデルのA/B/C同時間帯比較を複数回、各回のguest steal差分とwall/CPU timeも記録する。これによりベンチ結果の変動から最適化をどこまで分離できるか検証する。
+
+再現: [2秒worker診断](../profiles/cpu_entitlement.cpp)、[FMA work scaling](../profiles/cpu_scaling.cpp)、[steal/CPU time CSV](../profiles/results/cpu-entitlement.csv)、[FMA CSV](../profiles/results/cpu-scaling.csv)、[描画スクリプト](../profiles/plot_cpu_scaling.py)。GCC 14.2、`g++ -O2 -std=c++20 -pthread cpu_entitlement.cpp -o cpu-entitlement`、`g++ -O3 -march=native -mprefer-vector-width=512 -fopenmp cpu_scaling.cpp -o cpu-scaling`。後者は `OMP_NUM_THREADS=9 OMP_DYNAMIC=FALSE OMP_PROC_BIND=true ./cpu-scaling`。合成benchmarkのみで使ったコンパイラflagは、DiTの厳密出力を保つ本体のflagsと区別する。

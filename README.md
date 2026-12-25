@@ -15,7 +15,7 @@ Experiments in efficient CPU inference for audio models on the OpenAI's Dot clou
 | Workspace disk | 20 GiB reported size (free space varies) |
 | OS / compiler | Debian 13 (trixie), Linux 6.18.64 x86-64, GCC 14.2.0 |
 
-These are guest-observed specifications, not guarantees about underlying physical core count, clock frequency under load, cache allocation, memory bandwidth, or future Dot VM configurations. Record the number of workers and contention for each benchmark.
+These are guest-observed specifications, not guarantees about underlying physical core count, clock frequency under load, cache allocation, memory bandwidth, or future Dot VM configurations. A later fixed-work scaling test observed 449–654 GFLOP/s with eight workers, 325–631 with four, and guest aggregate steal time 6.7–19.8% in four 2 s eight-worker samples. [CPU sharing/entitlement diagnostics](ace-music/docs/performance-ceilings.md#7-vcpuの割当変動を実測) (no host-sharing identity inferred). Record the number of workers and contention for each benchmark.
 
 ## License
 

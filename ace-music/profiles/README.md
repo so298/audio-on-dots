@@ -68,6 +68,12 @@ See [DiT profiles](../dit/results).
 
 Fused gate/up isolated improvement is 1.67×. The first final hybrid warm median was 3.536 s, compared with GGML 4.793 s and prior native 5.277 s. Repeat paired medians were 4.993 / 4.862 / 4.642 s, respectively: no robust full-stage speedup, despite exact velocity and text tower output. The variant remains experimental. [Full source and raw numerical profiles](../dit/experiments/ultra/README.md). Replot with `python3 plot_dit_ultra.py`.
 
+## VM CPU entitlement and scaling
+
+![Guest-observed CPU scaling and steal time](figures/cpu-scaling.svg)
+
+Short 2-second pinned work samples recorded 6.7–19.8% aggregate guest steal time with eight workers, and nine worker threads got ~8.0 accounted CPU equivalents. Short fixed-work FMA throughput varied from 449–654 GFLOP/s with eight workers; four workers achieved 325–631 GFLOP/s. This does not establish physical dedicated core count or identify who/what caused host contention. [Full method and interpretation](../docs/performance-ceilings.md#7-vcpuの割当変動を実測); reproduce with `python3 plot_cpu_scaling.py`.
+
 ## Reproduce
 
 From this directory, in a Python environment containing NumPy and Matplotlib:
