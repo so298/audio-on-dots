@@ -216,3 +216,7 @@ If the existing replay produces different prefix/head sizes, use the printed siz
 Tested lossless VBMI bitstream, mask bitplanes, expanded U8, wide-row VNNI, direct GGUF, huge pages, persistent dispatch and fused/vectorized operations. Most exact variants produced byte-identical logits but did not materially improve single-token throughput. Final ABBA (749 steps): prior native 16.818 tok/s; persistent workers 16.000 tok/s (0.951×); no default regression adopted. [Experiments, source and raw data](experiments/ultra/README-ultra.md).
 
 ![LM ultra sprint](../profiles/figures/lm-ultra.svg)
+
+## Experimental DSpark verification
+
+[Source, exact target rollback, real-proposal audit and throughput results](experiments/speculative/README.md). No measured speedup on this VM; sequential remains default.

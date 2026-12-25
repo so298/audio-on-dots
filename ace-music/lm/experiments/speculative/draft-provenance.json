@@ -1,0 +1,651 @@
+{
+  "source": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/resolve/main/drafter/model.safetensors",
+  "source_bytes": 3112621250,
+  "header_bytes": 6840,
+  "selected_bytes": 557930496,
+  "source_header_sha256": "a4971bbd820a505e2668a042d6dd2b7ab63ac2ab736a6e45b7ade852d869a900",
+  "selected_payload_sha256": "7c35c00e50c5b4fc807fc9adc4527e65fe3993cea3da1c2d4501aaa599f3fef9",
+  "row0": 248044,
+  "rows": 32801,
+  "tensors": [
+    {
+      "name": "fc.weight",
+      "source_byte_range": [
+        1150352578,
+        1192295617
+      ],
+      "shape": [
+        2048,
+        10240
+      ]
+    },
+    {
+      "name": "hidden_norm.weight",
+      "source_byte_range": [
+        1192295618,
+        1192299713
+      ],
+      "shape": [
+        2048
+      ]
+    },
+    {
+      "name": "layers.0.input_layernorm.weight",
+      "source_byte_range": [
+        1192299714,
+        1192303809
+      ],
+      "shape": [
+        2048
+      ]
+    },
+    {
+      "name": "layers.0.mlp.down_proj.weight",
+      "source_byte_range": [
+        1192303810,
+        1217469633
+      ],
+      "shape": [
+        2048,
+        6144
+      ]
+    },
+    {
+      "name": "layers.0.mlp.gate_proj.weight",
+      "source_byte_range": [
+        1217469634,
+        1242635457
+      ],
+      "shape": [
+        6144,
+        2048
+      ]
+    },
+    {
+      "name": "layers.0.mlp.up_proj.weight",
+      "source_byte_range": [
+        1242635458,
+        1267801281
+      ],
+      "shape": [
+        6144,
+        2048
+      ]
+    },
+    {
+      "name": "layers.0.post_attention_layernorm.weight",
+      "source_byte_range": [
+        1267801282,
+        1267805377
+      ],
+      "shape": [
+        2048
+      ]
+    },
+    {
+      "name": "layers.0.self_attn.k_norm.weight",
+      "source_byte_range": [
+        1267805378,
+        1267805889
+      ],
+      "shape": [
+        256
+      ]
+    },
+    {
+      "name": "layers.0.self_attn.k_proj.weight",
+      "source_byte_range": [
+        1267805890,
+        1269903041
+      ],
+      "shape": [
+        512,
+        2048
+      ]
+    },
+    {
+      "name": "layers.0.self_attn.o_proj.weight",
+      "source_byte_range": [
+        1269903042,
+        1278291649
+      ],
+      "shape": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "layers.0.self_attn.q_norm.weight",
+      "source_byte_range": [
+        1278291650,
+        1278292161
+      ],
+      "shape": [
+        256
+      ]
+    },
+    {
+      "name": "layers.0.self_attn.q_proj.weight",
+      "source_byte_range": [
+        1278292162,
+        1286680769
+      ],
+      "shape": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "layers.0.self_attn.v_proj.weight",
+      "source_byte_range": [
+        1286680770,
+        1288777921
+      ],
+      "shape": [
+        512,
+        2048
+      ]
+    },
+    {
+      "name": "layers.1.input_layernorm.weight",
+      "source_byte_range": [
+        1288777922,
+        1288782017
+      ],
+      "shape": [
+        2048
+      ]
+    },
+    {
+      "name": "layers.1.mlp.down_proj.weight",
+      "source_byte_range": [
+        1288782018,
+        1313947841
+      ],
+      "shape": [
+        2048,
+        6144
+      ]
+    },
+    {
+      "name": "layers.1.mlp.gate_proj.weight",
+      "source_byte_range": [
+        1313947842,
+        1339113665
+      ],
+      "shape": [
+        6144,
+        2048
+      ]
+    },
+    {
+      "name": "layers.1.mlp.up_proj.weight",
+      "source_byte_range": [
+        1339113666,
+        1364279489
+      ],
+      "shape": [
+        6144,
+        2048
+      ]
+    },
+    {
+      "name": "layers.1.post_attention_layernorm.weight",
+      "source_byte_range": [
+        1364279490,
+        1364283585
+      ],
+      "shape": [
+        2048
+      ]
+    },
+    {
+      "name": "layers.1.self_attn.k_norm.weight",
+      "source_byte_range": [
+        1364283586,
+        1364284097
+      ],
+      "shape": [
+        256
+      ]
+    },
+    {
+      "name": "layers.1.self_attn.k_proj.weight",
+      "source_byte_range": [
+        1364284098,
+        1366381249
+      ],
+      "shape": [
+        512,
+        2048
+      ]
+    },
+    {
+      "name": "layers.1.self_attn.o_proj.weight",
+      "source_byte_range": [
+        1366381250,
+        1374769857
+      ],
+      "shape": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "layers.1.self_attn.q_norm.weight",
+      "source_byte_range": [
+        1374769858,
+        1374770369
+      ],
+      "shape": [
+        256
+      ]
+    },
+    {
+      "name": "layers.1.self_attn.q_proj.weight",
+      "source_byte_range": [
+        1374770370,
+        1383158977
+      ],
+      "shape": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "layers.1.self_attn.v_proj.weight",
+      "source_byte_range": [
+        1383158978,
+        1385256129
+      ],
+      "shape": [
+        512,
+        2048
+      ]
+    },
+    {
+      "name": "layers.2.input_layernorm.weight",
+      "source_byte_range": [
+        1385256130,
+        1385260225
+      ],
+      "shape": [
+        2048
+      ]
+    },
+    {
+      "name": "layers.2.mlp.down_proj.weight",
+      "source_byte_range": [
+        1385260226,
+        1410426049
+      ],
+      "shape": [
+        2048,
+        6144
+      ]
+    },
+    {
+      "name": "layers.2.mlp.gate_proj.weight",
+      "source_byte_range": [
+        1410426050,
+        1435591873
+      ],
+      "shape": [
+        6144,
+        2048
+      ]
+    },
+    {
+      "name": "layers.2.mlp.up_proj.weight",
+      "source_byte_range": [
+        1435591874,
+        1460757697
+      ],
+      "shape": [
+        6144,
+        2048
+      ]
+    },
+    {
+      "name": "layers.2.post_attention_layernorm.weight",
+      "source_byte_range": [
+        1460757698,
+        1460761793
+      ],
+      "shape": [
+        2048
+      ]
+    },
+    {
+      "name": "layers.2.self_attn.k_norm.weight",
+      "source_byte_range": [
+        1460761794,
+        1460762305
+      ],
+      "shape": [
+        256
+      ]
+    },
+    {
+      "name": "layers.2.self_attn.k_proj.weight",
+      "source_byte_range": [
+        1460762306,
+        1462859457
+      ],
+      "shape": [
+        512,
+        2048
+      ]
+    },
+    {
+      "name": "layers.2.self_attn.o_proj.weight",
+      "source_byte_range": [
+        1462859458,
+        1471248065
+      ],
+      "shape": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "layers.2.self_attn.q_norm.weight",
+      "source_byte_range": [
+        1471248066,
+        1471248577
+      ],
+      "shape": [
+        256
+      ]
+    },
+    {
+      "name": "layers.2.self_attn.q_proj.weight",
+      "source_byte_range": [
+        1471248578,
+        1479637185
+      ],
+      "shape": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "layers.2.self_attn.v_proj.weight",
+      "source_byte_range": [
+        1479637186,
+        1481734337
+      ],
+      "shape": [
+        512,
+        2048
+      ]
+    },
+    {
+      "name": "layers.3.input_layernorm.weight",
+      "source_byte_range": [
+        1481734338,
+        1481738433
+      ],
+      "shape": [
+        2048
+      ]
+    },
+    {
+      "name": "layers.3.mlp.down_proj.weight",
+      "source_byte_range": [
+        1481738434,
+        1506904257
+      ],
+      "shape": [
+        2048,
+        6144
+      ]
+    },
+    {
+      "name": "layers.3.mlp.gate_proj.weight",
+      "source_byte_range": [
+        1506904258,
+        1532070081
+      ],
+      "shape": [
+        6144,
+        2048
+      ]
+    },
+    {
+      "name": "layers.3.mlp.up_proj.weight",
+      "source_byte_range": [
+        1532070082,
+        1557235905
+      ],
+      "shape": [
+        6144,
+        2048
+      ]
+    },
+    {
+      "name": "layers.3.post_attention_layernorm.weight",
+      "source_byte_range": [
+        1557235906,
+        1557240001
+      ],
+      "shape": [
+        2048
+      ]
+    },
+    {
+      "name": "layers.3.self_attn.k_norm.weight",
+      "source_byte_range": [
+        1557240002,
+        1557240513
+      ],
+      "shape": [
+        256
+      ]
+    },
+    {
+      "name": "layers.3.self_attn.k_proj.weight",
+      "source_byte_range": [
+        1557240514,
+        1559337665
+      ],
+      "shape": [
+        512,
+        2048
+      ]
+    },
+    {
+      "name": "layers.3.self_attn.o_proj.weight",
+      "source_byte_range": [
+        1559337666,
+        1567726273
+      ],
+      "shape": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "layers.3.self_attn.q_norm.weight",
+      "source_byte_range": [
+        1567726274,
+        1567726785
+      ],
+      "shape": [
+        256
+      ]
+    },
+    {
+      "name": "layers.3.self_attn.q_proj.weight",
+      "source_byte_range": [
+        1567726786,
+        1576115393
+      ],
+      "shape": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "layers.3.self_attn.v_proj.weight",
+      "source_byte_range": [
+        1576115394,
+        1578212545
+      ],
+      "shape": [
+        512,
+        2048
+      ]
+    },
+    {
+      "name": "layers.4.input_layernorm.weight",
+      "source_byte_range": [
+        1578212546,
+        1578216641
+      ],
+      "shape": [
+        2048
+      ]
+    },
+    {
+      "name": "layers.4.mlp.down_proj.weight",
+      "source_byte_range": [
+        1578216642,
+        1603382465
+      ],
+      "shape": [
+        2048,
+        6144
+      ]
+    },
+    {
+      "name": "layers.4.mlp.gate_proj.weight",
+      "source_byte_range": [
+        1603382466,
+        1628548289
+      ],
+      "shape": [
+        6144,
+        2048
+      ]
+    },
+    {
+      "name": "layers.4.mlp.up_proj.weight",
+      "source_byte_range": [
+        1628548290,
+        1653714113
+      ],
+      "shape": [
+        6144,
+        2048
+      ]
+    },
+    {
+      "name": "layers.4.post_attention_layernorm.weight",
+      "source_byte_range": [
+        1653714114,
+        1653718209
+      ],
+      "shape": [
+        2048
+      ]
+    },
+    {
+      "name": "layers.4.self_attn.k_norm.weight",
+      "source_byte_range": [
+        1653718210,
+        1653718721
+      ],
+      "shape": [
+        256
+      ]
+    },
+    {
+      "name": "layers.4.self_attn.k_proj.weight",
+      "source_byte_range": [
+        1653718722,
+        1655815873
+      ],
+      "shape": [
+        512,
+        2048
+      ]
+    },
+    {
+      "name": "layers.4.self_attn.o_proj.weight",
+      "source_byte_range": [
+        1655815874,
+        1664204481
+      ],
+      "shape": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "layers.4.self_attn.q_norm.weight",
+      "source_byte_range": [
+        1664204482,
+        1664204993
+      ],
+      "shape": [
+        256
+      ]
+    },
+    {
+      "name": "layers.4.self_attn.q_proj.weight",
+      "source_byte_range": [
+        1664204994,
+        1672593601
+      ],
+      "shape": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "name": "layers.4.self_attn.v_proj.weight",
+      "source_byte_range": [
+        1672593602,
+        1674690753
+      ],
+      "shape": [
+        512,
+        2048
+      ]
+    },
+    {
+      "name": "markov_head.markov_w1.weight",
+      "source_byte_range": [
+        2952030402,
+        2968824513
+      ],
+      "shape": [
+        32801,
+        256
+      ]
+    },
+    {
+      "name": "markov_head.markov_w2.weight",
+      "source_byte_range": [
+        3095823042,
+        3112617153
+      ],
+      "shape": [
+        32801,
+        256
+      ]
+    },
+    {
+      "name": "norm.weight",
+      "source_byte_range": [
+        3112617154,
+        3112621249
+      ],
+      "shape": [
+        2048
+      ]
+    }
+  ],
+  "hf_repo_commit": "24af681c6be59f85cca8213a898de2e0b854ea04"
+}

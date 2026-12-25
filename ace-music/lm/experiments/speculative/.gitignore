@@ -1,0 +1,16 @@
+draft-local/
+*.bf16
+*.gguf
+*.safetensors
+*.f32
+*.i32
+*.private
+*.headers
+header-response.tmp
+draft.header.bin
+target-verify
+rollback-check
+draft-audit
+draft-audit-v2
+test-draft-bf16
+__pycache__/

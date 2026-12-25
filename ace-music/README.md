@@ -72,6 +72,12 @@ The second sprint did not establish repeatable 1.5× improvements for LM/DiT at 
 
 [Native-fast VAE thread count](profiles/vm-scaling/vae/README.md): all output arrays bit-identical; 8 s wall medians 26.30/23.34/20.13 s (4/6/8 workers), 30 s wall 107.94/88.58 s (6/8). Under the measured shared-VM conditions 8 workers favor latency, with a higher CPU-time cost. [Guest CPU monitor](profiles/vm-scaling/monitor.py).
 
+### LM: DSpark speculative decoding on CPU
+
+[Experimental draft/verify implementation](lm/experiments/speculative/README.md): selective official BF16 draft payload (~532 MiB), exact batched target verification and recurrent/KV rollback. Known-future target-only width 8 gives 54.42 tok/s (3.42×), but this excludes draft computation and rejection. The best real-proposal audit on 32 fixed contexts gave 12.17 equivalent tok/s warm vs 13.80–15.60 sequential; no demonstrated speedup. A draft-only RMSNorm convention test improved first probability overlap from .169 to .622 on 12 matched contexts. Retain sequential default; free-running speculative generation is not integrated.
+
+![Speculative decoding performance](profiles/figures/lm-speculative.svg)
+
 ### DiT: real solver integration
 
 [Optional Ultra backend overlay](pipeline/dit-ultra/integration/README.md): the existing request-to-latent AB3 solver unchanged. For 30 s, 16 evaluations, same Q5_K_M/8 workers and compiler flags, solver **77.181 → 63.090 s (1.22×)**; process **82.843 → 65.273 s**; all 96,000 FP32 latent values identical. Single paired runs, different guest steal rates. A separate rebuild using original generic upstream solver flags with native SIMD kernel flags also matched the original historical 30 s latent exactly. Full application targets provided but not independently tested; no new E2E measurement.

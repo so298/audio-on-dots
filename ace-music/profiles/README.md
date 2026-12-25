@@ -54,6 +54,12 @@ ABBA replay of the identical 234-token prefix and 749 forced steps, no sampling.
 
 Multiple bit-identical packing and execution alternatives failed to beat the prior path reliably. The matched 749-step ABBA retest showed 16.818→16.000 tok/s for the worker-pool candidate (0.951×). The separate weight traversal vs quantized projection measurements indicate a real useful-throughput gap but are not hardware DRAM counters. [Experiment source and numerical results](../lm/experiments/ultra/README-ultra.md). Replot using `python3 plot_lm_ultra.py`.
 
+### LM — DSpark draft/verify experiment
+
+![Exact batched verification versus real-proposal audit](figures/lm-speculative.svg)
+
+Known-token verification is a throughput upper bound for a hypothetical perfect draft; actual proposal evaluation includes draft, verify and rollback. Target parity and rollback passed exactly. Best warm real-proposal audit 12.17 equivalent tok/s vs bracketing sequential 13.80–15.60. Not a free-running production test. [Implementation and data](../lm/experiments/speculative/README.md). Replot with `python3 plot_lm_speculative.py`.
+
 ## DiT — bit-exact velocity and per-layer profile
 
 ![DiT velocity, memory, and layer breakdown](figures/dit-profile.svg)

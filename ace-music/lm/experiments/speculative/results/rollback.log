@@ -1,0 +1,6 @@
+batched four vs sequential max_logit_abs=0 max_tap_abs=0
+keep=1 next_logit_max_abs=0 pos=236/236
+keep=2 next_logit_max_abs=0 pos=237/237
+keep=3 next_logit_max_abs=0 pos=238/238
+keep=4 next_logit_max_abs=0 pos=239/239
+max_all_logit_abs=0
