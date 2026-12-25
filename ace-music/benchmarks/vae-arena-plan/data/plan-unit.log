@@ -1,0 +1,30 @@
+arena plan loaded entries=3
+arena plan mismatch entry=3 request=16777216; falling back safely
+tensor_arena capacity_mib=16.00 highwater_mib=16.00 peak_live_mib=16.00 total_assigned_mib=21.00 reused_mib=7.00 allocations=4 overflow=0 lost_bytes=0
+arena plan entries=3 used=3 disabled=1
+arena process AnonHugePages:         0 kB
+PASS valid: checked planned split/overlap/alignment/size/invalid fallback and full coalescing
+arena plan loaded entries=3
+arena plan mismatch entry=2 request=1048576; falling back safely
+tensor_arena capacity_mib=16.00 highwater_mib=16.00 peak_live_mib=16.00 total_assigned_mib=21.00 reused_mib=7.00 allocations=4 overflow=0 lost_bytes=0
+arena plan entries=3 used=2 disabled=1
+arena process AnonHugePages:         0 kB
+PASS overlap: checked planned split/overlap/alignment/size/invalid fallback and full coalescing
+arena plan loaded entries=3
+arena plan mismatch entry=2 request=1048576; falling back safely
+tensor_arena capacity_mib=16.00 highwater_mib=16.00 peak_live_mib=16.00 total_assigned_mib=21.00 reused_mib=7.00 allocations=4 overflow=0 lost_bytes=0
+arena plan entries=3 used=2 disabled=1
+arena process AnonHugePages:         0 kB
+PASS size: checked planned split/overlap/alignment/size/invalid fallback and full coalescing
+arena plan invalid; using default fit
+tensor_arena capacity_mib=16.00 highwater_mib=16.00 peak_live_mib=16.00 total_assigned_mib=21.00 reused_mib=5.00 allocations=4 overflow=0 lost_bytes=0
+arena process AnonHugePages:         0 kB
+PASS misaligned: checked planned split/overlap/alignment/size/invalid fallback and full coalescing
+arena plan invalid; using default fit
+tensor_arena capacity_mib=16.00 highwater_mib=16.00 peak_live_mib=16.00 total_assigned_mib=21.00 reused_mib=5.00 allocations=4 overflow=0 lost_bytes=0
+arena process AnonHugePages:         0 kB
+PASS outofbounds: checked planned split/overlap/alignment/size/invalid fallback and full coalescing
+arena plan invalid; using default fit
+tensor_arena capacity_mib=16.00 highwater_mib=16.00 peak_live_mib=16.00 total_assigned_mib=21.00 reused_mib=5.00 allocations=4 overflow=0 lost_bytes=0
+arena process AnonHugePages:         0 kB
+PASS wrongrounding: checked planned split/overlap/alignment/size/invalid fallback and full coalescing

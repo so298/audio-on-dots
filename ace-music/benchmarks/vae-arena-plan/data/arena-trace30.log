@@ -1,0 +1,1388 @@
+arena huge advice status=0
+threads=8 chunk=383 overlap=16 math=strict
+arena_trace alloc 0 12550144
+bottleneck_block.shortcut 383 x 1 -> 8192  0.012098s [brgconv_1x1:avx512_core]
+arena_trace alloc 12550144 12550144
+bottleneck_block.conv1 383 x 1 -> 8192  0.010175s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 12550144
+bottleneck_block.conv2 383 x 1 -> 8192  0.120523s [brgconv_1x1:avx512_core]
+arena_trace free 12550144 12550144
+arena_trace alloc 12550144 12550144
+arena_trace free 25100288 12550144
+arena_trace free 0 12550144
+arena_trace alloc 25100288 25100288
+pre_split_block.projection 383 x 8 -> 2048  0.022368s [brgconv_1x1:avx512_core]
+arena_trace alloc 50200576 25100288
+pre_split_block.conv1 383 x 8 -> 2048  0.265482s [brg_conv_fwd:avx512_core]
+arena_trace free 12550144 12550144
+arena_trace alloc 0 25100288
+pre_split_block.transposed_conv 383 x 8 -> 2048  0.682972s [brg_conv_fwd:avx512_core]
+arena_trace free 50200576 25100288
+arena_trace free 25100288 25100288
+block pre_split_block      -> 383x8x2048  1.289s [inplace phase]
+arena_trace alloc 25100288 12550144
+arena_trace alloc 37650432 12550144
+decoder_stream.0.projection 383 x 8 -> 1024  0.019650s [brgconv_1x1:avx512_core]
+arena_trace alloc 50200576 12550144
+decoder_stream.0.conv1 383 x 8 -> 1024  0.136687s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 12550144
+arena_trace alloc 62750720 56623104
+decoder_stream.0.transposed_conv 383 x 8 -> 4096  0.197252s [brg_conv_fwd:avx512_core]
+arena_trace free 50200576 12550144
+arena_trace alloc 119373824 50200576
+block decoder_stream.0     -> 766x16x1024  0.529s
+arena_trace free 62750720 56623104
+arena_trace free 37650432 12550144
+arena_trace alloc 25100288 25100288
+decoder_stream.1.projection 766 x 16 -> 512  0.024404s [brgconv_1x1:avx512_core]
+arena_trace alloc 50200576 25100288
+decoder_stream.1.conv1 766 x 16 -> 512  0.249501s [brg_conv_fwd:avx512_core]
+arena_trace free 119373824 50200576
+arena_trace alloc 75300864 106815488
+decoder_stream.1.transposed_conv 766 x 16 -> 2048  0.204238s [brg_conv_fwd:avx512_core]
+arena_trace free 50200576 25100288
+arena_trace alloc 182116352 100401152
+block decoder_stream.1     -> 1532x32x512  0.545s
+arena_trace free 75300864 106815488
+arena_trace free 25100288 25100288
+arena_trace alloc 25100288 100401152
+decoder_stream.2.projection 1532 x 32 -> 512  0.049611s [brgconv_1x1:avx512_core]
+arena_trace alloc 282517504 100401152
+decoder_stream.2.conv1 1532 x 32 -> 512  0.418297s [brg_conv_fwd:avx512_core]
+arena_trace free 182116352 100401152
+arena_trace alloc 382918656 207077376
+decoder_stream.2.transposed_conv 1532 x 32 -> 1024  0.693979s [brg_conv_fwd:avx512_core]
+arena_trace free 282517504 100401152
+arena_trace free 25100288 100401152
+block decoder_stream.2     -> 1532x64x512  1.252s [inplace phase]
+arena_trace alloc 25100288 200802304
+decoder_stream.3.projection 1532 x 64 -> 512  0.111992s [brgconv_1x1:avx512_core]
+arena_trace alloc 589996032 200802304
+decoder_stream.3.conv1 1532 x 64 -> 512  0.967683s [brg_conv_fwd:avx512_core]
+arena_trace free 382918656 207077376
+arena_trace alloc 790798336 407879680
+decoder_stream.3.transposed_conv 1532 x 64 -> 1024  1.178633s [brg_conv_fwd:avx512_core]
+arena_trace free 589996032 200802304
+arena_trace free 25100288 200802304
+block decoder_stream.3     -> 1532x128x512  2.444s [inplace phase]
+tail first=4 input_time=1532 max_rows=512 halo=9 rows=397 stripes=4 freq=128 max_cols=80 fh=3 cols=67 fstripes=2
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.015051s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.124662s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.160094s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.351s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.028319s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.255308s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.360004s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.727s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.028987s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.248000s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.152402s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.475s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.035426s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [0,397)x[0,67) -> committed [0,388)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.015062s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.113631s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.147741s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.292s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.028524s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.222676s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.295907s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.583s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.025353s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.223754s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.143719s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.416s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.037962s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [0,397)x[61,128) -> committed [0,388)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.013932s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.109265s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.149734s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.288s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.029197s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.221070s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.302239s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.589s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.027601s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.219829s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.208112s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.486s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.034186s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [379,776)x[0,67) -> committed [388,767)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.011623s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.111022s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.152408s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.296s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.027974s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.224076s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.295805s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.593s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.034175s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.218297s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.154083s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.457s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.043821s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [379,776)x[61,128) -> committed [388,767)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.016508s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.108178s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.149324s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.291s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.027933s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.223504s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.292969s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.581s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.029666s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.219780s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.155644s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.424s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.027628s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [758,1155)x[0,67) -> committed [767,1146)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.014027s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.109633s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.151102s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.290s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.026847s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.217203s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.321399s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.602s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.030957s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.219329s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.144270s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.415s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.030317s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [758,1155)x[61,128) -> committed [767,1146)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.014172s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.112002s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.159525s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.301s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.031585s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.224176s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.292704s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.584s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.027925s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.217173s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.155153s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.419s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.036884s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [1135,1532)x[0,67) -> committed [1146,1532)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.012103s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.107750s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.146411s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.282s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.028516s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.220277s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.287084s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.574s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.030725s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.217011s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.151912s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.420s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.030112s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [1135,1532)x[61,128) -> committed [1146,1532)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace free 790798336 407879680
+arena_trace alloc 25100288 12550144
+arena_trace alloc 37650432 12550144
+decoder_stream.0.projection 383 x 8 -> 1024  0.010353s [brgconv_1x1:avx512_core]
+arena_trace alloc 50200576 12550144
+decoder_stream.0.conv1 383 x 8 -> 1024  0.135639s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 12550144
+arena_trace alloc 62750720 56623104
+decoder_stream.0.transposed_conv 383 x 8 -> 4096  0.180144s [brg_conv_fwd:avx512_core]
+arena_trace free 50200576 12550144
+arena_trace alloc 119373824 50200576
+block decoder_stream.0     -> 766x16x1024  0.330s
+arena_trace free 62750720 56623104
+arena_trace free 37650432 12550144
+arena_trace alloc 25100288 25100288
+decoder_stream.1.projection 766 x 16 -> 512  0.028254s [brgconv_1x1:avx512_core]
+arena_trace alloc 50200576 25100288
+decoder_stream.1.conv1 766 x 16 -> 512  0.238940s [brg_conv_fwd:avx512_core]
+arena_trace free 119373824 50200576
+arena_trace alloc 75300864 106815488
+decoder_stream.1.transposed_conv 766 x 16 -> 2048  0.205363s [brg_conv_fwd:avx512_core]
+arena_trace free 50200576 25100288
+arena_trace alloc 182116352 100401152
+block decoder_stream.1     -> 1532x32x512  0.480s
+arena_trace free 75300864 106815488
+arena_trace free 25100288 25100288
+arena_trace alloc 25100288 100401152
+decoder_stream.2.projection 1532 x 32 -> 512  0.048396s [brgconv_1x1:avx512_core]
+arena_trace alloc 282517504 100401152
+decoder_stream.2.conv1 1532 x 32 -> 512  0.430350s [brg_conv_fwd:avx512_core]
+arena_trace free 182116352 100401152
+arena_trace alloc 382918656 207077376
+decoder_stream.2.transposed_conv 1532 x 32 -> 1024  0.754553s [brg_conv_fwd:avx512_core]
+arena_trace free 282517504 100401152
+arena_trace free 25100288 100401152
+block decoder_stream.2     -> 1532x64x512  1.355s [inplace phase]
+arena_trace alloc 25100288 200802304
+decoder_stream.3.projection 1532 x 64 -> 512  0.272460s [brgconv_1x1:avx512_core]
+arena_trace alloc 589996032 200802304
+decoder_stream.3.conv1 1532 x 64 -> 512  1.599346s [brg_conv_fwd:avx512_core]
+arena_trace free 382918656 207077376
+arena_trace alloc 790798336 407879680
+decoder_stream.3.transposed_conv 1532 x 64 -> 1024  1.328010s [brg_conv_fwd:avx512_core]
+arena_trace free 589996032 200802304
+arena_trace free 25100288 200802304
+block decoder_stream.3     -> 1532x128x512  3.328s [inplace phase]
+tail first=4 input_time=1532 max_rows=512 halo=9 rows=397 stripes=4 freq=128 max_cols=80 fh=3 cols=67 fstripes=2
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.013750s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.115988s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.151602s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.297s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.039012s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.213476s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.291884s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.580s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.036234s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.220889s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.148031s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.426s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.031605s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [0,397)x[0,67) -> committed [0,388)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.014639s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.107496s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.148989s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.287s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.027368s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.213978s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.301952s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.575s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.028190s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.215710s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.146264s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.412s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.029859s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [0,397)x[61,128) -> committed [0,388)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.012321s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.109790s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.146422s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.284s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.027405s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.301948s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.395590s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.768s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.027192s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.216445s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.154664s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.421s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.030254s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [379,776)x[0,67) -> committed [388,767)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.011882s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.111316s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.149518s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.288s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.025022s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.218082s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.292651s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.573s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.027301s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.219794s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.146361s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.415s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.028423s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [379,776)x[61,128) -> committed [388,767)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.014989s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.109582s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.149468s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.291s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.027152s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.230601s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.295903s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.596s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.069967s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.231090s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.169869s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.490s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.030066s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [758,1155)x[0,67) -> committed [767,1146)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.013016s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.111767s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.171669s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.313s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.028645s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.218096s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.302085s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.589s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.026738s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.228722s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.166766s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.441s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.031621s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [758,1155)x[61,128) -> committed [767,1146)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.014042s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.111735s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.149120s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.293s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.026480s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.218998s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.520443s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.819s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.044705s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.218811s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.387382s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.672s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.072180s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [1135,1532)x[0,67) -> committed [1146,1532)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.035213s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.217296s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.333425s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.616s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.033573s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.739174s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.568355s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  1.395s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.108302s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.367238s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.247020s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.786s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.064830s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [1135,1532)x[61,128) -> committed [1146,1532)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace free 790798336 407879680
+arena_trace free 0 25100288
+arena_trace alloc 0 12550144
+bottleneck_block.shortcut 383 x 1 -> 8192  0.003629s [brgconv_1x1:avx512_core]
+arena_trace alloc 12550144 12550144
+bottleneck_block.conv1 383 x 1 -> 8192  0.003850s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 12550144
+bottleneck_block.conv2 383 x 1 -> 8192  0.131670s [brgconv_1x1:avx512_core]
+arena_trace free 12550144 12550144
+arena_trace alloc 12550144 12550144
+arena_trace free 25100288 12550144
+arena_trace free 0 12550144
+arena_trace alloc 25100288 25100288
+pre_split_block.projection 383 x 8 -> 2048  0.027878s [brgconv_1x1:avx512_core]
+arena_trace alloc 50200576 25100288
+pre_split_block.conv1 383 x 8 -> 2048  0.263586s [brg_conv_fwd:avx512_core]
+arena_trace free 12550144 12550144
+arena_trace alloc 0 25100288
+pre_split_block.transposed_conv 383 x 8 -> 2048  0.713245s [brg_conv_fwd:avx512_core]
+arena_trace free 50200576 25100288
+arena_trace free 25100288 25100288
+block pre_split_block      -> 383x8x2048  1.008s [inplace phase]
+arena_trace alloc 25100288 12550144
+arena_trace alloc 37650432 12550144
+decoder_stream.0.projection 383 x 8 -> 1024  0.012878s [brgconv_1x1:avx512_core]
+arena_trace alloc 50200576 12550144
+decoder_stream.0.conv1 383 x 8 -> 1024  0.132481s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 12550144
+arena_trace alloc 62750720 56623104
+decoder_stream.0.transposed_conv 383 x 8 -> 4096  0.191952s [brg_conv_fwd:avx512_core]
+arena_trace free 50200576 12550144
+arena_trace alloc 119373824 50200576
+block decoder_stream.0     -> 766x16x1024  0.341s
+arena_trace free 62750720 56623104
+arena_trace free 37650432 12550144
+arena_trace alloc 25100288 25100288
+decoder_stream.1.projection 766 x 16 -> 512  0.024595s [brgconv_1x1:avx512_core]
+arena_trace alloc 50200576 25100288
+decoder_stream.1.conv1 766 x 16 -> 512  0.227199s [brg_conv_fwd:avx512_core]
+arena_trace free 119373824 50200576
+arena_trace alloc 75300864 106815488
+decoder_stream.1.transposed_conv 766 x 16 -> 2048  0.224962s [brg_conv_fwd:avx512_core]
+arena_trace free 50200576 25100288
+arena_trace alloc 182116352 100401152
+block decoder_stream.1     -> 1532x32x512  0.488s
+arena_trace free 75300864 106815488
+arena_trace free 25100288 25100288
+arena_trace alloc 25100288 100401152
+decoder_stream.2.projection 1532 x 32 -> 512  0.050338s [brgconv_1x1:avx512_core]
+arena_trace alloc 282517504 100401152
+decoder_stream.2.conv1 1532 x 32 -> 512  0.403099s [brg_conv_fwd:avx512_core]
+arena_trace free 182116352 100401152
+arena_trace alloc 382918656 207077376
+decoder_stream.2.transposed_conv 1532 x 32 -> 1024  0.596648s [brg_conv_fwd:avx512_core]
+arena_trace free 282517504 100401152
+arena_trace free 25100288 100401152
+block decoder_stream.2     -> 1532x64x512  1.089s [inplace phase]
+arena_trace alloc 25100288 200802304
+decoder_stream.3.projection 1532 x 64 -> 512  0.103071s [brgconv_1x1:avx512_core]
+arena_trace alloc 589996032 200802304
+decoder_stream.3.conv1 1532 x 64 -> 512  0.809008s [brg_conv_fwd:avx512_core]
+arena_trace free 382918656 207077376
+arena_trace alloc 790798336 407879680
+decoder_stream.3.transposed_conv 1532 x 64 -> 1024  1.459925s [brg_conv_fwd:avx512_core]
+arena_trace free 589996032 200802304
+arena_trace free 25100288 200802304
+block decoder_stream.3     -> 1532x128x512  2.518s [inplace phase]
+tail first=4 input_time=1532 max_rows=512 halo=9 rows=397 stripes=4 freq=128 max_cols=80 fh=3 cols=67 fstripes=2
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.043488s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.143557s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.146144s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.365s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.031236s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.218107s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.282097s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.568s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.026002s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.215787s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.199907s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.463s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.032688s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [0,397)x[0,67) -> committed [0,388)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.014115s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.116225s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.146658s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.296s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.026307s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.220326s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.294991s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.577s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.033488s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.230089s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.145983s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.430s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.026170s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [0,397)x[61,128) -> committed [0,388)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.014416s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.110931s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.148652s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.293s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.025437s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.214120s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.344014s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.622s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.025998s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.213050s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.146032s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.407s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.027550s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [379,776)x[0,67) -> committed [388,767)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.016713s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.132173s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.172378s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.338s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.027157s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.349635s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.289115s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.699s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.028874s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.224089s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.254942s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.528s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.030246s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [379,776)x[61,128) -> committed [388,767)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.011969s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.107847s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.141157s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.279s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.027856s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.246068s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.309349s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.626s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.031644s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.217119s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.145857s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.414s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.070571s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [758,1155)x[0,67) -> committed [767,1146)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.056551s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.148842s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.146181s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.380s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.025278s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.218827s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.400806s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.679s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.028663s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.215371s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.173211s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.442s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.031694s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [758,1155)x[61,128) -> committed [767,1146)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.029335s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.211849s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.153329s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.416s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.028427s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.238032s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.283109s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.589s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.026148s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.218097s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.145456s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.409s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.027686s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [1135,1532)x[0,67) -> committed [1146,1532)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.011356s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.110601s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.141812s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.282s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.028652s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.208744s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.297575s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.572s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.026063s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.225224s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.182483s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.457s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.028414s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [1135,1532)x[61,128) -> committed [1146,1532)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace free 790798336 407879680
+arena_trace alloc 25100288 12550144
+arena_trace alloc 37650432 12550144
+decoder_stream.0.projection 383 x 8 -> 1024  0.016882s [brgconv_1x1:avx512_core]
+arena_trace alloc 50200576 12550144
+decoder_stream.0.conv1 383 x 8 -> 1024  0.143680s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 12550144
+arena_trace alloc 62750720 56623104
+decoder_stream.0.transposed_conv 383 x 8 -> 4096  0.210463s [brg_conv_fwd:avx512_core]
+arena_trace free 50200576 12550144
+arena_trace alloc 119373824 50200576
+block decoder_stream.0     -> 766x16x1024  0.376s
+arena_trace free 62750720 56623104
+arena_trace free 37650432 12550144
+arena_trace alloc 25100288 25100288
+decoder_stream.1.projection 766 x 16 -> 512  0.025188s [brgconv_1x1:avx512_core]
+arena_trace alloc 50200576 25100288
+decoder_stream.1.conv1 766 x 16 -> 512  0.242727s [brg_conv_fwd:avx512_core]
+arena_trace free 119373824 50200576
+arena_trace alloc 75300864 106815488
+decoder_stream.1.transposed_conv 766 x 16 -> 2048  0.209284s [brg_conv_fwd:avx512_core]
+arena_trace free 50200576 25100288
+arena_trace alloc 182116352 100401152
+block decoder_stream.1     -> 1532x32x512  0.487s
+arena_trace free 75300864 106815488
+arena_trace free 25100288 25100288
+arena_trace alloc 25100288 100401152
+decoder_stream.2.projection 1532 x 32 -> 512  0.048516s [brgconv_1x1:avx512_core]
+arena_trace alloc 282517504 100401152
+decoder_stream.2.conv1 1532 x 32 -> 512  0.424762s [brg_conv_fwd:avx512_core]
+arena_trace free 182116352 100401152
+arena_trace alloc 382918656 207077376
+decoder_stream.2.transposed_conv 1532 x 32 -> 1024  0.566218s [brg_conv_fwd:avx512_core]
+arena_trace free 282517504 100401152
+arena_trace free 25100288 100401152
+block decoder_stream.2     -> 1532x64x512  1.081s [inplace phase]
+arena_trace alloc 25100288 200802304
+decoder_stream.3.projection 1532 x 64 -> 512  0.092958s [brgconv_1x1:avx512_core]
+arena_trace alloc 589996032 200802304
+decoder_stream.3.conv1 1532 x 64 -> 512  0.911494s [brg_conv_fwd:avx512_core]
+arena_trace free 382918656 207077376
+arena_trace alloc 790798336 407879680
+decoder_stream.3.transposed_conv 1532 x 64 -> 1024  1.154458s [brg_conv_fwd:avx512_core]
+arena_trace free 589996032 200802304
+arena_trace free 25100288 200802304
+block decoder_stream.3     -> 1532x128x512  2.240s [inplace phase]
+tail first=4 input_time=1532 max_rows=512 halo=9 rows=397 stripes=4 freq=128 max_cols=80 fh=3 cols=67 fstripes=2
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.015873s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.106135s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.146276s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.286s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.025562s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.211509s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.294468s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.571s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.026632s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.215443s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.154372s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.419s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.030691s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [0,397)x[0,67) -> committed [0,388)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.012859s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.114204s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.142920s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.293s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.040011s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.224377s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.315809s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.620s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.026482s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.219418s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.154571s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.424s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.034933s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [0,397)x[61,128) -> committed [0,388)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.017173s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.124679s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.161096s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.321s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.025191s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.219130s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.284956s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.569s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.025892s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.241928s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.207731s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.510s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.027485s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [379,776)x[0,67) -> committed [388,767)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.016917s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.118180s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.144326s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.300s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.029473s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.216265s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.282519s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.566s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.025752s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.213013s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.147681s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.405s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.028758s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [379,776)x[61,128) -> committed [388,767)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.015148s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.108086s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.146658s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.286s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.025056s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.212496s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.289445s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.564s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.025471s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.224722s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.148853s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.418s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.027662s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [758,1155)x[0,67) -> committed [767,1146)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.015966s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.114852s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.145391s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.294s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.027568s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.245335s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.283595s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.591s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.032633s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.218253s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.146186s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.414s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.031144s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [758,1155)x[61,128) -> committed [767,1146)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.011227s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.111001s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.144819s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.286s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.036668s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.221815s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.286395s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.586s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.027920s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.227047s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.149990s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.424s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.030319s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [1135,1532)x[0,67) -> committed [1146,1532)x[0,1024)
+arena_trace free 25100288 3407872
+arena_trace alloc 1198678016 54476800
+arena_trace alloc 1253154816 27238400
+decoder_stream.4.projection 397 x 67 -> 256  0.012020s [brgconv_1x1:avx512_core]
+arena_trace alloc 1280393216 27238400
+decoder_stream.4.conv1 397 x 67 -> 256  0.106182s [brg_conv_fwd:avx512_core]
+arena_trace free 1198678016 54476800
+arena_trace alloc 25100288 110575616
+decoder_stream.4.transposed_conv 397 x 67 -> 1024  0.148342s [brg_conv_fwd:avx512_core]
+arena_trace free 1280393216 27238400
+arena_trace free 1253154816 27238400
+block decoder_stream.4     -> 397x268x256  0.288s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.5.projection 397 x 268 -> 256  0.025552s [brgconv_1x1:avx512_core]
+arena_trace alloc 135675904 108949504
+decoder_stream.5.conv1 397 x 268 -> 256  0.209298s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 110575616
+arena_trace alloc 244625408 218714112
+decoder_stream.5.transposed_conv 397 x 268 -> 512  0.282455s [brg_conv_fwd:avx512_core]
+arena_trace free 135675904 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.5     -> 397x536x256  0.554s [inplace phase]
+arena_trace alloc 1198678016 108949504
+decoder_stream.6.projection 397 x 536 -> 128  0.045013s [brgconv_1x1:avx512_core]
+arena_trace alloc 25100288 108949504
+decoder_stream.6.conv1 397 x 536 -> 128  0.211978s [brg_conv_fwd:avx512_core]
+arena_trace free 244625408 218714112
+arena_trace alloc 134049792 218308608
+decoder_stream.6.transposed_conv 397 x 536 -> 256  0.151464s [brg_conv_fwd:avx512_core]
+arena_trace free 25100288 108949504
+arena_trace free 1198678016 108949504
+block decoder_stream.6     -> 397x1072x128  0.429s [phase-head mode=2]
+arena_trace alloc 25100288 3407872
+output_conv 397 x 1072 -> 2 0.031295s [phase_head_2]
+arena_trace free 134049792 218308608
+tail span [1135,1532)x[61,128) -> committed [1146,1532)x[1024,2048)
+arena_trace free 25100288 3407872
+arena_trace free 790798336 407879680
+arena_trace free 0 25100288
+pass=0 frames=750 wall=68.559874 prepare=1.122927 conv=63.342021 other=4.094926
+tensor_arena capacity_mib=1280.00 highwater_mib=1247.05 peak_live_mib=829.31 total_assigned_mib=39856.22 reused_mib=38609.16 allocations=426 overflow=0 lost_bytes=0
+arena process AnonHugePages:   1277952 kB
+total=68.604660 maxrss_kib=2048980

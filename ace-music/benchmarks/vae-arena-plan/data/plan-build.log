@@ -1,0 +1,1 @@
+g++ -I../native-graph/deps/usr/include -O3 -march=native -fno-math-errno -std=gnu++17 -fopenmp -mavx512f -mfma -DNATIVE_FAST native.cpp -Wl,-l:libdnnl.so.3.7 -lmvec -o native-fast

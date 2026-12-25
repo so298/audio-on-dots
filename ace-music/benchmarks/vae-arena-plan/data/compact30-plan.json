@@ -1,0 +1,18 @@
+{
+  "allocations": 426,
+  "shape_peak_live_mib": 829.30859375,
+  "variants_mib": {
+    "actual": 1247.0546875,
+    "best-fit-unbounded": 1143.1484375,
+    "first-fit-unbounded": 1143.1484375,
+    "offline-size": 829.30859375,
+    "offline-area": 829.30859375,
+    "offline-lifetime": 829.30859375,
+    "best-fit-compact-cap": 1143.1484375,
+    "first-fit-compact-cap": 1143.1484375
+  },
+  "selected": "offline-size",
+  "selected_highwater_mib": 829.30859375,
+  "recommended_cap_mib": 830,
+  "max_compaction_pct": 33.498618620123665
+}

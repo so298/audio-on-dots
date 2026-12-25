@@ -1,0 +1,50 @@
+diff --git a/ace-music/native/tensor_arena.hpp b/ace-music/native/tensor_arena.hpp
+--- a/ace-music/native/tensor_arena.hpp
++++ b/ace-music/native/tensor_arena.hpp
+@@ -23,6 +23,11 @@
+     size_t cap = 0, live = 0, peak = 0, high = 0, used = 0, reused = 0, hits = 0, miss = 0, lost = 0;
+     std::vector<Span> free_;
+     std::mutex mutex_;
++    const bool trace = std::getenv("NATIVE_ARENA_TRACE") != nullptr;
++    const bool first_fit = []() {
++        const char *q = std::getenv("NATIVE_ARENA_FIT");
++        return q && std::string(q) == "first";
++    }();
+ 
+   public:
+     TensorArena() {
+@@ -79,10 +84,15 @@
+         // unnecessarily. Break ties by lowest address.
+         auto best = free_.end();
+         for (auto i = free_.begin(); i != free_.end(); ++i)
+-            if (i->n >= n && (best == free_.end() || i->n < best->n))
++            if (i->n >= n && (best == free_.end() || i->n < best->n)) {
+                 best = i;
++                if (first_fit)
++                    break;
++            }
+         if (best == free_.end()) {
+             ++miss;
++            if (trace)
++                fprintf(stderr, "arena_trace overflow %zu\n", n);
+             return ::operator new(bytes);
+         }
+         size_t a = best->a;
+@@ -99,6 +109,8 @@
+         live += n;
+         peak = std::max(peak, live);
+         high = std::max(high, a + n);
++        if (trace)
++            fprintf(stderr, "arena_trace alloc %zu %zu\n", a, n);
+         return (char *)base_ + a;
+     }
+     void release(void *p, size_t bytes) noexcept {
+@@ -112,6 +124,8 @@
+         if (off % page || off + n > cap || live < n)
+             std::terminate();
+         live -= n;
++        if (trace)
++            fprintf(stderr, "arena_trace free %zu %zu\n", off, n);
+         auto i =
+             std::lower_bound(free_.begin(), free_.end(), off, [](const Span &s, size_t v) { return s.a < v; });
+         if (i != free_.begin()) {

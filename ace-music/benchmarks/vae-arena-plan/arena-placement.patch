@@ -1,0 +1,179 @@
+diff --git a/ace-music/native/tensor_arena.hpp b/ace-music/native/tensor_arena.hpp
+--- a/ace-music/native/tensor_arena.hpp
++++ b/ace-music/native/tensor_arena.hpp
+@@ -10,6 +10,7 @@
+ #include <limits>
+ #include <fstream>
+ #include <string>
++#include <sstream>
+ // Process-local anonymous arena for write-before-read activation tensors.
+ // Unlike size-class caching, all adjacent free ranges can coalesce, so the same
+ // physical pages serve differently shaped tensors over the graph's lifetime.
+@@ -23,6 +24,51 @@
+     size_t cap = 0, live = 0, peak = 0, high = 0, used = 0, reused = 0, hits = 0, miss = 0, lost = 0;
+     std::vector<Span> free_;
+     std::mutex mutex_;
++    struct Planned {
++        size_t bytes, off;
++    };
++    std::vector<Planned> plan_;
++    size_t planned_pos = 0, planned_hits = 0;
++    bool plan_disabled = false;
++    // A plan never maps extra memory or overrides bounds. It merely chooses
++    // offsets of already-owned free ranges. Any mismatch disables future plan
++    // entries while existing allocations and coalescing remain valid.
++    void load_plan() {
++        const char *path = std::getenv("NATIVE_ARENA_PLAN_FILE");
++        if (!path)
++            return;
++        std::ifstream in(path);
++        std::string row;
++        unsigned long long n, a;
++        if (!in) {
++            std::fprintf(stderr, "arena plan unavailable; using default fit\n");
++            return;
++        }
++        while (std::getline(in, row)) {
++            if (row.empty() || row[0] == '#')
++                continue;
++            if (row.size() > 128) {
++                plan_.clear();
++                std::fprintf(stderr, "arena plan record too long; using default fit\n");
++                return;
++            }
++            std::istringstream ss(row);
++            std::string extra;
++            if (!(ss >> n >> a) || (ss >> extra) || n < minimum || n % page || a % page || n > cap ||
++                a > cap - n || plan_.size() >= 100000) {
++                plan_.clear();
++                std::fprintf(stderr, "arena plan invalid; using default fit\n");
++                return;
++            }
++            plan_.push_back({(size_t)n, (size_t)a});
++        }
++        std::fprintf(stderr, "arena plan loaded entries=%zu\n", plan_.size());
++    }
++    const bool trace = std::getenv("NATIVE_ARENA_TRACE") != nullptr;
++    const bool first_fit = []() {
++        const char *q = std::getenv("NATIVE_ARENA_FIT");
++        return q && std::string(q) == "first";
++    }();
+ 
+   public:
+     TensorArena() {
+@@ -53,6 +99,12 @@
+             cap = 0;
+             return;
+         }
++        try {
++            load_plan();
++        } catch (...) {
++            plan_.clear();
++            std::fprintf(stderr, "arena plan load failed; using default fit\n");
++        }
+         const char *h = std::getenv("NATIVE_ARENA_HUGE");
+         if (h && std::atoi(h) == 1) {
+             int rc = madvise(base_, cap, MADV_HUGEPAGE);
+@@ -78,19 +130,62 @@
+         // Best fit prevents small allocations from carving a large free block
+         // unnecessarily. Break ties by lowest address.
+         auto best = free_.end();
+-        for (auto i = free_.begin(); i != free_.end(); ++i)
+-            if (i->n >= n && (best == free_.end() || i->n < best->n))
+-                best = i;
+-        if (best == free_.end()) {
+-            ++miss;
+-            return ::operator new(bytes);
+-        }
+-        size_t a = best->a;
+-        if (best->n == n)
++        size_t a = 0;
++        bool planned = false;
++        if (!plan_.empty() && !plan_disabled) {
++            if (planned_pos < plan_.size()) {
++                const auto next = plan_[planned_pos];
++                if (next.bytes == n) {
++                    auto i = std::upper_bound(free_.begin(), free_.end(), next.off,
++                                              [](size_t v, const Span &s) { return v < s.a; });
++                    if (i != free_.begin()) {
++                        --i;
++                        if (i->a <= next.off && next.off - i->a <= i->n && n <= i->n - (next.off - i->a)) {
++                            best = i;
++                            a = next.off;
++                            planned = true;
++                        }
++                    }
++                }
++            }
++            if (!planned) {
++                plan_disabled = true;
++                std::fprintf(stderr, "arena plan mismatch entry=%zu request=%zu; falling back safely\n",
++                             planned_pos, n);
++            }
++        }
++        if (!planned) {
++            for (auto i = free_.begin(); i != free_.end(); ++i)
++                if (i->n >= n && (best == free_.end() || i->n < best->n)) {
++                    best = i;
++                    if (first_fit)
++                        break;
++                }
++            if (best == free_.end()) {
++                ++miss;
++                if (trace)
++                    fprintf(stderr, "arena_trace overflow %zu\n", n);
++                return ::operator new(bytes);
++            }
++            a = best->a;
++        }
++        const size_t prefix = a - best->a, suffix = best->n - prefix - n;
++        if (prefix && suffix) {
++            // Insert before modifying the original span; no mutation if vector
++            // growth throws. Iterator can invalidate during insertion.
++            const size_t ix = (size_t)(best - free_.begin());
++            free_.insert(best + 1, {a + n, suffix});
++            free_[ix].n = prefix;
++        } else if (prefix)
++            best->n = prefix;
++        else if (suffix) {
++            best->a = a + n;
++            best->n = suffix;
++        } else
+             free_.erase(best);
+-        else {
+-            best->a += n;
+-            best->n -= n;
++        if (planned) {
++            ++planned_pos;
++            ++planned_hits;
+         }
+         if (a < high)
+             reused += std::min(n, high - a);
+@@ -99,6 +194,8 @@
+         live += n;
+         peak = std::max(peak, live);
+         high = std::max(high, a + n);
++        if (trace)
++            fprintf(stderr, "arena_trace alloc %zu %zu\n", a, n);
+         return (char *)base_ + a;
+     }
+     void release(void *p, size_t bytes) noexcept {
+@@ -112,6 +209,8 @@
+         if (off % page || off + n > cap || live < n)
+             std::terminate();
+         live -= n;
++        if (trace)
++            fprintf(stderr, "arena_trace free %zu %zu\n", off, n);
+         auto i =
+             std::lower_bound(free_.begin(), free_.end(), off, [](const Span &s, size_t v) { return s.a < v; });
+         if (i != free_.begin()) {
+@@ -153,6 +252,9 @@
+                          "total_assigned_mib=%.2f reused_mib=%.2f allocations=%zu overflow=%zu lost_bytes=%zu\n",
+                          double(cap) / minimum, double(high) / minimum, double(peak) / minimum,
+                          double(used) / minimum, double(reused) / minimum, hits, miss, lost);
++        if (!plan_.empty())
++            std::fprintf(stderr, "arena plan entries=%zu used=%zu disabled=%d\n", plan_.size(), planned_hits,
++                         plan_disabled);
+         if (cap) {
+             std::ifstream f("/proc/self/smaps_rollup");
+             std::string row;

@@ -1,0 +1,19 @@
+shape-only per latent window (both stereo sides); selected exact schedule: {
+  "first": 4,
+  "time_cap": 512,
+  "freq_cap": 80,
+  "actual_rows": 397,
+  "actual_cols": 67,
+  "slabs": 8,
+  "phase_peak_live_mib": 823.322265625,
+  "dense_ref_gflop": 15816.98973696
+}
+floor <= 700 MiB: {'first': 3, 'time_cap': 256, 'freq_cap': 0, 'actual_rows': 238, 'actual_cols': 64, 'slabs': 7, 'phase_peak_live_mib': 691.90234375, 'dense_ref_gflop': 16024.87058432, 'dense_overhead_pct': 7.341023158748539, 'pareto': True}
+floor <= 800 MiB: {'first': 3, 'time_cap': 320, 'freq_cap': 0, 'actual_rows': 274, 'actual_cols': 64, 'slabs': 6, 'phase_peak_live_mib': 763.97265625, 'dense_ref_gflop': 15844.940709888, 'dense_overhead_pct': 6.135780550595782, 'pareto': True}
+floor <= 900 MiB: {'first': 3, 'time_cap': 384, 'freq_cap': 0, 'actual_rows': 324, 'actual_cols': 64, 'slabs': 5, 'phase_peak_live_mib': 864.0703125, 'dense_ref_gflop': 15648.653574144, 'dense_overhead_pct': 4.820970432610983, 'pareto': True}
+floor <= 1024 MiB: {'first': 3, 'time_cap': 512, 'freq_cap': 0, 'actual_rows': 400, 'actual_cols': 64, 'slabs': 4, 'phase_peak_live_mib': 1016.21875, 'dense_ref_gflop': 15485.080961024, 'dense_overhead_pct': 3.7252953342902906, 'pareto': True}
+floor <= 1200 MiB: {'first': 5, 'time_cap': 512, 'freq_cap': 264, 'actual_rows': 394, 'actual_cols': 259, 'slabs': 8, 'phase_peak_live_mib': 1189.32421875, 'dense_ref_gflop': 15260.3312128, 'dense_overhead_pct': 2.2198311995196285, 'pareto': True}
+floor <= 1500 MiB: {'first': 5, 'time_cap': 640, 'freq_cap': 264, 'actual_rows': 520, 'actual_cols': 259, 'slabs': 6, 'phase_peak_live_mib': 1317.046875, 'dense_ref_gflop': 15175.981268992, 'dense_overhead_pct': 1.6548213778120546, 'pareto': True}
+floor <= 1800 MiB: {'first': 5, 'time_cap': 896, 'freq_cap': 264, 'actual_rows': 773, 'actual_cols': 259, 'slabs': 4, 'phase_peak_live_mib': 1573.505859375, 'dense_ref_gflop': 15102.17506816, 'dense_overhead_pct': 1.1604377838179136, 'pareto': True}
+floor <= 2300 MiB: {'first': 4, 'time_cap': 896, 'freq_cap': 0, 'actual_rows': 775, 'actual_cols': 128, 'slabs': 2, 'phase_peak_live_mib': 1958.451171875, 'dense_ref_gflop': 15049.347825664, 'dense_overhead_pct': 0.8065796836642436, 'pareto': True}
+Pareto frontier: [(2, 128, 16, 245, 69.32), (2, 128, 24, 271, 44.04), (2, 192, 24, 330, 34.43), (2, 128, 0, 374, 22.31), (3, 192, 40, 424, 18.77), (3, 128, 0, 462, 17.15), (2, 192, 0, 474, 14.24), (3, 384, 40, 570, 13.37), (3, 192, 0, 596, 9.75), (2, 256, 0, 604, 9.69), (2, 320, 0, 674, 7.78), (3, 256, 0, 692, 7.34), (3, 320, 0, 764, 6.14), (4, 512, 72, 823, 5.95), (3, 384, 0, 864, 4.82), (2, 512, 0, 926, 4.79), (4, 320, 0, 949, 4.21), (3, 512, 0, 1016, 3.73), (4, 384, 0, 1050, 3.27), (2, 640, 0, 1177, 3.11), (5, 640, 178, 1179, 2.44), (5, 512, 264, 1189, 2.22), (5, 640, 264, 1317, 1.65), (5, 896, 264, 1574, 1.16), (5, 640, 0, 1831, 0.98), (4, 896, 0, 1958, 0.81), (5, 896, 0, 2337, 0.49), (2, 0, 0, 3091, 0.0)]

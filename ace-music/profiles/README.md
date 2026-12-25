@@ -232,3 +232,12 @@ Verified exact cache storage, rollback and standalone reference parity. [Details
 ![Actual 30-second solver results](../dit/experiments/final-report/actual-solver-dit.svg)
 
 [Projection FLOP accounting, all optimizations and evidence](../dit/experiments/final-report/README.md).
+
+
+### VAE allocation lifetime and reuse
+
+![Fixed graph lifetime allocation](../benchmarks/vae-arena-plan/data/compact30-plan.svg)
+
+![Measured compact arena](../benchmarks/vae-arena-plan/compact-30s.svg)
+
+Exact placement reaches the 829.31 MiB peak live floor rather than 1,247.05 MiB high-water. Peak decoder RSS 1.954→1.546 GiB, stable wall time, same float PCM. [Trace, planner, measured replay and safe fallback](../benchmarks/vae-arena-plan/README.md).

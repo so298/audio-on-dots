@@ -160,3 +160,6 @@ Original code here is MIT; [third-party notices](../THIRD_PARTY_NOTICES.md) cove
 
 
 [DiT final optimization report](dit/experiments/final-report/README.md): precise per-velocity projection count (2.553 TOP; 40.852 TOP for 16 evaluations at S930), paired ABBA and negative results with CPU/steal. No established 1.5× warm speedup; retain the exact baseline and reproducible feature toggles.
+
+
+[Offline VAE activation placement](benchmarks/vae-arena-plan/README.md): trace 426 allocations, solve non-overlapping lifetime intervals in advance, and validate every placement at runtime with dynamic-fit fallback. 30 s exact V2 replay peak RSS **1.954 → 1.546 GiB**, arena retained high-water 1,247 → 829 MiB (= live floor). 62.718 → 63.171 s decoder wall, all 11,520,000 float PCM bytes exact; not a speed improvement. Separate opt-in for the fixed graph.

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="790" viewBox="0 0 1160 790">
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Inter,system-ui,sans-serif" fill="#192e42">
+<text x="39" y="47" font-size="31" font-weight="700">VAE | Planned placement measured</text>
+<text x="39" y="74" font-size="14" fill="#4a647d">Same fixed 30s latent, 383/16 partition, 8 workers; all float32 output bytes identical.</text>
+<rect x="288" y="91" width="17" height="14" fill="#447bbc"/><text x="313" y="104" font-size="14">exact V2 (clean)</text>
+<rect x="538" y="91" width="17" height="14" fill="#9aabc0"/><text x="563" y="104" font-size="14">exact V2 (trace)</text>
+<rect x="788" y="91" width="17" height="14" fill="#009b92"/><text x="813" y="104" font-size="14">offline 830MiB</text>
+<text x="270" y="163" font-size="16" text-anchor="end">Decoder wall</text>
+<rect x="288" y="138" width="595.82" height="16" rx="2" fill="#447bbc"/>
+<text x="891.82" y="151" font-size="13">62.72 s</text>
+<rect x="288" y="158" width="651.32" height="16" rx="2" fill="#9aabc0"/>
+<text x="947.32" y="171" font-size="13">68.56 s</text>
+<rect x="288" y="178" width="600.13" height="16" rx="2" fill="#009b92"/>
+<text x="896.13" y="191" font-size="13">63.17 s</text>
+<text x="270" y="255" font-size="16" text-anchor="end">Peak RSS</text>
+<rect x="288" y="230" width="675.08" height="16" rx="2" fill="#447bbc"/>
+<text x="971.08" y="243" font-size="13">1.95 GiB</text>
+<rect x="288" y="250" width="675.04" height="16" rx="2" fill="#9aabc0"/>
+<text x="971.04" y="263" font-size="13">1.95 GiB</text>
+<rect x="288" y="270" width="534.24" height="16" rx="2" fill="#009b92"/>
+<text x="830.24" y="283" font-size="13">1.55 GiB</text>
+<text x="270" y="347" font-size="16" text-anchor="end">Arena high-water</text>
+<rect x="288" y="322" width="676.97" height="16" rx="2" fill="#447bbc"/>
+<text x="972.97" y="335" font-size="13">1247.05 MiB</text>
+<rect x="288" y="342" width="676.97" height="16" rx="2" fill="#9aabc0"/>
+<text x="972.97" y="355" font-size="13">1247.05 MiB</text>
+<rect x="288" y="362" width="450.20" height="16" rx="2" fill="#009b92"/>
+<text x="746.20" y="375" font-size="13">829.31 MiB</text>
+<text x="270" y="439" font-size="16" text-anchor="end">Peak simultaneous live</text>
+<rect x="288" y="414" width="450.20" height="16" rx="2" fill="#447bbc"/>
+<text x="746.20" y="427" font-size="13">829.31 MiB</text>
+<rect x="288" y="434" width="450.20" height="16" rx="2" fill="#9aabc0"/>
+<text x="746.20" y="447" font-size="13">829.31 MiB</text>
+<rect x="288" y="454" width="450.20" height="16" rx="2" fill="#009b92"/>
+<text x="746.20" y="467" font-size="13">829.31 MiB</text>
+<text x="270" y="531" font-size="16" text-anchor="end">Aggregate CPU</text>
+<rect x="288" y="506" width="662.88" height="16" rx="2" fill="#447bbc"/>
+<text x="958.88" y="519" font-size="13">436.10 s</text>
+<rect x="288" y="526" width="681.15" height="16" rx="2" fill="#9aabc0"/>
+<text x="977.15" y="539" font-size="13">448.13 s</text>
+<rect x="288" y="546" width="696.38" height="16" rx="2" fill="#009b92"/>
+<text x="992.38" y="559" font-size="13">458.14 s</text>
+<text x="270" y="623" font-size="16" text-anchor="end">Guest steal</text>
+<rect x="288" y="598" width="386.97" height="16" rx="2" fill="#447bbc"/>
+<text x="682.97" y="611" font-size="13">7.64 %</text>
+<rect x="288" y="618" width="530.08" height="16" rx="2" fill="#9aabc0"/>
+<text x="826.08" y="631" font-size="13">10.46 %</text>
+<rect x="288" y="638" width="416.15" height="16" rx="2" fill="#009b92"/>
+<text x="712.15" y="651" font-size="13">8.21 %</text>
+<text x="39" y="735" font-size="16" font-weight="600">Peak process RSS −20.9%; arena high-water −33.5%; no overflow; all 426 placements honored.</text>
+<text x="39" y="761" font-size="13" fill="#4a647d">Wall essentially flat (+0.7% decoder), CPU +5.1%. Prefer this option for memory, not a speed claim.</text>
+</g></svg>
