@@ -1,0 +1,5 @@
+stage=plan off=0 rows=248077 packed_entries=1 packed_bytes=420743680 wall_s=0.298634507 pack_s=0.286513629 checksum=-1.43458989
+stage=abc off=0 rows=248044 packed_entries=1 packed_bytes=420743680 wall_s=0.011095080 pack_s=0.000000000 checksum=-1.451574
+head_prefix_exact checked=496088 mismatches=0 max_abs=0
+stage=music off=248044 rows=32801 packed_entries=2 packed_bytes=476399616 wall_s=0.020845606 pack_s=0.019270609 checksum=-0.272490904
+music_overlap_max_abs=0 peak_rss_kib=938972

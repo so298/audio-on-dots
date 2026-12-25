@@ -1,0 +1,16 @@
+--- a/packed.h
++++ b/packed.h
+@@ -179,8 +179,12 @@
+             mul_tile<1>(tile, a + (size_t)i * nb, y + (size_t)i * rows + tile * 16, rows, valid);
+     }
+     void matmul(const Q8Block *a, int T, int rows, float *y) const {
++        // Prefix of a larger packed projection is safe: output rows do
++        // not interact and the last requested tile is masked normally.
++        const int tiles=(rows+15)/16;
++        if(rows<1||tiles>nt)throw std::runtime_error("packed output rows out of range");
+ #pragma omp parallel for schedule(static)
+-        for (int tile = 0; tile < nt; tile++)
++        for (int tile = 0; tile < tiles; tile++)
+             run_tile(tile, a, T, rows, y);
+     }
+ };

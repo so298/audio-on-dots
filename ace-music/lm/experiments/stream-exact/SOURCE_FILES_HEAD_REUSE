@@ -1,0 +1,9 @@
+README-head-reuse.md
+head-reuse-packed.patch
+head-reuse-native.patch
+head-reuse/head_reuse_test.cpp
+results/head-reuse-baseline.log
+results/head-reuse-baseline.json
+results/head-reuse-candidate.log
+results/head-reuse-candidate.json
+SOURCE_FILES_HEAD_REUSE

@@ -1,0 +1,22 @@
+--- a/native_lm.h
++++ b/native_lm.h
+@@ -245,7 +245,18 @@
+         }
+         if (use_packed && (w.typ == 13 || w.typ == 14)) {
+             auto key = std::make_pair(w.ptr + (size_t)row0 * w.rowbytes, rows);
+-            auto &pk = packed[key];
++            // Plan/ABC stages score almost identical prefixes of the tied
++            // embedding head. Reuse a previously packed superset of rows
++            // (same original start pointer), but never a differently
++            // offset music-stage table or a smaller projection.
++            std::unique_ptr<Packed>* found=nullptr;
++            static const bool reuse_head=getenv("LM_HEAD_REUSE")!=nullptr;
++            if(reuse_head&&w.ptr==embed.ptr&&row0==0){
++                auto it=packed.lower_bound(key);
++                if(it!=packed.end()&&it->first.first==key.first&&it->first.second>=rows&&it->second)
++                    found=&it->second;
++            }
++            auto &pk=found?*found:packed[key];
+             if (!pk) {
+                 double t = clock_s();
+                 pk = std::make_unique<Packed>(w, row0, rows);
