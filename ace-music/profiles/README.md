@@ -74,6 +74,10 @@ Fused gate/up isolated improvement is 1.67×. The first final hybrid warm median
 
 Short 2-second pinned work samples recorded 6.7–19.8% aggregate guest steal time with eight workers, and nine worker threads got ~8.0 accounted CPU equivalents. Short fixed-work FMA throughput varied from 449–654 GFLOP/s with eight workers; four workers achieved 325–631 GFLOP/s. This does not establish physical dedicated core count or identify who/what caused host contention. [Full method and interpretation](../docs/performance-ceilings.md#7-vcpuの割当変動を実測); reproduce with `python3 plot_cpu_scaling.py`.
 
+### Matched worker-count sweeps
+
+[All-stage results and interpretation](../docs/vm-scaling.md). [LM](vm-scaling/lm/README.md) — repeated 128-/749-step comparisons and raw per-token latency. [DiT](vm-scaling/dit/README.md) — 18 independent processes, 36 warm calls, all exact. [DiT plot](vm-scaling/dit/results/scaling.svg) and [LM long plot](vm-scaling/lm/plots/lm-long-scaling.svg). 8-worker Ultra reduced median forward CPU time as well as wall time.
+
 ### VAE — 4/6/8-worker sweep
 
 ![VAE scaling on the shared VM](figures/vae-vm-scaling.svg)

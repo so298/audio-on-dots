@@ -1,0 +1,7 @@
+benchmark-output/
+__pycache__/
+*.vel
+*.prompt
+*.lyric
+*.gguf
+*.latent.f32

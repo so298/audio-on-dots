@@ -67,6 +67,9 @@ The second sprint did not establish repeatable 1.5× improvements for LM/DiT at 
 
 ### VM-aware worker sweep
 
+[**全stageの4/6/8 worker比較・考察**](docs/vm-scaling.md): 18 DiT processes, LM screen+long 18 trials, VAE 8+30s runs. Native8 LM 16.394 tok/s, GGML6 14.171 vs GGML8 13.877; DiT Ultra8 3.686s median vs 4.150s GGML, exact outputs. CPU sharing impacts tail latency but does not erase all kernel gains.
+
+
 [Native-fast VAE thread count](profiles/vm-scaling/vae/README.md): all output arrays bit-identical; 8 s wall medians 26.30/23.34/20.13 s (4/6/8 workers), 30 s wall 107.94/88.58 s (6/8). Under the measured shared-VM conditions 8 workers favor latency, with a higher CPU-time cost. [Guest CPU monitor](profiles/vm-scaling/monitor.py).
 
 ## Layout

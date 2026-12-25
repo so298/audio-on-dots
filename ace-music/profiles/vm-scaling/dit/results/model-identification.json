@@ -1,0 +1,6 @@
+{
+  "model": "ACE-Music-V1-Flash-dit-Q5_K_M.gguf",
+  "model_bytes": 2213216672,
+  "model_index_sha256": "75c35f58c8b0deb11cc409750967b821675a9dbb4bae85e2b2a1f15357f996e4",
+  "model_first_1MiB_sha256": "32f7e108b333004fac2f00c2d4d70c0a9481378d97ab6b6fdd23888f06f7c6f9"
+}

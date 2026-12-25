@@ -1,0 +1,12 @@
+[GGUF] [BENCH_ROOT]/acemusic-cpp/models/ACE-Music-V1-Flash-dit-Q5_K_M.gguf: 1008 tensors, data at offset 11024288
+[Load] DiT backend: CPU (CPU threads: 4)
+[WeightCtx] Loaded 1001 tensors, 1753.8 MB into backend
+[DiT] Loaded: backbone 24L H=2048, text encoders 24L H=1024, F32 activations
+load 4.52755s
+[DiT] Encoded: 166 tokens, 1028 nodes, 619 ms
+[DiT] Encoded: 12 tokens, 1028 nodes, 94 ms
+[DiT] Graph: 1187 nodes, S=930 (P=166, L=12, T=750)
+reference velocity 0 wall 6.96966s
+reference velocity 1 wall 6.51349s
+reference velocity 2 wall 6.74898s
+peak_rss_kib 3682748

@@ -1,0 +1,7 @@
+prompt 1.36576s
+lyrics 0.761845s
+window prep 0.147807s
+native velocity 0 wall 8.73761s mat 6.46243s calls 191
+native velocity 1 wall 3.52538s mat 2.38473s calls 191
+native velocity 2 wall 3.35913s mat 2.24997s calls 191
+load 0.00169722 peak_rss_kib 3712584

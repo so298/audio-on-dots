@@ -1,0 +1,40 @@
+{
+  "device_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "available_cpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "controlled_affinity_cpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "clk_tck": 100,
+  "model_file_name": "ACE-Music-V1-Flash-lm-Q5_K_M.gguf",
+  "model_file_bytes": 1451769184,
+  "fixture_sha256": "80737d033e1dd8c0913cc87e3380005fc47ab32b2fbfea37d7a8e3e5c191bb5f",
+  "fixture_shape": {
+    "prefill": 234,
+    "available_codes": 750,
+    "rows": 32801,
+    "row0": 248044
+  },
+  "native_binary_sha256": "a1cd197ed0498c5899c4d8240160c12fa6211960aa52804c928fa547ec28cec4",
+  "ggml_binary_sha256": "2a5f3b2d7589ca3d08e2bc8df40230b34ecc3ea5bd72133f8a0f6c8f5c04e3a0",
+  "acemusic_cpp_commit": "53bc029db12cd8568658e71c077afa3a62274df2",
+  "ggml_commit": "9b044a1dabb929ba14444fab3fdff5ddebe067ee",
+  "thread_policy": "AM_CPU_THREADS=OMP_NUM_THREADS=n; OMP_DYNAMIC=FALSE; OMP_PROC_BIND=false; same taskset 0-7 for all runs; native packed+grouped+nozero+tile8; no experimental layout/pool",
+  "scope": "existing teacher-forced 1-token replay, not sampler or synthesized audio"
+}

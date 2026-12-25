@@ -1,0 +1,56 @@
+[
+  {
+    "backend": "ref",
+    "threads": 4,
+    "n": 4,
+    "warm_velocity_vs_steal_pearson": -0.32631895544636397
+  },
+  {
+    "backend": "ref",
+    "threads": 6,
+    "n": 4,
+    "warm_velocity_vs_steal_pearson": 0.9929049113508056
+  },
+  {
+    "backend": "ref",
+    "threads": 8,
+    "n": 4,
+    "warm_velocity_vs_steal_pearson": 0.9978310148687187
+  },
+  {
+    "backend": "strict",
+    "threads": 4,
+    "n": 4,
+    "warm_velocity_vs_steal_pearson": 0.10453676837717855
+  },
+  {
+    "backend": "strict",
+    "threads": 6,
+    "n": 4,
+    "warm_velocity_vs_steal_pearson": 0.8809041361734581
+  },
+  {
+    "backend": "strict",
+    "threads": 8,
+    "n": 4,
+    "warm_velocity_vs_steal_pearson": 0.9719963088192276
+  },
+  {
+    "backend": "ultra",
+    "threads": 4,
+    "n": 4,
+    "warm_velocity_vs_steal_pearson": 0.6714442946293777
+  },
+  {
+    "backend": "ultra",
+    "threads": 6,
+    "n": 4,
+    "warm_velocity_vs_steal_pearson": 0.8435920655562695
+  },
+  {
+    "backend": "ultra",
+    "threads": 8,
+    "n": 4,
+    "warm_velocity_vs_steal_pearson": 0.8696509313624323
+  }
+]

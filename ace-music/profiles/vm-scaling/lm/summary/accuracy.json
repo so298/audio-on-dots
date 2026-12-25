@@ -1,0 +1,284 @@
+[
+  {
+    "steps": 128,
+    "sha256": "a2c1fc4997cdf48235691d3fd05d135778e56cfcd791c13d96081f7abfa4a95b",
+    "trials": [
+      "screen-r1-ref-4",
+      "screen-r1-ref-6",
+      "screen-r1-ref-8",
+      "screen-r2-ref-4",
+      "screen-r2-ref-6",
+      "screen-r2-ref-8"
+    ],
+    "exact_vs_prior_ref": false,
+    "exact_vs_prior_native": false,
+    "evaluations": 129,
+    "rows": 32801,
+    "top1_matches": 128,
+    "pearson": {
+      "mean": 0.99992249166128,
+      "min": 0.9989993879531084,
+      "max": 1.0
+    },
+    "rmse": {
+      "mean": 0.02478921725567179,
+      "min": 0.0,
+      "max": 0.2155545885848413
+    },
+    "max_abs": {
+      "mean": 0.10321636994679768,
+      "min": 0.0,
+      "max": 1.0214648246765137
+    },
+    "top1": {
+      "mean": 0.9922480620155039,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "top100_common": {
+      "mean": 99.29457364341086,
+      "min": 91.0,
+      "max": 100.0
+    },
+    "softmax_tv": {
+      "mean": 0.0064261606954131405,
+      "min": 0.0,
+      "max": 0.045468626094327114
+    },
+    "matched_reference_label": "screen-r1-ref-8",
+    "exact_vs_matched_reference": true,
+    "matched_reference_metrics": {
+      "top1_matches": 129,
+      "pearson": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "rmse": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  {
+    "steps": 128,
+    "sha256": "ac70b692077911df0bc551e9efb3265527cf4c92332330ef196b1ec7930c09ef",
+    "trials": [
+      "screen-r1-native-4",
+      "screen-r1-native-6",
+      "screen-r1-native-8",
+      "screen-r2-native-4",
+      "screen-r2-native-6",
+      "screen-r2-native-8"
+    ],
+    "exact_vs_prior_ref": false,
+    "exact_vs_prior_native": true,
+    "evaluations": 129,
+    "rows": 32801,
+    "top1_matches": 122,
+    "pearson": {
+      "mean": 0.9993052049042348,
+      "min": 0.9980538080351304,
+      "max": 0.9997733277203684
+    },
+    "rmse": {
+      "mean": 0.15274296097510476,
+      "min": 0.09048461767456482,
+      "max": 0.26020902837747417
+    },
+    "max_abs": {
+      "mean": 0.6358146866884573,
+      "min": 0.3549818992614746,
+      "max": 1.6178977489471436
+    },
+    "top1": {
+      "mean": 0.9457364341085271,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "top100_common": {
+      "mean": 95.93798449612403,
+      "min": 88.0,
+      "max": 100.0
+    },
+    "softmax_tv": {
+      "mean": 0.040536119024281655,
+      "min": 0.005839777637234948,
+      "max": 0.07628387609261636
+    },
+    "matched_reference_label": "screen-r1-ref-8",
+    "exact_vs_matched_reference": false,
+    "matched_reference_metrics": {
+      "top1_matches": 121,
+      "pearson": {
+        "mean": 0.999306811574551,
+        "min": 0.9980538080351304,
+        "max": 0.9996890285930118
+      },
+      "rmse": {
+        "mean": 0.15233569250121606,
+        "min": 0.09048461767456482,
+        "max": 0.26020902837747417
+      },
+      "max_abs": {
+        "mean": 0.6341740000530962,
+        "min": 0.3549818992614746,
+        "max": 1.6178977489471436
+      },
+      "top1": {
+        "mean": 0.937984496124031,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "top100_common": {
+        "mean": 95.92248062015504,
+        "min": 88.0,
+        "max": 100.0
+      },
+      "softmax_tv": {
+        "mean": 0.04109883284479019,
+        "min": 0.005839777637234948,
+        "max": 0.07628387609261636
+      }
+    }
+  },
+  {
+    "steps": 749,
+    "sha256": "133c15ea5baec84470ab26fa9f7453634f034bb3e09b8f7c6988fbefaeaae96a",
+    "trials": [
+      "long-r1-ref-6",
+      "long-r1-ref-8",
+      "long-r2-ref-6",
+      "long-r2-ref-8"
+    ],
+    "exact_vs_prior_ref": true,
+    "exact_vs_prior_native": false,
+    "evaluations": 750,
+    "rows": 32801,
+    "top1_matches": 750,
+    "pearson": {
+      "mean": 1.0,
+      "min": 0.9999999999999998,
+      "max": 1.0
+    },
+    "rmse": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "max_abs": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "top1": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "top100_common": {
+      "mean": 100.0,
+      "min": 100.0,
+      "max": 100.0
+    },
+    "softmax_tv": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "matched_reference_label": "long-r1-ref-8",
+    "exact_vs_matched_reference": true,
+    "matched_reference_metrics": {
+      "top1_matches": 750,
+      "pearson": {
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "rmse": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  {
+    "steps": 749,
+    "sha256": "d8215f4078dead1074b0654005be0db3c83500fff199cb4ef3e2aead1a4aec1f",
+    "trials": [
+      "long-r1-native-8",
+      "long-r2-native-8"
+    ],
+    "exact_vs_prior_ref": false,
+    "exact_vs_prior_native": true,
+    "evaluations": 750,
+    "rows": 32801,
+    "top1_matches": 703,
+    "pearson": {
+      "mean": 0.9993549442352322,
+      "min": 0.9963289129549322,
+      "max": 0.99984632532044
+    },
+    "rmse": {
+      "mean": 0.1543082473292509,
+      "min": 0.09048461767456482,
+      "max": 0.30496562296982505
+    },
+    "max_abs": {
+      "mean": 0.6310564220084343,
+      "min": 0.3549818992614746,
+      "max": 1.6178977489471436
+    },
+    "top1": {
+      "mean": 0.9373333333333334,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "top100_common": {
+      "mean": 96.432,
+      "min": 88.0,
+      "max": 100.0
+    },
+    "softmax_tv": {
+      "mean": 0.038557420684209844,
+      "min": 0.004987499246403702,
+      "max": 0.08442299598552606
+    },
+    "matched_reference_label": "long-r1-ref-8",
+    "exact_vs_matched_reference": false,
+    "matched_reference_metrics": {
+      "top1_matches": 703,
+      "pearson": {
+        "mean": 0.9993549442352322,
+        "min": 0.9963289129549322,
+        "max": 0.99984632532044
+      },
+      "rmse": {
+        "mean": 0.1543082473292509,
+        "min": 0.09048461767456482,
+        "max": 0.30496562296982505
+      },
+      "max_abs": {
+        "mean": 0.6310564220084343,
+        "min": 0.3549818992614746,
+        "max": 1.6178977489471436
+      },
+      "top1": {
+        "mean": 0.9373333333333334,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "top100_common": {
+        "mean": 96.432,
+        "min": 88.0,
+        "max": 100.0
+      },
+      "softmax_tv": {
+        "mean": 0.038557420684209844,
+        "min": 0.004987499246403702,
+        "max": 0.08442299598552606
+      }
+    }
+  }
+]

@@ -1,0 +1,9 @@
+[GGUF] <workspace>/acemusic-cpp/models/ACE-Music-V1-Flash-lm-Q5_K_M.gguf: 323 tensors, data at offset 11647744
+[Load] LM backend: CPU (CPU threads: 4)
+[WeightCtx] Loaded 324 tensors, 1375.3 MB into backend
+[LM] Loaded: 24L H=2048, layers 8-15 visited 2 times, vocab 280845, F32 activations
+[LM] Cache: 1 sets x 32 slots, max_seq=362, 31.3 MB
+[LM] Graph: 1565 nodes, T=234, N=1, n_kv=256, head rows=32801
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=256, head rows=32801
+[LM] Graph: 1565 nodes, T=1, N=1, n_kv=362, head rows=32801
+threads=4 prefill=234 2.257576s decode_steps=128 10.843579s (11.804 tok/s) total=16.670228s peak_rss_kib=2851608

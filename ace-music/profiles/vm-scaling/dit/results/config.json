@@ -1,0 +1,70 @@
+{
+  "T": 750,
+  "P": 166,
+  "L": 12,
+  "S": 930,
+  "flow_time": 0.55,
+  "runs": 3,
+  "model": "ACE-Music-V1-Flash-dit-Q5_K_M.gguf",
+  "latent_sha256": "5cbad1cae130142a2a8aebcee315c22ccf3eeb74633fe9f59877f9f5216fd88e",
+  "model_bytes": 2213216672,
+  "round_order": [
+    [
+      4,
+      "ref"
+    ],
+    [
+      6,
+      "strict"
+    ],
+    [
+      8,
+      "ultra"
+    ],
+    [
+      6,
+      "ref"
+    ],
+    [
+      8,
+      "strict"
+    ],
+    [
+      4,
+      "ultra"
+    ],
+    [
+      8,
+      "ref"
+    ],
+    [
+      4,
+      "strict"
+    ],
+    [
+      6,
+      "ultra"
+    ]
+  ],
+  "rounds": 2,
+  "binaries": {
+    "ref": "71284b154a889825c7c9016b20b7d6ca30450edc31c00a767ba26e33a208d679",
+    "strict": "8ce4de318f5284cbfedf5f01c11eddf22eaae7824fadabbdd5bdf2e380dea70a",
+    "ultra": "15df6949387cacd8d3485f925eb7d9cfe41140c8162f9bf20ec17c9104ab3f6c"
+  },
+  "thread_controls": {
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_PROC_BIND": "FALSE",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_PLACES": "unset",
+    "GOMP_SPINCOUNT": "unset",
+    "AM_CPU_THREADS": "thread count",
+    "OMP_NUM_THREADS": "thread count"
+  },
+  "ultra_env": {
+    "DIT_SCAN_VALUES": "0",
+    "DIT_TURN": "2",
+    "DIT_PAIR": "1",
+    "DIT_NORM_VECTOR": "1"
+  }
+}

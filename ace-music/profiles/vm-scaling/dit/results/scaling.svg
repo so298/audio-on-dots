@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 790">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="42" y="35" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#111827" text-anchor="start">ACE Music DiT CPU sweep | T=750 · P=166 · L=12</text>
+<text x="42" y="60" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Warm velocity evaluations, independent processes; guest counters are descriptive, not causal</text>
+<circle cx="48" cy="87" r="5" fill="#2563eb"/>
+<text x="60" y="92" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#111827" text-anchor="start">GGML reference</text>
+<circle cx="278" cy="87" r="5" fill="#16a34a"/>
+<text x="290" y="92" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#111827" text-anchor="start">Prior native</text>
+<circle cx="508" cy="87" r="5" fill="#ea580c"/>
+<text x="520" y="92" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#111827" text-anchor="start">Ultra hybrid</text>
+<text x="42" y="126" font-family="Arial,sans-serif" font-size="16" font-weight="600" fill="#111827" text-anchor="start">Warm velocity latency (seconds, lower is better)</text>
+<line x1="80" y1="292.0" x2="1140" y2="292.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="296.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">0.0</text>
+<line x1="80" y1="253.0" x2="1140" y2="253.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="257.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">2.3</text>
+<line x1="80" y1="214.0" x2="1140" y2="214.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="218.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">4.5</text>
+<line x1="80" y1="175.0" x2="1140" y2="175.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="179.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">6.8</text>
+<line x1="80" y1="136.0" x2="1140" y2="136.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="140.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">9.1</text>
+<text x="180.0" y="310" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#111827" text-anchor="middle">4 workers</text>
+<text x="610.0" y="310" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#111827" text-anchor="middle">6 workers</text>
+<text x="1040.0" y="310" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#111827" text-anchor="middle">8 workers</text>
+<line x1="156.0" y1="179.9727404833887" x2="156.0" y2="171.3645068961622" stroke="#2563eb" stroke-width="2"/>
+<line x1="152.0" y1="179.9727404833887" x2="160.0" y2="179.9727404833887" stroke="#2563eb" stroke-width="2"/>
+<line x1="152.0" y1="171.3645068961622" x2="160.0" y2="171.3645068961622" stroke="#2563eb" stroke-width="2"/>
+<circle cx="156.0" cy="174.53777182492001" r="4.8" fill="#2563eb"/>
+<text x="156.0" y="165.53777182492001" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#2563eb" text-anchor="middle">6.83</text>
+<line x1="586.0" y1="206.61406248527106" x2="586.0" y2="200.79761406463518" stroke="#2563eb" stroke-width="2"/>
+<line x1="582.0" y1="206.61406248527106" x2="590.0" y2="206.61406248527106" stroke="#2563eb" stroke-width="2"/>
+<line x1="582.0" y1="200.79761406463518" x2="590.0" y2="200.79761406463518" stroke="#2563eb" stroke-width="2"/>
+<circle cx="586.0" cy="203.32109065188365" r="4.8" fill="#2563eb"/>
+<text x="586.0" y="194.32109065188365" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#2563eb" text-anchor="middle">5.16</text>
+<line x1="1016.0" y1="223.75571284433056" x2="1016.0" y2="195.21868753378868" stroke="#2563eb" stroke-width="2"/>
+<line x1="1012.0" y1="223.75571284433056" x2="1020.0" y2="223.75571284433056" stroke="#2563eb" stroke-width="2"/>
+<line x1="1012.0" y1="195.21868753378868" x2="1020.0" y2="195.21868753378868" stroke="#2563eb" stroke-width="2"/>
+<circle cx="1016.0" cy="220.62639204507397" r="4.8" fill="#2563eb"/>
+<text x="1016.0" y="211.62639204507397" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#2563eb" text-anchor="middle">4.15</text>
+<polyline points="156.0,174.53777182492001 586.0,203.32109065188365 1016.0,220.62639204507397" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.6"/>
+<line x1="180.0" y1="198.57288876092338" x2="180.0" y2="156.3478260869565" stroke="#16a34a" stroke-width="2"/>
+<line x1="176.0" y1="198.57288876092338" x2="184.0" y2="198.57288876092338" stroke="#16a34a" stroke-width="2"/>
+<line x1="176.0" y1="156.3478260869565" x2="184.0" y2="156.3478260869565" stroke="#16a34a" stroke-width="2"/>
+<circle cx="180.0" cy="159.3489263439698" r="4.8" fill="#16a34a"/>
+<text x="180.0" y="150.3489263439698" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#16a34a" text-anchor="middle">7.71</text>
+<line x1="610.0" y1="191.6080452221674" x2="610.0" y2="187.17888975087357" stroke="#16a34a" stroke-width="2"/>
+<line x1="606.0" y1="191.6080452221674" x2="614.0" y2="191.6080452221674" stroke="#16a34a" stroke-width="2"/>
+<line x1="606.0" y1="187.17888975087357" x2="614.0" y2="187.17888975087357" stroke="#16a34a" stroke-width="2"/>
+<circle cx="610.0" cy="190.4223276926901" r="4.8" fill="#16a34a"/>
+<text x="610.0" y="181.4223276926901" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#16a34a" text-anchor="middle">5.91</text>
+<line x1="1040.0" y1="215.1796418880893" x2="1040.0" y2="197.7579874475112" stroke="#16a34a" stroke-width="2"/>
+<line x1="1036.0" y1="215.1796418880893" x2="1044.0" y2="215.1796418880893" stroke="#16a34a" stroke-width="2"/>
+<line x1="1036.0" y1="197.7579874475112" x2="1044.0" y2="197.7579874475112" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1040.0" cy="207.2859518860403" r="4.8" fill="#16a34a"/>
+<text x="1040.0" y="198.2859518860403" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#16a34a" text-anchor="middle">4.93</text>
+<polyline points="180.0,159.3489263439698 610.0,190.4223276926901 1040.0,207.2859518860403" fill="none" stroke="#16a34a" stroke-width="1.5" opacity="0.6"/>
+<line x1="204.0" y1="196.27747446611568" x2="204.0" y2="185.63456748554472" stroke="#ea580c" stroke-width="2"/>
+<line x1="200.0" y1="196.27747446611568" x2="208.0" y2="196.27747446611568" stroke="#ea580c" stroke-width="2"/>
+<line x1="200.0" y1="185.63456748554472" x2="208.0" y2="185.63456748554472" stroke="#ea580c" stroke-width="2"/>
+<circle cx="204.0" cy="191.39959009514007" r="4.8" fill="#ea580c"/>
+<text x="204.0" y="182.39959009514007" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#ea580c" text-anchor="middle">5.85</text>
+<line x1="634.0" y1="217.26625707051153" x2="634.0" y2="206.7576763722907" stroke="#ea580c" stroke-width="2"/>
+<line x1="630.0" y1="217.26625707051153" x2="638.0" y2="217.26625707051153" stroke="#ea580c" stroke-width="2"/>
+<line x1="630.0" y1="206.7576763722907" x2="638.0" y2="206.7576763722907" stroke="#ea580c" stroke-width="2"/>
+<circle cx="634.0" cy="212.30263434902173" r="4.8" fill="#ea580c"/>
+<text x="634.0" y="203.30263434902173" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#ea580c" text-anchor="middle">4.63</text>
+<line x1="1064.0" y1="234.2254231970826" x2="1064.0" y2="222.3271416520128" stroke="#ea580c" stroke-width="2"/>
+<line x1="1060.0" y1="234.2254231970826" x2="1068.0" y2="234.2254231970826" stroke="#ea580c" stroke-width="2"/>
+<line x1="1060.0" y1="222.3271416520128" x2="1068.0" y2="222.3271416520128" stroke="#ea580c" stroke-width="2"/>
+<circle cx="1064.0" cy="228.61141015970676" r="4.8" fill="#ea580c"/>
+<text x="1064.0" y="219.61141015970676" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#ea580c" text-anchor="middle">3.69</text>
+<polyline points="204.0,191.39959009514007 634.0,212.30263434902173 1064.0,228.61141015970676" fill="none" stroke="#ea580c" stroke-width="1.5" opacity="0.6"/>
+<text x="42" y="344" font-family="Arial,sans-serif" font-size="16" font-weight="600" fill="#111827" text-anchor="start">Accounted child CPU equivalents (warm boundary intervals)</text>
+<line x1="80" y1="510.0" x2="1140" y2="510.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="514.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">0.0</text>
+<line x1="80" y1="471.0" x2="1140" y2="471.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="475.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">2.3</text>
+<line x1="80" y1="432.0" x2="1140" y2="432.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="436.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">4.5</text>
+<line x1="80" y1="393.0" x2="1140" y2="393.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="397.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">6.8</text>
+<line x1="80" y1="354.0" x2="1140" y2="354.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="358.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">9.0</text>
+<text x="180.0" y="528" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#111827" text-anchor="middle">4 workers</text>
+<text x="610.0" y="528" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#111827" text-anchor="middle">6 workers</text>
+<text x="1040.0" y="528" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#111827" text-anchor="middle">8 workers</text>
+<circle cx="156.0" cy="442.2173781121568" r="4.8" fill="#2563eb"/>
+<text x="156.0" y="433.2173781121568" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#2563eb" text-anchor="middle">3.93</text>
+<circle cx="586.0" cy="407.4382778293932" r="4.8" fill="#2563eb"/>
+<text x="586.0" y="398.4382778293932" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#2563eb" text-anchor="middle">5.95</text>
+<circle cx="1016.0" cy="374.3478260869565" r="4.8" fill="#2563eb"/>
+<text x="1016.0" y="365.3478260869565" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#2563eb" text-anchor="middle">7.87</text>
+<polyline points="156.0,442.2173781121568 586.0,407.4382778293932 1016.0,374.3478260869565" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.6"/>
+<circle cx="180.0" cy="449.37098716168737" r="4.8" fill="#16a34a"/>
+<text x="180.0" y="440.37098716168737" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#16a34a" text-anchor="middle">3.52</text>
+<circle cx="610.0" cy="414.3512686177005" r="4.8" fill="#16a34a"/>
+<text x="610.0" y="405.3512686177005" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#16a34a" text-anchor="middle">5.55</text>
+<circle cx="1040.0" cy="383.8386431487359" r="4.8" fill="#16a34a"/>
+<text x="1040.0" y="374.8386431487359" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#16a34a" text-anchor="middle">7.32</text>
+<polyline points="180.0,449.37098716168737 610.0,414.3512686177005 1040.0,383.8386431487359" fill="none" stroke="#16a34a" stroke-width="1.5" opacity="0.6"/>
+<circle cx="204.0" cy="447.93135488323924" r="4.8" fill="#ea580c"/>
+<text x="204.0" y="438.93135488323924" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#ea580c" text-anchor="middle">3.60</text>
+<circle cx="634.0" cy="415.08680802219646" r="4.8" fill="#ea580c"/>
+<text x="634.0" y="406.08680802219646" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#ea580c" text-anchor="middle">5.51</text>
+<circle cx="1064.0" cy="379.42775272566655" r="4.8" fill="#ea580c"/>
+<text x="1064.0" y="370.42775272566655" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#ea580c" text-anchor="middle">7.57</text>
+<polyline points="204.0,447.93135488323924 634.0,415.08680802219646 1064.0,379.42775272566655" fill="none" stroke="#ea580c" stroke-width="1.5" opacity="0.6"/>
+<text x="42" y="562" font-family="Arial,sans-serif" font-size="16" font-weight="600" fill="#111827" text-anchor="start">Guest CPU steal (%) across warm boundary intervals</text>
+<line x1="80" y1="728.0" x2="1140" y2="728.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="732.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">0.0</text>
+<line x1="80" y1="689.0" x2="1140" y2="689.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="693.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">4.3</text>
+<line x1="80" y1="650.0" x2="1140" y2="650.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="654.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">8.7</text>
+<line x1="80" y1="611.0" x2="1140" y2="611.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="615.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">13.0</text>
+<line x1="80" y1="572.0" x2="1140" y2="572.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="72" y="576.0" font-family="Arial,sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="end">17.4</text>
+<text x="180.0" y="746" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#111827" text-anchor="middle">4 workers</text>
+<text x="610.0" y="746" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#111827" text-anchor="middle">6 workers</text>
+<text x="1040.0" y="746" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#111827" text-anchor="middle">8 workers</text>
+<line x1="156.0" y1="691.9117742335751" x2="156.0" y2="655.8173947116499" stroke="#2563eb" stroke-width="2"/>
+<line x1="152.0" y1="691.9117742335751" x2="160.0" y2="691.9117742335751" stroke="#2563eb" stroke-width="2"/>
+<line x1="152.0" y1="655.8173947116499" x2="160.0" y2="655.8173947116499" stroke="#2563eb" stroke-width="2"/>
+<circle cx="156.0" cy="685.7223957541667" r="4.8" fill="#2563eb"/>
+<text x="156.0" y="676.7223957541667" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#2563eb" text-anchor="middle">4.71</text>
+<line x1="586.0" y1="689.1990766490453" x2="586.0" y2="670.2960443755145" stroke="#2563eb" stroke-width="2"/>
+<line x1="582.0" y1="689.1990766490453" x2="590.0" y2="689.1990766490453" stroke="#2563eb" stroke-width="2"/>
+<line x1="582.0" y1="670.2960443755145" x2="590.0" y2="670.2960443755145" stroke="#2563eb" stroke-width="2"/>
+<circle cx="586.0" cy="676.8748725585186" r="4.8" fill="#2563eb"/>
+<text x="586.0" y="667.8748725585186" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#2563eb" text-anchor="middle">5.69</text>
+<line x1="1016.0" y1="678.0022255963362" x2="1016.0" y2="592.3478260869565" stroke="#2563eb" stroke-width="2"/>
+<line x1="1012.0" y1="678.0022255963362" x2="1020.0" y2="678.0022255963362" stroke="#2563eb" stroke-width="2"/>
+<line x1="1012.0" y1="592.3478260869565" x2="1020.0" y2="592.3478260869565" stroke="#2563eb" stroke-width="2"/>
+<circle cx="1016.0" cy="663.687121298528" r="4.8" fill="#2563eb"/>
+<text x="1016.0" y="654.687121298528" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#2563eb" text-anchor="middle">7.16</text>
+<polyline points="156.0,685.7223957541667 586.0,676.8748725585186 1016.0,663.687121298528" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.6"/>
+<line x1="180.0" y1="700.3309842465183" x2="180.0" y2="694.012696656565" stroke="#16a34a" stroke-width="2"/>
+<line x1="176.0" y1="700.3309842465183" x2="184.0" y2="700.3309842465183" stroke="#16a34a" stroke-width="2"/>
+<line x1="176.0" y1="694.012696656565" x2="184.0" y2="694.012696656565" stroke="#16a34a" stroke-width="2"/>
+<circle cx="180.0" cy="696.8144597871436" r="4.8" fill="#16a34a"/>
+<text x="180.0" y="687.8144597871436" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#16a34a" text-anchor="middle">3.47</text>
+<line x1="610.0" y1="686.4461458147198" x2="610.0" y2="664.3855095892109" stroke="#16a34a" stroke-width="2"/>
+<line x1="606.0" y1="686.4461458147198" x2="614.0" y2="686.4461458147198" stroke="#16a34a" stroke-width="2"/>
+<line x1="606.0" y1="664.3855095892109" x2="614.0" y2="664.3855095892109" stroke="#16a34a" stroke-width="2"/>
+<circle cx="610.0" cy="672.6497287288871" r="4.8" fill="#16a34a"/>
+<text x="610.0" y="663.6497287288871" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#16a34a" text-anchor="middle">6.16</text>
+<line x1="1040.0" y1="669.4391575556183" x2="1040.0" y2="626.6819769978406" stroke="#16a34a" stroke-width="2"/>
+<line x1="1036.0" y1="669.4391575556183" x2="1044.0" y2="669.4391575556183" stroke="#16a34a" stroke-width="2"/>
+<line x1="1036.0" y1="626.6819769978406" x2="1044.0" y2="626.6819769978406" stroke="#16a34a" stroke-width="2"/>
+<circle cx="1040.0" cy="647.4351794121367" r="4.8" fill="#16a34a"/>
+<text x="1040.0" y="638.4351794121367" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#16a34a" text-anchor="middle">8.97</text>
+<polyline points="180.0,696.8144597871436 610.0,672.6497287288871 1040.0,647.4351794121367" fill="none" stroke="#16a34a" stroke-width="1.5" opacity="0.6"/>
+<line x1="204.0" y1="705.7850237055966" x2="204.0" y2="693.7066186470065" stroke="#ea580c" stroke-width="2"/>
+<line x1="200.0" y1="705.7850237055966" x2="208.0" y2="705.7850237055966" stroke="#ea580c" stroke-width="2"/>
+<line x1="200.0" y1="693.7066186470065" x2="208.0" y2="693.7066186470065" stroke="#ea580c" stroke-width="2"/>
+<circle cx="204.0" cy="699.17655854337" r="4.8" fill="#ea580c"/>
+<text x="204.0" y="690.17655854337" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#ea580c" text-anchor="middle">3.21</text>
+<line x1="634.0" y1="677.3474501075301" x2="634.0" y2="652.4254746702408" stroke="#ea580c" stroke-width="2"/>
+<line x1="630.0" y1="677.3474501075301" x2="638.0" y2="677.3474501075301" stroke="#ea580c" stroke-width="2"/>
+<line x1="630.0" y1="652.4254746702408" x2="638.0" y2="652.4254746702408" stroke="#ea580c" stroke-width="2"/>
+<circle cx="634.0" cy="667.9238304964401" r="4.8" fill="#ea580c"/>
+<text x="634.0" y="658.9238304964401" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#ea580c" text-anchor="middle">6.69</text>
+<line x1="1064.0" y1="672.4409353031314" x2="1064.0" y2="650.5159249681012" stroke="#ea580c" stroke-width="2"/>
+<line x1="1060.0" y1="672.4409353031314" x2="1068.0" y2="672.4409353031314" stroke="#ea580c" stroke-width="2"/>
+<line x1="1060.0" y1="650.5159249681012" x2="1068.0" y2="650.5159249681012" stroke="#ea580c" stroke-width="2"/>
+<circle cx="1064.0" cy="662.8800583730499" r="4.8" fill="#ea580c"/>
+<text x="1064.0" y="653.8800583730499" font-family="Arial,sans-serif" font-size="10" font-weight="400" fill="#ea580c" text-anchor="middle">7.25</text>
+<polyline points="204.0,699.17655854337 634.0,667.9238304964401 1064.0,662.8800583730499" fill="none" stroke="#ea580c" stroke-width="1.5" opacity="0.6"/>
+</svg>
