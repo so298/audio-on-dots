@@ -14,6 +14,12 @@ Same input, seeds, 8 workers, 15 steps/16 evaluations, 128/16 VAE tile: 503.064 
 
 Fresh old configuration 257.684 s vs exact plan/codes/latent candidate A/B 238.062/243.204 s. VAE partition differs (383/16 vs 128/16), same-partition float parity. [Detailed measured per-stage wall/CPU and nominal operations](../pipeline/full-e2e/RESULTS.md).
 
+### Native LM: free-running matched stream layout experiment
+
+![Native stream on/off matched generation](../pipeline/full-e2e/native-pair.svg)
+
+Both native LM paths stop at 727 codes / 29.08 s on the 30 s request; GGML output is different. Native stream on/off plan, code sequence, latent, PCM and WAV all identical. OFF 223.932 s, ON 249.858 s under different VM steal; first ON music stage faster but not repeated. No stable E2E speedup. [Numeric results and caution](../pipeline/full-e2e/native-results.md).
+
 ## Compute and memory bandwidth context
 
 ![Compute and bandwidth context](figures/compute-bandwidth.svg)

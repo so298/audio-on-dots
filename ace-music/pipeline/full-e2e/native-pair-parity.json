@@ -1,0 +1,23 @@
+{
+  "scope": "two freely generated requests; same original text and seeds",
+  "plan_exact": true,
+  "codes_a": 727,
+  "codes_b": 727,
+  "codes_equal_pos": 727,
+  "first_divergent_code": null,
+  "latent_exact": true,
+  "latent_bytes": [
+    372224,
+    372224
+  ],
+  "float_pcm_exact": true,
+  "float_pcm_bytes": [
+    11166720,
+    11166720
+  ],
+  "final_wav_exact": true,
+  "final_wav_bytes": [
+    5583404,
+    5583404
+  ]
+}

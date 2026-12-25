@@ -1,0 +1,31 @@
+{
+  "outcome": "Native-LM first run produced valid shorter WAV; historical fixed-750 validator rejected AFTER decoding. This is not a successful same-length 30s timing. Re-run with honestly scoped dynamic-length metrics.",
+  "outer_monitor_wall_including_validation_s": 229.09729256600258,
+  "outer_monitor_status": 1,
+  "internal_stages_only": {
+    "Plan": {
+      "wall_s": 16.952643,
+      "cpu_s": 133.132541
+    },
+    "Music": {
+      "wall_s": 48.029044,
+      "cpu_s": 375.676058
+    },
+    "DiT": {
+      "wall_s": 79.826184,
+      "cpu_s": 508.291815
+    }
+  },
+  "wave": {
+    "channels": 2,
+    "hz": 48000,
+    "frames": 1395840,
+    "actual_duration_s": 29.08,
+    "requested_s": 30,
+    "generated_codes": 727,
+    "first_divergent_acoustic_code_index": 3,
+    "codes_equal_same_pos_vs_ggml": 7,
+    "plan_identical_vs_ggml": false,
+    "finite_latent": true
+  }
+}

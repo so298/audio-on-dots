@@ -18,7 +18,7 @@ fig=plt.figure(figsize=(11,6.7+.22*len(runs)));fig.subplots_adjust(left=.24,righ
 ax,bx=fig.subplots(2,1,gridspec_kw={'height_ratios':[1,1]})
 rounds=[[v['plan'],v['music'],v['dit'],v['decoder_stage'],v['other']] for v in prev]
 rounds.extend([[q['stage'][k]['wall_s'] for k in ordered] for q in runs])
-names=['Original GGML','Native VAE only']+[('Baseline rerun: GGML DiT' if q['condition']['dit']=='GGML Q5_K_M' else 'Native DiT + VAE')+(' + native LM' if q['condition']['lm']!='GGML Q5_K_M' else '')+' / '+str(i+1) for i,q in enumerate(runs)]
+names=['Original GGML','Native VAE only']+[('Baseline rerun: GGML DiT' if q['condition']['dit']=='GGML Q5_K_M' else 'Native DiT + VAE')+(' + native LM' if q['condition']['lm']!='GGML Q5_K_M' else '')+' / '+str(i+1)+(' ('+str(q['output_duration']['actual_s'])+'s)' if q.get('output_duration',{}).get('actual_s',30)!=30 else '') for i,q in enumerate(runs)]
 for row,values in enumerate(rounds):
  pos=0
  for idx,value in enumerate(values):
@@ -40,7 +40,7 @@ bx.set_xlim(0,max(8.4,1.12*max(q['stage'][k]['cpu_s']/q['stage'][k]['wall_s'] fo
 bx.set_xlabel('New run(s), dark to light: scheduled process CPU seconds per elapsed second')
 for a in (ax,bx):
  a.set_axisbelow(True);a.grid(axis='x',alpha=.22);a.tick_params(axis='y',length=0)
-fig.suptitle('30 seconds of audio | From fresh text request to PCM',x=.028,y=.98,ha='left',fontsize=18,fontweight='bold',color='#162C44')
+fig.suptitle('30-second request | From fresh text to actual PCM',x=.028,y=.98,ha='left',fontsize=18,fontweight='bold',color='#162C44')
 fig.text(.028,.925,'CPU only · 8 workers · seed 42 · 15 solver steps (16 evaluations) · no fixed-plan or token replay',size=10,color='#496078')
 fig.text(.028,.045,'Different VM load across runs; historical pipelines were each measured once. These bars are timings, not guaranteed speedups.',size=9,color='#52657A')
 fig.text(.028,.020,'Plan / Music / DiT: internal stage timers, including prefill. VAE includes PCM conversion. Other includes model loading and condition encoding.',size=8,color='#52657A')

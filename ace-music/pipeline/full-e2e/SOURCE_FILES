@@ -19,3 +19,11 @@ ace-music/pipeline/full-e2e/guest-stage.h
 ace-music/pipeline/full-e2e/add-context.py
 ace-music/pipeline/full-e2e/strict-e2e-b.json
 ace-music/pipeline/full-e2e/baseline-fresh.json
+ace-music/pipeline/full-e2e/diagnostic-native-early-stop.json
+ace-music/pipeline/full-e2e/native-report.py
+ace-music/pipeline/full-e2e/native-off-e2e.json
+ace-music/pipeline/full-e2e/native-on-e2e.json
+ace-music/pipeline/full-e2e/native-pair-parity.json
+ace-music/pipeline/full-e2e/native-results.md
+ace-music/pipeline/full-e2e/native-pair.svg
+ace-music/pipeline/full-e2e/native-build-info.json

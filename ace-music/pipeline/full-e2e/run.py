@@ -53,7 +53,7 @@ env.update(OMP_NUM_THREADS='8',AM_CPU_THREADS='8',OMP_DYNAMIC='FALSE',OPENBLAS_N
 if not a.ggml_dit:env['AM_DIT_NATIVE_INDEX']=str(a.index)
 if a.head=='direct':env['NATIVE_HEAD']='direct'
 env['NATIVE_TRIM']=a.trim
-allowed={'NATIVE_TAIL_STRIP','NATIVE_TAIL_FROM','NATIVE_TAIL_COMPACT','NATIVE_TAIL_INPLACE','NATIVE_INPLACE_PHASE','DIT_QUANT_FAST','DIT_NOZERO','DIT_DIRECT_QPACK','DIT_FFN_FUSE','DIT_ATTN_BATCH','DIT_SCAN_PAIR','DIT_CACHE_BF_WINDOW','DIT_ROPE_CACHE','DIT_GDN_CONST','DIT_PANEL_ACC','DIT_PAIR_ACC','DIT_PAIR_KBLOCK','DIT_TURN_ACC','DIT_TURN_M','DIT_TURN_KBLOCK','DIT_TURN','DIT_PAIR','DIT_SCAN_VALUES','DIT_NORM_VECTOR','LM_TILE','LM_TILE2','LM_NOZERO','LM_GROUPED','LM_PACKED','LM_STREAM'}
+allowed={'NATIVE_TAIL_STRIP','NATIVE_TAIL_FROM','NATIVE_TAIL_COMPACT','NATIVE_TAIL_INPLACE','NATIVE_INPLACE_PHASE','DIT_QUANT_FAST','DIT_NOZERO','DIT_DIRECT_QPACK','DIT_FFN_FUSE','DIT_ATTN_BATCH','DIT_SCAN_PAIR','DIT_CACHE_BF_WINDOW','DIT_ROPE_CACHE','DIT_GDN_CONST','DIT_PANEL_ACC','DIT_PAIR_ACC','DIT_PAIR_KBLOCK','DIT_TURN_ACC','DIT_TURN_M','DIT_TURN_KBLOCK','DIT_TURN','DIT_PAIR','DIT_SCAN_VALUES','DIT_NORM_VECTOR','LM_TILE','LM_TILE2','LM_NOZERO','LM_GROUPED','LM_PACKED','LM_STREAM','LM_STREAM_TILE8'}
 kernel_env={}
 for spec in a.kernel_env:
  k,sep,v=spec.partition('=')
@@ -73,13 +73,15 @@ def proc(cmd,log):
  with (f/log).open('w') as o: rc=subprocess.run(cmd,stdout=o,stderr=subprocess.STDOUT,env=env).returncode
  elapsed=time.monotonic()-t;u=usage();b=psnap()
  if rc: raise RuntimeError(f'failed private stage {log}, status={rc}')
- return dict(wall_s=elapsed,cpu_s=u.ru_utime+u.ru_stime-r.ru_utime-r.ru_stime,guest_steal_pct=100*(b[0]-s[0])/(b[1]-s[1]),guest_steal_ticks=b[0]-s[0],guest_total_ticks=b[1]-s[1])
+ return dict(wall_s=elapsed,cpu_s=u.ru_utime+u.ru_stime-r.ru_utime-r.ru_stime,user_cpu_s=u.ru_utime-r.ru_utime,system_cpu_s=u.ru_stime-r.ru_stime,minor_faults=u.ru_minflt-r.ru_minflt,major_faults=u.ru_majflt-r.ru_majflt,voluntary_ctx_switches=u.ru_nvcsw-r.ru_nvcsw,involuntary_ctx_switches=u.ru_nivcsw-r.ru_nivcsw,guest_steal_pct=100*(b[0]-s[0])/(b[1]-s[1]),guest_steal_ticks=b[0]-s[0],guest_total_ticks=b[1]-s[1])
 s0=psnap();r0=usage();start=time.monotonic()
 synth=proc([a.app,'--lm',lm,'--dit',dit,'--decoder',vae,'--device','CPU','--request',src,'--duration','30','--steps','15','--lm-seed','42','--seed','42','--low-vram','--vae-chunk','128','--vae-overlap','16','--latent-only','--latent',f/'song.latent','--out',f/'unused.wav'],'synth.log')
 wrapper=a.repo/'ace-music/pipeline/decode-latent.sh'
 dec=proc(['sh',wrapper,a.native_dir or a.repo/'ace-music/native',vae,f/'song.latent',f/'decode'],'decode.log')
 wall=time.monotonic()-start;s1=psnap();r1=usage()
 cpu=r1.ru_utime+r1.ru_stime-r0.ru_utime-r0.ru_stime
+# Persist ONLY counters before acceptance checks. A later quality mismatch must not destroy timing evidence.
+(f/'transport-metrics.json').write_text(json.dumps({'wall_s':wall,'cpu_s':cpu,'peak_rss_kib':r1.ru_maxrss,'synthesis_process':synth,'vae_process':dec,'guest_steal_pct':100*(s1[0]-s0[0])/(s1[1]-s0[1])},indent=2)+'\n')
 # Validation excluded from all inference timers. Compare newly generated plan, codes, final latent and PCM.
 info=(f/'synth.log').read_text()
 assert ('[DiT Ultra] Native CPU backend' in info)==(not a.ggml_dit),'native backend selection mismatch'
@@ -116,18 +118,25 @@ a0=json.loads(orig.with_suffix('.json').read_text()); a1=json.loads((f/'unused.j
 tokens0=a0['music_tokens'].split(',');tokens1=a1['music_tokens'].split(',')
 match=sum(x==y for x,y in zip(tokens0,tokens1)); first_diff=next((i for i,(x,y) in enumerate(zip(tokens0,tokens1)) if x!=y),None); plan_eq=a0['plan']==a1['plan']
 latent0=np.fromfile(str(orig)+'.latent.f32',dtype='<f4'); latent1=np.fromfile(f/'song.latent',dtype='<f4')
-assert latent0.shape==latent1.shape==(96000,) and np.isfinite(latent1).all()
-def pcm(path):
+assert latent0.shape==(96000,) and np.isfinite(latent1).all()
+assert len(tokens1)>0 and latent1.size==len(tokens1)*128, 'generated code count must explain the actual latent'
+if not a.experimental_lm_index:assert len(tokens1)==750 and latent1.shape==latent0.shape,'strict path must return exact 30s'
+def pcm(path,expected):
  with wave.open(str(path)) as w:
-  assert (w.getnchannels(),w.getsampwidth(),w.getframerate(),w.getnframes())==(2,2,48000,1440000)
+  assert (w.getnchannels(),w.getsampwidth(),w.getframerate(),w.getnframes())==(2,2,48000,expected)
   return np.frombuffer(w.readframes(w.getnframes()),dtype='<i2')
-pcm0=pcm(orig);pcm1=pcm(f/'decode/decoded.wav')
-err=pcm1.astype(np.int32)-pcm0
-rms=float(np.sqrt(np.mean(err.astype('float64')**2)))
+pcm0=pcm(orig,1440000);pcm1=pcm(f/'decode/decoded.wav',len(tokens1)*1920)
+same_length=pcm0.shape==pcm1.shape
+# Even if exact durations are equal, original-waveform error is not a quality score when codes/latent differ.
+latbit=(latent0.tobytes()==latent1.tobytes())
+err=(pcm1.astype(np.int32)-pcm0) if same_length and latbit else None
+rms=float(np.sqrt(np.mean(err.astype('float64')**2))) if err is not None else None
 snr=20*math.log10(float(np.sqrt(np.mean(pcm0.astype('float64')**2)))/rms) if rms else None
-latbit=(np.asarray(latent0).tobytes()==np.asarray(latent1).tobytes())
-data={'type':'actual non-streaming text-to-PCM16 E2E; not replay','condition':{'request_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'lm':'native Q5_K_M (non-equivalent sampler path)' if a.experimental_lm_index else 'GGML Q5_K_M','dit':'GGML Q5_K_M' if a.ggml_dit else 'native ultra Q5_K_M','duration_s':30,'plan_seed':42,'seed':42,'steps':15,'dit_evaluations':16,'vae_chunk':a.chunk,'vae_overlap':16,'vae_head':a.head,'vae_trim':a.trim,'workers':8,'kernel_env':kernel_env,'synth_binary_sha256':hashlib.sha256(a.app.read_bytes()).hexdigest(),'vae_binary_sha256':hashlib.sha256(a.native.read_bytes()).hexdigest()},'e2e':{'wall_s':wall,'cpu_s':cpu,'peak_child_rss_kib':r1.ru_maxrss,'guest_steal_pct':100*(s1[0]-s0[0])/(s1[1]-s0[1]),'cpu_equivalents':cpu/wall},'stage':dict(rows),'lm_detail_s':lm_detail,'synthesis_process':synth,'vae_process':dec,'quality_vs_original_ggml':{'plan_identical':plan_eq,'tokens_original':len(tokens0),'tokens_generated':len(tokens1),'tokens_equal_same_pos':match,'first_divergent_acoustic_code_index':first_diff,'latent_bit_exact':latbit,'latent_max_abs':float(np.max(abs(latent1-latent0))),'pcm16_exact_fraction':float(np.count_nonzero(err==0)/err.size),'pcm16_snr_db':snr,'pcm16_max_abs_lsb':int(np.max(abs(err))),'pcm16_total_samples':int(err.size)}}
-if a.same_tile_planar_reference:
+data={'type':'actual non-streaming text-to-PCM16 E2E; not replay','condition':{'request_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'lm':'native Q5_K_M (non-equivalent sampler path)' if a.experimental_lm_index else 'GGML Q5_K_M','dit':'GGML Q5_K_M' if a.ggml_dit else 'native ultra Q5_K_M','duration_s':30,'plan_seed':42,'seed':42,'steps':15,'dit_evaluations':16,'vae_chunk':a.chunk,'vae_overlap':16,'vae_head':a.head,'vae_trim':a.trim,'workers':8,'kernel_env':kernel_env,'synth_binary_sha256':hashlib.sha256(a.app.read_bytes()).hexdigest(),'vae_binary_sha256':hashlib.sha256(a.native.read_bytes()).hexdigest()},'e2e':{'wall_s':wall,'cpu_s':cpu,'peak_child_rss_kib':r1.ru_maxrss,'guest_steal_pct':100*(s1[0]-s0[0])/(s1[1]-s0[1]),'cpu_equivalents':cpu/wall},'stage':dict(rows),'lm_detail_s':lm_detail,'synthesis_process':synth,'vae_process':dec,'quality_vs_original_ggml':{'plan_identical':plan_eq,'tokens_original':len(tokens0),'tokens_generated':len(tokens1),'tokens_equal_same_pos':match,'first_divergent_acoustic_code_index':first_diff,'latent_bit_exact':latbit,'latent_max_abs':float(np.max(abs(latent1-latent0))) if same_length else None,'pcm16_exact_fraction':float(np.count_nonzero(err==0)/err.size) if err is not None else None,'pcm16_snr_db':snr,'pcm16_max_abs_lsb':int(np.max(abs(err))) if err is not None else None,'pcm16_total_samples':int(pcm1.size)}}
+data['output_duration']={'requested_s':30,'actual_s':pcm1.size/(2*48000),'returned_full_requested_duration':len(tokens1)==750,'generated_codes':len(tokens1),'acoustic_stop_logged':bool(re.search(r'\[LM\] Music song 0: stop at step',info))}
+if a.same_tile_planar_reference and not latbit:
+ data['same_tile_float_pcm']={'schedule':f'{a.chunk}/16','same_input_as_reference':False,'bitwise_identical':None,'reason':'incoming latent differs; no same-latent comparison is applicable'}
+if a.same_tile_planar_reference and latbit:
  # This metric means only a new-vs-reference decoder comparison when the incoming latent is identical.
  expected=a.same_tile_planar_reference
  actual=f/'decode/decoded-planar.f32'

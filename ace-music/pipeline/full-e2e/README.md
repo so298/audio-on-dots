@@ -2,11 +2,11 @@
 
 **30秒の新規生成:** 旧方式の再測定257.684秒、本線は238.062秒と243.204秒（中央値1.071×）。plan・750コード・96,000個のlatentは元と同一。新383/16のfloat PCMは同タイルの既存参照に全バイト一致し、元128/16のGGML PCM16とは最大7 LSB差。過去の288.919秒との比較だけで改善を大きく見積もらない。
 
-**[実測結果・段階別の表](RESULTS.md) · [比較図](e2e-chart.svg)**
+**[30.00秒を再現した本線](RESULTS.md) · [実験的native LM同士の29.08秒比較](native-results.md) · [本線の比較図](e2e-chart.svg)**
 
 ![30s measured E2E](e2e-chart.svg)
 
-これは **リプレイではない**。同じチェックイン済みの短いテキスト要求から上流の実サンプラーを起動し、plan、750コード、DiTのlatent、30秒の48 kHzステレオPCM16 WAVまでを逐次生成する。CPUのみ、8スレッド、LM/flowのseed=42、15 steps / AB3 16 evaluations、非ストリーミング。元の成果物を読み戻すのは、計測終了後に参照値と照合する時だけ。
+これは **リプレイではない**。同じチェックイン済みの短いテキスト要求から上流の実サンプラーを起動し、本線ではplan、750コード、DiTのlatent、30秒の48 kHzステレオPCM16 WAVまでを逐次生成する。native LMの実験版は終了トークンの位置が異なる場合があり、要求した長さと実際の長さを分けて記録する。CPUのみ、8スレッド、LM/flowのseed=42、15 steps / AB3 16 evaluations、非ストリーミング。元の成果物を読み戻すのは、計測終了後に参照値と照合する時だけ。
 
 ## 使い分け
 
@@ -65,3 +65,7 @@ python3 "$REPO/ace-music/profiles/vm-scaling/monitor.py" full "$W/monitor" -- \
 このプリセットは新規入力からの生成に既存音響コードやlatentを渡さない。上の参照ファイルは実測後の判定にしか使わない。最後のオプションは参照未保存なら省略できるが、同タイル参照との一致はその場合「未検証」。
 
 オプションのnative LM v1の再現時は、stream-exactの `bank.h native_lm.h packed.h write_first.h` を新規ディレクトリにコピーし、`packed_stream_v1.h → packed_stream.h`、`quant_v1.h → quant.h` として同じ場所に置く。この6ヘッダを `--lm-kernel-dir` に指定。`--experimental-lm-index "$LM_IDX" --verified-lm-stream` がinterleaved版、対照は同じビルド・packed/grouped/nozero/tile=8/tile2=1のままLM_STREAMを指定しない。LM_STREAM=0でも「設定あり」と読む版があるので未設定にする。
+
+## native LMを既定にしない理由
+
+ネイティブLMは30秒要求に対して今回727コードで終了し、出力は29.08秒。streamを有効・無効どちらにしても同じnative出力（plan、全727コード、全latent、最終WAVまで一致）だが、GGMLの元リクエストの750コードとは異なる。OFF/ONの単発の正規E2Eと、先に走ったONのMusic時間でも方向が安定しない。既定の推奨はGGML LM + native DiT + native VAEの本線で、native LMは明示的な実験オプション。
