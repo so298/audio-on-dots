@@ -1,0 +1,11 @@
+prefill mode=A wall_s=3.194057667 cpu_s=23.661333464 kv_bytes=7667712
+prefill mode=B wall_s=1.895897293 cpu_s=14.648870117 kv_bytes=3833856
+kv_prefill_exact=2428961 cache_values_checked=8650752 prefix=234 width=3
+kv_rollback_exact_values=60930246 widths=3 retained_boundaries=3
+offset,first_mode,a_wall_s,b_wall_s,a_cpu_s,b_cpu_s,max_abs,byte_mismatches
+0,A,0.063506897,0.067309328,0.491043269,0.542983760,0,0
+3,B,0.067537402,0.065133137,0.541997369,0.510322474,0,0
+6,B,0.070142181,0.066238407,0.539079428,0.533849773,0,0
+9,A,0.056362571,0.068564334,0.448277304,0.544679829,0,0
+12,A,0.092074632,0.058222162,0.748449641,0.450215727,0,0
+paired_tokens=15 checked_logits=492015 byte_mismatches=0 a_forward_s=0.349623683 b_forward_s=0.325467368 a_forward_cpu_s=2.768847011 b_forward_cpu_s=2.582051563 a_tok_s=42.903272 b_tok_s=46.087570 wall_speedup=1.074220 cpu_speedup=1.072344 peak_rss_kib=2407608 rounds=5 kv_a_bytes=8159232 kv_b_bytes=4079616 checked_cache_values=17424384

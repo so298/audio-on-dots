@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520"><rect width="1000" height="520" fill="#fbfcff"/>
+<g font-family="system-ui, sans-serif" fill="#17243c">
+<text x="44" y="44" font-size="27" font-weight="700">Exact target LM: dynamic projection scheduling</text>
+<text x="44" y="72" font-size="15" fill="#52627a">One packed model · 64 paired forwards · same arithmetic and exact logits/cache path</text>
+<rect x="44" y="89" width="16" height="13" rx="2" fill="#64748b"/><text x="67" y="101" font-size="15">Original static</text>
+<rect x="230" y="89" width="16" height="13" rx="2" fill="#0e987f"/><text x="253" y="101" font-size="15">Dynamic, 8 tiles/chunk</text>
+<text x="730" y="101" font-size="14" fill="#52627a">Static normalized to 100%</text>
+<text x="44" y="152" font-size="15" font-weight="600">Forward seconds per token</text>
+<rect x="335" y="132" width="430" height="14" rx="3" fill="#64748b"/>
+<rect x="335" y="151" width="365.73" height="14" rx="3" fill="#0e987f"/>
+<text x="776" y="143" font-size="13" fill="#475569">52.409 ms</text>
+<text x="710.7" y="162" font-size="13" fill="#0d7164">44.576 ms (-14.9%)</text>
+<text x="44" y="213" font-size="15" font-weight="600">Projection-region wall</text>
+<rect x="335" y="193" width="430" height="14" rx="3" fill="#64748b"/>
+<rect x="335" y="212" width="359.56" height="14" rx="3" fill="#0e987f"/>
+<text x="776" y="204" font-size="13" fill="#475569">2.821 s total</text>
+<text x="704.6" y="223" font-size="13" fill="#0d7164">2.359 s total (-16.4%)</text>
+<text x="44" y="274" font-size="15" font-weight="600">CPU while doing tasks</text>
+<rect x="335" y="254" width="430" height="14" rx="3" fill="#64748b"/>
+<rect x="335" y="273" width="421.07" height="14" rx="3" fill="#0e987f"/>
+<text x="776" y="265" font-size="13" fill="#475569">14.303 CPU-s total</text>
+<text x="766.1" y="284" font-size="13" fill="#0d7164">14.006 CPU-s total (-2.1%)</text>
+<text x="44" y="335" font-size="15" font-weight="600">Estimated wait to last finish</text>
+<rect x="335" y="315" width="430" height="14" rx="3" fill="#64748b"/>
+<rect x="335" y="334" width="233.58" height="14" rx="3" fill="#0e987f"/>
+<text x="776" y="326" font-size="13" fill="#475569">6.633 thread-s total</text>
+<text x="578.6" y="345" font-size="13" fill="#0d7164">3.603 thread-s total (-45.7%)</text>
+<text x="44" y="396" font-size="15" font-weight="600">Worker finish-time spread</text>
+<rect x="335" y="376" width="430" height="14" rx="3" fill="#64748b"/>
+<rect x="335" y="395" width="201.88" height="14" rx="3" fill="#0e987f"/>
+<text x="776" y="387" font-size="13" fill="#475569">1.503 s total</text>
+<text x="546.9" y="406" font-size="13" fill="#0d7164">0.706 s total (-53.1%)</text>
+<text x="44" y="455" font-size="15" font-weight="650">Observed throughput: 19.08 → 22.43 tok/s (1.176×)</text>
+<text x="44" y="479" font-size="13" fill="#52627a">Exactly 8,320 regions and 3,189,952 tiles per mode; shared guest steal 7.38%.</text>
+<text x="44" y="500" font-size="13" fill="#52627a">Wait/spread are measured pre-barrier finish timestamp diagnostics, not physical host-stall counters.</text></g></svg>

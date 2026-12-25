@@ -1,0 +1,14 @@
+{
+  "prompt": {
+    "bytes": 679936,
+    "sha256": "487b4bab6822ea5eff3c63a7ee936b21fc5d22b851c5d322b28e4498043a5bf2"
+  },
+  "lyric": {
+    "bytes": 49152,
+    "sha256": "acc09c28bc07295f3470b7055cc5804edfe5b9901ca83f2807175623abe03613"
+  },
+  "vel": {
+    "bytes": 384000,
+    "sha256": "53d390fba0f8772dcff4ebdbf9f736909aecc37bf77c35d1e92a2d66f60b503c"
+  }
+}

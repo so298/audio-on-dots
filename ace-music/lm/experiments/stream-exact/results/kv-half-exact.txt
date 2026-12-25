@@ -1,0 +1,8 @@
+standalone compact flag: LM_COMPACT_KV=1
+reference: historical native fixed replay's corresponding prefix
+output_rows: 129
+values_per_row: 32801
+total_f32_values: 4231329
+bytes_compared: 16925316
+byte_identical: yes
+comparison: cmp -n on complete local candidate file against native prefix (exit status 0)

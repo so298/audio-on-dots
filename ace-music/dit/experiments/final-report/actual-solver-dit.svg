@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="340" viewBox="0 0 940 340">
+<rect width="940" height="340" fill="#101b29"/>
+<g font-family="system-ui,sans-serif" fill="#edf2f8">
+<text x="28" y="36" font-size="22" font-weight="700">Actual AB3 DiT stage · exact, variable VM performance</text>
+<text x="28" y="59" font-size="13" fill="#a9bdce">30s replay, 16 velocity evaluations, all 96,000 FP32 latent values equal</text>
+<text x="28" y="112" font-size="14">old-anchor-ultra2</text>
+<rect x="226" y="93" width="321.074" height="27" rx="4" fill="#7292c7"/>
+<text x="557.0740000000001" y="112" font-size="14">61.745s</text>
+<text x="900" y="112" text-anchor="end" font-size="13">438.34 CPU-s / 9.21% whole steal</text>
+<text x="28" y="178" font-size="14">C-strict5</text>
+<rect x="226" y="159" width="306.6648" height="27" rx="4" fill="#64c9a6"/>
+<text x="542.6648" y="178" font-size="14">58.974s</text>
+<text x="900" y="178" text-anchor="end" font-size="13">413.82 CPU-s / 7.39% stage steal</text>
+<text x="28" y="244" font-size="14">D-strict5</text>
+<rect x="226" y="225" width="412.282" height="27" rx="4" fill="#64c9a6"/>
+<text x="648.2819999999999" y="244" font-size="14">79.285s</text>
+<text x="900" y="244" text-anchor="end" font-size="13">488.41 CPU-s / 12.50% stage steal</text>
+<path d="M28 285 H912" stroke="#344357"/>
+<text x="28" y="307" font-size="14">Anchor / mean(C,D): 0.893× wall, 0.972× CPU; no robust new stage speedup.</text>
+<text x="28" y="328" font-size="12" fill="#a9bdce">Logical projection arithmetic 40.85 TOP, not hardware instruction throughput.</text>
+</g></svg>

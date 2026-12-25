@@ -7,7 +7,7 @@ import sys
 sys.path=[x for x in sys.path if Path(x or ".").resolve()!=Path(__file__).resolve().parent]
 import numpy as np
 base=Path(__file__).resolve().parent/'results'
-result={'stream':[],'stream_parity':[],'stream_experiments':[],'shape_experiments':[],'same_memory_tuning':[],'head_reuse':[],'bandwidth_scan':[],'replay':[],'paired_replay':[],'quant_micro':[],'comparisons':[]}
+result={'stream':[],'stream_parity':[],'stream_experiments':[],'shape_experiments':[],'same_memory_tuning':[],'head_reuse':[],'bandwidth_scan':[],'replay':[],'paired_replay':[],'quant_micro':[],'quant_prefill':[],'kv_attention':[],'spec_audit':[],'comparisons':[]}
 def parse(line):
     d={}
     for k,v in re.findall(r'(\w+)=([^\s,]+)',line):
@@ -111,7 +111,7 @@ for f in sorted(base.glob('paired-*.log')):
     z=next((parse(l)for l in lines if l.startswith('paired_tokens=')),None)
     if not z:continue
     rows=list(csv.DictReader([l for l in lines if l.startswith('offset,')or (l and l[0].isdigit() and ',' in l)]))
-    if len(rows)!=int(z['paired_tokens']):raise RuntimeError(f'paired timing length {f}')
+    if len(rows)!=int(z.get('rounds',z['paired_tokens'])):raise RuntimeError(f'paired timing length {f}')
     r={'label':f.stem,**z,'monitor':meta(f),'prefill':[parse(l)for l in lines if l.startswith('prefill mode=')]}
     for kind in ['wall','cpu']:
         a=np.array([float(v[f'a_{kind}_s'])for v in rows]);b=np.array([float(v[f'b_{kind}_s'])for v in rows])
@@ -121,6 +121,13 @@ for f in sorted(base.glob('paired-*.log')):
         for tag in ('A','B'):
             sel=np.array([v['first_mode']==tag for v in rows])
             if np.any(sel):r[kind+'_ratio_p50_'+tag+'_first']=float(np.median((a/b)[sel]))
+    if rows and 'a_regions' in rows[0]:
+        # Completion-spread diagnostic only. Estimated time spent waiting
+        # for last finishing worker, not a hardware stall counter.
+        r['projection_profile']={}
+        for key in ('regions','tasks','region_wall','work_cpu','idle_est','finish_spread','task_span'):
+            a=np.array([float(v['a_'+key])for v in rows]);b=np.array([float(v['b_'+key])for v in rows])
+            r['projection_profile'][key]={'a_sum':float(a.sum()),'b_sum':float(b.sum()),'a_p50':float(np.median(a)),'b_p50':float(np.median(b))}
     result['paired_replay'].append(r)
 for f in sorted(base.glob('quant-*.log')):
     if not f.with_suffix('.json').exists():continue
@@ -133,6 +140,42 @@ for f in sorted(base.glob('quant-*.log')):
         b=[v for v in rows if v['mode']==mode];w=st.median(v['wall_s']for v in b);c=st.median(v['cpu_s']for v in b)
         r['medians'].append({'mode':mode,'wall_s':w,'cpu_s':c,'wall_speedup':w0/w,'cpu_speedup':c0/c})
     result['quant_micro'].append(r)
+# Same-model, warm prefills, activation quantizer A/B.
+for f in sorted(base.glob('quant-prefill-*.log')):
+    if not f.with_suffix('.json').exists():continue
+    lines=f.read_text().splitlines();rows=[parse(l)for l in lines if l.startswith('quant_prefill ')]
+    if not rows:continue
+    a=[v for v in rows if v['mode']=='A'];b=[v for v in rows if v['mode']=='B'];
+    result['quant_prefill'].append({'label':f.stem,'runs':rows,'monitor':meta(f),
+       'wall_speedup':st.mean(v['wall_s']for v in a)/st.mean(v['wall_s']for v in b),
+       'cpu_speedup':st.mean(v['cpu_s']for v in a)/st.mean(v['cpu_s']for v in b)})
+for f in sorted(base.glob('kv-attention*.log')):
+    if not f.with_suffix('.json').exists():continue
+    lines=f.read_text().splitlines();rows=[parse(l)for l in lines if l.startswith('kv_attention_run ')]
+    if not rows:continue
+    r={'label':f.stem,'checks':[parse(l)for l in lines if l.startswith('kv_attention_exact ')],'runs':rows,'monitor':meta(f),'comparisons':[]}
+    for n in sorted({v['context']for v in rows}):
+        a=[v for v in rows if v['context']==n and v['mode']=='f32'];b=[v for v in rows if v['context']==n and v['mode']=='f16']
+        aw=st.median(v['wall_s']for v in a);bw=st.median(v['wall_s']for v in b);ac=st.median(v['cpu_s']for v in a);bc=st.median(v['cpu_s']for v in b)
+        r['comparisons'].append({'context':int(n),'f32_wall_s_p50':aw,'f16_wall_s_p50':bw,'f32_cpu_s_p50':ac,'f16_cpu_s_p50':bc,'wall_speedup':aw/bw,'cpu_speedup':ac/bc})
+    result['kv_attention'].append(r)
+for f in sorted(base.glob('spec-v1-q8-*.log')):
+    if not f.with_suffix('.json').exists():continue
+    lines=f.read_text().splitlines();z=next((parse(l)for l in lines if l.startswith('actual_heldout_proposals=')),None)
+    if not z:continue
+    rows=list(csv.DictReader([l for l in lines if l.startswith('offset,proposed,')or (l and l[0].isdigit() and ',' in l)]))
+    if len(rows)<2:continue
+    rr=rows[1:];rounds=len(rr)
+    stage=['proposal_s','verification_s','sample_s','rollback_s','append_s']
+    times=[sum(float(v[k])for k in stage)for v in rr]
+    emitted=sum(int(v['emitted'])for v in rr);accepted=sum(int(v['accepted'])for v in rr)
+    r={'label':f.stem,**z,'monitor':meta(f),'warm_rounds':rounds,'warm_emitted_equiv':emitted,'warm_accept':accepted,
+       'warm_equiv_tok_s':emitted/sum(times),'warm_round_ms_p50':float(np.median(times)*1000),'warm_round_ms_p95':float(np.percentile(times,95)*1000),
+       'warm_cpu_ms_per_emitted':1000*sum(float(v['round_cpu_s'])for v in rr)/emitted,
+       'zero_proposal_warm_tok_s':emitted/sum(sum(float(v[k])for k in stage[1:])for v in rr),
+       'branch_checks':[parse(l)for l in lines if l.startswith('actual_branch_')]}
+    for k in stage:r[k+'_warm_ms_mean']=1000*st.mean(float(v[k])for v in rr);r[k+'_warm_ms_p50']=1000*st.median(float(v[k])for v in rr)
+    result['spec_audit'].append(r)
 ref=base.parent.parent/'lm-native'/'long-replay'/'native-1.f32'
 for f in sorted(base.glob('*.log')):
     if not f.with_suffix('.json').exists():continue

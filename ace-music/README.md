@@ -106,6 +106,10 @@ The second sprint did not establish repeatable 1.5× improvements for LM/DiT at 
 
 ![Exact native LM stream layout](lm/experiments/stream-exact/results/benchmark.svg)
 
+[Dynamic projection scheduling](lm/experiments/stream-exact/README-schedule.md): verified V1, static vs dynamic,8 (8 tiles/chunk). Full 749-step ABBA 14.62→18.27 tok/s (1.250×), CPU/token 524.70→431.76 ms (1.215×); all four 750×32,801 logits byte-identical to historical native. Paired 128-step same-model, same-address controls 1.182× wall, 1.163× CPU; instrumented projection completion imbalance fell by 45.7%. This is consistent with dynamic balancing under VM scheduling variance, not a measured host entitlement. Opt-in.
+
+[Compact KV cache](lm/experiments/stream-exact/README-kv-half.md): store values that were already rounded to FP16 directly in 16 bits, preserving F32 computations and rollback semantics. Logical KV bytes halved (32 → 16 KiB/token). Actual P749+128 paired replay 17.50→18.04 tok/s and exact logits/cache; P234+128 similarly +2.7%. ~238 MiB estimated saving at 15,234 context tokens, not a measured RSS claim. Independent opt-in; not combined with dynamic scheduling in these measurements.
+
 The [native LM-only real sampler ABBA](pipeline/full-e2e/lm-only-results.md) also verified the same plan/727 codes across stream OFF/ON/ON/OFF: 1.275× music-stage wall, 1.274× CPU ratio. This is a 29.08 s native output, not the original 30 s GGML result; ON trials had lower steal.
 
 ### DiT: exact phase 2 kernels
@@ -150,3 +154,9 @@ Optional [Winograd F(4,3) 30 s experiment](benchmarks/vae-winograd-v2/README.md)
 [ACE Music V1 Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) by TimeDomain, Inc. Model files remain subject to the upstream [Community License](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE); [acemusic.cpp](https://github.com/ServeurpersoCom/acemusic.cpp) and its GGML fork are separate upstream projects. No affiliation implied.
 
 Original code here is MIT; [third-party notices](../THIRD_PARTY_NOTICES.md) cover adapted code and separately licensed external assets.
+
+
+[DiT global-option write-first allocator](dit/experiments/ultra5-alloc-opt/README.md): restored synthetic allocator overhead, but two fresh warm pairs were 0.900× and 0.923× wall with no CPU win. Exact including NaN poison. Retain strict5 initialized allocation for actual inference.
+
+
+[DiT final optimization report](dit/experiments/final-report/README.md): precise per-velocity projection count (2.553 TOP; 40.852 TOP for 16 evaluations at S930), paired ABBA and negative results with CPU/steal. No established 1.5× warm speedup; retain the exact baseline and reproducible feature toggles.

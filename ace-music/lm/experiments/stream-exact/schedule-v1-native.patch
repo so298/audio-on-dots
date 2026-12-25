@@ -1,0 +1,26 @@
+--- a/native_lm.h
++++ b/native_lm.h
+@@ -315,8 +315,7 @@
+             }
+             stats.weights += (int64_t)w->rowbytes * w->rows;
+         }
+-#pragma omp parallel for schedule(static)
+-        for (size_t task = 0; task < tilemap.size(); task++) {
++        auto work=[&](size_t task){
+             int ix = tilemap[task], tile = task - bases[ix];
+             const W &w = *weights[ix];
+             Mat &o = y[ix];
+@@ -329,6 +328,13 @@
+                         o.at(i)[r] = w.typ == 30 ? dot_bf(wp, bf.data() + (size_t)i * n, n)
+                                                  : dot_raw(wp, x.at(i), nullptr, n, w.typ);
+                     }
++        };
++        if(runtime_projection_schedule){
++#pragma omp parallel for schedule(runtime)
++            for (size_t task = 0; task < tilemap.size(); task++)work(task);
++        }else{
++#pragma omp parallel for schedule(static)
++            for (size_t task = 0; task < tilemap.size(); task++)work(task);
+         }
+         stats.matvec += clock_s() - t0;
+         return y;

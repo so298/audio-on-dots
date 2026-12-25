@@ -1,0 +1,36 @@
+kv_attention_exact context=256 outputs=2048 kv_f32_bytes=1048576 kv_f16_bytes=524288
+kv_attention_run context=256 mode=f32 trial=0 reps=1024 wall_s=0.124223041 cpu_s=0.955978182 per_call_wall_s=0.000121312 per_call_cpu_s=0.000933572
+kv_attention_run context=256 mode=f16 trial=1 reps=1024 wall_s=0.064461461 cpu_s=0.506865647 per_call_wall_s=0.000062951 per_call_cpu_s=0.000494986
+kv_attention_run context=256 mode=f16 trial=2 reps=1024 wall_s=0.080759809 cpu_s=0.614722268 per_call_wall_s=0.000078867 per_call_cpu_s=0.000600315
+kv_attention_run context=256 mode=f32 trial=3 reps=1024 wall_s=0.060703078 cpu_s=0.480864947 per_call_wall_s=0.000059280 per_call_cpu_s=0.000469595
+kv_attention_run context=256 mode=f32 trial=4 reps=1024 wall_s=0.077412135 cpu_s=0.606469383 per_call_wall_s=0.000075598 per_call_cpu_s=0.000592255
+kv_attention_run context=256 mode=f16 trial=5 reps=1024 wall_s=0.051062563 cpu_s=0.415114730 per_call_wall_s=0.000049866 per_call_cpu_s=0.000405385
+kv_attention_run context=256 mode=f16 trial=6 reps=1024 wall_s=0.191622119 cpu_s=1.504202981 per_call_wall_s=0.000187131 per_call_cpu_s=0.001468948
+kv_attention_run context=256 mode=f32 trial=7 reps=1024 wall_s=0.071127845 cpu_s=0.575162867 per_call_wall_s=0.000069461 per_call_cpu_s=0.000561682
+kv_attention_exact context=1024 outputs=2048 kv_f32_bytes=4194304 kv_f16_bytes=2097152
+kv_attention_run context=1024 mode=f32 trial=0 reps=256 wall_s=0.086702451 cpu_s=0.674466186 per_call_wall_s=0.000338681 per_call_cpu_s=0.002634634
+kv_attention_run context=1024 mode=f16 trial=1 reps=256 wall_s=0.142919408 cpu_s=0.998499358 per_call_wall_s=0.000558279 per_call_cpu_s=0.003900388
+kv_attention_run context=1024 mode=f16 trial=2 reps=256 wall_s=0.064782502 cpu_s=0.512123468 per_call_wall_s=0.000253057 per_call_cpu_s=0.002000482
+kv_attention_run context=1024 mode=f32 trial=3 reps=256 wall_s=0.094671468 cpu_s=0.762937343 per_call_wall_s=0.000369810 per_call_cpu_s=0.002980224
+kv_attention_run context=1024 mode=f32 trial=4 reps=256 wall_s=0.087102137 cpu_s=0.700330200 per_call_wall_s=0.000340243 per_call_cpu_s=0.002735665
+kv_attention_run context=1024 mode=f16 trial=5 reps=256 wall_s=0.079992105 cpu_s=0.637235848 per_call_wall_s=0.000312469 per_call_cpu_s=0.002489203
+kv_attention_run context=1024 mode=f16 trial=6 reps=256 wall_s=0.079122920 cpu_s=0.613376764 per_call_wall_s=0.000309074 per_call_cpu_s=0.002396003
+kv_attention_run context=1024 mode=f32 trial=7 reps=256 wall_s=0.076645810 cpu_s=0.608731976 per_call_wall_s=0.000299398 per_call_cpu_s=0.002377859
+kv_attention_exact context=4096 outputs=2048 kv_f32_bytes=16777216 kv_f16_bytes=8388608
+kv_attention_run context=4096 mode=f32 trial=0 reps=64 wall_s=0.080556406 cpu_s=0.640887189 per_call_wall_s=0.001258694 per_call_cpu_s=0.010013862
+kv_attention_run context=4096 mode=f16 trial=1 reps=64 wall_s=0.079389822 cpu_s=0.622915176 per_call_wall_s=0.001240466 per_call_cpu_s=0.009733050
+kv_attention_run context=4096 mode=f16 trial=2 reps=64 wall_s=0.062449874 cpu_s=0.482797446 per_call_wall_s=0.000975779 per_call_cpu_s=0.007543710
+kv_attention_run context=4096 mode=f32 trial=3 reps=64 wall_s=0.079093707 cpu_s=0.638043537 per_call_wall_s=0.001235839 per_call_cpu_s=0.009969430
+kv_attention_run context=4096 mode=f32 trial=4 reps=64 wall_s=0.094689692 cpu_s=0.737401459 per_call_wall_s=0.001479526 per_call_cpu_s=0.011521898
+kv_attention_run context=4096 mode=f16 trial=5 reps=64 wall_s=0.062006013 cpu_s=0.481346907 per_call_wall_s=0.000968844 per_call_cpu_s=0.007521045
+kv_attention_run context=4096 mode=f16 trial=6 reps=64 wall_s=0.062099796 cpu_s=0.509163312 per_call_wall_s=0.000970309 per_call_cpu_s=0.007955677
+kv_attention_run context=4096 mode=f32 trial=7 reps=64 wall_s=0.090879866 cpu_s=0.729002037 per_call_wall_s=0.001419998 per_call_cpu_s=0.011390657
+kv_attention_exact context=16384 outputs=2048 kv_f32_bytes=67108864 kv_f16_bytes=33554432
+kv_attention_run context=16384 mode=f32 trial=0 reps=16 wall_s=0.081635589 cpu_s=0.647763859 per_call_wall_s=0.005102224 per_call_cpu_s=0.040485241
+kv_attention_run context=16384 mode=f16 trial=1 reps=16 wall_s=0.056744840 cpu_s=0.447678410 per_call_wall_s=0.003546552 per_call_cpu_s=0.027979901
+kv_attention_run context=16384 mode=f16 trial=2 reps=16 wall_s=0.057086551 cpu_s=0.448045450 per_call_wall_s=0.003567909 per_call_cpu_s=0.028002841
+kv_attention_run context=16384 mode=f32 trial=3 reps=16 wall_s=0.076373838 cpu_s=0.608286900 per_call_wall_s=0.004773365 per_call_cpu_s=0.038017931
+kv_attention_run context=16384 mode=f32 trial=4 reps=16 wall_s=0.078117319 cpu_s=0.635157975 per_call_wall_s=0.004882332 per_call_cpu_s=0.039697373
+kv_attention_run context=16384 mode=f16 trial=5 reps=16 wall_s=0.133382878 cpu_s=0.892114922 per_call_wall_s=0.008336430 per_call_cpu_s=0.055757183
+kv_attention_run context=16384 mode=f16 trial=6 reps=16 wall_s=0.115983849 cpu_s=0.604240120 per_call_wall_s=0.007248991 per_call_cpu_s=0.037765008
+kv_attention_run context=16384 mode=f32 trial=7 reps=16 wall_s=0.098790658 cpu_s=0.791232796 per_call_wall_s=0.006174416 per_call_cpu_s=0.049452050

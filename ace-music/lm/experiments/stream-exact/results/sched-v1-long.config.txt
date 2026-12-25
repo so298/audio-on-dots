@@ -1,0 +1,7 @@
+label=sched-v1-long
+steps=749
+width=1
+workers=8
+cpus=0-7
+control_flags=LM_STREAM_TILE8=1
+experiment_flags=LM_STREAM_TILE8=1 LM_PROJECTION_SCHEDULE=1 OMP_SCHEDULE=dynamic,8

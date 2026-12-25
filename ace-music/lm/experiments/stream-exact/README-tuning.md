@@ -203,4 +203,28 @@ median CPU scalar 78.24 ms, vector max 28.11 ms (2.78x), SAD-only
 microbenchmark, not 2.78x whole LM. Only vector max advances to actual
 paired target replay and real prefill; SAD-only is not favored.
 
-The repository keeps the original initial JSON summary, the expanded tuning CSV summary, numeric step timing CSVs and raw numeric logs. Regenerate the full expanded JSON with summarize.py to avoid distributing a second duplicate aggregate (~347 kB).
+### Completed supplemental kernel screens
+
+* Reversed same-process Q5 mask test (7.14% shared steal):
+  18.959→18.481 tok/s, CPU speedup 0.992×, all 4,198,528 logits exact.
+  Adding signed Q5/Q6 correction to the mask mode in another paired
+  trial: 15.904→16.306 tok/s (1.025× wall, 1.035× CPU), exact. Since
+  mask itself did not repeatably beat unmasked V1, this is not a stable
+  combined improvement over V1. Retain experimental flags, default off.
+* Same-packed-weight AVX512-VL / 256-bit VNNI diagnostic
+  (`hotvl/`) checked 3,637,446 real-weight projection values,
+  byte-identical. Q5 256-bit lane halves were slower (mean CPU
+  speedup 0.770×, median 0.910×), Q6 alone approximately neutral
+  (0.994× mean, 0.973× median), both 0.821× mean. Reusing 512-bit
+  lanes is preferable on this VM/stream layout. The fixed B1 hot
+  specialization also failed to show a repeatable gain. No unsupported
+  claim about actual AVX downclock frequency.
+* Exact vector Q8 maximum path advanced to real paired target replay:
+  18.786→19.094 tok/s, CPU speedup 0.999×, all 4,198,528 logits exact.
+  A four-warm-prefill comparison was exact but had extremely high
+  measured aggregate/assigned vCPU steal (43.93/48.34%); mean wall
+  speedup 0.919×, CPU 0.979×. Thus the 2.78× microbenchmark speedup
+  did not establish a whole-LM improvement. Default scalar max retained.
+* The major further finding was projection **scheduling**, not changing
+  quantized arithmetic: see [README-schedule.md](README-schedule.md).
+  Opt-in direct V1 dynamic,8 passed exact actual target tests.

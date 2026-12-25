@@ -202,3 +202,33 @@ python3 plot_profiles.py
 ```
 
 The script parses the repository's raw logs/JSON/CSV files and outputs seven SVGs (plus the separate long-replay plotter). It does not run inference. Figures are vector graphics for zooming on GitHub. New benchmarks should retain raw measurements, regenerate comparison figures where applicable, and label hardware, precision, workload, cold/warm state, and numerical accuracy. Preserve previous data; do not mix incomparable fixtures as if they were a controlled timing series.
+
+
+### Native LM worker scheduling and imbalance
+
+![Paired projection completion spread](../lm/experiments/stream-exact/results/schedule-profile.svg)
+
+![Full 749-step scheduling comparison](../lm/experiments/stream-exact/results/schedule-long.svg)
+
+Production V1 dynamic,8: 14.62→18.27 tok/s across 749-step ABBA; all logits matched historical native. The separate same-process profile estimates 45.7% less worker waiting until latest completion with unchanged tiles and near-identical work CPU time. [Measurement controls](../lm/experiments/stream-exact/README-schedule.md).
+
+### DiT allocator: isolated win does not survive full inference
+
+![Global allocator exact ABBA](../dit/experiments/ultra5-alloc-opt/results/allocator-overview.svg)
+
+Exact write-first path fails to accelerate warm velocities, despite a faster isolated allocator. [Details](../dit/experiments/ultra5-alloc-opt/README.md).
+
+
+### Compact KV storage
+
+![KV half storage and measured attention cost](../lm/experiments/stream-exact/results/kv-half.svg)
+
+Verified exact cache storage, rollback and standalone reference parity. [Details](../lm/experiments/stream-exact/README-kv-half.md).
+
+### DiT evidence summary
+
+![Warm graph ablations](../dit/experiments/final-report/warm-graph-ablation.svg)
+
+![Actual 30-second solver results](../dit/experiments/final-report/actual-solver-dit.svg)
+
+[Projection FLOP accounting, all optimizations and evidence](../dit/experiments/final-report/README.md).

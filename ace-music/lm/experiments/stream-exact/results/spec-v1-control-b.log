@@ -1,0 +1,1 @@
+teacher_forced_upper_bound=1 threads=8 prefill=234 2.334576s steps=128 width=1 rounds=128 decode=6.540847s forward_only=6.490104s throughput=19.569 tok/s taps=0 snapshots=0 peak_rss_kib=2094156 prefill_cpu_s=17.210732 decode_cpu_s=51.722138 forward_cpu_s=51.345916 pack_s=0.244432 decode_matvec_s=5.745917 decode_attn_s=0.138361 decode_gdn_s=0.349478 decode_head_s=0.205315

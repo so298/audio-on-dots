@@ -1,0 +1,7 @@
+prefill mode=B wall_s=7.441867786 cpu_s=55.399054083 pack_s=2.627719356 packed_bytes=1040662016
+prefill mode=A wall_s=4.530352553 cpu_s=34.681574689 pack_s=2.627719356 packed_bytes=1040662016
+prefill_exact=1 rows=32801 same_packed_model=1 A_quant=scalar B_quant=vecmax
+quant_prefill trial=0 mode=B wall_s=4.473861676 cpu_s=34.008421364 exact=1
+quant_prefill trial=1 mode=A wall_s=4.569628549 cpu_s=34.952488174 exact=1
+quant_prefill trial=2 mode=A wall_s=4.529605828 cpu_s=34.746108225 exact=1
+quant_prefill trial=3 mode=B wall_s=5.430457457 cpu_s=37.190980920 exact=1

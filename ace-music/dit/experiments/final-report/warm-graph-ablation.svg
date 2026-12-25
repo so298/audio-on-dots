@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400">
+<rect width="960" height="400" fill="#101b29"/>
+<g font-family="system-ui,sans-serif" fill="#edf2f8">
+<text x="28" y="36" font-size="22" font-weight="700">Exact DiT warm graph ablations: no blanket speed default</text>
+<text x="28" y="59" font-size="13" fill="#a9bdce">Same model and resident packing within each paired trial • CPU and wall ratios • 1× parity</text>
+<path d="M480 78 V331" stroke="#c0cedb" stroke-dasharray="3 4"/>
+<text x="28" y="101" font-size="14">GDN fusion + reverse</text>
+<line x1="320" y1="96" x2="650" y2="96" stroke="#344357"/>
+<circle cx="469.9090690816798" cy="91" r="6" fill="#65cda8"/>
+<circle cx="496.4413091959773" cy="103" r="5" fill="#7a96c7"/>
+<text x="708" y="101" font-size="13">0.987 / 1.021×</text>
+<text x="925" y="101" text-anchor="end" font-size="13" fill="#a9bdce">7.7% steal</text>
+<text x="28" y="136" font-size="14">Phase3 graph combined</text>
+<line x1="320" y1="131" x2="650" y2="131" stroke="#344357"/>
+<circle cx="488.7907020826723" cy="126" r="6" fill="#65cda8"/>
+<circle cx="471.7680554634092" cy="138" r="5" fill="#7a96c7"/>
+<text x="708" y="136" font-size="13">1.011 / 0.990×</text>
+<text x="925" y="136" text-anchor="end" font-size="13" fill="#a9bdce">9.8% steal</text>
+<text x="28" y="171" font-size="14">GQA headgroup</text>
+<line x1="320" y1="166" x2="650" y2="166" stroke="#344357"/>
+<circle cx="584.0437442814332" cy="161" r="6" fill="#65cda8"/>
+<circle cx="634.7015369358519" cy="173" r="5" fill="#7a96c7"/>
+<text x="708" y="171" font-size="13">1.130 / 1.193×</text>
+<text x="925" y="171" text-anchor="end" font-size="13" fill="#a9bdce">16.7% steal</text>
+<text x="28" y="206" font-size="14">Phase4 producer graph</text>
+<line x1="320" y1="201" x2="650" y2="201" stroke="#344357"/>
+<circle cx="483.8376040271427" cy="196" r="6" fill="#65cda8"/>
+<circle cx="470.3761725950364" cy="208" r="5" fill="#7a96c7"/>
+<text x="708" y="206" font-size="13">1.005 / 0.988×</text>
+<text x="925" y="206" text-anchor="end" font-size="13" fill="#a9bdce">7.5% steal</text>
+<text x="28" y="241" font-size="14">Q5 FFN · exploratory</text>
+<line x1="320" y1="236" x2="650" y2="236" stroke="#344357"/>
+<circle cx="503.6977102754445" cy="231" r="6" fill="#65cda8"/>
+<circle cx="456.18302599547684" cy="243" r="5" fill="#7a96c7"/>
+<text x="708" y="241" font-size="13">1.030 / 0.970×</text>
+<text x="925" y="241" text-anchor="end" font-size="13" fill="#a9bdce">8.0% steal</text>
+<text x="28" y="276" font-size="14">Q5 FFN · strict port</text>
+<line x1="320" y1="271" x2="650" y2="271" stroke="#344357"/>
+<circle cx="483.6706775945673" cy="266" r="6" fill="#65cda8"/>
+<circle cx="452.5739231439088" cy="278" r="5" fill="#7a96c7"/>
+<text x="708" y="276" font-size="13">1.005 / 0.966×</text>
+<text x="925" y="276" text-anchor="end" font-size="13" fill="#a9bdce">6.1% steal</text>
+<text x="28" y="365" font-size="13">Green CPU ratio • blue wall ratio • every complete output bit-exact</text>
+<text x="28" y="384" font-size="12" fill="#a9bdce">GQA headgroup outlier at 16.7% steal; no robust combined improvement. Q5 strict port near CPU parity.</text>
+</g></svg>

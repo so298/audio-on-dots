@@ -1,0 +1,36 @@
+kv_attention_exact context=256 outputs=2048 kv_f32_bytes=1048576 kv_f16_bytes=524288
+kv_attention_run context=256 mode=f32 trial=0 wall_s=0.000160298 cpu_s=0.000158960
+kv_attention_run context=256 mode=f16 trial=1 wall_s=0.000039313 cpu_s=0.000039352
+kv_attention_run context=256 mode=f16 trial=2 wall_s=0.000041360 cpu_s=0.000041457
+kv_attention_run context=256 mode=f32 trial=3 wall_s=0.000147861 cpu_s=0.000147916
+kv_attention_run context=256 mode=f32 trial=4 wall_s=0.000036973 cpu_s=0.000036982
+kv_attention_run context=256 mode=f16 trial=5 wall_s=0.000035982 cpu_s=0.000036067
+kv_attention_run context=256 mode=f16 trial=6 wall_s=0.000042244 cpu_s=0.000042334
+kv_attention_run context=256 mode=f32 trial=7 wall_s=0.000041269 cpu_s=0.000041318
+kv_attention_exact context=1024 outputs=2048 kv_f32_bytes=4194304 kv_f16_bytes=2097152
+kv_attention_run context=1024 mode=f32 trial=0 wall_s=0.000183089 cpu_s=0.000182845
+kv_attention_run context=1024 mode=f16 trial=1 wall_s=0.000135608 cpu_s=0.000136036
+kv_attention_run context=1024 mode=f16 trial=2 wall_s=0.000164040 cpu_s=0.000164983
+kv_attention_run context=1024 mode=f32 trial=3 wall_s=0.000184637 cpu_s=0.000185425
+kv_attention_run context=1024 mode=f32 trial=4 wall_s=0.000464244 cpu_s=0.000465861
+kv_attention_run context=1024 mode=f16 trial=5 wall_s=0.000134019 cpu_s=0.000134114
+kv_attention_run context=1024 mode=f16 trial=6 wall_s=0.000113821 cpu_s=0.000113922
+kv_attention_run context=1024 mode=f32 trial=7 wall_s=0.000759283 cpu_s=0.000761405
+kv_attention_exact context=4096 outputs=2048 kv_f32_bytes=16777216 kv_f16_bytes=8388608
+kv_attention_run context=4096 mode=f32 trial=0 wall_s=0.000891335 cpu_s=0.018708559
+kv_attention_run context=4096 mode=f16 trial=1 wall_s=0.008038463 cpu_s=0.053919395
+kv_attention_run context=4096 mode=f16 trial=2 wall_s=0.002234763 cpu_s=0.002237182
+kv_attention_run context=4096 mode=f32 trial=3 wall_s=0.002661008 cpu_s=0.031404687
+kv_attention_run context=4096 mode=f32 trial=4 wall_s=0.000881141 cpu_s=0.000882436
+kv_attention_run context=4096 mode=f16 trial=5 wall_s=0.003219357 cpu_s=0.031240147
+kv_attention_run context=4096 mode=f16 trial=6 wall_s=0.000575583 cpu_s=0.000576624
+kv_attention_run context=4096 mode=f32 trial=7 wall_s=0.002453207 cpu_s=0.028690970
+kv_attention_exact context=16384 outputs=2048 kv_f32_bytes=67108864 kv_f16_bytes=33554432
+kv_attention_run context=16384 mode=f32 trial=0 wall_s=0.004207943 cpu_s=0.033111225
+kv_attention_run context=16384 mode=f16 trial=1 wall_s=0.002578020 cpu_s=0.002579947
+kv_attention_run context=16384 mode=f16 trial=2 wall_s=0.002576127 cpu_s=0.029832668
+kv_attention_run context=16384 mode=f32 trial=3 wall_s=0.003996151 cpu_s=0.031700121
+kv_attention_run context=16384 mode=f32 trial=4 wall_s=0.004061709 cpu_s=0.031801381
+kv_attention_run context=16384 mode=f16 trial=5 wall_s=0.003514773 cpu_s=0.033509328
+kv_attention_run context=16384 mode=f16 trial=6 wall_s=0.003504049 cpu_s=0.031797647
+kv_attention_run context=16384 mode=f32 trial=7 wall_s=0.004465604 cpu_s=0.030095737

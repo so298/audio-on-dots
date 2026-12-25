@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="420" viewBox="0 0 950 420">
+<rect width="950" height="420" fill="#101b29"/>
+<g font-family="system-ui,sans-serif" fill="#edf2f8">
+<text x="28" y="35" font-size="22" font-weight="700">Allocator audit: microkernel benefit vs full velocity</text>
+<text x="28" y="59" font-size="13" fill="#a9bdce">Exact global-option allocator • same model • process-fixed flags</text>
+<text x="28" y="88" font-size="15" font-weight="600">Synthetic allocations (CPU ms, lower is better)</text>
+<text x="28" y="118" font-size="13">Standard vector</text>
+<rect x="240" y="103" width="102.06899999999999" height="23" rx="4" fill="#748bb8"/>
+<text x="350.06899999999996" y="118" font-size="13">22.682ms</text>
+<text x="28" y="157" font-size="13">Old guarded nozero</text>
+<rect x="240" y="142" width="378.8415" height="23" rx="4" fill="#748bb8"/>
+<text x="626.8415" y="157" font-size="13">84.187ms</text>
+<text x="28" y="196" font-size="13">Global-option nozero</text>
+<rect x="240" y="181" width="52.398" height="23" rx="4" fill="#69c9a6"/>
+<text x="300.398" y="196" font-size="13">11.644ms</text>
+<path d="M28 226 H922" stroke="#344357"/>
+<text x="28" y="250" font-size="15" font-weight="600">Actual ABBA full velocity (normalized median)</text>
+<text x="28" y="280" font-size="13">Cold wall</text>
+<rect x="240" y="266" width="300" height="12" rx="3" fill="#748bb8"/>
+<rect x="240" y="280" width="290.2234521890842" height="12" rx="3" fill="#69c9a6"/>
+<text x="620" y="282" font-size="13">6.316s → 6.111s</text>
+<text x="28" y="320" font-size="13">Warm wall</text>
+<rect x="240" y="306" width="300" height="12" rx="3" fill="#748bb8"/>
+<rect x="240" y="320" width="329.1740741992542" height="12" rx="3" fill="#69c9a6"/>
+<text x="620" y="322" font-size="13">3.329s → 3.652s</text>
+<text x="28" y="360" font-size="13">Warm CPU</text>
+<rect x="240" y="346" width="300" height="12" rx="3" fill="#748bb8"/>
+<rect x="240" y="360" width="307.2268266052793" height="12" rx="3" fill="#69c9a6"/>
+<text x="620" y="362" font-size="13">25.347s → 25.958s</text>
+<text x="28" y="402" font-size="12" fill="#a9bdce">Blue=initialized baseline, green=write-first. Full output hashes equal in every trial.</text>
+</g></svg>

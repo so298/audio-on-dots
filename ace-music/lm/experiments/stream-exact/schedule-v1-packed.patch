@@ -1,0 +1,28 @@
+--- a/packed.h
++++ b/packed.h
+@@ -5,6 +5,9 @@
+ #include <omp.h>
+ #include <array>
+ namespace ace_native {
++// Opt-in projection load balancing (OMP_SCHEDULE controls runtime kind).
++// Set/unset before inference; paired tests toggle only outside parallel loops.
++inline bool runtime_projection_schedule=getenv("LM_PROJECTION_SCHEDULE")!=nullptr;
+ // 16 output channels in a VNNI register. Quantized weight bits are retained;
+ // only a one-time 4-byte lane transpose + scale expansion is performed.
+ struct alignas(64) Block5x16 {
+@@ -179,9 +182,13 @@
+             mul_tile<1>(tile, a + (size_t)i * nb, y + (size_t)i * rows + tile * 16, rows, valid);
+     }
+     void matmul(const Q8Block *a, int T, int rows, float *y) const {
++        if(runtime_projection_schedule){
++#pragma omp parallel for schedule(runtime)
++            for (int tile = 0; tile < nt; tile++)run_tile(tile,a,T,rows,y);
++        }else{
+ #pragma omp parallel for schedule(static)
+-        for (int tile = 0; tile < nt; tile++)
+-            run_tile(tile, a, T, rows, y);
++            for (int tile = 0; tile < nt; tile++)run_tile(tile,a,T,rows,y);
++        }
+     }
+ };
+ } // namespace ace_native

@@ -1,0 +1,11 @@
+reference: previously verified native replay (same fixed input, not included)
+trial_count: 4
+rows_per_trial: 750
+values_per_row: 32801
+values_per_trial: 24600750
+total_values_checked: 98403000
+a1_vs_native_byte_identical: yes
+b1_vs_native_byte_identical: yes
+b2_vs_native_byte_identical: yes
+a2_vs_native_byte_identical: yes
+comparison: cmp -s on complete local F32 files; all exit status 0

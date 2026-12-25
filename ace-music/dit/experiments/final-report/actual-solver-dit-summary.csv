@@ -1,0 +1,4 @@
+run,velocity_evals,wall_s,cpu_s,cpu_equivalents,logical_projection_TOP_per_s,steal_scope,steal_pct,latent_exact_96000,plan_codes_exact
+old-anchor-ultra2,16,61.745,438.34,7.099198315653089,0.6616253880728805,whole,9.21,True,True
+C-strict5,16,58.974,413.82,7.0169905382032765,0.6927130529819922,stage,7.39,True,True
+D-strict5,16,79.285,488.41,6.160181623257868,0.5152558439371887,stage,12.5,True,True

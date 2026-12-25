@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580"><rect width="1000" height="580" fill="#fbfcff"/>
+<g font-family="system-ui, sans-serif" fill="#17243c">
+<text x="43" y="43" font-size="27" font-weight="700">Store existing FP16 cache bits, not rounded FP32</text>
+<text x="43" y="70" font-size="15" fill="#52627a">Target arithmetic unchanged · exact logits, hidden taps and KV/GDN rollback checks</text>
+<rect x="43" y="90" width="15" height="13" fill="#64748b"/><text x="65" y="102" font-size="14">Prior FP32 storage</text>
+<rect x="235" y="90" width="15" height="13" fill="#0e987f"/><text x="257" y="102" font-size="14">Exact compact FP16</text>
+<text x="43" y="145" font-size="18" font-weight="650">Logical KV cache storage (MiB)</text>
+<text x="535" y="145" font-size="18" font-weight="650">Attention-only median CPU time reduction</text>
+<text x="43" y="179" font-size="15">~30 s · 984 context tokens</text>
+<rect x="43" y="187" width="21.96" height="15" rx="3" fill="#64748b"/>
+<text x="71.96" y="199" font-size="13">30.75 MiB</text>
+<rect x="43" y="208" width="10.98" height="15" rx="3" fill="#0e987f"/>
+<text x="60.98" y="220" font-size="13">15.38 MiB</text>
+<text x="43" y="256" font-size="15">~5 min · 7,734 context tokens</text>
+<rect x="43" y="264" width="172.61" height="15" rx="3" fill="#64748b"/>
+<text x="222.61" y="276" font-size="13">241.69 MiB</text>
+<rect x="43" y="285" width="86.31" height="15" rx="3" fill="#0e987f"/>
+<text x="136.31" y="297" font-size="13">120.84 MiB</text>
+<text x="43" y="333" font-size="15">~10 min · 15,234 context tokens</text>
+<rect x="43" y="341" width="340.00" height="15" rx="3" fill="#64748b"/>
+<text x="390.00" y="353" font-size="13">476.06 MiB</text>
+<rect x="43" y="362" width="170.00" height="15" rx="3" fill="#0e987f"/>
+<text x="220.00" y="374" font-size="13">238.03 MiB</text>
+<text x="535" y="197" font-size="15">256</text><rect x="615" y="181" width="37.75" height="22" rx="3" fill="#0e987f"/><text x="662.75" y="197" font-size="14">5.1% (1.05×)</text>
+<text x="535" y="249" font-size="15">1,024</text><rect x="615" y="233" width="67.10" height="22" rx="3" fill="#0e987f"/><text x="692.10" y="249" font-size="14">9.0% (1.10×)</text>
+<text x="535" y="301" font-size="15">4,096</text><rect x="615" y="285" width="204.94" height="22" rx="3" fill="#0e987f"/><text x="829.94" y="301" font-size="14">27.6% (1.38×)</text>
+<text x="535" y="353" font-size="15">16,384</text><rect x="615" y="337" width="133.55" height="22" rx="3" fill="#0e987f"/><text x="758.55" y="353" font-size="14">18.0% (1.22×)</text>
+<text x="43" y="405" font-size="14" fill="#52627a">Estimates: 25 music tokens/s +234 prefix. Logical KV only; not peak RSS.</text>
+<text x="535" y="405" font-size="14" fill="#52627a">Repeated synthetic microbenchmark, not whole LM.</text>
+<line x1="43" y1="427" x2="957" y2="427" stroke="#d8e2ee"/>
+<text x="43" y="460" font-size="17" font-weight="650">Actual one-model paired target replay</text>
+<text x="43" y="486" font-size="15">P234+128 · 15.61 → 16.03 tok/s · KV 11,862,016 → 5,931,008 bytes</text>
+<text x="43" y="512" font-size="15">P749+128 · 17.50 → 18.04 tok/s · KV 28,737,536 → 14,368,768 bytes</text>
+<text x="43" y="555" font-size="13" fill="#52627a">All comparisons exact. At 16k, synthetic wall time was slightly slower despite lower CPU time; no universal speedup claim.</text>
+</g></svg>

@@ -1,0 +1,219 @@
+// Lossless, load-interleaved Q5_K/Q6_K layout for AVX512 VNNI.
+// Each input quad's high bit vector is adjacent to each low-nibble vector.
+// Integer group sums, scales, minimum corrections and FP32 block FMA order
+// are exactly those of the legacy native packed implementation.
+#pragma once
+#include "quant.h"
+#include "write_first.h"
+#include <omp.h>
+namespace ace_native {
+struct alignas(64) StreamSlice5 {
+    uint8_t hi[64],lo[4][64];
+};
+struct alignas(64) StreamBlock5 {
+    StreamSlice5 slices[8];
+    uint8_t sc[8][16],mn[8][16];
+    // Keep the original half bits; conversion to float is exact.
+    uint16_t d[16],dm[16];
+};
+struct alignas(64) StreamSlice6 {
+    uint8_t hi[64],lo[2][64];
+};
+struct alignas(64) StreamBlock6 {
+    StreamSlice6 slices[2][8];
+    int8_t sc[16][16];
+    float d[16];
+};
+static_assert(sizeof(StreamBlock5)==2880,"Q5 stream compact size");
+static_assert(sizeof(StreamBlock6)==3392,"Q6 stream size");
+class StreamPacked {
+public:
+    int typ,nb,nt;
+    std::vector<StreamBlock5,WriteFirst<StreamBlock5>> p5;
+    std::vector<StreamBlock6,WriteFirst<StreamBlock6>> p6;
+    StreamPacked(const W&w,int offset,int rows):typ(w.typ),nb(w.n/256),nt((rows+15)/16){
+        if(typ!=13&&typ!=14)throw std::runtime_error("stream Q5/Q6 only");
+        if(w.n%256)throw std::runtime_error("stream block dims");
+        if(typ==13)p5.resize((size_t)nt*nb);else p6.resize((size_t)nt*nb);
+#pragma omp parallel for schedule(static)
+        for(int tile=0;tile<nt;tile++)for(int b=0;b<nb;b++){
+            size_t ix=(size_t)tile*nb+b;
+            if(typ==13){
+                auto&o=p5[ix];
+                for(int r=0;r<16;r++){
+                    int row=tile*16+r;
+                    const uint8_t*p=row<rows?w.ptr+(size_t)(row+offset)*w.rowbytes+(size_t)b*176:nullptr;
+                    if(p){
+                        memcpy(&o.d[r],p,2);memcpy(&o.dm[r],p+2,2);
+                        for(int j=0;j<8;j++){int s,m;scale_min(j,p+4,s,m);o.sc[j][r]=s;o.mn[j][r]=m;}
+                    }else{o.d[r]=o.dm[r]=0;for(int j=0;j<8;j++)o.sc[j][r]=o.mn[j][r]=0;}
+                    for(int i=0;i<8;i++){
+                        if(p)memcpy(o.slices[i].hi+r*4,p+16+i*4,4);else memset(o.slices[i].hi+r*4,0,4);
+                        for(int j=0;j<4;j++){
+                            if(p)memcpy(o.slices[i].lo[j]+r*4,p+48+(j*8+i)*4,4);
+                            else memset(o.slices[i].lo[j]+r*4,0,4);
+                        }
+                    }
+                }
+            }else{
+                auto&o=p6[ix];
+                for(int r=0;r<16;r++){
+                    int row=tile*16+r;
+                    const uint8_t*p=row<rows?w.ptr+(size_t)(row+offset)*w.rowbytes+(size_t)b*210:nullptr;
+                    o.d[r]=p?f16(p+208):0.f;
+                    for(int j=0;j<16;j++)o.sc[j][r]=p?(int8_t)p[192+j]:0;
+                    for(int half=0;half<2;half++)for(int i=0;i<8;i++){
+                        auto&s=o.slices[half][i];
+                        if(p){
+                            memcpy(s.hi+r*4,p+128+half*32+i*4,4);
+                            memcpy(s.lo[0]+r*4,p+half*64+i*4,4);
+                            memcpy(s.lo[1]+r*4,p+half*64+32+i*4,4);
+                        }else{memset(s.hi+r*4,0,4);memset(s.lo[0]+r*4,0,4);memset(s.lo[1]+r*4,0,4);}
+                    }
+                }
+            }
+        }
+    }
+    size_t bytes()const{return p5.size()*sizeof(StreamBlock5)+p6.size()*sizeof(StreamBlock6);}
+    static inline __m512i broad(const int8_t*p){int32_t v;memcpy(&v,p,4);return _mm512_set1_epi32(v);}
+    template<int B,int Base,int G>
+    static inline void q5_group(const StreamBlock5&w,const Q8Block*x,int nb,int b,__m512i (&sum)[B],__m512i (&corr)[B]){
+        __m512i dot[G][B],zero=_mm512_setzero_si512();
+        for(auto&grp:dot)for(auto&v:grp)v=zero;
+        __m512i mask=_mm512_set1_epi8(15),add=_mm512_set1_epi8(16);
+#pragma GCC unroll 2
+        for(int i=0;i<8;i++){
+            const auto&s=w.slices[i];
+            __m512i high=_mm512_load_si512(s.hi);
+#pragma GCC unroll 4
+            for(int pair=0;pair<G/2;pair++){
+                constexpr int start=Base;
+                int j=Base+pair*2;
+                __m512i lo=_mm512_load_si512(s.lo[j/2]);
+                __m512i a=_mm512_and_si512(lo,mask),c=_mm512_and_si512(_mm512_srli_epi16(lo,4),mask);
+                __mmask64 m0=_mm512_test_epi8_mask(high,_mm512_set1_epi8((int8_t)(1<<j)));
+                __mmask64 m1=_mm512_test_epi8_mask(high,_mm512_set1_epi8((int8_t)(1<<(j+1))));
+                a=_mm512_mask_add_epi8(a,m0,a,add);
+                c=_mm512_mask_add_epi8(c,m1,c,add);
+#pragma GCC unroll 8
+                for(int k=0;k<B;k++){
+                    const auto*q=x[k*nb+b].q+j*32+i*4;
+                    dot[pair*2][k]=_mm512_dpbusd_epi32(dot[pair*2][k],a,broad(q));
+                    dot[pair*2+1][k]=_mm512_dpbusd_epi32(dot[pair*2+1][k],c,broad(q+32));
+                }
+            }
+        }
+#pragma GCC unroll 8
+        for(int r=0;r<G;r++){
+            int j=Base+r;
+            __m512i sc=_mm512_cvtepu8_epi32(_mm_loadu_si128((const __m128i*)w.sc[j]));
+            __m512i mn=_mm512_cvtepu8_epi32(_mm_loadu_si128((const __m128i*)w.mn[j]));
+#pragma GCC unroll 8
+            for(int k=0;k<B;k++){
+                sum[k]=_mm512_add_epi32(sum[k],_mm512_mullo_epi32(dot[r][k],sc));
+                int s=x[k*nb+b].sums[j*2]+x[k*nb+b].sums[j*2+1];
+                corr[k]=_mm512_add_epi32(corr[k],_mm512_mullo_epi32(mn,_mm512_set1_epi32(s)));
+            }
+        }
+    }
+    template<int B> void mul5(int tile,const Q8Block*x,float*out,int stride,int valid)const{
+        __m512 acc[B];for(auto&v:acc)v=_mm512_setzero_ps();
+        for(int b=0;b<nb;b++){
+            const auto&w=p5[(size_t)tile*nb+b];
+            __m512i sum[B],corr[B];for(int k=0;k<B;k++)sum[k]=corr[k]=_mm512_setzero_si512();
+            // B=1 can sustain all eight independent dot accumulators. Wider
+            // calls trade some high vector reuse for lower register pressure.
+            if constexpr(B==1)q5_group<B,0,8>(w,x,nb,b,sum,corr);
+            else if constexpr(B<=3){q5_group<B,0,4>(w,x,nb,b,sum,corr);q5_group<B,4,4>(w,x,nb,b,sum,corr);}
+            else{q5_group<B,0,2>(w,x,nb,b,sum,corr);q5_group<B,2,2>(w,x,nb,b,sum,corr);
+                 q5_group<B,4,2>(w,x,nb,b,sum,corr);q5_group<B,6,2>(w,x,nb,b,sum,corr);}
+            __m512 d=_mm512_cvtph_ps(_mm256_loadu_si256((const __m256i*)w.d));
+            __m512 dm=_mm512_cvtph_ps(_mm256_loadu_si256((const __m256i*)w.dm));
+            for(int k=0;k<B;k++){
+                __m512 v=_mm512_mul_ps(_mm512_cvtepi32_ps(sum[k]),d);
+                v=_mm512_fnmadd_ps(_mm512_cvtepi32_ps(corr[k]),dm,v);
+                acc[k]=_mm512_fmadd_ps(v,_mm512_set1_ps(x[k*nb+b].d),acc[k]);
+            }
+        }
+        __mmask16 m=valid>=16?0xffff:(1u<<valid)-1;
+        for(int k=0;k<B;k++)_mm512_mask_storeu_ps(out+(size_t)k*stride,m,acc[k]);
+    }
+    template<int G> static inline __m512i q6_decode(__m512i raw,__m512i high){
+        __m512i masklo=_mm512_set1_epi8(15),maskhi=_mm512_set1_epi8(48);
+        if constexpr(G>=2)raw=_mm512_srli_epi16(raw,4);
+        if constexpr(G==0)high=_mm512_slli_epi16(high,4);
+        else if constexpr(G==1)high=_mm512_slli_epi16(high,2);
+        else if constexpr(G==3)high=_mm512_srli_epi16(high,2);
+        high=_mm512_and_si512(high,maskhi);
+        return _mm512_ternarylogic_epi32(raw,masklo,high,0xea); // (raw&masklo)|high
+    }
+    template<int B,int Half,int Seg,int Base,int G>
+    static inline void q6_group(const StreamBlock6&w,const Q8Block*x,int nb,int b,__m512i (&sum)[B]){
+        __m512i dot[G][B];for(auto&grp:dot)for(auto&v:grp)v=_mm512_setzero_si512();
+#pragma GCC unroll 2
+        for(int i=0;i<4;i++){
+            const auto&s=w.slices[Half][Seg*4+i];
+            __m512i high=_mm512_load_si512(s.hi);
+            __m512i r0=_mm512_load_si512(s.lo[0]),r1=_mm512_load_si512(s.lo[1]);
+            // Template constants avoid per-vector branches in decoding.
+            __m512i q[G];
+            if constexpr(Base==0){q[0]=q6_decode<0>(r0,high);q[1]=q6_decode<1>(r1,high);}
+            if constexpr(Base==2){q[0]=q6_decode<2>(r0,high);q[1]=q6_decode<3>(r1,high);}
+            if constexpr(G==4){q[2]=q6_decode<2>(r0,high);q[3]=q6_decode<3>(r1,high);}
+#pragma GCC unroll 4
+            for(int g=0;g<G;g++){
+                constexpr int first=Half*128+Base*32+Seg*16;
+#pragma GCC unroll 8
+                for(int k=0;k<B;k++)dot[g][k]=_mm512_dpbusd_epi32(dot[g][k],q[g],broad(x[k*nb+b].q+first+g*32+i*4));
+            }
+        }
+#pragma GCC unroll 4
+        for(int g=0;g<G;g++){
+            int j=Half*8+(Base+g)*2+Seg;
+            __m512i sc=_mm512_cvtepi8_epi32(_mm_loadu_si128((const __m128i*)w.sc[j]));
+#pragma GCC unroll 8
+            for(int k=0;k<B;k++){
+                auto v=_mm512_sub_epi32(dot[g][k],_mm512_set1_epi32(32*x[k*nb+b].sums[j]));
+                sum[k]=_mm512_add_epi32(sum[k],_mm512_mullo_epi32(v,sc));
+            }
+        }
+    }
+    template<int B,int H,int S> static inline void q6_segment(const StreamBlock6&w,const Q8Block*x,int nb,int b,__m512i (&sum)[B]){
+        if constexpr(B<=3)q6_group<B,H,S,0,4>(w,x,nb,b,sum);
+        else{q6_group<B,H,S,0,2>(w,x,nb,b,sum);q6_group<B,H,S,2,2>(w,x,nb,b,sum);}
+    }
+    template<int B> void mul6(int tile,const Q8Block*x,float*out,int stride,int valid)const{
+        __m512 acc[B];for(auto&v:acc)v=_mm512_setzero_ps();
+        for(int b=0;b<nb;b++){
+            const auto&w=p6[(size_t)tile*nb+b];
+            __m512i sum[B];for(auto&v:sum)v=_mm512_setzero_si512();
+            q6_segment<B,0,0>(w,x,nb,b,sum);q6_segment<B,0,1>(w,x,nb,b,sum);
+            q6_segment<B,1,0>(w,x,nb,b,sum);q6_segment<B,1,1>(w,x,nb,b,sum);
+            __m512 d=_mm512_load_ps(w.d);
+            for(int k=0;k<B;k++){
+                __m512 v=_mm512_mul_ps(_mm512_cvtepi32_ps(sum[k]),d);
+                acc[k]=_mm512_fmadd_ps(v,_mm512_set1_ps(x[k*nb+b].d),acc[k]);
+            }
+        }
+        __mmask16 m=valid>=16?0xffff:(1u<<valid)-1;
+        for(int k=0;k<B;k++)_mm512_mask_storeu_ps(out+(size_t)k*stride,m,acc[k]);
+    }
+    template<int B> void dispatch(int tile,const Q8Block*x,float*y,int stride,int valid)const{
+        if(typ==13)mul5<B>(tile,x,y,stride,valid);else mul6<B>(tile,x,y,stride,valid);
+    }
+    void run_tile(int tile,const Q8Block*a,int T,int rows,float*y)const{
+        int i=0,valid=std::min(rows-tile*16,16);
+        // Keep register pressure bounded at wide prefill; the important
+        // speculative verification widths are explicitly specialized.
+        static const bool odd=getenv("LM_TILE_ODD")!=nullptr;
+        static const bool tile2=getenv("LM_TILE2")!=nullptr;
+        static const bool wide=getenv("LM_STREAM_TILE8")!=nullptr;
+        if(wide)for(;i+7<T;i+=8)dispatch<8>(tile,a+(size_t)i*nb,y+(size_t)i*rows+tile*16,rows,valid);
+        if(odd&&T-i==5){dispatch<5>(tile,a+(size_t)i*nb,y+(size_t)i*rows+tile*16,rows,valid);i+=5;}
+        for(;i+3<T;i+=4)dispatch<4>(tile,a+(size_t)i*nb,y+(size_t)i*rows+tile*16,rows,valid);
+        if(odd&&T-i==3){dispatch<3>(tile,a+(size_t)i*nb,y+(size_t)i*rows+tile*16,rows,valid);i+=3;}
+        if(tile2)for(;i+1<T;i+=2)dispatch<2>(tile,a+(size_t)i*nb,y+(size_t)i*rows+tile*16,rows,valid);
+        for(;i<T;i++)dispatch<1>(tile,a+(size_t)i*nb,y+(size_t)i*rows+tile*16,rows,valid);
+    }
+};
+} // namespace ace_native
