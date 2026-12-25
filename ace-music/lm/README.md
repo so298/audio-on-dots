@@ -210,3 +210,9 @@ python compare.py ref-1.f32 native-1.f32 --rows 32801
 ```
 
 If the existing replay produces different prefix/head sizes, use the printed sizes rather than forcing 234. Replot checked-in measurements: from `ace-music/profiles`, `python3 plot_long_replay.py`. Native API integration and full text-to-music quality/speed remain separate validation tasks.
+
+## Ultra optimization sprint
+
+Tested lossless VBMI bitstream, mask bitplanes, expanded U8, wide-row VNNI, direct GGUF, huge pages, persistent dispatch and fused/vectorized operations. Most exact variants produced byte-identical logits but did not materially improve single-token throughput. Final ABBA (749 steps): prior native 16.818 tok/s; persistent workers 16.000 tok/s (0.951×); no default regression adopted. [Experiments, source and raw data](experiments/ultra/README-ultra.md).
+
+![LM ultra sprint](../profiles/figures/lm-ultra.svg)

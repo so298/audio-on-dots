@@ -1,0 +1,1 @@
+final syntax-check exit=0

@@ -1,0 +1,8 @@
+VM Intel Xeon Platinum 8573C, 9 visible vCPUs, tests 8 compute threads
+GGML fork 9b044a1dabb929ba14444fab3fdff5ddebe067ee
+acemusic.cpp 53bc029db12cd8568658e71c077afa3a62274df2
+Existing 234-token prefix and 749 autoregressive teacher-forced evaluations
+fixture_sha256 80737d033e1dd8c0913cc87e3380005fc47ab32b2fbfea37d7a8e3e5c191bb5f
+Head rows [248044,280845), 32801 logits; same Q5_K_M release
+No music sampling, generated audio, or output token content
+g++ (Debian 14.2.0-19) 14.2.0

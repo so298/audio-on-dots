@@ -1,0 +1,6 @@
+kernel pass=0 weights=1339185296 sec=0.157512 GB/s=8.502 checksum=42.7261
+kernel pass=1 weights=1339185296 sec=0.050197 GB/s=26.678 checksum=42.7261
+kernel pass=2 weights=1339185296 sec=0.048931 GB/s=27.369 checksum=42.7261
+scan pass=0 packed_bytes=1392786944 sec=0.031256 GB/s=44.561 checksum=20619376586790198
+scan pass=1 packed_bytes=1392786944 sec=0.029010 GB/s=48.010 checksum=20619376586790198
+scan pass=2 packed_bytes=1392786944 sec=0.063497 GB/s=21.935 checksum=20619376586790198

@@ -1,0 +1,4 @@
+13 loop.projection.weight max_abs=2.9802322e-07
+14 model.language_model.embed_tokens.weight max_abs=9.8347664e-07
+13 loop.projection.weight max_abs=2.9802322e-07
+14 model.language_model.embed_tokens.weight max_abs=9.8347664e-07

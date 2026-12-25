@@ -1,0 +1,3 @@
+ac70b692077911df0bc551e9efb3265527cf4c92332330ef196b1ec7930c09ef bits-0.f32, bits-1.f32, combo-base.f32, combo-combo1.f32, combo-combo2.f32, directexact.f32, dispatch-base-0.f32, dispatch-base-1.f32, dispatch-pool-0.f32, mask-0.f32, mask-1.f32, old-0.f32, old-1.f32, old-2.f32, u8-0.f32, wide2.f32, wide4.f32
+66e90f1d7642fa64cc73f3ea4ddb23e3aa4f2b6016e4a007ea72daccadbd3674 dispatch-elem-0.f32, dispatch-huge-0.f32
+58dec0f4f46bbcdcb92bfa4a16d9385f98d347ec1bdca54b4a50f462033bdd2e direct.f32

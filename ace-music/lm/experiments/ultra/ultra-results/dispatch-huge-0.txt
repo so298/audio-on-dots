@@ -1,0 +1,2 @@
+AnonHugePages:   1189888 kB
+threads=8 prefill=234 2.580616s decode_steps=128 7.892503s (16.218 tok/s) packed=1 grouped=1 pack=0.498469s matvec=9.106585s head=0.287629s gdn=0.658306s attention=0.256579s total=10.498475s peak_rss_kib=2275856

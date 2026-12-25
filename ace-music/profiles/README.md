@@ -48,6 +48,12 @@ See [LM results](../lm/results).
 
 ABBA replay of the identical 234-token prefix and 749 forced steps, no sampling. Two runs per backend: GGML decode mean 44.52 s, native 43.67 s (1.019×; overlapping timing variation); native peak RSS 2.103 GiB vs 2.721 GiB. The short-fixture 1.17× does not generalize directly. The 50-token median timeline highlights the guest VM variability without attributing it to the model. See [conditions and accuracy](../lm/README.md#matched-30-second-music-token-replay-2026-12-25) and [raw per-token latency](../lm/results/long-replay). Plot separately with `python3 plot_long_replay.py`.
 
+### LM — 1.5× optimization sprint
+
+![LM optimization experiments and bandwidth diagnostic](figures/lm-ultra.svg)
+
+Multiple bit-identical packing and execution alternatives failed to beat the prior path reliably. The matched 749-step ABBA retest showed 16.818→16.000 tok/s for the worker-pool candidate (0.951×). The separate weight traversal vs quantized projection measurements indicate a real useful-throughput gap but are not hardware DRAM counters. [Experiment source and numerical results](../lm/experiments/ultra/README-ultra.md). Replot using `python3 plot_lm_ultra.py`.
+
 ## DiT — bit-exact velocity and per-layer profile
 
 ![DiT velocity, memory, and layer breakdown](figures/dit-profile.svg)

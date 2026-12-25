@@ -1,0 +1,5 @@
+threads=8 read=1610612736 bytes wall=0.028353 bandwidth=56.807 GB/s checksum=2533274689732608
+threads=8 read=1610612736 bytes wall=0.029056 bandwidth=55.432 GB/s checksum=2533274689732608
+threads=8 read=1610612736 bytes wall=0.031765 bandwidth=50.704 GB/s checksum=2533274689732608
+threads=8 read=1610612736 bytes wall=0.030046 bandwidth=53.604 GB/s checksum=2533274689732608
+threads=8 read=1610612736 bytes wall=0.029537 bandwidth=54.529 GB/s checksum=2533274689732608

@@ -1,0 +1,56 @@
+{
+  "runs": {
+    "old-A": {
+      "prefill_seconds": 2.154349,
+      "decode_seconds": 44.280176,
+      "tok_s": 16.915,
+      "rss_kib": 2150836,
+      "step_mean_ms": 58.40183751668892,
+      "step_p50_ms": 55.529,
+      "step_p95_ms": 74.52011999999999,
+      "step_p99_ms": 117.60451999999992,
+      "logit_sha256": "d8215f4078dead1074b0654005be0db3c83500fff199cb4ef3e2aead1a4aec1f"
+    },
+    "pool-A": {
+      "prefill_seconds": 2.14204,
+      "decode_seconds": 45.87098,
+      "tok_s": 16.328,
+      "rss_kib": 2149708,
+      "step_mean_ms": 60.6672002670227,
+      "step_p50_ms": 56.9721,
+      "step_p95_ms": 80.89976,
+      "step_p99_ms": 134.45631999999998,
+      "logit_sha256": "d8215f4078dead1074b0654005be0db3c83500fff199cb4ef3e2aead1a4aec1f"
+    },
+    "pool-B": {
+      "prefill_seconds": 3.342165,
+      "decode_seconds": 47.793658,
+      "tok_s": 15.672,
+      "rss_kib": 2149652,
+      "step_mean_ms": 63.15872897196262,
+      "step_p50_ms": 58.556,
+      "step_p95_ms": 93.42540000000002,
+      "step_p99_ms": 152.44739999999996,
+      "logit_sha256": "d8215f4078dead1074b0654005be0db3c83500fff199cb4ef3e2aead1a4aec1f"
+    },
+    "old-B": {
+      "prefill_seconds": 2.507605,
+      "decode_seconds": 44.794654,
+      "tok_s": 16.721,
+      "rss_kib": 2150648,
+      "step_mean_ms": 59.20273004005341,
+      "step_p50_ms": 55.8416,
+      "step_p95_ms": 79.46298,
+      "step_p99_ms": 128.31267999999977,
+      "logit_sha256": "d8215f4078dead1074b0654005be0db3c83500fff199cb4ef3e2aead1a4aec1f"
+    }
+  },
+  "old_mean_tok_s": 16.817999999999998,
+  "pool_mean_tok_s": 16.0,
+  "speedup": 0.9513616363420146,
+  "percent_change": -4.8638363657985355,
+  "prior_mean_tok_s": 17.204,
+  "goal_tok_s": 25.806,
+  "goal_achieved": false,
+  "all_outputs_identical": true
+}

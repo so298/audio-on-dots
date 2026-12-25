@@ -1,0 +1,18 @@
+# Standalone diagnostic variants for the prior native LM.
+CXX ?= g++
+CXXFLAGS ?= -O3 -march=native -std=gnu++17 -fopenmp -pthread
+LDLIBS ?= -lmvec
+LOCK ?= /tmp/ace-bench.lock
+HDR = bank.h quant.h packed.h packed_bits.h packed_mask.h direct_vnni.h wide_rows.h worker_pool.h write_first.h native_lm.h
+.PHONY: all
+all: replay-ultra smoke-single smoke-packed-ultra bandwidth-ultra stream-ultra
+replay-ultra: replay.cpp $(HDR)
+	flock $(LOCK) $(CXX) $(CXXFLAGS) $< $(LDLIBS) -o $@
+smoke-single: smoke_single.cpp $(HDR)
+	flock $(LOCK) $(CXX) $(CXXFLAGS) $< $(LDLIBS) -o $@
+smoke-packed-ultra: smoke_packed.cpp $(HDR)
+	flock $(LOCK) $(CXX) $(CXXFLAGS) $< $(LDLIBS) -o $@
+bandwidth-ultra: bandwidth.cpp
+	flock $(LOCK) $(CXX) $(CXXFLAGS) $< -o $@
+stream-ultra: stream_bench.cpp $(HDR)
+	flock $(LOCK) $(CXX) $(CXXFLAGS) $< $(LDLIBS) -o $@
