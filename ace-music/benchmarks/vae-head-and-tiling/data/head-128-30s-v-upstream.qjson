@@ -1,0 +1,91 @@
+{
+  "reference": "specialized-30s-15steps-128-16.wav",
+  "candidate": "head-128-30s.f32",
+  "channels": 2,
+  "hz": 48000,
+  "pcm16": {
+    "n": 2880000,
+    "differing": 18355,
+    "max_lsb": 1,
+    "rmse_lsb": 0.07983272442356511,
+    "snr_db": 96.37197635618494,
+    "snr_status": "finite"
+  },
+  "pcm16_bitwise_equal": false,
+  "f32_bitwise_equal": null,
+  "f32_max_abs": null,
+  "seams": [
+    {
+      "chunk": 128,
+      "overlap": 16,
+      "time_s": 4.8,
+      "band_ms": 20,
+      "n": 3840,
+      "differing": 35,
+      "max_lsb": 1,
+      "rmse_lsb": 0.09547032697824667,
+      "snr_db": 101.19367317175107,
+      "snr_status": "finite"
+    },
+    {
+      "chunk": 128,
+      "overlap": 16,
+      "time_s": 9.28,
+      "band_ms": 20,
+      "n": 3840,
+      "differing": 53,
+      "max_lsb": 1,
+      "rmse_lsb": 0.11748226816559737,
+      "snr_db": 90.5311190188319,
+      "snr_status": "finite"
+    },
+    {
+      "chunk": 128,
+      "overlap": 16,
+      "time_s": 13.76,
+      "band_ms": 20,
+      "n": 3840,
+      "differing": 21,
+      "max_lsb": 1,
+      "rmse_lsb": 0.0739509972887452,
+      "snr_db": 97.75156571320365,
+      "snr_status": "finite"
+    },
+    {
+      "chunk": 128,
+      "overlap": 16,
+      "time_s": 18.24,
+      "band_ms": 20,
+      "n": 3840,
+      "differing": 21,
+      "max_lsb": 1,
+      "rmse_lsb": 0.0739509972887452,
+      "snr_db": 95.22520540229978,
+      "snr_status": "finite"
+    },
+    {
+      "chunk": 128,
+      "overlap": 16,
+      "time_s": 22.72,
+      "band_ms": 20,
+      "n": 3840,
+      "differing": 3,
+      "max_lsb": 1,
+      "rmse_lsb": 0.02795084971874737,
+      "snr_db": 83.65524332445199,
+      "snr_status": "finite"
+    },
+    {
+      "chunk": 128,
+      "overlap": 16,
+      "time_s": 27.2,
+      "band_ms": 20,
+      "n": 3840,
+      "differing": 8,
+      "max_lsb": 1,
+      "rmse_lsb": 0.04564354645876384,
+      "snr_db": 100.63651881665024,
+      "snr_status": "finite"
+    }
+  ]
+}

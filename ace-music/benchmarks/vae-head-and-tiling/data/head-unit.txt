@@ -1,0 +1,6 @@
+shape=1x1 max_abs_error_fp64_ref=5.26727639e-09 PASS
+shape=5x7 max_abs_error_fp64_ref=2.47310472e-07 PASS
+shape=3x8 max_abs_error_fp64_ref=1.94884057e-07 PASS
+shape=11x17 max_abs_error_fp64_ref=6.64044028e-07 PASS
+shape=16x31 max_abs_error_fp64_ref=6.2700926e-07 PASS
+shape=9x64 max_abs_error_fp64_ref=6.61152534e-07 PASS

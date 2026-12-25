@@ -5,6 +5,8 @@ README.md
 SOURCE_FILES
 native.cpp
 cpu_fast.h
+spectral_head.hpp
+test_spectral_head.cpp
 test_snake.cpp
 benchmark.sh
 compare.py

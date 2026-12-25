@@ -1,0 +1,17 @@
+{
+  "reference": "8-a.f32",
+  "candidate": "phasepool-a.f32",
+  "channels": 2,
+  "hz": 48000,
+  "pcm16": {
+    "n": 768000,
+    "differing": 4330,
+    "max_lsb": 1,
+    "rmse_lsb": 0.07508675537891708,
+    "snr_db": 98.0706540103016
+  },
+  "pcm16_bitwise_equal": false,
+  "f32_bitwise_equal": false,
+  "f32_max_abs": 2.115964889526367e-06,
+  "seams": []
+}

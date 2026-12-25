@@ -59,3 +59,14 @@ The shape-derived count in `graph-cost-200.csv` (regenerate with `python graph_c
 For the exact repeated comparison, `OMP_NUM_THREADS=8 REPS=2 ./benchmark.sh "$MODEL" "$LATENT" "$REFERENCE_WAV" /tmp/native-vae-trial` writes a per-operation log, raw PCM and timing/error summary. No remote content is fetched by the script. The CLI reports process RSS high-water mark (`getrusage`, KiB on Linux); timing starts just before graph execution. The command is decoder-only, not a music-generation benchmark.
 
 Optional `make native-fast` uses an AVX-512F/FMA + glibc-specific vector Snake leaf (16 `sinf` calls per vector via libmvec), writes all activation buffers before reading them, and avoids their redundant pre-zero. Set `NATIVE_BIN="$PWD/native-fast"` when running benchmark.sh. This variant requires AVX-512F; use the default `native` for non-AVX-512 targets. Standalone leaf test: `g++ -O2 -mavx512f -mfma test_snake.cpp -lmvec -o check-snake && ./check-snake`. For a windowed run use `compare.py ref.wav output.f32 --seams 128 16` for additional errors around ownership boundaries.
+
+## Output head and temporal ownership
+
+The default paths above are unchanged. In the AVX-512 `native-fast` build, set
+`NATIVE_HEAD=direct` to enable the FP32 2-output spectral correlation; use
+`NATIVE_HEAD=onednn` (default) for the reference native leaf. With windowed
+Flash decoding only, `NATIVE_TRIM=owned` keeps the original window/seam
+schedule but removes downstream time rows that cannot affect the emitted PCM.
+`NATIVE_TRIM=off` is the default. Larger `NATIVE_CHUNK` values are a
+separate memory/conditioning tradeoff. See
+[paired timings, peak RSS and PCM16 error at both old and new seams](../benchmarks/vae-head-and-tiling/README.md).

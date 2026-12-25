@@ -1,0 +1,1 @@
+validated 23030 (length, owned interval, stage) combinations

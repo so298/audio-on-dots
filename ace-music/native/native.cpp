@@ -90,16 +90,28 @@ struct Bank {
 };
 struct Tensor {
     int t, f, c;
+    size_t offset = 0;
+    float *data() { return x.data() + offset; }
+    const float *data() const { return x.data() + offset; }
+    void trim_time(int lo, int hi) {
+        if (lo < 0 || lo >= hi || hi > t)
+            throw runtime_error("trim_time bounds");
+        offset += (size_t)lo * f * c;
+        t = hi - lo;
+    }
 #ifdef NATIVE_FAST
     vector<float, WriteFirst<float>> x;
 #else
     V x;
 #endif
     Tensor(int t = 0, int f = 0, int c = 0) : t(t), f(f), c(c), x((size_t)t * f * c) {}
-    float *row(int t0, int f0) { return &x[((size_t)t0 * f + f0) * c]; }
-    const float *row(int t0, int f0) const { return &x[((size_t)t0 * f + f0) * c]; }
+    float *row(int t0, int f0) { return data() + ((size_t)t0 * f + f0) * c; }
+    const float *row(int t0, int f0) const { return data() + ((size_t)t0 * f + f0) * c; }
     void release() { decltype(x){}.swap(x); }
 };
+#ifdef NATIVE_FAST
+#include "spectral_head.hpp"
+#endif
 struct Conv {
     engine &e;
     stream &s;
@@ -172,7 +184,7 @@ struct Conv {
         if (in.f != f || in.t != t || in.c != ic)
             throw runtime_error("conv input shape " + name);
         Tensor y(oh, ow, oc);
-        memory src(pd.src_desc(), e, (void *)in.x.data()), dst(pd.dst_desc(), e, y.x.data());
+        memory src(pd.src_desc(), e, (void *)in.data()), dst(pd.dst_desc(), e, y.x.data());
         unordered_map<int, memory> args{{DNNL_ARG_SRC, src}, {DNNL_ARG_WEIGHTS, weight}, {DNNL_ARG_DST, dst}};
         if (hb)
             args.emplace(DNNL_ARG_BIAS, bias);
@@ -192,6 +204,23 @@ struct Decoder {
     explicit Decoder(Bank &b) : bank(b) {}
     Tensor conv(const string &key, const Tensor &x, const string &bias = "", const string &extra = "",
                 bool transp = false) {
+#ifdef NATIVE_FAST
+        // Explicit opt-in. Default and non-AVX512 builds retain the prior oneDNN path.
+        if (key == "output_conv") {
+            const char *mode = getenv("NATIVE_HEAD");
+            if (mode && string(mode) == "direct") {
+                double start = now();
+                Tensor y = spectral(x, bank[key + ".weight"], bank[bias]);
+                double tm = now() - start;
+                convt += tm;
+                if (detail)
+                    fprintf(stderr, "%s %d x %d -> %d  %.6fs [direct_avx512]\n", key.c_str(), x.t, x.f, y.c, tm);
+                return y;
+            }
+            if (mode && string(mode) != "onednn")
+                throw runtime_error("NATIVE_HEAD must be direct or onednn");
+        }
+#endif
         auto id = key + "@" + to_string(x.t) + ":" + to_string(x.f);
         auto &op = ops[id];
         double q = now();
@@ -217,7 +246,7 @@ struct Decoder {
             throw runtime_error("snake dims " + p);
 #pragma omp parallel for schedule(static)
         for (int row = 0; row < x.t * x.f; row++) {
-            float *vals = x.x.data() + (size_t)row * x.c;
+            float *vals = x.data() + (size_t)row * x.c;
             int f = row % x.f;
 #ifdef NATIVE_FAST
             snake16(vals, x.c, a.ptr + (byChan ? 0 : f), b.ptr + (byChan ? 0 : f), byChan);
@@ -269,8 +298,12 @@ struct Decoder {
         fprintf(stderr, "block %-20s -> %dx%dx%d  %.3fs\n", p.c_str(), out.t, out.f, c, now() - stime);
         return out;
     }
-    V decode(Tensor x) {
+    V decode(Tensor x, int owned_l = 0, int owned_r = -1) {
         int T = x.t;
+        if (owned_r < 0)
+            owned_r = T;
+        if (owned_l < 0 || owned_r <= owned_l || owned_r > T)
+            throw runtime_error("decode ownership");
         string p = "bottleneck_block";
         auto skip = conv(p + ".shortcut", x, p + ".shortcut.bias");
         snake(x, p + ".act", true);
@@ -296,17 +329,44 @@ struct Decoder {
         int hop = bank.meta.at("acemusic-decoder.hop_size");
         ISTFT inv{};
         istft_init(&inv, fft, hop);
-        V pcm((size_t)2 * T * spl);
+        const bool trim = (owned_l != 0 || owned_r != T);
+        if (trim && (fft != 4096 || hop != 480 || spl != 1920))
+            throw runtime_error("trim supported only on Flash 4096/480/1920");
+        if (trim) {
+            // The halo proof below is specific to this post-stride graph, not arbitrary GGUFs.
+            for (int i = 2; i < 7; i++) {
+                const string prefix = "decoder_stream." + to_string(i);
+                for (const string &op : {string(".conv1.weight"), string(".transposed_conv.weight")}) {
+                    const auto &dims = bank[prefix + op].dim;
+                    if (dims.size() != 4 || dims[2] != 3)
+                        throw runtime_error("trim requires post-stride temporal 3-tap kernels");
+                }
+            }
+        }
+        V pcm((size_t)2 * (owned_r - owned_l) * spl);
         for (int side = 0; side < 2; side++) {
             int nc = both.c / 2;
             Tensor y(both.t, both.f, nc);
             for (int pos = 0; pos < both.t * both.f; pos++)
                 memcpy(y.x.data() + (size_t)pos * nc, both.x.data() + (size_t)pos * both.c + side * nc, nc * 4);
-            for (int i = 0; i < 7; i++)
+            int grid_start = 0;
+            for (int i = 0; i < 7; i++) {
                 y = block(std::move(y), "decoder_stream." + to_string(i));
+                // Acemusic Flash time scale is four STFT frames per latent after block 1.
+                // Each subsequent stream block can enlarge temporal support by at most 2 frames.
+                // Head adds radius 3; centered 4096/480 overlap-add needs at most 5 on each side.
+                if (trim && (i == 1 || i == 4)) {
+                    if (i == 1 && y.t != 4 * T)
+                        throw runtime_error("unexpected time expansion");
+                    int guard = 5 + 3 + 2 * (6 - i);
+                    int lo = max(grid_start, 4 * owned_l - guard), hi = min(grid_start + y.t, 4 * owned_r + guard);
+                    y.trim_time(lo - grid_start, hi - grid_start);
+                    grid_start = lo;
+                }
+            }
             auto out = conv("output_conv", y, "output_conv.bias");
             y.release();
-            if (out.f * 2 != fft || out.c != 2 || out.t * hop != T * spl)
+            if (out.f * 2 != fft || out.c != 2 || (!trim && out.t * hop != T * spl))
                 throw runtime_error("spectrum dimensions");
             V spec(out.x.size());
             size_t n = (size_t)out.t * out.f;
@@ -315,7 +375,10 @@ struct Decoder {
                 spec[n + pos] = out.x[2 * pos + 1];
             }
             istft_set_frames(&inv, out.t);
-            istft_run(inv, spec.data(), 0, T * spl, pcm.data() + (size_t)side * T * spl);
+            int begin = owned_l * spl - grid_start * hop, end = owned_r * spl - grid_start * hop;
+            if (begin < 0 || end > out.t * hop)
+                throw runtime_error("cropped ISTFT ownership bounds");
+            istft_run(inv, spec.data(), begin, end, pcm.data() + (size_t)side * (owned_r - owned_l) * spl);
         }
         return pcm;
     }
@@ -325,6 +388,10 @@ struct Decoder {
 static V decode_owned(Decoder &dec, const Tensor &x, int chunk, int ov, int spl) {
     if (chunk < 1 || ov < 0 || ov >= chunk)
         throw runtime_error("require chunk > overlap >= 0");
+    const char *tm = getenv("NATIVE_TRIM");
+    if (tm && string(tm) != "owned" && string(tm) != "off")
+        throw runtime_error("NATIVE_TRIM must be owned or off");
+    const bool trim = tm && string(tm) == "owned";
     if (x.t <= chunk)
         return dec.decode(x);
     V pcm((size_t)2 * x.t * spl);
@@ -334,10 +401,11 @@ static V decode_owned(Decoder &dec, const Tensor &x, int chunk, int ov, int spl)
         int end = start + chunk, stable = (start == last) ? end : end - ov / 2;
         Tensor w(chunk, 1, x.c);
         memcpy(w.x.data(), x.x.data() + (size_t)start * x.c, w.x.size() * 4);
-        V tmp = dec.decode(std::move(w));
+        V tmp = trim ? dec.decode(std::move(w), owned - start, stable - start) : dec.decode(std::move(w));
         for (int k = 0; k < 2; k++)
             memcpy(pcm.data() + ((size_t)k * x.t + owned) * spl,
-                   tmp.data() + ((size_t)k * chunk + owned - start) * spl, (size_t)(stable - owned) * spl * 4);
+                   tmp.data() + (trim ? (size_t)k * (stable - owned) : ((size_t)k * chunk + owned - start)) * spl,
+                   (size_t)(stable - owned) * spl * 4);
         owned = stable;
     }
     return pcm;
@@ -346,7 +414,8 @@ int main(int argc, char **argv) {
     try {
         if (argc == 2 && (std::string(argv[1]) == "--help" || std::string(argv[1]) == "--version")) {
             fprintf(stderr, "ACE Music https://acemusic.ai — independent VAE decoder\n");
-            fprintf(stderr, "native MODEL.gguf MODEL.idx LATENT.f32 output.channels.f32 [frame_limit] [warm_reps]\n");
+            fprintf(stderr,
+                    "native MODEL.gguf MODEL.idx LATENT.f32 output.channels.f32 [frame_limit] [warm_reps]\n");
             return 0;
         }
         if (argc < 5 || argc > 7) {

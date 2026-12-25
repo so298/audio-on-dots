@@ -5,5 +5,5 @@ DNNL_LIB ?= -ldnnl
 native: native.cpp vendor/istft.h
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=gnu++17 -fopenmp $< $(DNNL_LIB) -o $@
 # Linux glibc x86-64, AVX-512F/FMA required. Do not use on hosts without AVX-512.
-native-fast: native.cpp cpu_fast.h vendor/istft.h
+native-fast: native.cpp cpu_fast.h spectral_head.hpp vendor/istft.h
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=gnu++17 -fopenmp -mavx512f -mfma -DNATIVE_FAST $< $(DNNL_LIB) -lmvec -o $@

@@ -72,6 +72,10 @@ The second sprint did not establish repeatable 1.5× improvements for LM/DiT at 
 
 [Native-fast VAE thread count](profiles/vm-scaling/vae/README.md): all output arrays bit-identical; 8 s wall medians 26.30/23.34/20.13 s (4/6/8 workers), 30 s wall 107.94/88.58 s (6/8). Under the measured shared-VM conditions 8 workers favor latency, with a higher CPU-time cost. [Guest CPU monitor](profiles/vm-scaling/monitor.py).
 
+### VAE: further output-head and window optimizations
+
+[New opt-in VAE head / tiling experiments](benchmarks/vae-head-and-tiling/README.md): direct 2-channel spectral head and downstream owned-row trimming preserve the original 128/16 ownership schedule. 30 s decoder observed 80.65 s at 2.68 GiB; trimmed vs direct-head-only identical float PCM, direct-head vs prior native ≤1 PCM16 LSB. Larger 383/16 tiles gave 71.85/76.59 s at 5.01/5.20 GiB, with up to 7 LSB difference against the prior windowing (local seam reference shows differences in both directions). All changes opt-in; no default or E2E speedup claim.
+
 ## Layout
 
 - [lm/](lm/README.md): independent Qwen3.5 LM graph and custom quantized AVX-512 VNNI kernels; teacher-forced test harness.

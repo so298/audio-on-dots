@@ -1,0 +1,10 @@
+{
+  "center_s": 4.8,
+  "band_ms": 20,
+  "source": "head-128-30s.f32",
+  "n": 3840,
+  "differing": 476,
+  "max_lsb": 7,
+  "rmse_lsb": 0.7368641326594747,
+  "snr_db": 83.44338485910504
+}

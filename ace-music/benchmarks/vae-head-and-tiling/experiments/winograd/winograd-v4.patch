@@ -1,0 +1,278 @@
+--- a/ace-music/native/Makefile
++++ b/ace-music/native/Makefile
+@@ -5,5 +5,5 @@
+ native: native.cpp vendor/istft.h
+ 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=gnu++17 -fopenmp $< $(DNNL_LIB) -o $@
+ # Linux glibc x86-64, AVX-512F/FMA required. Do not use on hosts without AVX-512.
+-native-fast: native.cpp cpu_fast.h vendor/istft.h
++native-fast: native.cpp experimental.hpp cpu_fast.h pool.hpp vendor/istft.h
+ 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=gnu++17 -fopenmp -mavx512f -mfma -DNATIVE_FAST $< $(DNNL_LIB) -lmvec -o $@
+--- a/ace-music/native/cpu_fast.h
++++ b/ace-music/native/cpu_fast.h
+@@ -22,11 +22,15 @@
+         dst[c] += s * s * beta[i];
+     }
+ }
++#include "pool.hpp"
+ // Every Tensor element is assigned before read. Omit redundant serial zero-fills of
+ // large activation buffers; oneDNN or an OpenMP loop first-touches the destination.
+ template <typename T> struct WriteFirst : std::allocator<T> {
+     using value_type = T;
+     WriteFirst() = default;
++    T* allocate(size_t n){if(n>std::numeric_limits<size_t>::max()/sizeof(T))throw std::bad_alloc();
++        return static_cast<T*>(TensorPool::get().alloc(n*sizeof(T)));}
++    void deallocate(T*p,size_t n)noexcept{TensorPool::get().recycle(p,n*sizeof(T));}
+     template <typename U> WriteFirst(const WriteFirst<U> &) {}
+     template <class U> struct rebind {
+         using other = WriteFirst<U>;
+--- a/ace-music/native/native.cpp
++++ b/ace-music/native/native.cpp
+@@ -100,6 +100,9 @@
+     const float *row(int t0, int f0) const { return &x[((size_t)t0 * f + f0) * c]; }
+     void release() { decltype(x){}.swap(x); }
+ };
++#ifdef NATIVE_FAST
++#include "experimental.hpp"
++#endif
+ struct Conv {
+     engine &e;
+     stream &s;
+@@ -189,9 +192,35 @@
+     double prep = 0, convt = 0, other = 0;
+     bool detail = getenv("PROFILE_OPS");
+     bool eagerFree = getenv("EVICT_W") != nullptr;
++#ifdef NATIVE_FAST
++    map<string, unique_ptr<Wino>> winos;
++#endif
+     explicit Decoder(Bank &b) : bank(b) {}
+     Tensor conv(const string &key, const Tensor &x, const string &bias = "", const string &extra = "",
+                 bool transp = false) {
++#ifdef NATIVE_FAST
++        const char* exp=getenv("NATIVE_WINO");
++        if(key=="output_conv" && getenv("NATIVE_HEAD")){
++            double start=now();
++            Tensor y=spectral(x,bank[key+".weight"],bank[bias]);
++            double tm=now()-start;convt+=tm;
++            if(detail) fprintf(stderr,"%s %d x %d -> %d  %.6fs [direct_avx512]\n",key.c_str(),x.t,x.f,y.c,tm);
++            return y;
++        }
++        const char *pw=getenv("NATIVE_WINO_PHASE");
++        const bool usephase=pw && transp && key.rfind("decoder_stream.",0)==0 &&
++            string(pw).find(key[15])!=string::npos && bank[key+".weight"].dim[2]==3;
++        if(usephase || (exp && key.rfind("decoder_stream.",0)==0 && key.find(".conv1")!=string::npos &&
++           string(exp).find(key[15])!=string::npos && bank[key+".weight"].dim[1]==3)){
++            auto&wo=winos[key]; double t0=now();
++            if(!wo)wo=make_unique<Wino>(bank[key+".weight"],usephase);
++            double t1=now();prep+=t1-t0;
++            Tensor y=wo->run(x,usephase?nullptr:bank[bias].ptr);
++            double tm=now()-t1;convt+=tm;
++            if(detail)fprintf(stderr,"%s %d x %d -> %d  %.6fs [winograd_f2x3]\n",key.c_str(),x.t,x.f,y.c,tm);
++            return y;
++        }
++#endif
+         auto id = key + "@" + to_string(x.t) + ":" + to_string(x.f);
+         auto &op = ops[id];
+         double q = now();
+--- /dev/null
++++ b/ace-music/native/experimental.hpp
+@@ -0,0 +1,151 @@
++// Strict-FP32 optional leaves for already-authorized ACEMusic decoder weights.
++// Include after Tensor. Only AVX-512 fast build.
++#pragma once
++
++// A span of adjacent output frequencies shares each pair of 16-channel weight
++// vectors. Accumulate channels in SIMD lanes and reduce once per output.
++template<int N, bool edge>
++static inline void spectral_span(const Tensor &x, Tensor &y, int t, int f,
++                                const float *w, const float *bias) {
++    __m512 a[N], b[N];
++    for(int i=0;i<N;i++){a[i]=_mm512_setzero_ps(); b[i]=_mm512_setzero_ps();}
++    for(int kt=0;kt<7;kt++){
++        int it=t+kt-3; if(it<0 || it>=x.t) continue;
++        for(int kf=0;kf<7;kf++) {
++            const float* u=w+(kt*7+kf)*128;
++            for(int c=0;c<128;c+=16){
++                __m512 w0=_mm512_loadu_ps(u+c), w1=_mm512_loadu_ps(u+49*128+c);
++                #pragma GCC unroll 8
++                for(int i=0;i<N;i++){
++                    int f0=f+i+kf-3;
++                    if(edge && (f0<0 || f0>=x.f)) continue;
++                    __m512 v=_mm512_loadu_ps(x.row(it,f0)+c);
++                    a[i]=_mm512_fmadd_ps(v,w0,a[i]); b[i]=_mm512_fmadd_ps(v,w1,b[i]);
++                }
++            }
++        }
++    }
++    for(int i=0;i<N;i++) if(f+i<x.f){
++        float* o=y.row(t,f+i); o[0]=_mm512_reduce_add_ps(a[i])+bias[0]; o[1]=_mm512_reduce_add_ps(b[i])+bias[1];
++    }
++}
++static Tensor spectral(const Tensor& x,const W& weights,const W& bias){
++    if(weights.dim != vector<int>({128,7,7,2}) || x.c!=128 || bias.dim!=vector<int>({2}))
++        throw runtime_error("unexpected spectrum-head shape");
++    const int K=128*49; V w(2*K);
++    for(int i=0;i<2*K;i++) w[i]=(float)(_Float16)weights.ptr[i];
++    Tensor y(x.t,x.f,2);
++    #pragma omp parallel for schedule(static)
++    for(int t=0;t<x.t;t++)for(int f=0;f<x.f;f+=8){
++        if(f>=3 && f+8+3<=x.f) spectral_span<8,false>(x,y,t,f,w.data(),bias.ptr);
++        else spectral_span<8,true>(x,y,t,f,w.data(),bias.ptr);
++    }
++    return y;
++}
++
++// F(2x2,3x3) Winograd correlation. Each 2x2 output tile is produced by 16
++// channel-matrix products instead of 36. Strict FP32 transformations and SGEMM
++// change addition order; confidence requires waveform validation vs baseline.
++struct Wino {
++    int ic,oc,domain_w,sf,nc; V u;
++    explicit Wino(const W&src,bool phase=false):ic(src.dim[0]),oc(0),domain_w(phase?3:4),sf(phase?src.dim[1]/2:1),nc(src.dim.back()){
++        const int kw=src.dim[1];
++        oc=nc*sf;
++        if(src.dim[2]!=3 || (phase?(kw%2!=0||kw<2):(kw!=3)))throw runtime_error("Winograd shape");
++        u.resize(size_t(4*domain_w)*ic*oc);
++        #pragma omp parallel for
++        for(int i=0;i<ic;i++)for(int o=0;o<oc;o++){
++            float tmp[4][3]={};
++            for(int j=0;j<domain_w-1;j++){
++                float g[3];
++                for(int h=0;h<3;h++){
++                    const int kT=phase?2-h:h,kF=phase?(o/nc+sf*(1-j)):j;
++                    g[h]=(float)(_Float16)src.ptr[(((o%nc)*3+kT)*kw+kF)*ic+i];
++                }
++                float a=g[0],b=g[1],c=g[2];
++                tmp[0][j]=a; tmp[1][j]=.5f*(a+b+c); tmp[2][j]=.5f*(a-b+c); tmp[3][j]=c;
++            }
++            for(int h=0;h<4;h++){
++                float a=tmp[h][0],b=tmp[h][1],c=tmp[h][2];
++                float z[4]={a,.5f*(a+b+c),.5f*(a-b+c),c};
++                if(phase){z[1]=a+b;z[2]=b;}
++                for(int j=0;j<domain_w;j++)u[((h*domain_w+j)*ic+i)*oc+o]=z[j];
++            }
++        }
++    }
++    Tensor run(const Tensor& x,const float*bias){
++        if((ic%16)||(oc%16))throw runtime_error("Winograd channels must be multiples of 16");
++        return domain_w==3?run_impl<3>(x,bias):run_impl<4>(x,bias);
++    }
++    template<int D> Tensor run_impl(const Tensor&x,const float*bias){
++        const int out_f=x.f+(D==3), tf=(out_f+1)/2, nt=tf*((x.t+1)/2);
++        int tilegroup=4096;
++        if(const char*s=getenv("NATIVE_WINO_TILES"))tilegroup=max(1,min(32768,stoi(s)));
++        int cap=min(tilegroup,nt); Tensor a(4*D,cap,ic), m(4*D,cap,oc), y(x.t,out_f,oc);
++        V zeros(ic,0.f);
++        for(int start=0;start<nt;start+=cap){
++            int n=min(cap,nt-start);
++            #pragma omp parallel for schedule(static)
++            for(int v=0;v<n;v++){
++                int iy=2*((start+v)/tf)-1,ix=2*((start+v)%tf)-1;
++                const float*p[4][4]; float*q[4][4];
++                for(int h=0;h<4;h++)for(int k=0;k<D;k++){
++                    int yy=iy+h,xx=ix+k;
++                    p[h][k]=(yy>=0 && yy<x.t && xx>=0 && xx<x.f)?x.row(yy,xx):zeros.data();
++                    q[h][k]=a.row(h*D+k,v);
++                }
++                for(int i=0;i<ic;i+=16){
++                    __m512 z[4][D];
++                    for(int k=0;k<D;k++){
++                        __m512 p0=_mm512_loadu_ps(p[0][k]+i),p1=_mm512_loadu_ps(p[1][k]+i),
++                               p2=_mm512_loadu_ps(p[2][k]+i),p3=_mm512_loadu_ps(p[3][k]+i);
++                        z[0][k]=p0-p2; z[1][k]=p1+p2; z[2][k]=p2-p1; z[3][k]=p1-p3;
++                    }
++                    for(int h=0;h<4;h++){
++                        if constexpr(D==3){
++                            _mm512_storeu_ps(q[h][0]+i,z[h][0]-z[h][1]);_mm512_storeu_ps(q[h][1]+i,z[h][1]);
++                            _mm512_storeu_ps(q[h][2]+i,z[h][2]-z[h][1]);
++                        }else{
++                            _mm512_storeu_ps(q[h][0]+i,z[h][0]-z[h][2]);_mm512_storeu_ps(q[h][1]+i,z[h][1]+z[h][2]);
++                            _mm512_storeu_ps(q[h][2]+i,z[h][2]-z[h][1]);_mm512_storeu_ps(q[h][3]+i,z[h][1]-z[h][3]);
++                        }
++                    }
++                }
++            }
++            for(int p=0;p<4*D;p++){
++                if(dnnl_sgemm('N','N',n,oc,ic,1.f,a.row(p,0),ic,
++                    u.data()+size_t(p)*ic*oc,oc,0.f,m.row(p,0),oc)!=dnnl_success)
++                    throw runtime_error("Winograd SGEMM");
++            }
++            #pragma omp parallel for schedule(static)
++            for(int v=0;v<n;v++){
++                int yy=2*((start+v)/tf),xx=2*((start+v)%tf);
++                const float*p[4][4];
++                for(int h=0;h<4;h++)for(int j=0;j<D;j++)p[h][j]=m.row(h*D+j,v);
++                float*o00=y.row(yy,xx);
++                float*o01=(xx+1<out_f)?y.row(yy,xx+1):nullptr;
++                float*o10=(yy+1<x.t)?y.row(yy+1,xx):nullptr;
++                float*o11=(xx+1<out_f&&yy+1<x.t)?y.row(yy+1,xx+1):nullptr;
++                for(int i=0;i<oc;i+=16){
++                    __m512 z[2][D];
++                    for(int j=0;j<D;j++){
++                        __m512 r1=_mm512_loadu_ps(p[1][j]+i),r2=_mm512_loadu_ps(p[2][j]+i);
++                        z[0][j]=_mm512_loadu_ps(p[0][j]+i)+r1+r2;
++                        z[1][j]=r1-r2-_mm512_loadu_ps(p[3][j]+i);
++                    }
++                    if constexpr(D==3){
++                        _mm512_storeu_ps(o00+i,z[0][0]+z[0][1]);if(o01)_mm512_storeu_ps(o01+i,z[0][1]+z[0][2]);
++                        if(o10)_mm512_storeu_ps(o10+i,z[1][0]+z[1][1]);if(o11)_mm512_storeu_ps(o11+i,z[1][1]+z[1][2]);
++                    }else{
++                        __m512 biasv=_mm512_loadu_ps(bias+i);
++                        _mm512_storeu_ps(o00+i,z[0][0]+z[0][1]+z[0][2]+biasv);
++                        if(o01)_mm512_storeu_ps(o01+i,z[0][1]-z[0][2]-z[0][3]+biasv);
++                        if(o10)_mm512_storeu_ps(o10+i,z[1][0]+z[1][1]+z[1][2]+biasv);
++                        if(o11)_mm512_storeu_ps(o11+i,z[1][1]-z[1][2]-z[1][3]+biasv);
++                    }
++                }
++            }
++        }
++        return y;
++    }
++};
+--- /dev/null
++++ b/ace-music/native/pool.hpp
+@@ -0,0 +1,46 @@
++// Optional process-local reuse of large activation buffers. No uninitialized
++// activation ever escapes: the graph fills every output before first read.
++#pragma once
++#include <cstdlib>
++#include <cstdint>
++#include <mutex>
++#include <vector>
++#include <stdexcept>
++#include <limits>
++#include <algorithm>
++struct TensorPool {
++    struct Slot { void* p; size_t n; };
++    std::vector<Slot> idle, live;
++    std::mutex mu;
++    const size_t budget;
++    size_t cached=0, hits=0, misses=0;
++    static constexpr size_t floor=1ULL<<20, quantum=1ULL<<20;
++    TensorPool():budget([]{const char*s=std::getenv("NATIVE_POOL_MIB");if(!s)return size_t(0);
++            return size_t(std::clamp(std::atoll(s),0LL,2048LL))<<20;}()){}
++    static TensorPool& get(){static TensorPool pool;return pool;}
++    ~TensorPool(){for(auto& s:idle)::free(s.p);}
++    void* alloc(size_t n){
++        if(!budget || n<floor)return ::operator new(n);
++        std::lock_guard<std::mutex> lock(mu);
++        size_t cap=(n+quantum-1)/quantum*quantum;
++        size_t best=idle.size();
++        for(size_t i=0;i<idle.size();i++)
++            if(idle[i].n>=cap && idle[i].n<=cap+std::max(quantum,cap/4) && (best==idle.size()||idle[i].n<idle[best].n))best=i;
++        if(best<idle.size()){Slot s=idle[best];cached-=s.n;idle.erase(idle.begin()+best);live.push_back(s);++hits;return s.p;}
++        void*p=std::aligned_alloc(256,cap);
++        if(!p)throw std::bad_alloc();
++        live.push_back({p,cap});++misses;return p;
++    }
++    void recycle(void*p,size_t n) noexcept{
++        if(!budget || n<floor){::operator delete(p);return;}
++        std::lock_guard<std::mutex> lock(mu);
++        auto i=std::find_if(live.begin(),live.end(),[&](const Slot&s){return s.p==p;});
++        if(i==live.end())std::terminate();
++        Slot s=*i;live.erase(i);
++        if(s.n>budget){::free(s.p);return;}
++        while(!idle.empty() && cached+s.n>budget){
++            cached-=idle.front().n;::free(idle.front().p);idle.erase(idle.begin());
++        }
++        idle.push_back(s);cached+=s.n;
++    }
++};

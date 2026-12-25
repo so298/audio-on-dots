@@ -84,6 +84,12 @@ Short 2-second pinned work samples recorded 6.7–19.8% aggregate guest steal ti
 
 Same native-fast decoder, exact float PCM across workers. 8 s process medians 26.30 / 23.34 / 20.13 s at 4/6/8; 30 s 107.94 vs 88.58 s at 6/8. The VM monitor logs CPU time and guest steal per run. [Reproducible procedure and raw samples](vm-scaling/vae/README.md).
 
+## VAE output head and ownership trim
+
+![VAE opt-in head and tiling measurements](../benchmarks/vae-head-and-tiling/timing.svg)
+
+[Benchmark and quality detail](../benchmarks/vae-head-and-tiling/README.md). The direct 2-channel output head and exact owned-row trim are separate opt-in changes from the larger tile scheduling experiment. Raw monitor data records strong VM variation. Larger tiles use more memory and move ownership boundaries, not a general quality regression or improvement.
+
 ## Reproduce
 
 From this directory, in a Python environment containing NumPy and Matplotlib:
