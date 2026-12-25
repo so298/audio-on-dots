@@ -1,0 +1,2 @@
+label,repeats,cold_s,warm_median_s,warm_min_s,warm_max_s,warm_times,warm_mat_mean_s,warm_cpu_median_s,prompt_s,lyric_s,window_s,process_wall_s,cpu_s,steal_pct,rss_gib,exact_vs_base
+strict5-q5-hash,3,11.0324,3.6805450000000004,3.61561,3.74548,3.74548;3.61561,2.575005,25.651049999999998,3.16586,1.31356,0.0358207,23.039016522001475,128.58875700000002,13.904999281023821,3.5367164611816406,True

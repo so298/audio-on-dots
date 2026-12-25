@@ -1,0 +1,2 @@
+label,pairs,all_exact,baseline_wall_s,candidate_wall_s,paired_wall_speedup,baseline_cpu_s,candidate_cpu_s,paired_cpu_speedup,baseline_mat_s,candidate_mat_s,process_steal_pct,rss_gib
+strict5-q5-ablate,4,True,3.441924843,3.5878493485,0.965717403929886,24.377603047999997,24.365839788000002,1.004588346993209,2.384337993,2.4527754065,6.110671042208894,3.5677719116210938
