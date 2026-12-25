@@ -10,6 +10,7 @@
 
 - **長尺実生成:** [90秒要求・89.24秒実出力](long90-results.md) は 4 DiT窓、7 VAEパーティションで **545.02秒**。同じlatentのexact V2 decode 203.96秒に対しF4 decode 118.53秒、PCM16最大1 LSB。30秒計測とは異なる窓付きlatent生成。
 - **長尺末尾のみのcrop（実験）:** [最後の21 frameだけを所有する窓](long90-tail-results.md) の同latent decoder replayで、末尾16.82→3.99秒、全decoder118.53→108.73秒、元F4 float PCM全サンプルbitwise一致。peak RSS2.736→2.906GiB、既定off。
+- **長尺strict5 DiT:** [2231コードのみのsolver replay](long90-strict5-results.md) で全285,568 float32 latent bitwise一致。旧実生成中234.41秒→単独strict5 replay231.51秒、CPU1689.88→1618.00秒。異なるprocessスコープ/VM負荷なので大きな速度向上とは主張しない。
 
 ![Full application time, decoder memory and precision](f4-actual.svg)
 

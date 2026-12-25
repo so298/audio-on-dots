@@ -158,3 +158,8 @@ LMの目標25.8 tok/sは単純に1 token約38.76ms。非GEMVコストを仮に5m
 今後は固定worker数（4/6/8）ごとに短いFMA・帯域probeを複数回、モデルのA/B/C同時間帯比較を複数回、各回のguest steal差分とwall/CPU timeも記録する。これによりベンチ結果の変動から最適化をどこまで分離できるか検証する。
 
 再現: [2秒worker診断](../profiles/cpu_entitlement.cpp)、[FMA work scaling](../profiles/cpu_scaling.cpp)、[steal/CPU time CSV](../profiles/results/cpu-entitlement.csv)、[FMA CSV](../profiles/results/cpu-scaling.csv)、[描画スクリプト](../profiles/plot_cpu_scaling.py)。GCC 14.2、`g++ -O2 -std=c++20 -pthread cpu_entitlement.cpp -o cpu-entitlement`、`g++ -O3 -march=native -mprefer-vector-width=512 -fopenmp cpu_scaling.cpp -o cpu-scaling`。後者は `OMP_NUM_THREADS=9 OMP_DYNAMIC=FALSE OMP_PROC_BIND=true ./cpu-scaling`。合成benchmarkのみで使ったコンパイラflagは、DiTの厳密出力を保つ本体のflagsと区別する。
+
+
+## 8. Latest 30-second and long-window measurements
+
+The [sprint summary](sprint-2026-12-25.md#更新後の性能上の見通し推定) updates the stage-specific logical bandwidth/nominal projection throughput using real 30-second and 89.24-second application timings. Do not use earlier 9.90 GB/s as the latest measured logical forward rate: newer two F4 application runs give 22.40–23.34 GB/s forward-only, with unchanged GGML LM. F4 changes the VAE arithmetic count; direct dense-equivalent FLOP/s is not executed FP32 throughput.

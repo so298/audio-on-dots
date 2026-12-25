@@ -1,0 +1,15 @@
+fixture_origin: existing original-model 90-second-request replay (actual 89.24 s)
+tokenizer: pinned local upstream GGUF tokenizer via previous fixture.cpp builder
+music_prefix_tokens: 234
+existing_music_codes: 2231
+total_fixture_tokens: 2465
+replay_prefix_tokens: 2048
+existing_music_codes_in_context: 1814
+held_out_replay_tokens: 128
+final_context_tokens: 2176
+music_head_row0: 248044
+music_head_rows: 32801
+abc: false (same original request)
+lyrics: empty (same original request)
+newly_generated_tokens_or_audio_for_test: none
+raw_prompt_plan_codes_fixture_published: no

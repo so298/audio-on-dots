@@ -266,3 +266,10 @@ Natural 89.24 s output, four DiT windows and seven VAE partitions: 545.02 s real
 ![Tail suffix crop](../pipeline/full-e2e/long90-tail.svg)
 
 Last partition 16.82→3.99 s with 48-row halo and exact F4 output preservation. Full decoder replay 118.53→108.73 s. [Method, numerical evidence and opt-in source](../pipeline/full-e2e/long90-tail-results.md).
+
+
+### Consolidated sprint stage breakdown
+
+![E2E stage cost per output second](figures/sprint-normalized.svg)
+
+Short and long actual application measurements in wall seconds per generated second. Long-window conditions differ; the tail crop replay is excluded. [Summary and projection/weight/compute accounting](../docs/sprint-2026-12-25.md). Reproduce with `python ace-music/profiles/sprint_summary.py`.

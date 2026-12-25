@@ -9,6 +9,7 @@ import argparse, os, re, shutil, subprocess as sp, hashlib, json
 from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
 for n in ('app_tree','up','vae_exact','vae_f4','work'):p.add_argument(n,type=lambda x:Path(x).resolve())
+p.add_argument('--app-only',action='store_true',help='build only windowed latent app, no decoder copies; optional strict DiT replay guard')
 a=p.parse_args()
 w=a.work
 w.mkdir(parents=True,exist_ok=False)
@@ -43,6 +44,16 @@ patch(cli,'    if (params.latent_only && (!low_vram || !latent_path || !r.music 
 # narrow CLI forces low-vram/offload, and the no-sink/no-continuation restrictions stay.
 patch(src/'pipeline.h','if (p->params.latent_only && (resident || r.streaming || continued || sink || p->dumper.enabled))',
       'if (p->params.latent_only && (resident || continued || sink || p->dumper.enabled))')
+if a.app_only:
+    # Refuse a plan that would cause the replay-specific branch to call the LM.
+    # The replay runner already requires complete pre-existing local plan/codes.
+    patch(src/'pipeline.h','if (!job.plan.empty() && lm_plan_force(job.plan, given, &forced)) {',
+          '''if (!job.plan.empty() && lm_plan_force(job.plan, given, &forced)) {
+            if (getenv("AM_DIT_REPLAY_ONLY")) {
+                fprintf(stderr, "DiT-only replay would require rewriting the plan; refused\\n");
+                return false;
+            }''')
+
 # The base solver is untouched; log existing window bounds, exact redo count,
 # wall timer and CPU time. RSS is the cumulative process high-water mark.
 f=src/'render.h';f.write_text('#include <sys/resource.h>\n#include "guest-stage.h"\n'+f.read_text())
@@ -59,6 +70,9 @@ patch(f,'    s->waiting.push_back(std::move(window));\n    return true;','''    
 build=a.up/'build'; defs=['-DACE_DIT_ULTRA','-DGGML_BACKEND_SHARED','-DGGML_MAX_NAME=128','-DGGML_SHARED','-DGGML_USE_CPU','-D_FORTIFY_SOURCE=2']
 includes=[src,a.up,build,a.up/'vendor/yyjson',a.up/'ggml/include']
 run([cc,'-O3','-DNDEBUG','-std=gnu++17',*defs,*['-I'+str(i) for i in includes],out/'tools/am-synth.cpp',src/'request.cpp',src/'model-store.cpp',out/'bridge.o',build/'libyyjson.a','-L'+str(build),'-Wl,-rpath,'+str(build),'-lggml','-lggml-cpu','-lggml-base','-lgomp','-pthread','-o',out/'am-synth'])
+if a.app_only:
+ (w/'build-info.json').write_text(json.dumps({'original_app_binary_sha256':sha(a.app_tree/'am-synth'),'bridge_object_sha256':sha(out/'bridge.o'),'app_sources':tree_hashes(out),'instrumented_app_sha256':sha(out/'am-synth'),'compiler':sp.check_output([cc,'-dumpfullversion'],text=True).strip(),'instrumentation':'window-only replay guard and timing, original solver unchanged'},indent=2)+'\n')
+ raise SystemExit(0)
 for label,source in [('exact',a.vae_exact),('f4',a.vae_f4)]:
  d=w/label;d.mkdir()
  for f in source.iterdir():

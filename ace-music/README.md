@@ -21,6 +21,8 @@ Decoder inference on the Dot VM: Xeon Platinum 8573C, 8 workers, 9.7 GiB RAM, CP
 
 30 s (750 latent frames, 128/16 windows): patched SGEMM **279.761 s** → native-fast **92.582 s**, including setup, **3.02× faster**, peak RSS 2.687 GiB, 96.04 dB SNR, max 1 LSB. Around all six window joins: 96.88 dB, max 1 LSB. This is a matched-latent decoder benchmark, not a new end-to-end generation run. No claim of real-time inference or quality across all songs.
 
+[Dec 25 sprint summary: measured results, bottlenecks, recommendations](docs/sprint-2026-12-25.md)
+
 ## Current recommended application configurations (Dec 25)
 
 - **Exact within 383/16 VAE ownership:** previous exact DiT + VAE V2 arena, 30.00s in **198.75 s** (one observation). Plan/codes/latent match original GGML; same-partition float PCM matches prior exact VAE. [Measured strict hybrid](pipeline/full-e2e/hybrid-results.md).

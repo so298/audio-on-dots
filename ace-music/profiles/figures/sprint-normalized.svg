@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440">
+<rect width="1100" height="440" fill="#ffffff"/>
+<g font-family="system-ui,sans-serif" fill="#142b42">
+<text x="40" y="42" font-size="26" font-weight="700">ACE Music CPU | Where time remains</text>
+<text x="40" y="68" font-size="14" fill="#506478">Real application measurements · time per second of generated audio · lower is better</text>
+<line x1="300.0" y1="112" x2="300.0" y2="312" stroke="#e2e8f0"/><text x="300.0" y="104" font-size="13" text-anchor="middle">0×</text>
+<line x1="400.0" y1="112" x2="400.0" y2="312" stroke="#e2e8f0"/><text x="400.0" y="104" font-size="13" text-anchor="middle">1×</text>
+<line x1="500.0" y1="112" x2="500.0" y2="312" stroke="#e2e8f0"/><text x="500.0" y="104" font-size="13" text-anchor="middle">2×</text>
+<line x1="600.0" y1="112" x2="600.0" y2="312" stroke="#e2e8f0"/><text x="600.0" y="104" font-size="13" text-anchor="middle">3×</text>
+<line x1="700.0" y1="112" x2="700.0" y2="312" stroke="#e2e8f0"/><text x="700.0" y="104" font-size="13" text-anchor="middle">4×</text>
+<line x1="800.0" y1="112" x2="800.0" y2="312" stroke="#e2e8f0"/><text x="800.0" y="104" font-size="13" text-anchor="middle">5×</text>
+<line x1="900.0" y1="112" x2="900.0" y2="312" stroke="#e2e8f0"/><text x="900.0" y="104" font-size="13" text-anchor="middle">6×</text>
+<line x1="1000.0" y1="112" x2="1000.0" y2="312" stroke="#e2e8f0"/><text x="1000.0" y="104" font-size="13" text-anchor="middle">7×</text>
+<text x="40" y="152" font-weight="600" font-size="15">30s strict (one run)</text><text x="40" y="173" font-size="13" fill="#506478">198.8 s total</text>
+<rect x="300.00" y="135" width="71.57" height="38" fill="#64748b" rx="2"/>
+<text x="335.78" y="159" fill="white" text-anchor="middle" font-size="13" font-weight="700">0.72×</text>
+<rect x="371.57" y="135" width="161.73" height="38" fill="#3174b9" rx="2"/>
+<text x="452.43" y="159" fill="white" text-anchor="middle" font-size="13" font-weight="700">1.62×</text>
+<rect x="533.30" y="135" width="183.96" height="38" fill="#8b5cf6" rx="2"/>
+<text x="625.28" y="159" fill="white" text-anchor="middle" font-size="13" font-weight="700">1.84×</text>
+<rect x="717.25" y="135" width="202.99" height="38" fill="#008e92" rx="2"/>
+<text x="818.75" y="159" fill="white" text-anchor="middle" font-size="13" font-weight="700">2.03×</text>
+<rect x="920.24" y="135" width="42.27" height="38" fill="#cfab60" rx="2"/>
+<text x="971.51" y="159" font-size="15" font-weight="700">6.63×</text>
+<text x="40" y="221" font-weight="600" font-size="15">30s F4 (two-run mean)</text><text x="40" y="242" font-size="13" fill="#506478">178.6 s total</text>
+<rect x="300.00" y="204" width="52.04" height="38" fill="#64748b" rx="2"/>
+<rect x="352.04" y="204" width="152.72" height="38" fill="#3174b9" rx="2"/>
+<text x="428.40" y="228" fill="white" text-anchor="middle" font-size="13" font-weight="700">1.53×</text>
+<rect x="504.75" y="204" width="224.26" height="38" fill="#8b5cf6" rx="2"/>
+<text x="616.89" y="228" fill="white" text-anchor="middle" font-size="13" font-weight="700">2.24×</text>
+<rect x="729.02" y="204" width="120.30" height="38" fill="#008e92" rx="2"/>
+<text x="789.16" y="228" fill="white" text-anchor="middle" font-size="13" font-weight="700">1.20×</text>
+<rect x="849.31" y="204" width="45.88" height="38" fill="#cfab60" rx="2"/>
+<text x="904.19" y="228" font-size="15" font-weight="700">5.95×</text>
+<text x="40" y="290" font-weight="600" font-size="15">89.24s F4 (one run)</text><text x="40" y="311" font-size="13" fill="#506478">545.0 s total</text>
+<rect x="300.00" y="273" width="19.69" height="38" fill="#64748b" rx="2"/>
+<rect x="319.69" y="273" width="178.27" height="38" fill="#3174b9" rx="2"/>
+<text x="408.82" y="297" fill="white" text-anchor="middle" font-size="13" font-weight="700">1.78×</text>
+<rect x="497.96" y="273" width="262.67" height="38" fill="#8b5cf6" rx="2"/>
+<text x="629.29" y="297" fill="white" text-anchor="middle" font-size="13" font-weight="700">2.63×</text>
+<rect x="760.63" y="273" width="132.83" height="38" fill="#008e92" rx="2"/>
+<text x="827.04" y="297" fill="white" text-anchor="middle" font-size="13" font-weight="700">1.33×</text>
+<rect x="893.46" y="273" width="17.28" height="38" fill="#cfab60" rx="2"/>
+<text x="919.74" y="297" font-size="15" font-weight="700">6.11×</text>
+<rect x="40" y="348" width="15" height="15" fill="#64748b"/><text x="62" y="360" font-size="14">Plan</text>
+<rect x="140" y="348" width="15" height="15" fill="#3174b9"/><text x="162" y="360" font-size="14">Music</text>
+<rect x="240" y="348" width="15" height="15" fill="#8b5cf6"/><text x="262" y="360" font-size="14">DiT</text>
+<rect x="340" y="348" width="15" height="15" fill="#008e92"/><text x="362" y="360" font-size="14">VAE + format</text>
+<rect x="488" y="348" width="15" height="15" fill="#cfab60"/><text x="510" y="360" font-size="14">Other</text>
+<text x="40" y="397" font-size="13" fill="#506478">Long run uses 4 overlapping DiT windows, short runs use a single whole window.</text>
+<text x="40" y="418" font-size="13" fill="#506478">F4 is not bitwise identical to exact VAE; long tail crop is a separate replay, not included above.</text>
+</g></svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="590" viewBox="0 0 1120 590">
+<rect width="1120" height="590" fill="#fff"/>
+<style>text{fill:#18354c;font:16px system-ui,sans-serif}.title{font-size:24px;font-weight:700}.head{font-size:18px;font-weight:700}.small{font-size:12px}</style>
+<text x="35" y="40" class="title">Long DiT solver | 4 windows, identical Plan &amp; codes</text>
+<text x="35" y="68" class="small">2231 frames / 89.24s | 64 evaluations | final latent F32 bit exact: True</text>
+<text x="35" y="107" class="head">Wall seconds per solver window</text>
+<rect x="35.00" y="122.00" width="12.00" height="12.00" fill="#94a3b8" rx="2"/>
+<text x="53" y="134" class="small">Old ultra2 from actual E2E</text>
+<rect x="275.00" y="122.00" width="12.00" height="12.00" fill="#486fa8" rx="2"/>
+<text x="293" y="134" class="small">Strict5 replay</text>
+<text x="35" y="180" class="">#1 T=768</text>
+<rect x="155.00" y="157.00" width="680.00" height="22.00" fill="#94a3b8" rx="2"/>
+<text x="845.0" y="173" class="small">73.27s</text>
+<rect x="155.00" y="185.00" width="661.60" height="22.00" fill="#486fa8" rx="2"/>
+<text x="826.6013464200248" y="202" class="small">71.29s</text>
+<text x="965" y="187" class="small">1.04x CPU</text>
+<text x="35" y="248" class="">#2 T=768</text>
+<rect x="155.00" y="225.00" width="510.81" height="22.00" fill="#94a3b8" rx="2"/>
+<text x="675.8060781613392" y="241" class="small">55.04s</text>
+<rect x="155.00" y="253.00" width="550.82" height="22.00" fill="#486fa8" rx="2"/>
+<text x="715.8242640851411" y="270" class="small">59.35s</text>
+<text x="965" y="255" class="small">1.00x CPU</text>
+<text x="35" y="316" class="">#3 T=768</text>
+<rect x="155.00" y="293.00" width="520.25" height="22.00" fill="#94a3b8" rx="2"/>
+<text x="685.2535956977122" y="309" class="small">56.06s</text>
+<rect x="155.00" y="321.00" width="485.25" height="22.00" fill="#486fa8" rx="2"/>
+<text x="650.2537862945135" y="338" class="small">52.29s</text>
+<text x="965" y="323" class="small">1.09x CPU</text>
+<text x="35" y="384" class="">#4 T=695</text>
+<rect x="155.00" y="361.00" width="464.46" height="22.00" fill="#94a3b8" rx="2"/>
+<text x="629.4568449057256" y="377" class="small">50.05s</text>
+<rect x="155.00" y="389.00" width="450.92" height="22.00" fill="#486fa8" rx="2"/>
+<text x="615.9248645298942" y="406" class="small">48.59s</text>
+<text x="965" y="391" class="small">1.05x CPU</text>
+<text x="35" y="465" class="head">All solver: 234.41 → 231.51s wall; 1689.88 → 1618.00 CPU seconds</text>
+<text x="35" y="502" class="small">Old measured in actual text generation; strict5 measured as isolated DiT-only replay. Guest load differs.</text>
+<text x="35" y="527" class="small">Do not infer an E2E speedup or independent per-window memory peak from these measurements.</text>
+<text x="35" y="550" class="small">No audio was generated or redistributed for this replay.</text>
+</svg>

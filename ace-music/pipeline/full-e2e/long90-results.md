@@ -44,6 +44,10 @@
 
 F4 vs exactのprocess peak RSS 2.736/1.977 GiB、guest steal 6.16/5.47%。窓ごとのRSSは累積process high-waterであり、その窓だけの独立ピークではない。同一VM内で測ったが、stealの異なる単発の比からCPU共有機構や一般的な速度を断定しない。
 
+## 長尺strict5 DiTの追加検証
+
+[同じPlan・2231コードのDiT-only replay](long90-strict5-results.md) で231.51秒/1618.00 CPU秒、最終latent全285,568 float32 bitwise一致。旧実生成中234.41秒/1689.88 CPU秒との比較はprocess範囲が異なるので再現性・新shapeの検証と位置づける。VAEやLMは再実行していない。
+
 ## 末尾partitionの追試
 
 [末尾cropの同latent実験](long90-tail-results.md): この実出力では最後の383-frame windowが21 frames (0.84秒)しか所有しない。後段の支持範囲を保ったcropにより16.82→3.99秒、全decoder118.53→108.73秒、元F4の全float PCMとbitwise一致。E2Eを再実行した結果ではない。

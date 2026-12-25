@@ -44,6 +44,9 @@ commands=['python3 "$MON" long-build "$W/long-build-mon" -- python3 "$HERE/build
 lines += ['    '+cmd for cmd in commands]
 lines += ['','既存のoneDNN環境（必要時DNNL_INCLUDE/DNNL_LIB指定）と協調benchmark lockを利用。作成したprivate-long90はモデル出力・生データでありgit addしない。レポートに含めるのは公開可能な数値・計測ソースだけ。','',
 '生の数値データ: [actual F4](long90-f4.json), [exact replay](long90-exact.json), [build info](long-build-info.json)。','']
+if (d/'long90-strict5-results.md').is_file():
+ idx=lines.index('## Reproduction')
+ lines[idx:idx]=['## 長尺strict5 DiTの追加検証','','[同じPlan・codesのDiT-only replay](long90-strict5-results.md)。長尺shapeでのlatent parityとsolver単独実測。','']
 if (d/'long90-tail-results.md').is_file():
  idx=lines.index('## Reproduction')
  lines[idx:idx]=['## 末尾partitionの追試','','[末尾cropの同latent実験](long90-tail-results.md): 元のpartitionの所有区間を保つ末尾最適化の数値比較と再現方法。長尺E2Eとは独立のdecoder replay。','']
