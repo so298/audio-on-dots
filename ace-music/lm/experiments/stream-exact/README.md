@@ -60,7 +60,13 @@ keep LM_PACKED=1, LM_GROUPED=1, LM_NOZERO=1, LM_TILE=8 and the same
 
 ## Reproduce exactly
 
+From this directory (use a disposable checkout for the historical source reconstruction below), obtain the model weights under their own license and set absolute paths for the local model, index and replay fixture. The monitor script is in the repository; raw input fixtures/outputs are not published. The free-running pipeline in [full-e2e](../../../pipeline/full-e2e/README.md) reproduces actual sampling without the saved forced-token fixture.
+
 ```sh
+# Restore the preserved V1 initial header/probe filenames in the scratch checkout.
+cp packed_stream_v1.h packed_stream.h
+cp quant_v1.h quant.h
+cp stream_pair_v1.cpp stream_pair.cpp
 g++ -O3 -march=native -std=gnu++17 -fopenmp target_verify.cpp -o target-verify-stream
 g++ -O3 -march=native -std=gnu++17 -fopenmp stream_pair.cpp -o stream-pair
 g++ -O3 -march=native -std=gnu++17 -fopenmp rollback_check.cpp -o rollback-check-stream
@@ -80,7 +86,7 @@ pinned to CPU IDs 0–7 across all trials.
 The paired model-weight stream probe uses **synthetic activations only**:
 ```sh
 OMP_NUM_THREADS=8 AM_CPU_THREADS=8 OMP_DYNAMIC=FALSE LM_NOZERO=1 LM_TILE=8 LM_TILE2=1 LM_TILE_ODD=1 \
-  taskset -c 0-7 python ../vm-bench/monitor.py stream-pair results/stream-pair -- \
+  taskset -c 0-7 python ../../../profiles/vm-scaling/lm/monitor.py stream-pair results/stream-pair -- \
   ./stream-pair "$MODEL" model.idx
 ```
 It constructs both packed representations and checks every unique actual

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-T=${TARGET:-../acemusic-cpp/models/ACE-Music-V1-Flash-lm-Q5_K_M.gguf}
-I=${IDX:-../lm-native/model.idx}
-F=${IDS:-../lm-native/long-replay/fixture.i32}
-D=${DRAFT:-../lm-speculative/draft-local/draft.bf16}
-DI=${DIDX:-../lm-speculative/draft-local/draft.idx}
-MON=${MONITOR:-../vm-bench/monitor.py}
+T=${TARGET:?set TARGET to authorized target GGUF}
+I=${IDX:?set IDX to its generated model index}
+F=${IDS:?set IDS to local replay token IDs}
+D=${DRAFT:?set DRAFT to local draft BF16}
+DI=${DIDX:?set DIDX to local draft model index}
+MON=${MONITOR:-../../../profiles/vm-scaling/lm/monitor.py}
 V=${TARGET_VERIFY:-./target-verify-stream}
 A=${AUDIT:-./draft-audit-stream-v1}
 export OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE AM_CPU_THREADS=8 LM_PACKED=1 LM_GROUPED=1 LM_NOZERO=1 LM_TILE=8 LM_TILE2=1 LM_STREAM_TILE8=1 LM_STREAM=1

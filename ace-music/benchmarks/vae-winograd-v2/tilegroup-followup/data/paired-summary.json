@@ -1,0 +1,68 @@
+{
+  "runs": [
+    {
+      "label": "V2 earlier",
+      "kind": "exact",
+      "decoder_wall_s": 62.717916,
+      "process_wall_s": 63.018518746001064,
+      "cpu_s": 436.102009,
+      "rss_gib": 1.9541816711425781,
+      "steal_pct": 7.637508575047053,
+      "minor_faults": 215793
+    },
+    {
+      "label": "F4 A1",
+      "kind": "f4",
+      "decoder_wall_s": 44.473284,
+      "process_wall_s": 44.78997236498981,
+      "cpu_s": 278.225617,
+      "rss_gib": 2.714447021484375,
+      "steal_pct": 11.264253842340109,
+      "minor_faults": 306733
+    },
+    {
+      "label": "V2 B",
+      "kind": "exact",
+      "decoder_wall_s": 60.697952,
+      "process_wall_s": 60.88132770199445,
+      "cpu_s": 427.69973400000003,
+      "rss_gib": 1.9548301696777344,
+      "steal_pct": 7.405247813411079,
+      "minor_faults": 215581
+    },
+    {
+      "label": "F4 A2",
+      "kind": "f4",
+      "decoder_wall_s": 35.027891,
+      "process_wall_s": 35.331342144010705,
+      "cpu_s": 249.255248,
+      "rss_gib": 2.7149810791015625,
+      "steal_pct": 5.931671167493563,
+      "minor_faults": 307594
+    }
+  ],
+  "mean": {
+    "exact": {
+      "decoder_wall_s": 61.707934,
+      "process_wall_s": 61.94992322399776,
+      "cpu_s": 431.9008715,
+      "rss_gib": 1.9545059204101562,
+      "steal_pct": 7.521378194229066,
+      "minor_faults": 215687
+    },
+    "f4": {
+      "decoder_wall_s": 39.750587499999995,
+      "process_wall_s": 40.060657254500256,
+      "cpu_s": 263.7404325,
+      "rss_gib": 2.7147140502929688,
+      "steal_pct": 8.597962504916836,
+      "minor_faults": 307163.5
+    }
+  },
+  "ratios": {
+    "decoder_wall_s": 1.5523779113956495,
+    "process_wall_s": 1.546403066490841,
+    "cpu_s": 1.637598252971698
+  },
+  "note": "Two standalone clean runs per route. F4 changes the summation order; compare quality JSONs and fixed partition. Scheduling varied. Ratios compare means, not CI or controlled hardware counter experiments."
+}

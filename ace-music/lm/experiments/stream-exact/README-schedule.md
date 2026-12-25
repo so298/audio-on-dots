@@ -96,7 +96,7 @@ g++ -O3 -march=native -std=gnu++17 -fopenmp schedule-v1/target_verify.cpp -o tar
 g++ -O3 -march=native -std=gnu++17 -fopenmp schedule-profile/paired_profile.cpp -o paired-profile
 export OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE AM_CPU_THREADS=8
 export LM_PACKED=1 LM_GROUPED=1 LM_NOZERO=1 LM_TILE=8 LM_TILE2=1 LM_STREAM_TILE8=1
-taskset -c 0-7 python ../vm-bench/monitor.py paired-v1-dyn8 results/paired-v1-dyn8 -- \
+taskset -c 0-7 python ../../../profiles/vm-scaling/lm/monitor.py paired-v1-dyn8 results/paired-v1-dyn8 -- \
   ./paired-schedule-v1 "$MODEL" "$INDEX" "$EXISTING_IDS" 128 direct dynamic:8 1
 ```
 

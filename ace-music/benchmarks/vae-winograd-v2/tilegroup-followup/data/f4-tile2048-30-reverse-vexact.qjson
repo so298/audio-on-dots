@@ -1,0 +1,31 @@
+{
+  "reference": "arena-huge30-reverse.f32",
+  "candidate": "f4-arena-tile2048-30-reverse.f32",
+  "channels": 2,
+  "hz": 48000,
+  "pcm16": {
+    "n": 2880000,
+    "differing": 22873,
+    "max_lsb": 1,
+    "rmse_lsb": 0.08911797736084953,
+    "snr_db": 95.41628922267057,
+    "snr_status": "finite"
+  },
+  "pcm16_bitwise_equal": false,
+  "f32_bitwise_equal": false,
+  "f32_max_abs": 4.090368747711182e-06,
+  "seams": [
+    {
+      "chunk": 383,
+      "overlap": 16,
+      "time_s": 15.0,
+      "band_ms": 20,
+      "n": 3840,
+      "differing": 33,
+      "max_lsb": 1,
+      "rmse_lsb": 0.09270248108869579,
+      "snr_db": 100.81608396692192,
+      "snr_status": "finite"
+    }
+  ]
+}

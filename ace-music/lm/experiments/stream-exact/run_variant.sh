@@ -6,10 +6,10 @@ cd "$(dirname "$0")"
 label=${LABEL:?set LABEL}
 steps=${STEPS:-128}
 width=${WIDTH:-1}
-MODEL=${MODEL:-../acemusic-cpp/models/ACE-Music-V1-Flash-lm-Q5_K_M.gguf}
-IDX=${IDX:-../lm-native/model.idx}
-FIXTURE=${FIXTURE:-../lm-native/long-replay/fixture.i32}
-MON=${MONITOR:-../vm-bench/monitor.py}
+MODEL=${MODEL:?set MODEL to authorized target GGUF}
+IDX=${IDX:?set IDX to its generated model index}
+FIXTURE=${FIXTURE:?set FIXTURE to local replay token IDs}
+MON=${MONITOR:-../../../profiles/vm-scaling/lm/monitor.py}
 V=${VERIFY:-./target-verify-tune}
 export OMP_NUM_THREADS=${WORKERS:-8} AM_CPU_THREADS=${WORKERS:-8} OMP_DYNAMIC=FALSE LM_PACKED=1 LM_GROUPED=1 LM_NOZERO=1 LM_TILE=8 LM_TILE2=1 LM_STREAM=1
 unset LM_STREAM_TILE8 LM_TILE_ODD LM_STREAM_CORR5 LM_STREAM_CORR6 LM_STREAM_PREP_SUMS LM_STREAM_SIGNED_LO LM_STREAM_MASK5 LM_STREAM_MASK6 LM_STREAM_PREFETCH LM_STREAM_PREFETCH_STRIDE LM_STREAM_PREFETCH_T0 LM_STREAM_Q5_GROUP LM_STREAM_Q6_GROUP VERIFY_TAPS VERIFY_SNAP

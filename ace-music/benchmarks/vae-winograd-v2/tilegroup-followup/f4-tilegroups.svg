@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="680" viewBox="0 0 1160 680">
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Inter,system-ui,sans-serif" fill="#192e42">
+<text x="35" y="43" font-size="30" font-weight="700">VAE | Larger F4 transform batches</text>
+<text x="35" y="70" fill="#4a647d" font-size="14">Existing-latent replays, eight workers, within-duration fixed partition. F4 512 and 2048 output bytes are identical.</text>
+<rect x="655" y="91" width="17" height="12" fill="#447bbb"/>
+<text x="678" y="102" font-size="13">Exact V2</text>
+<rect x="810" y="91" width="17" height="12" fill="#adb8c9"/>
+<text x="833" y="102" font-size="13">F4 · group512</text>
+<rect x="965" y="91" width="17" height="12" fill="#009b92"/>
+<text x="988" y="102" font-size="13">F4 · group2048</text>
+<text x="85" y="140" font-size="20" font-weight="650">8s clip</text>
+<text x="85" y="166" font-size="14">Decoder wall (s)</text>
+<rect x="85" y="170" width="312.04" height="17" rx="2" fill="#447bbb"/><text x="404.04" y="183" font-size="13">15.96</text>
+<rect x="85" y="193" width="362.39" height="17" rx="2" fill="#adb8c9"/><text x="454.39" y="206" font-size="13">18.54</text>
+<rect x="85" y="216" width="308.30" height="17" rx="2" fill="#009b92"/><text x="400.30" y="229" font-size="13">15.77</text>
+<text x="85" y="270" font-size="14">Aggregate CPU (s)</text>
+<rect x="85" y="274" width="379.93" height="17" rx="2" fill="#447bbb"/><text x="471.93" y="287" font-size="13">110.44</text>
+<rect x="85" y="297" width="344.58" height="17" rx="2" fill="#adb8c9"/><text x="436.58" y="310" font-size="13">100.17</text>
+<rect x="85" y="320" width="318.33" height="17" rx="2" fill="#009b92"/><text x="410.33" y="333" font-size="13">92.54</text>
+<text x="85" y="374" font-size="14">Peak RSS (GiB)</text>
+<rect x="85" y="378" width="230.16" height="17" rx="2" fill="#447bbb"/><text x="322.16" y="391" font-size="13">1.61</text>
+<rect x="85" y="401" width="373.13" height="17" rx="2" fill="#adb8c9"/><text x="465.13" y="414" font-size="13">2.60</text>
+<rect x="85" y="424" width="335.88" height="17" rx="2" fill="#009b92"/><text x="427.88" y="437" font-size="13">2.34</text>
+<text x="85" y="478" font-size="14">Guest steal (%)</text>
+<rect x="85" y="482" width="108.98" height="17" rx="2" fill="#447bbb"/><text x="200.98" y="495" font-size="13">6.34</text>
+<rect x="85" y="505" width="186.19" height="17" rx="2" fill="#adb8c9"/><text x="278.19" y="518" font-size="13">10.82</text>
+<rect x="85" y="528" width="228.74" height="17" rx="2" fill="#009b92"/><text x="320.74" y="541" font-size="13">13.30</text>
+<text x="665" y="140" font-size="20" font-weight="650">30s clip</text>
+<text x="665" y="166" font-size="14">Decoder wall (s)</text>
+<rect x="665" y="170" width="337.11" height="17" rx="2" fill="#447bbb"/><text x="1009.11" y="183" font-size="13">62.72</text>
+<rect x="665" y="193" width="372.50" height="17" rx="2" fill="#adb8c9"/><text x="1044.50" y="206" font-size="13">69.30</text>
+<rect x="665" y="216" width="239.04" height="17" rx="2" fill="#009b92"/><text x="911.04" y="229" font-size="13">44.47</text>
+<text x="665" y="270" font-size="14">Aggregate CPU (s)</text>
+<rect x="665" y="274" width="375.05" height="17" rx="2" fill="#447bbb"/><text x="1047.05" y="287" font-size="13">436.10</text>
+<rect x="665" y="297" width="380.85" height="17" rx="2" fill="#adb8c9"/><text x="1052.85" y="310" font-size="13">442.84</text>
+<rect x="665" y="320" width="239.27" height="17" rx="2" fill="#009b92"/><text x="911.27" y="333" font-size="13">278.23</text>
+<text x="665" y="374" font-size="14">Peak RSS (GiB)</text>
+<rect x="665" y="378" width="240.09" height="17" rx="2" fill="#447bbb"/><text x="912.09" y="391" font-size="13">1.95</text>
+<rect x="665" y="401" width="373.53" height="17" rx="2" fill="#adb8c9"/><text x="1045.53" y="414" font-size="13">3.04</text>
+<rect x="665" y="424" width="333.49" height="17" rx="2" fill="#009b92"/><text x="1005.49" y="437" font-size="13">2.71</text>
+<text x="665" y="478" font-size="14">Guest steal (%)</text>
+<rect x="665" y="482" width="131.37" height="17" rx="2" fill="#447bbb"/><text x="803.37" y="495" font-size="13">7.64</text>
+<rect x="665" y="505" width="360.53" height="17" rx="2" fill="#adb8c9"/><text x="1032.53" y="518" font-size="13">20.96</text>
+<rect x="665" y="528" width="193.75" height="17" rx="2" fill="#009b92"/><text x="865.75" y="541" font-size="13">11.26</text>
+<text x="35" y="626" font-size="16" font-weight="600">30s: 1.41× decoder throughput / 1.57× aggregate CPU efficiency vs exact V2; higher RSS.</text>
+<text x="35" y="650" font-size="13" fill="#4a647d">Single measurements at varying guest contention. F4 remains non-bitwise vs direct: max1 PCM16 LSB on the same 383/16 partition.</text>
+</g></svg>

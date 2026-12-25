@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="700" viewBox="0 0 1170 700">
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Inter,system-ui,sans-serif" fill="#192e42">
+<text x="37" y="48" font-size="30" font-weight="700">VAE | 30s repetition check</text>
+<text x="37" y="77" font-size="14" fill="#4a647d">Two clean runs per route · same fixed latent, 383/16 ownership · F4 has changed accumulation order</text>
+<text x="250.0" y="132" text-anchor="middle" font-size="17" font-weight="650">Decoder wall (s)</text>
+<rect x="155" y="276.01" width="33" height="293.99" fill="#447bbb" rx="3"/>
+<text x="171.5" y="268.01" font-size="13" text-anchor="middle">62.7</text>
+<text x="171.5" y="594" font-size="13" text-anchor="middle">V2</text>
+<rect x="203" y="361.53" width="33" height="208.47" fill="#009b92" rx="3"/>
+<text x="219.5" y="353.53" font-size="13" text-anchor="middle">44.5</text>
+<text x="219.5" y="594" font-size="13" text-anchor="middle">A1</text>
+<rect x="251" y="285.48" width="33" height="284.52" fill="#447bbb" rx="3"/>
+<text x="267.5" y="277.48" font-size="13" text-anchor="middle">60.7</text>
+<text x="267.5" y="594" font-size="13" text-anchor="middle">B</text>
+<rect x="299" y="405.81" width="33" height="164.19" fill="#009b92" rx="3"/>
+<text x="315.5" y="397.81" font-size="13" text-anchor="middle">35.0</text>
+<text x="315.5" y="594" font-size="13" text-anchor="middle">A2</text>
+<line x1="143" x2="345" y1="280.74" y2="280.74" stroke="#447bbb" stroke-dasharray="4 3" opacity=".65"/>
+<line x1="143" x2="345" y1="383.67" y2="383.67" stroke="#009b92" stroke-dasharray="4 3" opacity=".65"/>
+<text x="505.0" y="132" text-anchor="middle" font-size="17" font-weight="650">Aggregate CPU (s)</text>
+<rect x="410" y="242.92" width="33" height="327.08" fill="#447bbb" rx="3"/>
+<text x="426.5" y="234.92" font-size="13" text-anchor="middle">436.1</text>
+<text x="426.5" y="594" font-size="13" text-anchor="middle">V2</text>
+<rect x="458" y="361.33" width="33" height="208.67" fill="#009b92" rx="3"/>
+<text x="474.5" y="353.33" font-size="13" text-anchor="middle">278.2</text>
+<text x="474.5" y="594" font-size="13" text-anchor="middle">A1</text>
+<rect x="506" y="249.23" width="33" height="320.77" fill="#447bbb" rx="3"/>
+<text x="522.5" y="241.23" font-size="13" text-anchor="middle">427.7</text>
+<text x="522.5" y="594" font-size="13" text-anchor="middle">B</text>
+<rect x="554" y="383.06" width="33" height="186.94" fill="#009b92" rx="3"/>
+<text x="570.5" y="375.06" font-size="13" text-anchor="middle">249.3</text>
+<text x="570.5" y="594" font-size="13" text-anchor="middle">A2</text>
+<line x1="398" x2="600" y1="246.07" y2="246.07" stroke="#447bbb" stroke-dasharray="4 3" opacity=".65"/>
+<line x1="398" x2="600" y1="372.19" y2="372.19" stroke="#009b92" stroke-dasharray="4 3" opacity=".65"/>
+<text x="760.0" y="132" text-anchor="middle" font-size="17" font-weight="650">Peak RSS (GiB)</text>
+<rect x="665" y="354.47" width="33" height="215.53" fill="#447bbb" rx="3"/>
+<text x="681.5" y="346.47" font-size="13" text-anchor="middle">2.0</text>
+<text x="681.5" y="594" font-size="13" text-anchor="middle">V2</text>
+<rect x="713" y="270.61" width="33" height="299.39" fill="#009b92" rx="3"/>
+<text x="729.5" y="262.61" font-size="13" text-anchor="middle">2.7</text>
+<text x="729.5" y="594" font-size="13" text-anchor="middle">A1</text>
+<rect x="761" y="354.39" width="33" height="215.61" fill="#447bbb" rx="3"/>
+<text x="777.5" y="346.39" font-size="13" text-anchor="middle">2.0</text>
+<text x="777.5" y="594" font-size="13" text-anchor="middle">B</text>
+<rect x="809" y="270.55" width="33" height="299.45" fill="#009b92" rx="3"/>
+<text x="825.5" y="262.55" font-size="13" text-anchor="middle">2.7</text>
+<text x="825.5" y="594" font-size="13" text-anchor="middle">A2</text>
+<line x1="653" x2="855" y1="354.43" y2="354.43" stroke="#447bbb" stroke-dasharray="4 3" opacity=".65"/>
+<line x1="653" x2="855" y1="270.58" y2="270.58" stroke="#009b92" stroke-dasharray="4 3" opacity=".65"/>
+<text x="1015.0" y="132" text-anchor="middle" font-size="17" font-weight="650">Guest steal (%)</text>
+<rect x="920" y="455.44" width="33" height="114.56" fill="#447bbb" rx="3"/>
+<text x="936.5" y="447.44" font-size="13" text-anchor="middle">7.6</text>
+<text x="936.5" y="594" font-size="13" text-anchor="middle">V2</text>
+<rect x="968" y="401.04" width="33" height="168.96" fill="#009b92" rx="3"/>
+<text x="984.5" y="393.04" font-size="13" text-anchor="middle">11.3</text>
+<text x="984.5" y="594" font-size="13" text-anchor="middle">A1</text>
+<rect x="1016" y="458.92" width="33" height="111.08" fill="#447bbb" rx="3"/>
+<text x="1032.5" y="450.92" font-size="13" text-anchor="middle">7.4</text>
+<text x="1032.5" y="594" font-size="13" text-anchor="middle">B</text>
+<rect x="1064" y="481.02" width="33" height="88.98" fill="#009b92" rx="3"/>
+<text x="1080.5" y="473.02" font-size="13" text-anchor="middle">5.9</text>
+<text x="1080.5" y="594" font-size="13" text-anchor="middle">A2</text>
+<line x1="908" x2="1110" y1="457.18" y2="457.18" stroke="#447bbb" stroke-dasharray="4 3" opacity=".65"/>
+<line x1="908" x2="1110" y1="441.03" y2="441.03" stroke="#009b92" stroke-dasharray="4 3" opacity=".65"/>
+<rect x="37" y="99" width="16" height="12" fill="#447bbb"/><text x="62" y="110" font-size="13">Exact V2</text>
+<rect x="163" y="99" width="16" height="12" fill="#009b92"/><text x="188" y="110" font-size="13">F4 group2048</text>
+<text x="37" y="644" font-size="16" font-weight="650">Mean ratio: 1.55× decoder throughput, 1.64× aggregate CPU efficiency; separate memory trade-off.</text>
+<text x="37" y="670" font-size="13" fill="#4a647d">Dashed lines: per-route arithmetic means. Guest contention varied across serial runs; no HW counter or broad quality guarantee.</text>
+</g></svg>

@@ -241,3 +241,10 @@ Verified exact cache storage, rollback and standalone reference parity. [Details
 ![Measured compact arena](../benchmarks/vae-arena-plan/compact-30s.svg)
 
 Exact placement reaches the 829.31 MiB peak live floor rather than 1,247.05 MiB high-water. Peak decoder RSS 1.954→1.546 GiB, stable wall time, same float PCM. [Trace, planner, measured replay and safe fallback](../benchmarks/vae-arena-plan/README.md).
+
+
+### Winograd F4: larger tile group
+
+![Repeated 30s exact vs F4](../benchmarks/vae-winograd-v2/tilegroup-followup/f4-paired-30s.svg)
+
+Two replays per path: 61.708→39.751 s mean wall; 431.901→263.740 aggregate CPU s; PCM16 max 1 LSB vs same-partition direct convolution. **Not bitwise-identical** to direct. [All timings, quality metrics and reproduction](../benchmarks/vae-winograd-v2/tilegroup-followup/README.md).

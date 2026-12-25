@@ -75,3 +75,8 @@ Same previously fixed authorized 750-frame latent and **383/16 ownership** in bo
 Against the exact same-partition native reference, the F4 path differed in 22,873 of 2,880,000 int16 samples, maximum 1 LSB, SNR 95.416dB, floating maximum absolute error 4.09e−6. The 15s ownership join's ±20ms band was also at most 1 LSB (SNR 100.82dB). Against upstream *128/16* partition PCM16, the full result was maximum 7 LSB/SNR94.583dB; that comparison includes shifted partition joins (even exact 383/16 already differs by up to 7 LSB, SNR95.482dB). Numerical checks are not listening tests and do not prove error bounds on arbitrary latent inputs.
 
 **Do not claim a decoder speed-up from these results.** The transformed matrix products reduce the counted multiplication work by about 60% relative to the direct-reference total, excluding transform arithmetic, padding of the final group, transformed storage overhead, and additional traffic. In this run the guest was heavily contended, wall was slower, and aggregate CPU time was nearly the same (+1.55%). Memory grew around 1.09GiB. This motivates reducing transform-buffer traffic and execution setup; it does not replace the faster verified exact V2 path by default.
+
+
+## Follow-up: tile group 2048
+
+The later [repeated 30 s F4 2048 comparison](tilegroup-followup/README.md) observed 61.708→39.751 s (1.55×) and 431.901→263.740 CPU seconds across two runs per path, with F4 output byte-identical to the earlier F4 512 route. This supersedes the earlier negative latency observation for group512, but the bitwise distinction and higher RSS remain. See the later report for the shape/flag differences and limits.

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-MODEL=${MODEL:-../acemusic-cpp/models/ACE-Music-V1-Flash-lm-Q5_K_M.gguf}
-IDX=${IDX:-../lm-native/model.idx}
-FIXTURE=${FIXTURE:-../lm-native/long-replay/fixture.i32}
-MON=${MONITOR:-../vm-bench/monitor.py}
+MODEL=${MODEL:?set MODEL to authorized target GGUF}
+IDX=${IDX:?set IDX to its generated model index}
+FIXTURE=${FIXTURE:?set FIXTURE to local replay token IDs}
+MON=${MONITOR:-../../../profiles/vm-scaling/lm/monitor.py}
 V=${VERIFY:-./target-verify-stream}
 export OMP_NUM_THREADS=8 AM_CPU_THREADS=8 OMP_DYNAMIC=FALSE LM_PACKED=1 LM_GROUPED=1 LM_NOZERO=1 LM_TILE=8 LM_TILE2=1
 unset LM_STREAM LM_STREAM_TILE8 LM_TILE_ODD VERIFY_TAPS VERIFY_SNAP

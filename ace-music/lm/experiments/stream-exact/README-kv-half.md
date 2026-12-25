@@ -81,7 +81,7 @@ g++ -O3 -march=native -std=gnu++17 -fopenmp kv-half/attention_cache_pair.cpp -o 
 g++ -O3 -march=native -std=gnu++17 -fopenmp kv-half/target_verify.cpp -o target-verify-kv
 export OMP_NUM_THREADS=8 OMP_DYNAMIC=FALSE AM_CPU_THREADS=8
 export LM_PACKED=1 LM_GROUPED=1 LM_NOZERO=1 LM_TILE=8 LM_TILE2=1 LM_STREAM_TILE8=1 LM_STREAM=1
-taskset -c 0-7 python ../vm-bench/monitor.py paired-kv-p234 results/paired-kv-p234 -- \
+taskset -c 0-7 python ../../../profiles/vm-scaling/lm/monitor.py paired-kv-p234 results/paired-kv-p234 -- \
   ./paired-kv "$MODEL" "$INDEX" "$EXISTING_IDS" 234 128 1 0
 ```
 Args: prefix, steps, verification width, order. For rollback checks

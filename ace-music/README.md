@@ -163,3 +163,6 @@ Original code here is MIT; [third-party notices](../THIRD_PARTY_NOTICES.md) cove
 
 
 [Offline VAE activation placement](benchmarks/vae-arena-plan/README.md): trace 426 allocations, solve non-overlapping lifetime intervals in advance, and validate every placement at runtime with dynamic-fit fallback. 30 s exact V2 replay peak RSS **1.954 → 1.546 GiB**, arena retained high-water 1,247 → 829 MiB (= live floor). 62.718 → 63.171 s decoder wall, all 11,520,000 float PCM bytes exact; not a speed improvement. Separate opt-in for the fixed graph.
+
+
+[Winograd F4 tile-group 2048 verification](benchmarks/vae-winograd-v2/tilegroup-followup/README.md): two 30 s exact-reference replays averaged 61.708 s vs F4 39.751 s (1.552×); process CPU 431.901→263.740 s, peak RSS 1.955→2.715 GiB. F4 repeats match each other byte-for-byte; vs same-partition exact V2, max 1 PCM16 LSB and SNR 95.416 dB. This is not bitwise-exact to direct convolution. Use only as opt-in when the tiny measured error and additional memory are acceptable.
